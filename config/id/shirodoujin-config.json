@@ -3,7 +3,7 @@
   "idType": "slug",
   "displayName": "ShiroDoujin",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "baseUrl": "https://shirodoujin.com",
   "defaultLanguage": "id",
   "ui": {
@@ -62,6 +62,35 @@
       "search": {
         "url": "/?s={query}",
         "list": {
+          "container": ".search-results-grid > .flexbox4-item",
+          "fields": {
+            "id": {
+              "selector": "a[href*='/series/']",
+              "attribute": "href",
+              "transform": "slug"
+            },
+            "title": {
+              "transform": "cleanText",
+              "selector": ".flexbox4-side .title a"
+            },
+            "coverUrl": {
+              "selector": ".flexbox4-thumb img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".next, a[rel=\"next\"]",
+            "links": "a.page-numbers"
+          }
+        }
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "inherits": "search"
+      },
+      "genreSearch": {
+        "url": "/genre/{tag}/",
+        "list": {
           "container": ".flexbox2-item",
           "fields": {
             "id": {
@@ -84,13 +113,9 @@
           }
         }
       },
-      "genreSearch": {
-        "url": "/genre/{tag}/",
-        "inherits": "search"
-      },
       "genreSearchPage": {
         "url": "/genre/{tag}/page/{page}/",
-        "inherits": "search"
+        "inherits": "genreSearch"
       },
       "detail": "/series/{id}",
       "chapter": "/{id}"

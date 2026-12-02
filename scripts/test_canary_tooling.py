@@ -370,6 +370,219 @@ class ProbeClassificationTest(unittest.TestCase):
         self.assertTrue(record["skipped"])
         self.assertIn("secondaryFetch", record["error"])
 
+class UnresolvedPlaceholderTest(unittest.TestCase):
+    def test_sort_placeholder_never_sent(self):
+        cfg = {
+            "source": "mangafire", "baseUrl": "https://mangafire.to",
+            "api": {"url": "https://mangafire.to", "endpoints": {
+                "allGalleries": "/api/titles?page={page}&{sort}",
+                "search": "/api/titles?page={page}&keyword={query}&{sort}"}},
+        }
+        kind, reason = lib.home_target(cfg)
+        self.assertIsNone(kind)
+        self.assertIn("{sort}", reason)
+        kind, reason = lib.search_target(cfg, "love")
+        self.assertIsNone(kind)
+        self.assertIn("{sort}", reason)
+        with mock.patch.object(lib, "http_get") as get:
+            for route in ("home", "search"):
+                record = canary_probe.probe_route(
+                    cfg, route, "love", {"timeout": 1, "dry_run": False})
+                self.assertTrue(record["skipped"], route)
+                self.assertIsNone(record["url"], route)
+                self.assertIn("{sort}", record["error"], route)
+        get.assert_not_called()
+
+    def test_offset_placeholder_still_resolves(self):
+        cfg = {
+            "source": "mangadex", "baseUrl": "https://api.mangadex.org",
+            "api": {"url": "https://api.mangadex.org", "endpoints": {
+                "latest": "/manga?limit=100&offset={offset}",
+                "search": "/manga?title={query}&limit=100&offset={offset}"}},
+        }
+        kind, url = lib.home_target(cfg)
+        self.assertEqual(kind, "api")
+        self.assertNotIn("{", url)
+        self.assertIn("offset=0", url)
+        kind, url = lib.search_target(cfg, "naruto")
+        self.assertEqual(kind, "api")
+        self.assertNotIn("{", url)
+        self.assertIn("naruto", url)
+
+    def test_unresolved_helper_dedups_in_order(self):
+        self.assertEqual(lib.unresolved_placeholders(
+            "https://x.test/a?page={page}&{sort}&x={sort}"), ["page", "sort"])
+        self.assertEqual(lib.unresolved_placeholders("https://x.test/a"), [])
+        self.assertEqual(lib.unresolved_placeholders(None), [])
+
+
+class CoverageNoteTest(unittest.TestCase):
+    def test_hitomi_shell_only(self):
+        notes = lib.coverage_notes({"source": "hitomi",
+                                    "hitomiProtocol": {"enabled": True}})
+        self.assertEqual(len(notes), 1)
+        self.assertIn("Nozomi", notes[0])
+        self.assertIn("shell", notes[0])
+
+    def test_mangafire_special_adapter_and_token_gate(self):
+        notes = lib.coverage_notes({
+            "source": "mangafire", "requiresSpecialAdapter": True,
+            "network": {"requiresBypass": True,
+                        "initializationScript": "(function(){})",
+                        "auth": {"enabled": True, "authType": "vrf"}}})
+        self.assertEqual(len(notes), 3)
+        joined = " ".join(notes)
+        self.assertIn("requiresSpecialAdapter", joined)
+        self.assertIn("vrf", joined)
+        self.assertIn("initializationScript", joined)
+
+    def test_comix_browser_backed(self):
+        notes = lib.coverage_notes({
+            "source": "comix",
+            "network": {"requiresBypass": True},
+            "webviewSelectors": {"reader": {"pageContainer": ".rpage-page"}}})
+        self.assertEqual(len(notes), 1)
+        self.assertIn("webviewSelectors", notes[0])
+
+    def test_plain_config_has_no_notes(self):
+        notes = lib.coverage_notes({
+            "source": "demo", "baseUrl": "https://demo.test",
+            "scraper": {"urlPatterns": {"home": {"url": "/"}}}})
+        self.assertEqual(notes, [])
+
+    def test_markdown_reports_coverage_section(self):
+        report = {"generatedAt": "t", "mode": "live", "seed": 0,
+                  "baselinePath": None,
+                  "totals": {"sources": 1, "ok": 0, "critical": 0,
+                             "warning": 0, "info": 0, "skipped": 1},
+                  "sources": [{"source": "hitomi", "drifts": [],
+                               "coverage": ["shell-only: Nozomi note"]}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "canary.md")
+            canary_probe.write_markdown(path, report)
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+        self.assertIn("## Adapter coverage", text)
+        self.assertIn("`hitomi`", text)
+        self.assertIn("Nozomi", text)
+
+    def test_markdown_omits_coverage_section_when_equivalent(self):
+        report = {"generatedAt": "t", "mode": "live", "seed": 0,
+                  "baselinePath": None,
+                  "totals": {"sources": 1, "ok": 1, "critical": 0,
+                             "warning": 0, "info": 0, "skipped": 0},
+                  "sources": [{"source": "demo", "drifts": []}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "canary.md")
+            canary_probe.write_markdown(path, report)
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+        self.assertNotIn("## Adapter coverage", text)
+
+
+class SignalPreservationTest(unittest.TestCase):
+    fetcher_cfg = {"timeout": 1, "dry_run": False}
+
+    def test_challenge_wording_claims_no_causality(self):
+        body = ("<title>Just a moment...</title>"
+                "<script src='https://challenges.cloudflare.com/x'></script>")
+        fetched = lib.Fetch(status=503, body=body.encode(), error="HTTP 503")
+        reason = canary_probe.classify_block(fetched)
+        self.assertIn("Cloudflare", reason)
+        self.assertIn("503", reason)
+        for banned in ("CI-IP", "CI IP", "datacenter", "IP block"):
+            self.assertNotIn(banned, reason)
+
+    def test_plain_403_without_markers_stays_critical(self):
+        self.assertIsNone(canary_probe.classify_block(
+            lib.Fetch(status=403, body=b"forbidden")))
+        entry = {"source": "demo", "routes": {
+            "home": {"route": "home", "status_code": 403,
+                     "item_count": None, "error": "HTTP 403"},
+            "search": {"route": "search", "skipped": True}}}
+        drifts = canary_probe.detect_drift(
+            entry, {"sources": {"demo": {"homeStatus": 200}}}, 0.5)
+        self.assertEqual([(d["route"], d["severity"]) for d in drifts],
+                         [("home", "critical")])
+
+    def test_tls_error_preserved_verbatim_as_critical(self):
+        err = ("<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] "
+               "certificate verify failed>")
+        with mock.patch.object(lib, "http_get",
+                               return_value=lib.Fetch(url="https://x.test/",
+                                                      error=err)):
+            record = canary_probe.probe_route(
+                {"source": "demo", "baseUrl": "https://demo.test",
+                 "scraper": {"urlPatterns": {"home": {"url": "/"}}}},
+                "home", "love", self.fetcher_cfg)
+        self.assertEqual(record["error"], err)
+        self.assertIsNone(record["status_code"])
+        self.assertIsNone(canary_probe.classify_block(
+            lib.Fetch(url="https://x.test/", error=err)))
+        entry = {"source": "demo", "routes": {
+            "home": record,
+            "search": {"route": "search", "skipped": True}}}
+        drifts = canary_probe.detect_drift(entry, None, 0.5)
+        self.assertEqual(len(drifts), 1)
+        self.assertEqual(drifts[0]["severity"], "critical")
+        self.assertIn("CERTIFICATE_VERIFY_FAILED", drifts[0]["detail"])
+
+
+class HealthyTotalsTest(unittest.TestCase):
+    def test_unparseable_200_is_critical_without_baseline(self):
+        entry = {"source": "demo", "routes": {
+            "home": {"route": "home", "status_code": 200,
+                     "item_count": None, "error": "response is not JSON"},
+            "search": {"route": "search", "skipped": True}}}
+        drifts = canary_probe.detect_drift(entry, None, 0.5)
+        self.assertEqual([(d["route"], d["severity"]) for d in drifts],
+                         [("home", "critical")])
+        self.assertIn("unparseable", drifts[0]["detail"])
+
+    def test_unparseable_never_seeds_baseline(self):
+        report = {"generatedAt": "t", "sources": [{
+            "source": "demo",
+            "routes": {
+                "home": {"route": "home", "status_code": 200,
+                         "item_count": None,
+                         "error": "config has no list container"},
+                "search": {"route": "search", "skipped": True}}}]}
+        baseline = canary_probe.merge_baseline(None, report)
+        self.assertNotIn("demo", baseline["sources"])
+
+    def test_all_skipped_entry_counts_skipped_not_ok(self):
+        rows = [
+            ("en", "config/en/a-config.json",
+             {"source": "a", "baseUrl": "https://a.test"}),
+            ("en", "config/en/b-config.json",
+             {"source": "b", "baseUrl": "https://b.test"}),
+        ]
+
+        def fake_probe(cfg, route, query, _fetcher_cfg, rate_limit=None):
+            if cfg["source"] == "a":
+                return {"route": route, "status_code": None,
+                        "item_count": None, "url": None, "engine": None,
+                        "skipped": True, "error": "no search route in config"}
+            return {"route": route, "status_code": 200, "item_count": 12,
+                    "url": "https://b.test/", "engine": "html", "error": None}
+
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(lib, "load_configs", return_value=rows), \
+                mock.patch.object(canary_probe, "probe_route",
+                                  side_effect=fake_probe), \
+                mock.patch("sys.stdout"):
+            out = os.path.join(tmp, "report.json")
+            self.assertEqual(canary_probe.main(
+                ["--source", "a", "--source", "b",
+                 "--timeout", "1", "--delay", "0", "--output", out]), 0)
+            with open(out, encoding="utf-8") as fh:
+                report = json.load(fh)
+        self.assertEqual(report["totals"]["ok"], 1)
+        self.assertEqual(report["totals"]["skipped"], 1)
+        by_source = {e["source"]: e for e in report["sources"]}
+        self.assertEqual(by_source["a"].get("skipped"), "all routes skipped")
+        self.assertNotIn("skipped", by_source["b"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -9,7 +9,8 @@ result with a stored baseline to report *drift*:
   critical  HTTP status changed away from 2xx / network error, or item count
             dropped to 0 (selector or API shape most likely changed upstream)
   warning   item count dropped more than ``--drop-threshold`` (default 50%)
-  info      Cloudflare challenge on a CI IP, recovered status, count increase
+  info      Cloudflare challenge markers (bot protection, not drift verdict),
+            recovered status, count increase
   skip      config has maintenance=true, no such route, or a client-decoded
             ``secondaryFetch`` shell (raw HTML has no items by design)
 
@@ -52,9 +53,12 @@ ROUTES = ("home", "search")
 # sample query per source; a second one is a bounded fallback if the index shifts.
 SAMPLE_QUERIES = {"xiutaku": ("love", "girl")}
 
-# A 403/503 carrying a Cloudflare challenge is a CI/datacenter-IP block, not
-# selector drift (seen on ravenscansorg; hentailoop under CI). Plain 403s stay
-# critical so real access regressions are still reported.
+# A 403/503 carrying Cloudflare challenge markers means bot protection
+# answered instead of the site (seen on ravenscansorg; hentailoop). The probe
+# cannot tell why the edge challenged (IP reputation, TLS fingerprint, WAF
+# rule), so it reports the markers verbatim as info instead of calling it
+# selector drift. Plain 403s without markers stay critical so real access
+# regressions are still reported.
 CF_BLOCK_MARKERS = (
     "just a moment", "cf-turnstile", "challenges.cloudflare.com",
     "attention required! | cloudflare", "checking your browser",
@@ -75,13 +79,22 @@ def sample_queries(source):
 
 
 def classify_block(fetched):
-    """Return a Cloudflare-challenge reason for a blocked response, else None."""
+    """Return a bot-protection reason for a challenged response, else None.
+
+    The reason quotes the observed HTTP status and the matched page markers
+    only; it deliberately makes no claim about *why* the edge challenged
+    (no CI-IP / datacenter-IP causality). Genuine signals (status code,
+    error text, e.g. TLS failures) are left untouched on the record.
+    """
     if fetched.status not in (403, 503):
         return None
     body = (fetched.text or "").lower()
     if any(marker in body for marker in CF_BLOCK_MARKERS):
-        return "Cloudflare challenge %s (CI-IP block, not selector drift)" % (
-            fetched.status)
+        return ("Cloudflare challenge (HTTP %s, markers: %s); bot protection, "
+                "not classified as selector drift" % (
+                    fetched.status,
+                    ", ".join(sorted(
+                        m for m in CF_BLOCK_MARKERS if m in body)) or ["page"]))
     return None
 
 
@@ -183,7 +196,8 @@ def merge_baseline(existing, report):
                 "sources": dict((existing or {}).get("sources") or {})}
     for entry in report["sources"]:
         source = entry["source"]
-        row = baseline["sources"].setdefault(source, {})
+        row = dict(baseline["sources"].get(source) or {})
+        merged = False
         for route in ROUTES:
             record = entry["routes"].get(route) or {}
             if record.get("skipped") or record.get("status_code") is None:
@@ -191,11 +205,16 @@ def merge_baseline(existing, report):
             if not (200 <= (record.get("status_code") or 0) < 300):
                 continue  # a 404/5xx is drift, not a new baseline
             if not record.get("item_count"):
-                continue  # 0 items is drift too
+                continue  # 0 items (or an unparseable miss) is drift too
             row["%sStatus" % route] = record["status_code"]
             row["%sItems" % route] = record["item_count"]
             row["%sUrl" % route] = record.get("url")
-        row["probedAt"] = report["generatedAt"]
+            merged = True
+        if merged:
+            row["probedAt"] = report["generatedAt"]
+            baseline["sources"][source] = row
+        # else: skipped/failed/unparseable probes leave no trace, so the
+        # baseline never learns "healthy" from a probe that fetched nothing
     return baseline
 
 
@@ -229,6 +248,15 @@ def detect_drift(entry, baseline, drop_threshold):
         if items == 0:
             drifts.append({"route": route, "severity": "critical",
                            "detail": "0 items parsed (selector/API shape drift?)"})
+            continue
+        if items is None:
+            # HTTP 2xx but nothing countable: non-JSON API body, missing list
+            # container, or another tooling-side parse failure. Never a
+            # healthy signal and never baseline material (merge_baseline
+            # already refuses falsy counts); flag it even on the first run.
+            drifts.append({"route": route, "severity": "critical",
+                           "detail": "unparseable: %s" % (
+                               current.get("error") or "no item count")})
             continue
         if prior is None:
             continue  # first run: --update-baseline seeds silently
@@ -277,9 +305,23 @@ def write_markdown(path, report):
                      "info": "ℹ️ info"}.get(drift["severity"], drift["severity"]),
                     drift["detail"].replace("|", "\\|")))
     lines.append("")
+    covered = [e for e in report["sources"] if e.get("coverage")]
+    if covered:
+        lines.append("## Adapter coverage (non-equivalent probes)")
+        lines.append("")
+        lines.append("These sources use flows the plain-HTTP probe cannot "
+                     "reproduce (Nozomi protocol, browser-backed/bypass, "
+                     "token-gated API). Their counts are partial signals, "
+                     "never verdicts on the app's real adapter path.")
+        lines.append("")
+        for entry in sorted(covered, key=lambda e: e["source"]):
+            for note in entry["coverage"]:
+                lines.append("- `%s`: %s" % (
+                    entry["source"], note.replace("|", "\\|")))
+        lines.append("")
     lines.append("Baseline: `%s`%s" % (
         report["baselinePath"] or "(none)",
-        "" if report["baselinePath"] else " — first run only builds it"))
+         "" if report["baselinePath"] else " — first run only builds it"))
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
@@ -388,9 +430,16 @@ def main(argv=None):
                  "engine": "rest" if cfg.get("api") and not
                  (cfg.get("scraper") or {}).get("enabled") else "scraper",
                  "routes": {}, "drifts": []}
+        coverage = lib.coverage_notes(cfg)
+        if coverage:
+            # Non-equivalent adapter: the plain-HTTP counts below are a
+            # partial signal (shell / un-gated endpoint), never a verdict on
+            # the app's real Nozomi / browser-backed / token-gated path.
+            entry["coverage"] = coverage
         if cfg.get("maintenance") is True:
             entry["skipped"] = "maintenance=true"
             report["totals"]["skipped"] += 1
+            report["totals"]["sources"] += 1
             report["sources"].append(entry)
             continue
         for route in ROUTES:
@@ -423,7 +472,16 @@ def main(argv=None):
         if args.dry_run:
             report["totals"]["skipped"] += 1
         elif not severities and not entry.get("skipped"):
-            report["totals"]["ok"] += 1
+            routes = [r for r in entry["routes"].values()
+                      if isinstance(r, dict)]
+            if routes and all(r.get("skipped") for r in routes):
+                # Nothing actually fetched (no route, POST form,
+                # secondaryFetch shell, unresolved placeholder): absence of
+                # drift is not health, so it must not inflate `ok`.
+                report["totals"]["skipped"] += 1
+                entry["skipped"] = "all routes skipped"
+            else:
+                report["totals"]["ok"] += 1
         report["totals"]["sources"] += 1
         report["sources"].append(entry)
         if args.verbose:

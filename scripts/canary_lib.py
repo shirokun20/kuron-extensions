@@ -133,6 +133,19 @@ def pattern_url(cfg, name):
     return ""
 
 
+PLACEHOLDER_RE = re.compile(r"\{(\w+)\}")
+
+
+def unresolved_placeholders(url):
+    """Return leftover `{name}` placeholders in a substituted URL, in order."""
+    seen, out = set(), []
+    for name in PLACEHOLDER_RE.findall(url or ""):
+        if name not in seen:
+            seen.add(name)
+            out.append(name)
+    return out
+
+
 def api_endpoint(cfg, *names):
     api = cfg.get("api") or {}
     endpoints = api.get("endpoints") or {}
@@ -153,8 +166,16 @@ def home_target(cfg):
     url = api_endpoint(cfg, "latest", "allGalleries", "browse")
     if url:
         base = (cfg.get("api") or {}).get("url") or cfg.get("baseUrl")
-        url = substitute(url, {"page": 1, "offset": 0, "query": ""})
-        return "api", base.rstrip("/") + "/" + url.lstrip("/")
+        target = base.rstrip("/") + "/" + substitute(
+            url, {"page": 1, "offset": 0, "query": ""}).lstrip("/")
+        left = unresolved_placeholders(target)
+        if left:
+            # e.g. MangaFire `/api/titles?page={page}&{sort}`: the sort token
+            # is filled by the app's browser-backed adapter, never by plain
+            # HTTP. Refuse to send literal braces upstream.
+            return None, "unresolved placeholder {%s} in list endpoint; not probed" % (
+                "}, {".join(left))
+        return "api", target
     return None, "no home/latest route in config"
 
 
@@ -165,10 +186,52 @@ def search_target(cfg, query):
     url = api_endpoint(cfg, "search")
     if url:
         base = (cfg.get("api") or {}).get("url") or cfg.get("baseUrl")
-        url = substitute(url, {"query": query, "q": query, "page": 1,
-                               "offset": 0})
-        return "api", base.rstrip("/") + "/" + url.lstrip("/")
+        target = base.rstrip("/") + "/" + substitute(
+            url, {"query": query, "q": query, "page": 1,
+                  "offset": 0}).lstrip("/")
+        left = unresolved_placeholders(target)
+        if left:
+            return None, "unresolved placeholder {%s} in list endpoint; not probed" % (
+                "}, {".join(left))
+        return "api", target
     return None, "no search route in config"
+
+
+def coverage_notes(cfg):
+    """Explain probe/adapter equivalence gaps for a config (plain HTTP only).
+
+    The canary fetches with stock urllib, no JS, no bypass, no token capture.
+    Configs whose app path needs more than that are still probed where a URL
+    can be built, but the result is a partial signal, never a full-adapter
+    verdict. Returns a list of short note strings (empty when equivalent).
+    """
+    notes = []
+    protocol = cfg.get("hitomiProtocol") or {}
+    if protocol.get("enabled"):
+        notes.append(
+            "shell-only: hitomiProtocol Nozomi endpoints are not probed; "
+            "plain-HTML shell counts do not cover the app's Nozomi path")
+    if cfg.get("requiresSpecialAdapter"):
+        notes.append(
+            "non-equivalent: requiresSpecialAdapter browser-backed flow is "
+            "not probed over plain HTTP")
+    net = cfg.get("network") or {}
+    auth = net.get("auth") or {}
+    if auth.get("enabled"):
+        notes.append(
+            "non-equivalent: token-gated API (authType=%s) is not probed "
+            "over plain HTTP; 401/403 here is not selector drift" % (
+                auth.get("authType") or "unknown"))
+    mechs = [name for name, present in (
+        ("webviewSelectors", cfg.get("webviewSelectors")),
+        ("initializationScript", net.get("initializationScript")),
+    ) if present]
+    if net.get("requiresBypass") and mechs:
+        notes.append(
+            "non-equivalent: browser-backed/bypass flow (%s); plain HTTP "
+            "may challenge or 403 without that meaning drift" % (
+                "+".join(mechs)))
+    return notes
 
 
 def detail_target(cfg, item_id):

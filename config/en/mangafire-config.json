@@ -1,7 +1,7 @@
 {
   "source": "mangafire",
   "idType": "slug",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "enabled": true,
   "requiresSpecialAdapter": true,
   "defaultLanguage": "en",
@@ -40,33 +40,33 @@
       "ttlSeconds": 300,
       "cacheMaxEntries": 20,
       "interceptEndpoints": [
-        "/api/titles",
-        "/api/chapters"
+        "/api/v2/titles",
+        "/api/v2/chapters"
       ]
     }
   },
   "api": {
     "enabled": true,
     "endpoints": {
-      "allGalleries": "/api/titles?page={page}&{sort}",
-      "search": "/api/titles?page={page}&keyword={query}&{sort}",
-      "detail": "/api/titles/{id}",
-      "contentUrl": "https://mangafire.to/manga/{id}",
-      "images": "/api/chapters/{chapterId}"
+      "allGalleries": "/api/v2/titles?page={page}&{sort}",
+      "search": "/api/v2/titles?page={page}&keyword={query}&{sort}&with_total=1",
+      "detail": "/api/v2/titles/{id}",
+      "contentUrl": "https://mangafire.to/title/{id}",
+      "images": "/api/v2/chapters/{chapterId}"
     },
     "list": {
-      "items": "$.items[*]",
+      "items": "$.data[*]",
       "pagination": {
         "currentPage": {
           "path": "$.meta.page"
         },
         "totalPages": {
-          "path": "$.meta.lastPage"
+          "path": "$.meta.last_page"
         }
       },
       "fields": {
         "id": {
-          "selector": "$.hid"
+          "selector": "$.id"
         },
         "title": {
           "transform": "cleanText",
@@ -82,7 +82,7 @@
           "selector": "$.type"
         },
         "pageCount": {
-          "selector": "$.latestChapter"
+          "selector": "$.latest_chapter"
         }
       }
     },
@@ -92,13 +92,13 @@
           {
             "sourcePath": "$.data.genres[*]",
             "tagType": "tag",
-            "namePath": "title",
+            "namePath": "name",
             "idPath": "id"
           },
           {
             "sourcePath": "$.data.authors[*]",
             "tagType": "artist",
-            "namePath": "title",
+            "namePath": "name",
             "idPath": "id",
             "appendToArtists": true
           }
@@ -106,14 +106,14 @@
       },
       "fields": {
         "id": {
-          "selector": "$.data.hid"
+          "selector": "$.data.id"
         },
         "title": {
           "transform": "cleanText",
           "selector": "$.data.title"
         },
         "description": {
-          "selector": "$.data.synopsisHtml"
+          "selector": "$.data.synopsis_html"
         },
         "coverUrl": {
           "selector": "$.data.poster.large"
@@ -130,19 +130,16 @@
         },
         "language": {
           "selector": "$.data.languages[0]"
-        },
-        "uploadDate": {
-          "selector": "$.data.createdAt"
         }
       },
       "chapters": {
-        "endpoint": "/api/titles/{id}/chapters?language={language}&sort=number&order=asc&limit=100",
+        "endpoint": "/api/v2/titles/{id}/chapters?language={language}&order=desc&page=1&limit=100&with_total=1",
         "autoPaginate": false,
-        "items": "$.items[*]",
+        "items": "$.data[*]",
         "fields": {
           "id": {
             "selector": "$.id",
-            "prefix": "https://mangafire.to/api/chapters/"
+            "prefix": "https://mangafire.to/api/v2/chapters/"
           },
           "chapterNum": {
             "selector": "$.number"
@@ -155,7 +152,7 @@
             "selector": "$.id"
           },
           "date": {
-            "selector": "$.createdAt"
+            "selector": "$.created_at"
           },
           "language": {
             "selector": "$.language"
@@ -198,7 +195,7 @@
     },
     "images": {
       "mode": "direct",
-      "items": "$.data.pages[*].url"
+      "items": "$.data.pages.items[*].url"
     }
   },
   "navigation": {
@@ -328,7 +325,7 @@
       }
     }
   },
-  "contentIdPattern": "/manga/([^/?#]+)",
+  "contentIdPattern": "/title/([^/?#]+)",
   "features": {
     "home": true,
     "search": true,

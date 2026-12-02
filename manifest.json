@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-11-26T21:01:23.452442+07:00",
+    "lastUpdated": "2026-12-02T22:02:01.151881+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -223,7 +223,7 @@
         },
         {
             "id": "shirodoujin",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/id/shirodoujin-config.json",
             "meta": {
                 "displayName": "ShiroDoujin",
@@ -237,7 +237,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "c432a6cd7715fa4c23f590b9145fda5a37dd25c0bbb090a661bbe4b9a0f96ff8"
+            "checksum": "60a7cbc9371d6f56f4e95272ef6e683d9baafad55c353cc6978cd8672b5824d1"
         },
         {
             "id": "tooncubus",
@@ -1159,7 +1159,7 @@
         },
         {
             "id": "mangafire",
-            "version": "1.1.6",
+            "version": "1.1.7",
             "url": "config/en/mangafire-config.json",
             "meta": {
                 "displayName": "MangaFire",
@@ -1173,7 +1173,7 @@
                 "bypassStatus": "lazy",
                 "requiresBypass": true
             },
-            "checksum": "02c8964a1f3bec8721367d763ee83ae591847c6b0da6547a4906eb2a734f9dd1"
+            "checksum": "61016fd63d70da27060c6b9aaf80241db00b8b0339619c38cfd3393765e4b0da"
         },
         {
             "id": "mangaforfree",
