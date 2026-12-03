@@ -91,6 +91,10 @@
         "url": "/genre/{tag}/page/{page}",
         "inherits": "home"
       },
+      "authorSearch": {
+        "url": "/?search={tag}&search_by=author",
+        "inherits": "home"
+      },
       "detail": "/manga/{id}",
       "chapter": "/manga/{id}"
     },

@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-03T22:45:50.704342+07:00",
+    "lastUpdated": "2026-12-03T23:04:02.197334+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -1245,7 +1245,7 @@
                 "bypassStatus": "lazy",
                 "requiresBypass": true
             },
-            "checksum": "9e958828815d88984910bd2ce008e5b5279e6ead7b7aeb5e5385c034f3487fe1"
+            "checksum": "1ca5f81915ce83f07333ace2bde8c9e425a4df214e87426a1ad60c7b90e6de50"
         },
         {
             "id": "mangakatana",
@@ -1263,7 +1263,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "27a2c866d3b37fbc332275dcc4f2b9d0f32ea3ed273ce323f8b88d1f5db4c14d"
+            "checksum": "19d3de9829736e38a743ce779e71a9aea0d3db991f48752117e41fead62b9abe"
         },
         {
             "id": "mangamaniacs",

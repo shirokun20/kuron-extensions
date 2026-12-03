@@ -41,7 +41,7 @@
             },
             "title": {
               "transform": "cleanText",
-              "selector": "h2 a, a.thm-effect"
+              "selector": "h2 a, .tit a"
             },
             "coverUrl": {
               "selector": "a.thm-effect img",
