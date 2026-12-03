@@ -1,0 +1,183 @@
+{
+  "source": "mangakatana",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://mangakatana.com",
+  "ui": {
+    "displayName": "MangaKatana",
+    "brandColor": "#2E7D32",
+    "openInBrowserUrl": "https://mangakatana.com"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://mangakatana.com/",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    },
+    "imageHeaders": {
+      "Referer": "https://mangakatana.com/"
+    },
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/manga/page/1",
+        "list": {
+          "container": "#book_list .item",
+          "fields": {
+            "id": {
+              "selector": "h3.title a[href*='/manga/']",
+              "attribute": "href",
+              "transform": "slug"
+            },
+            "title": {
+              "transform": "cleanText",
+              "selector": "h3.title a"
+            },
+            "coverUrl": {
+              "selector": ".wrap_img img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged",
+            "next": "ul.uk-pagination a.next.page-numbers"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/manga/page/{page}",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?search={query}&search_by=m_name",
+        "list": {
+          "container": "#book_list .item",
+          "fields": {
+            "id": {
+              "selector": "h3.title a[href*='/manga/']",
+              "attribute": "href",
+              "transform": "slug"
+            },
+            "title": {
+              "transform": "cleanText",
+              "selector": "h3.title a"
+            },
+            "coverUrl": {
+              "selector": ".wrap_img img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged",
+            "next": "ul.uk-pagination a.next.page-numbers"
+          }
+        }
+      },
+      "genreSearch": {
+        "url": "/genre/{tag}",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/genre/{tag}/page/{page}",
+        "inherits": "home"
+      },
+      "detail": "/manga/{id}",
+      "chapter": "/manga/{id}"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "transform": "cleanText",
+            "selector": "h1.heading"
+          },
+          "coverUrl": {
+            "selector": ".cover img",
+            "attribute": "src"
+          },
+          "description": {
+            "selector": ".summary p"
+          },
+          "status": {
+            "selector": ".meta.d-table .status"
+          },
+          "author": {
+            "selector": ".meta.d-table .authors a.author",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "author"
+          },
+          "tags": {
+            "selector": ".meta.d-table .genres a",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag"
+          }
+        },
+        "chapters": {
+          "container": ".chapters table tbody tr",
+          "fields": {
+            "id": {
+              "selector": ".chapter a",
+              "attribute": "href",
+              "regex": "/manga/([^?#]+)"
+            },
+            "title": {
+              "transform": "cleanText",
+              "selector": ".chapter a"
+            },
+            "date": {
+              "selector": ".update_time"
+            }
+          }
+        }
+      },
+      "reader": {
+        "scriptArrayRegex": "var\\s+thzq\\s*=\\s*\\[(.*?)\\]\\s*;",
+        "images": {
+          "selector": "#imgs .wrap_img img",
+          "attribute": "data-src"
+        },
+        "nav": {
+          "next": "a.next_bt[href*='/manga/']",
+          "prev": "a.prev_bt[href*='/manga/']"
+        }
+      }
+    }
+  },
+  "contentIdPattern": "/manga/([^/?#]+)",
+  "features": {
+    "home": true,
+    "search": true,
+    "contentByTag": true,
+    "detail": true,
+    "chapters": true,
+    "reader": true,
+    "download": true,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": true,
+    "offlineMode": true
+  },
+  "searchForm": {
+    "urlPattern": "search",
+    "params": {
+      "query": {
+        "queryParam": "search",
+        "type": "text",
+        "placeholder": "Search MangaKatana..."
+      }
+    }
+  }
+}

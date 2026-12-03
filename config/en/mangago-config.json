@@ -1,0 +1,163 @@
+{
+  "source": "mangago",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://www.mangago.me",
+  "ui": {
+    "displayName": "MangaGo",
+    "brandColor": "#E91E63",
+    "openInBrowserUrl": "https://www.mangago.me"
+  },
+  "network": {
+    "requiresBypass": true,
+    "headers": {
+      "Referer": "https://www.mangago.me/",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    },
+    "imageHeaders": {
+      "Referer": "https://www.mangago.me/"
+    },
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 1,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/list/latest/all/1/",
+        "list": {
+          "container": "#search_list > li",
+          "fields": {
+            "id": {
+              "selector": "a.thm-effect[href*='/read-manga/']",
+              "attribute": "href",
+              "transform": "slug"
+            },
+            "title": {
+              "transform": "cleanText",
+              "selector": "h2 a, a.thm-effect"
+            },
+            "coverUrl": {
+              "selector": "a.thm-effect img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged",
+            "next": ".pagination li.current + li a"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/list/latest/all/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/r/l_search/?name={query}",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/r/l_search/?name={query}&page={page}",
+        "inherits": "home"
+      },
+      "genreSearch": {
+        "url": "/genre/{tag}/1/",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/genre/{tag}/{page}/",
+        "inherits": "home"
+      },
+      "detail": "/read-manga/{id}/",
+      "chapter": "/read-manga/{id}"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "transform": "cleanText",
+            "selector": ".w-title h1, h1"
+          },
+          "coverUrl": {
+            "selector": ".cover img",
+            "attribute": "src"
+          },
+          "description": {
+            "selector": ".manga_summary"
+          },
+          "author": {
+            "selector": ".manga_info a[href*='/r/l_search/']",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "author"
+          },
+          "tags": {
+            "selector": ".manga_info a[href*='/genre/']",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag"
+          }
+        },
+        "chapters": {
+          "container": "#chapter_table tr",
+          "fields": {
+            "id": {
+              "selector": "a.chico",
+              "attribute": "href",
+              "regex": "(/read-manga/[^?#]+)"
+            },
+            "title": {
+              "transform": "cleanText",
+              "selector": "a.chico"
+            },
+            "date": {
+              "selector": "td.no:last-child"
+            }
+          }
+        }
+      },
+      "reader": {
+        "mode": "webviewDom",
+        "images": {
+          "selector": "img[id^='page']",
+          "attribute": "src"
+        },
+        "nav": {
+          "next": "a.next_page[href*='/read-manga/']",
+          "prev": "a.prev_page[href*='/read-manga/']"
+        }
+      }
+    }
+  },
+  "contentIdPattern": "/read-manga/([^/?#]+)",
+  "features": {
+    "home": true,
+    "search": true,
+    "contentByTag": true,
+    "detail": true,
+    "chapters": true,
+    "reader": true,
+    "download": true,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": true,
+    "offlineMode": true
+  },
+  "searchForm": {
+    "urlPattern": "search",
+    "params": {
+      "query": {
+        "queryParam": "name",
+        "type": "text",
+        "placeholder": "Search MangaGo..."
+      }
+    }
+  }
+}
