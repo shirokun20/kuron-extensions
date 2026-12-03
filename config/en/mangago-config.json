@@ -2,7 +2,7 @@
   "source": "mangago",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://www.mangago.me",
@@ -68,11 +68,33 @@
       },
       "genreSearch": {
         "url": "/genre/{tag}/1/",
-        "inherits": "home"
+        "list": {
+          "container": ".pic_list > .flex1.listitem",
+          "fields": {
+            "id": {
+              "selector": "a.thm-effect[href*='/read-manga/']",
+              "attribute": "href",
+              "transform": "slug"
+            },
+            "title": {
+              "transform": "cleanText",
+              "selector": "span.title a, .title a"
+            },
+            "coverUrl": {
+              "selector": "a.thm-effect img",
+              "attribute": "data-src"
+            }
+          },
+          "pagination": {
+            "mode": "paged",
+            "next": ".pagination li.current + li a",
+            "links": ".pagination ol > li > a"
+          }
+        }
       },
       "genreSearchPage": {
         "url": "/genre/{tag}/{page}/",
-        "inherits": "home"
+        "inherits": "genreSearch"
       },
       "detail": "/read-manga/{id}/",
       "chapter": "/read-manga/{id}"
@@ -85,8 +107,8 @@
             "selector": ".w-title h1, h1"
           },
           "coverUrl": {
-            "selector": ".cover img",
-            "attribute": "src"
+            "selector": "meta[property='og:image'][content]:not([content='']), .cover img",
+            "attribute": ["content", "src"]
           },
           "description": {
             "selector": ".manga_summary"
@@ -105,7 +127,7 @@
           }
         },
         "chapters": {
-          "container": "#chapter_table tr",
+          "container": "#chapter_table tr, table.uk-table.uk-table-justify tr",
           "fields": {
             "id": {
               "selector": "a.chico",
@@ -117,7 +139,7 @@
               "selector": "a.chico"
             },
             "date": {
-              "selector": "td.no:last-child"
+              "selector": "td:last-child"
             }
           }
         }
@@ -128,9 +150,11 @@
           "selector": "img[id^='page']",
           "attribute": "src"
         },
-        "nav": {
-          "next": "a.next_page[href*='/read-manga/']",
-          "prev": "a.prev_page[href*='/read-manga/']"
+        "pagination": {
+          "next": "a.next_page[href]",
+          "last": "#dropdown-menu-page li:last-child a[href]",
+          "pagePathSuffix": "/pg-([0-9]+)/?$",
+          "maxPages": 200
         }
       }
     }

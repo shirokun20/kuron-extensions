@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-03T23:04:02.197334+07:00",
+    "lastUpdated": "2026-12-03T23:46:51.807306+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -1231,7 +1231,7 @@
         },
         {
             "id": "mangago",
-            "version": "1.0.0",
+            "version": "1.0.2",
             "url": "config/en/mangago-config.json",
             "meta": {
                 "displayName": "MangaGo",
@@ -1241,11 +1241,11 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "lazy",
                 "requiresBypass": true
             },
-            "checksum": "1ca5f81915ce83f07333ace2bde8c9e425a4df214e87426a1ad60c7b90e6de50"
+            "checksum": "6b16a622facad9613d6fe63ce76cdfcb0a43cb69393df55df3ca45ca6eb6a642"
         },
         {
             "id": "mangakatana",
