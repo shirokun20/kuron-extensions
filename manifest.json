@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-02T22:02:01.151881+07:00",
+    "lastUpdated": "2026-12-03T21:37:35.342621+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -1159,7 +1159,7 @@
         },
         {
             "id": "mangafire",
-            "version": "1.1.7",
+            "version": "1.1.8",
             "url": "config/en/mangafire-config.json",
             "meta": {
                 "displayName": "MangaFire",
@@ -1173,7 +1173,7 @@
                 "bypassStatus": "lazy",
                 "requiresBypass": true
             },
-            "checksum": "61016fd63d70da27060c6b9aaf80241db00b8b0339619c38cfd3393765e4b0da"
+            "checksum": "3add742cb5d9d9bf121362c6528fd54259ad5c5a69e2f0c5ced55b4a7563bed3"
         },
         {
             "id": "mangaforfree",

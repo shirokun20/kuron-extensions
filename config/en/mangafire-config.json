@@ -1,7 +1,7 @@
 {
   "source": "mangafire",
   "idType": "slug",
-  "version": "1.1.7",
+  "version": "1.1.8",
   "enabled": true,
   "requiresSpecialAdapter": true,
   "defaultLanguage": "en",
@@ -41,7 +41,8 @@
       "cacheMaxEntries": 20,
       "interceptEndpoints": [
         "/api/v2/titles",
-        "/api/v2/chapters"
+        "/api/v2/chapters",
+        "/api/v2/volumes"
       ]
     }
   },
@@ -133,7 +134,7 @@
         }
       },
       "chapters": {
-        "endpoint": "/api/v2/titles/{id}/chapters?language={language}&order=desc&page=1&limit=100&with_total=1",
+        "endpoint": "/api/v2/titles/{id}/chapters?language={language}&order=desc&page=1&limit=20&with_total=1",
         "autoPaginate": false,
         "items": "$.data[*]",
         "fields": {
@@ -163,13 +164,13 @@
         }
       },
       "volumes": {
-        "endpoint": "/api/titles/{id}/volumes?language={language}",
+        "endpoint": "/api/v2/titles/{id}/volumes?order=desc&page=1&limit=30&with_total=1",
         "autoPaginate": false,
-        "items": "$.items[*]",
+        "items": "$.data[*]",
         "fields": {
           "id": {
             "selector": "$.id",
-            "prefix": "https://mangafire.to/api/volumes/"
+            "prefix": "https://mangafire.to/api/v2/volumes/"
           },
           "volume": {
             "selector": "$.number"
@@ -182,7 +183,7 @@
             "selector": "$.id"
           },
           "date": {
-            "selector": "$.createdAt"
+            "selector": "$.created_at"
           },
           "language": {
             "selector": "$.language"
