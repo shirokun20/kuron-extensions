@@ -117,7 +117,7 @@
           "container": "main a[data-episode-preview-hover=\"true\"]",
           "fields": {
             "id": {
-              "selector": "",
+              "selector": "self",
               "attribute": "href",
               "regex": "/watch/(.+?)/?$"
             },
@@ -131,11 +131,9 @@
       "reader": {
         "video": {
           "container": "main",
-          "selector": "video",
+          "selector": "video[data-hhaven-primary-video] source, video source, video",
           "attribute": "src",
           "mode": "webviewSniff",
-          "followIframe": true,
-          "iframeSelector": "iframe[src]",
           "referer": "https://hentaihaven.xxx/"
         }
       }

@@ -42,7 +42,7 @@
           "container": "a.episode",
           "fields": {
             "id": {
-              "selector": "",
+              "selector": "self",
               "attribute": "href",
               "regex": "/watch/([^/?#]+)"
             },
@@ -172,7 +172,7 @@
       "detail": {
         "fields": {
           "title": {
-            "selector": "h1",
+            "selector": "#episode-title",
             "transform": "cleanText"
           },
           "coverUrl": {
@@ -199,7 +199,7 @@
           "container": "a.episode.other-episodes",
           "fields": {
             "id": {
-              "selector": "",
+              "selector": "self",
               "attribute": "href",
               "regex": "/watch/([^/?#]+)"
             },
@@ -216,8 +216,6 @@
           "selector": "video",
           "attribute": "src",
           "mode": "webviewSniff",
-          "followIframe": true,
-          "iframeSelector": "iframe[src]",
           "referer": "https://oppai.stream/"
         }
       }

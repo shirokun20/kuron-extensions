@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-05T23:39:16.092413+07:00",
+    "lastUpdated": "2026-12-06T05:27:43.395470+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -723,7 +723,7 @@
                 "bypassStatus": "lazy",
                 "requiresBypass": true
             },
-            "checksum": "7d287b24ba05ac4e1e36bceb0b0a9d702d75749287bb9e4b876cdc95a24c2dc2"
+            "checksum": "0cde6ba02e24277f892db852b3a79a7f4ab83cf20b2e39b9c84266364a1383bd"
         },
         {
             "id": "hentaikun",
@@ -1659,7 +1659,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "de469ed48a65c8b47fd285141fc68b539cde4e04dd85adead57b4365b70aaead"
+            "checksum": "bf4ad83a6248df7890c3e4814140fac31317d8ecfaca051b29f1affc82b0cffe"
         },
         {
             "id": "orchisasia",
