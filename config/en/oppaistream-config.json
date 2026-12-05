@@ -2,7 +2,7 @@
   "source": "oppaistream",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://oppai.stream",
@@ -197,6 +197,7 @@
         },
         "chapters": {
           "container": "a.episode.other-episodes",
+          "addCurrentPageAsChapter": true,
           "fields": {
             "id": {
               "selector": "self",
