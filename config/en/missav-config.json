@@ -1,0 +1,174 @@
+{
+  "source": "missav",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://missav.live",
+  "ui": {
+    "displayName": "MissAV",
+    "brandColor": "#FE628E",
+    "openInBrowserUrl": "https://missav.live/en"
+  },
+  "network": {
+    "requiresBypass": true,
+    "headers": {
+      "Referer": "https://missav.live/",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    },
+    "imageHeaders": {
+      "Referer": "https://missav.live/"
+    },
+    "allowedHosts": [
+      "missav.live",
+      "c.surrit.com",
+      "d.surrit.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/en/new",
+        "list": {
+          "container": ".thumbnail",
+          "fields": {
+            "id": {
+              "selector": "a",
+              "attribute": "href",
+              "regex": "/en/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".my-2 a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "data-src"
+            }
+          },
+          "pagination": {
+            "mode": "paged",
+            "next": "a[rel='next']"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/en/new?page={page}",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/en/search/{query}",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/en/search/{query}?page={page}",
+        "inherits": "home"
+      },
+      "genreSearch": {
+        "url": "/en/genres/{tag}",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/en/genres/{tag}?page={page}",
+        "inherits": "home"
+      },
+      "tagSearch": {
+        "url": "/en/genres/{tag}",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/en/genres/{tag}?page={page}",
+        "inherits": "home"
+      },
+      "authorSearch": {
+        "url": "/en/actresses/{tag}",
+        "inherits": "home"
+      },
+      "authorSearchPage": {
+        "url": "/en/actresses/{tag}?page={page}",
+        "inherits": "home"
+      },
+      "detail": "/en/{id}",
+      "chapter": "/en/{id}"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property='og:image']",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": ".space-y-2"
+          },
+          "author": {
+            "selector": ".space-y-2 a[href*='/actresses/']",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "author"
+          },
+          "tags": {
+            "selector": ".space-y-2 a[href*='/genres/']",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag"
+          }
+        },
+        "chapters": {
+          "container": "link[rel='canonical']",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/en/([^/?#]+)"
+            },
+            "title": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/en/([^/?#]+)",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": ".plyr",
+          "selector": "video.player, video",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "referer": "https://missav.live/",
+          "allowedHosts": [
+            "missav.live",
+            "c.surrit.com",
+            "d.surrit.com"
+          ]
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T05:29:23.445103+07:00",
+    "lastUpdated": "2026-12-06T05:57:19.146129+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -1624,6 +1624,24 @@
                 "requiresBypass": false
             },
             "checksum": "17e33591e6bf1a327c698246283cf95a79ce2f6b753f207b0e08f5606404e26a"
+        },
+        {
+            "id": "missav",
+            "version": "1.0.0",
+            "url": "config/en/missav-config.json",
+            "meta": {
+                "displayName": "MissAV",
+                "description": "MissAV HD JAV streaming with search, genre/actress browsing, detail, and webviewSniff video support",
+                "iconUrl": "images/missav.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 4,
+                "bypassStatus": "lazy",
+                "requiresBypass": true
+            },
+            "checksum": "4dc076daacf2e7014dc0cb278f7acd74bf1c717cea7e8ca7af3cccdc087f11ab"
         },
         {
             "id": "octopusmangacom",
