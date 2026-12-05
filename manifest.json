@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T05:27:43.395470+07:00",
+    "lastUpdated": "2026-12-06T05:29:23.445103+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -709,7 +709,7 @@
         },
         {
             "id": "hentaihaven",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/hentaihaven-config.json",
             "meta": {
                 "displayName": "HentaiHaven",
@@ -723,7 +723,7 @@
                 "bypassStatus": "lazy",
                 "requiresBypass": true
             },
-            "checksum": "0cde6ba02e24277f892db852b3a79a7f4ab83cf20b2e39b9c84266364a1383bd"
+            "checksum": "5d7b0c27e78111a16386efeacb2c878cb21c57db2366fa80751e4c8496cdcd09"
         },
         {
             "id": "hentaikun",
@@ -1645,7 +1645,7 @@
         },
         {
             "id": "oppaistream",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/oppaistream-config.json",
             "meta": {
                 "displayName": "Oppai.Stream",
@@ -1659,7 +1659,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "bf4ad83a6248df7890c3e4814140fac31317d8ecfaca051b29f1affc82b0cffe"
+            "checksum": "b4a6140d8664ece3808e670c2a6e2905ebdf96ca91a4ea56736bb75fef47df76"
         },
         {
             "id": "orchisasia",
