@@ -2,7 +2,7 @@
   "source": "missav",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://missav.live",
@@ -73,26 +73,32 @@
       },
       "genreSearch": {
         "url": "/en/genres/{tag}",
+        "tagTransform": "urlEncode",
         "inherits": "home"
       },
       "genreSearchPage": {
         "url": "/en/genres/{tag}?page={page}",
+        "tagTransform": "urlEncode",
         "inherits": "home"
       },
       "tagSearch": {
         "url": "/en/genres/{tag}",
+        "tagTransform": "urlEncode",
         "inherits": "home"
       },
       "tagSearchPage": {
         "url": "/en/genres/{tag}?page={page}",
+        "tagTransform": "urlEncode",
         "inherits": "home"
       },
       "authorSearch": {
         "url": "/en/actresses/{tag}",
+        "tagTransform": "urlEncode",
         "inherits": "home"
       },
       "authorSearchPage": {
         "url": "/en/actresses/{tag}?page={page}",
+        "tagTransform": "urlEncode",
         "inherits": "home"
       },
       "detail": "/en/{id}",

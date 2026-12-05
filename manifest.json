@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T06:40:52.374872+07:00",
+    "lastUpdated": "2026-12-06T06:45:02.879360+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -1627,7 +1627,7 @@
         },
         {
             "id": "missav",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/missav-config.json",
             "meta": {
                 "displayName": "MissAV",
@@ -1641,7 +1641,7 @@
                 "bypassStatus": "lazy",
                 "requiresBypass": true
             },
-            "checksum": "4dc076daacf2e7014dc0cb278f7acd74bf1c717cea7e8ca7af3cccdc087f11ab"
+            "checksum": "1878bacf3322fd6cfc19f5af363734be9dcd8a7bad5667030c6e021958c6f387"
         },
         {
             "id": "octopusmangacom",
