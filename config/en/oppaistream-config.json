@@ -1,0 +1,268 @@
+{
+  "source": "oppaistream",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://oppai.stream",
+  "ui": {
+    "displayName": "Oppai.Stream",
+    "brandColor": "#E53935",
+    "openInBrowserUrl": "https://oppai.stream"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://oppai.stream/",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    },
+    "imageHeaders": {
+      "Referer": "https://oppai.stream/"
+    },
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/api/search.php",
+        "method": "post",
+        "form": {
+          "text": "",
+          "order": "recent",
+          "limit": "16",
+          "page": "1"
+        },
+        "list": {
+          "container": "a.episode",
+          "fields": {
+            "id": {
+              "selector": "",
+              "attribute": "href",
+              "regex": "/watch/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".episode-title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.cover",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/api/search.php",
+        "method": "post",
+        "form": {
+          "text": "",
+          "order": "recent",
+          "limit": "16",
+          "page": "{page}"
+        },
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/api/search.php",
+        "method": "post",
+        "form": {
+          "text": "{query}",
+          "order": "recent",
+          "limit": "16",
+          "page": "1"
+        },
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/api/search.php",
+        "method": "post",
+        "form": {
+          "text": "{query}",
+          "order": "recent",
+          "limit": "16",
+          "page": "{page}"
+        },
+        "inherits": "home"
+      },
+      "genreSearch": {
+        "url": "/api/search.php",
+        "method": "post",
+        "form": {
+          "text": "",
+          "tags": "{tag}",
+          "order": "recent",
+          "limit": "16",
+          "page": "1"
+        },
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/api/search.php",
+        "method": "post",
+        "form": {
+          "text": "",
+          "tags": "{tag}",
+          "order": "recent",
+          "limit": "16",
+          "page": "{page}"
+        },
+        "inherits": "home"
+      },
+      "tagSearch": {
+        "url": "/api/search.php",
+        "method": "post",
+        "form": {
+          "text": "",
+          "tags": "{tag}",
+          "order": "recent",
+          "limit": "16",
+          "page": "1"
+        },
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/api/search.php",
+        "method": "post",
+        "form": {
+          "text": "",
+          "tags": "{tag}",
+          "order": "recent",
+          "limit": "16",
+          "page": "{page}"
+        },
+        "inherits": "home"
+      },
+      "authorSearch": {
+        "url": "/api/search.php",
+        "method": "post",
+        "form": {
+          "text": "",
+          "studios": "{tag}",
+          "order": "recent",
+          "limit": "16",
+          "page": "1"
+        },
+        "inherits": "home"
+      },
+      "authorSearchPage": {
+        "url": "/api/search.php",
+        "method": "post",
+        "form": {
+          "text": "",
+          "studios": "{tag}",
+          "order": "recent",
+          "limit": "16",
+          "page": "{page}"
+        },
+        "inherits": "home"
+      },
+      "detail": "/watch/{id}",
+      "chapter": "/watch/{id}"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": "#episode-description-text"
+          },
+          "author": {
+            "selector": "a[href*=\"/studio/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "author"
+          },
+          "tags": {
+            "selector": ".wrap-genres a[href*=\"/category/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag"
+          }
+        },
+        "chapters": {
+          "container": "a.episode.other-episodes",
+          "fields": {
+            "id": {
+              "selector": "",
+              "attribute": "href",
+              "regex": "/watch/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".episode-title-wrap",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": ".video-wrapper",
+          "selector": "video",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "followIframe": true,
+          "iframeSelector": "iframe[src]",
+          "referer": "https://oppai.stream/"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "placeholder": "Search hentai..."
+        },
+        "sort": {
+          "queryParam": "order",
+          "type": "select",
+          "label": "Sort by",
+          "options": [
+            {
+              "name": "Recent",
+              "value": "recent"
+            },
+            {
+              "name": "Popular",
+              "value": "popular"
+            },
+            {
+              "name": "Views",
+              "value": "views"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

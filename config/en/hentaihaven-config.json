@@ -1,0 +1,167 @@
+{
+  "source": "hentaihaven",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://hentaihaven.xxx",
+  "ui": {
+    "displayName": "HentaiHaven",
+    "brandColor": "#FF003C",
+    "openInBrowserUrl": "https://hentaihaven.xxx"
+  },
+  "network": {
+    "requiresBypass": true,
+    "headers": {
+      "Referer": "https://hentaihaven.xxx/",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    },
+    "imageHeaders": {
+      "Referer": "https://hentaihaven.xxx/"
+    },
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/browse/trending/",
+        "list": {
+          "container": "main div.block",
+          "fields": {
+            "id": {
+              "selector": "a.group[href^='/watch/']",
+              "attribute": "href",
+              "regex": "/watch/([^/?#]+)"
+            },
+            "title": {
+              "selector": "img",
+              "attribute": "alt",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged",
+            "next": "a[aria-label='Next page'], a[rel='next']"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/browse/trending/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search/?q={query}",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/search/page/{page}/?q={query}",
+        "inherits": "home"
+      },
+      "genreSearch": {
+        "url": "/series/{tag}/",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/series/{tag}/page/{page}/",
+        "inherits": "home"
+      },
+      "tagSearch": {
+        "url": "/series/{tag}/",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/series/{tag}/page/{page}/",
+        "inherits": "home"
+      },
+      "detail": "/watch/{id}/",
+      "chapter": "/watch/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "main h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": "main p[class*=\"line-clamp\"]"
+          },
+          "author": {
+            "selector": "main a[href*=\"/studio/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "author"
+          },
+          "tags": {
+            "selector": "main a[href*=\"/series/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag"
+          }
+        },
+        "chapters": {
+          "container": "main a[data-episode-preview-hover=\"true\"]",
+          "fields": {
+            "id": {
+              "selector": "",
+              "attribute": "href",
+              "regex": "/watch/(.+?)/?$"
+            },
+            "title": {
+              "selector": "p.text-sm, p",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "main",
+          "selector": "video",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "followIframe": true,
+          "iframeSelector": "iframe[src]",
+          "referer": "https://hentaihaven.xxx/"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "placeholder": "Search titles, tags, artists..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

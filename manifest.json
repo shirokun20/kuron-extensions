@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-03T23:46:51.807306+07:00",
+    "lastUpdated": "2026-12-05T23:39:16.092413+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -706,6 +706,24 @@
                 "requiresBypass": false
             },
             "checksum": "c2d34694288ca46a8b4b89104ca6c3706943e4320740d165c1dfd68244be8cbf"
+        },
+        {
+            "id": "hentaihaven",
+            "version": "1.0.0",
+            "url": "config/en/hentaihaven-config.json",
+            "meta": {
+                "displayName": "HentaiHaven",
+                "description": "HentaiHaven anime/video stream with search, detail, episodes, and webviewSniff video support",
+                "iconUrl": "images/hentaihaven.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 4,
+                "bypassStatus": "lazy",
+                "requiresBypass": true
+            },
+            "checksum": "7d287b24ba05ac4e1e36bceb0b0a9d702d75749287bb9e4b876cdc95a24c2dc2"
         },
         {
             "id": "hentaikun",
@@ -1624,6 +1642,24 @@
                 "requiresBypass": false
             },
             "checksum": "bf3bc2224269d40727cee99509025c03472adb50fc1417dfdaddd7f79d5f1f1a"
+        },
+        {
+            "id": "oppaistream",
+            "version": "1.0.0",
+            "url": "config/en/oppaistream-config.json",
+            "meta": {
+                "displayName": "Oppai.Stream",
+                "description": "Oppai.Stream 4K hentai/anime stream with search, detail, episodes, and webviewSniff video support",
+                "iconUrl": "images/oppaistream.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 6,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "de469ed48a65c8b47fd285141fc68b539cde4e04dd85adead57b4365b70aaead"
         },
         {
             "id": "orchisasia",
