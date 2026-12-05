@@ -1,0 +1,154 @@
+{
+  "source": "sukebei",
+  "idType": "real",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "unknown",
+  "baseUrl": "https://sukebei.nyaa.si",
+  "ui": {
+    "displayName": "Sukebei",
+    "brandColor": "#3582F7",
+    "openInBrowserUrl": "https://sukebei.nyaa.si"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://sukebei.nyaa.si/",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    },
+    "imageHeaders": {
+      "Referer": "https://sukebei.nyaa.si/"
+    },
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": "table.torrent-list tbody tr",
+          "fields": {
+            "id": {
+              "selector": "td a[href^='/view/'][title]",
+              "attribute": "href",
+              "regex": "/view/(\\d+)"
+            },
+            "title": {
+              "selector": "td a[href^='/view/'][title]",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.category-icon",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged",
+            "next": "a[rel='next']"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/?p={page}",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?q={query}",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/?q={query}&p={page}",
+        "inherits": "home"
+      },
+      "authorSearch": {
+        "url": "/user/{tag}",
+        "inherits": "home"
+      },
+      "authorSearchPage": {
+        "url": "/user/{tag}?p={page}",
+        "inherits": "home"
+      },
+      "detail": "/view/{id}",
+      "chapter": "/view/{id}"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": ".panel-heading h3.panel-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property='og:image']",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": "#torrent-description"
+          },
+          "author": {
+            "selector": "a[href^='/user/']",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "author"
+          },
+          "tags": {
+            "selector": ".panel-body a[href^='/?c=']",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag"
+          }
+        },
+        "chapters": {
+          "container": ".panel-footer a[href^='/download/']",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/download/(\\d+)"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": ".panel-footer",
+          "selector": "a[href^='magnet:?']",
+          "attribute": "href"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "placeholder": "Search torrents..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}
