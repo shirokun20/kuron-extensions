@@ -144,7 +144,15 @@ class SchemaTest(unittest.TestCase):
 
     def test_real_configs_validate(self):
         rows = lib.load_configs()
-        self.assertEqual(len(rows), 120)
+        # Derive the expected count from the registry instead of a magic number
+        # so adding/removing a source cannot silently drift this gate. Staging
+        # configs in config/new/ are intentionally absent from manifest.json
+        # (see refresh_manifest.py), so exclude them from the comparison.
+        manifest_path = os.path.join(lib.ROOT, "manifest.json")
+        with open(manifest_path, encoding="utf-8") as fh:
+            expected = len(json.load(fh)["installableSources"])
+        published = [row for row in rows if row[0] != "new"]
+        self.assertEqual(len(published), expected)
         for _bucket, rel, cfg in rows:
             errors = list(self.validator.iter_errors(cfg))
             self.assertEqual(errors, [], "%s: %s" % (rel, errors[:2]))
