@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T17:03:12.201961+07:00",
+    "lastUpdated": "2026-12-06T17:27:13.248558+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -2167,7 +2167,7 @@
         },
         {
             "id": "hanime1",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/ch/hanime1-config.json",
             "meta": {
                 "displayName": "Hanime1.me",
@@ -2181,7 +2181,7 @@
                 "bypassStatus": "lazy",
                 "requiresBypass": true
             },
-            "checksum": "3c4f97203122ad90bb70d32ba6f63dc6efe57213e90cde5f91c149ebfc817dd7"
+            "checksum": "59a1c425c84bb0eafc7132e9d969ed311a5c03595219786c42fdaddb8fb81c8b"
         },
         {
             "id": "beauty3600000",

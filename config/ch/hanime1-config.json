@@ -2,7 +2,7 @@
   "source": "hanime1",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://hanime1.me",
@@ -151,23 +151,23 @@
               "transform": "cleanText"
             }
           }
-        },
-        "related": {
-          "container": "#related-tabcontent .horizontal-card",
-          "fields": {
-            "id": {
-              "selector": "a.video-link[href*='watch?v=']",
-              "attribute": "href",
-              "regex": "watch\\?v=([0-9]+)"
-            },
-            "title": {
-              "selector": ".title",
-              "transform": "cleanText"
-            },
-            "coverUrl": {
-              "selector": "img.main-thumb",
-              "attribute": "src"
-            }
+        }
+      },
+      "related": {
+        "container": "#related-tabcontent .horizontal-card",
+        "fields": {
+          "id": {
+            "selector": "a.video-link[href*='watch?v=']",
+            "attribute": "href",
+            "regex": "watch\\?v=([0-9]+)"
+          },
+          "title": {
+            "selector": ".title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img.main-thumb",
+            "attribute": "src"
           }
         }
       },
