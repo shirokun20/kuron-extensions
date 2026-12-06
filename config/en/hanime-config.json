@@ -1,0 +1,47 @@
+{
+  "source": "hanime",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://hanime.tv",
+  "ui": {
+    "displayName": "Hanime.tv",
+    "iconPath": "./images/hanime.png",
+    "brandColor": "#F97316",
+    "openInBrowserUrl": "https://hanime.tv"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+      "Referer": "https://hanime.tv/"
+    },
+    "imageHeaders": {
+      "Referer": "https://hanime.tv/"
+    },
+    "allowedHosts": [
+      "hanime.tv",
+      "guest.freeanimehentai.net",
+      "hanime-uploads.com",
+      "static-assets.highwebmedia.com",
+      "static-assets-44d.pages.dev",
+      "htv-services.com",
+      "ct.htv-services.com",
+      "auth.hanime.tv"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "adapterConfig": {
+    "mode": "hanime_catalog_v11",
+    "catalogUrl": "https://guest.freeanimehentai.net/api/v11/search_hvs"
+  },
+  "features": {
+    "search": true
+  }
+}

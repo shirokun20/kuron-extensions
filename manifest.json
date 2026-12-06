@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T07:01:46.309570+07:00",
+    "lastUpdated": "2026-12-06T07:32:18.569829+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -616,6 +616,24 @@
                 "requiresBypass": false
             },
             "checksum": "da2d77174066e4692bafb5645bfc8d41413616a8f91ef938846f456731769e1e"
+        },
+        {
+            "id": "hanime",
+            "version": "1.0.0",
+            "url": "config/en/hanime-config.json",
+            "meta": {
+                "displayName": "Hanime.tv",
+                "description": "Hanime.tv anime streaming with catalog search, brand/tag filters, and in-app playback",
+                "iconUrl": "images/hanime.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": true,
+                "sizeKb": 1,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "c26096f5d337bb53e5c7d3998fbe9f4f338b81444c347e5c488f8dfd83cc4255"
         },
         {
             "id": "hentai3",
