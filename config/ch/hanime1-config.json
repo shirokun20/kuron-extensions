@@ -1,0 +1,267 @@
+{
+  "source": "hanime1",
+  "idType": "real",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "chinese",
+  "baseUrl": "https://hanime1.me",
+  "ui": {
+    "displayName": "Hanime1.me",
+    "iconPath": "./images/hanime1.png",
+    "brandColor": "#D32F2F",
+    "openInBrowserUrl": "https://hanime1.me"
+  },
+  "network": {
+    "requiresBypass": true,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+      "Referer": "https://hanime1.me/"
+    },
+    "imageHeaders": {
+      "Referer": "https://hanime1.me/"
+    },
+    "allowedHosts": [
+      "hanime1.me",
+      "vdownload.hembed.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/search?page={page}",
+        "list": {
+          "container": ".horizontal-card",
+          "fields": {
+            "id": {
+              "selector": "a.video-link[href*='watch?v=']",
+              "attribute": "href",
+              "regex": "watch\\?v=([0-9]+)"
+            },
+            "title": {
+              "selector": ".title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.main-thumb",
+              "attribute": "src"
+            },
+            "author": {
+              "selector": ".subtitle a",
+              "transform": "cleanText"
+            }
+          },
+          "pagination": {
+            "nextPage": "ul.pagination a[rel='next'], .pagination a[rel='next']"
+          }
+        }
+      },
+      "search": {
+        "url": "/search?query={query}&page={page}",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": ".horizontal-card",
+          "fields": {
+            "id": {
+              "selector": "a.video-link[href*='watch?v=']",
+              "attribute": "href",
+              "regex": "watch\\?v=([0-9]+)"
+            },
+            "title": {
+              "selector": ".title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.main-thumb",
+              "attribute": "src"
+            },
+            "author": {
+              "selector": ".subtitle a",
+              "transform": "cleanText"
+            }
+          },
+          "pagination": {
+            "nextPage": "ul.pagination a[rel='next'], .pagination a[rel='next']"
+          }
+        }
+      },
+      "tagSearch": {
+        "url": "/search?tags%5B%5D={query}&page={page}",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": ".horizontal-card",
+          "fields": {
+            "id": {
+              "selector": "a.video-link[href*='watch?v=']",
+              "attribute": "href",
+              "regex": "watch\\?v=([0-9]+)"
+            },
+            "title": {
+              "selector": ".title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.main-thumb",
+              "attribute": "src"
+            },
+            "author": {
+              "selector": ".subtitle a",
+              "transform": "cleanText"
+            }
+          },
+          "pagination": {
+            "nextPage": "ul.pagination a[rel='next'], .pagination a[rel='next']"
+          }
+        }
+      },
+      "author": {
+        "url": "/search?query={query}&page={page}",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": ".horizontal-card",
+          "fields": {
+            "id": {
+              "selector": "a.video-link[href*='watch?v=']",
+              "attribute": "href",
+              "regex": "watch\\?v=([0-9]+)"
+            },
+            "title": {
+              "selector": ".title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.main-thumb",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "nextPage": "ul.pagination a[rel='next'], .pagination a[rel='next']"
+          }
+        }
+      },
+      "detail": {
+        "url": "/watch?v={id}",
+        "fields": {
+          "title": {
+            "selector": "#shareBtn-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "author": {
+            "selector": "#video-artist-name",
+            "transform": "cleanText"
+          },
+          "tags": {
+            "selector": "a[href*=\"/search?tags\"]",
+            "multi": true,
+            "transform": "cleanText",
+            "regex": "^([^(\\n]+)"
+          }
+        },
+        "chapters": {
+          "container": "#playlist-scroll a[href*='watch?v=']",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "watch\\?v=([0-9]+)"
+            },
+            "title": {
+              "selector": ".playlist-title, self",
+              "transform": "cleanText"
+            }
+          }
+        },
+        "related": {
+          "container": "#related-tabcontent .horizontal-card",
+          "fields": {
+            "id": {
+              "selector": "a.video-link[href*='watch?v=']",
+              "attribute": "href",
+              "regex": "watch\\?v=([0-9]+)"
+            },
+            "title": {
+              "selector": ".title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.main-thumb",
+              "attribute": "src"
+            }
+          }
+        }
+      },
+      "chapter": {
+        "url": "/watch?v={id}",
+        "images": {
+          "mode": "html",
+          "selector": "video source",
+          "attribute": "src"
+        }
+      },
+      "reader": {
+        "url": "/watch?v={id}",
+        "video": {
+          "container": "body",
+          "selector": "video source, video",
+          "attribute": "src",
+          "referer": "https://hanime1.me/"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "query",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search anime or author..."
+        },
+        "sort": {
+          "queryParam": "sort",
+          "type": "select",
+          "label": "Sort by",
+          "options": [
+            {
+              "name": "Newest",
+              "value": "最新上市"
+            },
+            {
+              "name": "Most Popular",
+              "value": "本月排行"
+            },
+            {
+              "name": "Most Viewed",
+              "value": "觀看次數"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

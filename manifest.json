@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T15:56:23.495852+07:00",
+    "lastUpdated": "2026-12-06T16:15:33.360134+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -2074,6 +2074,24 @@
                 "requiresBypass": true
             },
             "checksum": "453ab990ee9ad40cd503acedc3422ae4fae80e9556310c7d3a4be0c244f74d81"
+        },
+        {
+            "id": "hanime1",
+            "version": "1.0.0",
+            "url": "config/ch/hanime1-config.json",
+            "meta": {
+                "displayName": "Hanime1.me",
+                "description": "Hanime1.me anime streaming with 4K MP4 quality options, playlist chapters, related videos, and Cloudflare bypass support",
+                "iconUrl": "images/hanime1.png",
+                "contentType": "anime",
+                "language": "ch",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 7,
+                "bypassStatus": "lazy",
+                "requiresBypass": true
+            },
+            "checksum": "9cbc0aa23ebc7ae4c06252f06d6684e42c15267142c46f229b7ea54875e668ee"
         },
         {
             "id": "beauty3600000",
