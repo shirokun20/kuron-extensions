@@ -1,0 +1,180 @@
+{
+  "source": "hentaimama",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://hentaimama.io",
+  "ui": {
+    "displayName": "Hentaimama",
+    "brandColor": "#E50914",
+    "openInBrowserUrl": "https://hentaimama.io"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://hentaimama.io/",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    },
+    "imageHeaders": {
+      "Referer": "https://hentaimama.io/"
+    },
+    "allowedHosts": [
+      "hentaimama.io",
+      "gdvid.info"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/hentai-series/",
+        "list": {
+          "container": "article.series-card",
+          "fields": {
+            "id": {
+              "selector": "a.sc-poster",
+              "attribute": "href",
+              "regex": "/tvshows/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".sc-title a, .sc-title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "a.sc-poster img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged",
+            "next": "a.dt-pg-next"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/hentai-series/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "inherits": "home"
+      },
+      "genreSearch": {
+        "url": "/genre/{tag}/",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/genre/{tag}/page/{page}/",
+        "inherits": "home"
+      },
+      "tagSearch": {
+        "url": "/genre/{tag}/",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/genre/{tag}/page/{page}/",
+        "inherits": "home"
+      },
+      "authorSearch": {
+        "url": "/studio/{tag}/",
+        "inherits": "home"
+      },
+      "authorSearchPage": {
+        "url": "/studio/{tag}/page/{page}/",
+        "inherits": "home"
+      },
+      "detail": "/tvshows/{id}/",
+      "chapter": "/episodes/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1.dsc-title, h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".dsc-poster img",
+            "attribute": "src"
+          },
+          "description": {
+            "selector": ".dsc-desc p, .dsc-desc"
+          },
+          "author": {
+            "selector": "a[href*=\"/studio/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "author"
+          },
+          "tags": {
+            "selector": ".dsc-genres a[href*=\"/genre/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag"
+          }
+        },
+        "chapters": {
+          "container": "a.dt-se-item",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/episodes/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".dt-se-title",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": ".playex",
+          "selector": "iframe, video source, video",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "referer": "https://hentaimama.io/",
+          "allowedHosts": [
+            "hentaimama.io",
+            "gdvid.info"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "placeholder": "Search hentai..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

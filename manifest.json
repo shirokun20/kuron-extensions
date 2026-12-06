@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T06:45:02.879360+07:00",
+    "lastUpdated": "2026-12-06T07:01:46.309570+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -760,6 +760,24 @@
                 "requiresBypass": false
             },
             "checksum": "55baab4fd65dfb07c0a2a06962199822bb9c9411e5734f423422c41e07ab852c"
+        },
+        {
+            "id": "hentaimama",
+            "version": "1.0.0",
+            "url": "config/en/hentaimama-config.json",
+            "meta": {
+                "displayName": "Hentaimama",
+                "description": "Hentaimama anime/video stream with search, genre/studio browsing, episodes, and webviewSniff video support",
+                "iconUrl": "images/hentaimama.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 4,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "d9aa740a934c6fe9bf3536ed5e966da9141c9a11429058adecc0ed6bd4903fce"
         },
         {
             "id": "hentainexus",
