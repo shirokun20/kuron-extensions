@@ -2,7 +2,7 @@
   "source": "oppaistream",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://oppai.stream",
@@ -216,7 +216,7 @@
           "container": ".video-wrapper",
           "selector": "video",
           "attribute": "src",
-          "mode": "webviewSniff",
+          "mode": "page",
           "referer": "https://oppai.stream/"
         }
       }

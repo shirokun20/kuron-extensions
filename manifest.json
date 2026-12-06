@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T07:48:37.164938+07:00",
+    "lastUpdated": "2026-12-06T15:56:23.495852+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -1699,7 +1699,7 @@
         },
         {
             "id": "oppaistream",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/en/oppaistream-config.json",
             "meta": {
                 "displayName": "Oppai.Stream",
@@ -1713,7 +1713,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "23ff5bf4a82044a3ce2344768df5cc1775d4095ce34f81c322ca6aea89374a6f"
+            "checksum": "089813e5bae2b2f17273fa2d66d892d9c63c5f54e3610d53c58495c82999772e"
         },
         {
             "id": "orchisasia",
