@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T16:15:33.360134+07:00",
+    "lastUpdated": "2026-12-06T16:19:18.186048+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -166,6 +166,24 @@
                 "requiresBypass": true
             },
             "checksum": "d3c76acdc6f7b5c31380b6104d9f8a64fe097ac0c9a688e134c2ddb679222a12"
+        },
+        {
+            "id": "lk21",
+            "version": "1.0.0",
+            "url": "config/id/lk21-config.json",
+            "meta": {
+                "displayName": "LK21 (Layarkaca21)",
+                "description": "LK21 Layarkaca21 movie and TV series streaming with HLS playback",
+                "iconUrl": "images/lk21.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 5,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "aec43c91c3c6fc7888327ad2b505ca8948029c6432b3603beb5a6e65f9658b23"
         },
         {
             "id": "mangaread",

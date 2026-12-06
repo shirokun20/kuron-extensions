@@ -1,0 +1,194 @@
+{
+  "source": "lk21",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://lk21layarkaca21.cam",
+  "ui": {
+    "displayName": "LK21 (Layarkaca21)",
+    "iconPath": "./images/lk21.png",
+    "brandColor": "#0EA5E9",
+    "openInBrowserUrl": "https://lk21layarkaca21.cam"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+      "Referer": "https://lk21layarkaca21.cam/"
+    },
+    "imageHeaders": {
+      "Referer": "https://lk21layarkaca21.cam/"
+    },
+    "allowedHosts": [
+      "lk21layarkaca21.cam",
+      "audinifer.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/page/{page}/",
+        "list": {
+          "container": "article.item-infinite",
+          "fields": {
+            "id": {
+              "selector": "a[itemprop='url']",
+              "attribute": "href",
+              "regex": "https?://[^/]+/(.+?)/?$"
+            },
+            "title": {
+              "selector": "h2.entry-title a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.wp-post-image, img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "nextPage": "ul.page-numbers a.next"
+          }
+        }
+      },
+      "search": {
+        "url": "/page/{page}/?s={query}",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": "article.item-infinite",
+          "fields": {
+            "id": {
+              "selector": "a[itemprop='url']",
+              "attribute": "href",
+              "regex": "https?://[^/]+/(.+?)/?$"
+            },
+            "title": {
+              "selector": "h2.entry-title a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.wp-post-image, img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "nextPage": "ul.page-numbers a.next"
+          }
+        }
+      },
+      "tagSearch": {
+        "url": "/genre/{query}/page/{page}/",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": "article.item-infinite",
+          "fields": {
+            "id": {
+              "selector": "a[itemprop='url']",
+              "attribute": "href",
+              "regex": "https?://[^/]+/(.+?)/?$"
+            },
+            "title": {
+              "selector": "h2.entry-title a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.wp-post-image, img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "nextPage": "ul.page-numbers a.next"
+          }
+        }
+      },
+      "detail": {
+        "url": "/{id}/",
+        "fields": {
+          "title": {
+            "selector": "h1.entry-title, h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "tags": {
+            "selector": ".gmr-moviedata a[href*='/genre/']",
+            "multi": true,
+            "transform": "cleanText"
+          },
+          "artists": {
+            "selector": ".gmr-moviedata a[href*='/cast/']",
+            "multi": true,
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[href*='/eps/']",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch Movie",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "https?://[^/]+/(.+?)/?$"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "chapter": {
+        "url": "/{id}/",
+        "images": {
+          "mode": "html",
+          "selector": "video source",
+          "attribute": "src"
+        }
+      },
+      "reader": {
+        "url": "/{id}/",
+        "video": {
+          "container": "body",
+          "selector": "video source, video",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "referer": "https://lk21layarkaca21.cam/"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Cari judul film atau series..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}
