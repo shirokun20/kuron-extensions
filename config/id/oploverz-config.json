@@ -2,7 +2,7 @@
   "source": "oploverz",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://oploverz.ch",
@@ -44,7 +44,7 @@
               "regex": "/series/([^/]+)"
             },
             "title": {
-              "selector": "h2, div.tt",
+              "selector": "h2",
               "transform": "cleanText"
             },
             "coverUrl": {
@@ -57,30 +57,40 @@
           }
         }
       },
+      "homePage": {
+        "url": "/series/?status=&order=update&page={page}",
+        "inherits": "home"
+      },
       "search": {
         "url": "/?s={query}",
         "tagTransform": "urlEncode",
-        "list": {
-          "container": "div.bsx",
-          "fields": {
-            "id": {
-              "selector": "a[href*='/series/']",
-              "attribute": "href",
-              "regex": "/series/([^/]+)"
-            },
-            "title": {
-              "selector": "h2, div.tt",
-              "transform": "cleanText"
-            },
-            "coverUrl": {
-              "selector": "img",
-              "attribute": "src"
-            }
-          }
-        }
+        "inherits": "home"
       },
+      "genreSearch": {
+        "url": "/genres/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/genres/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "home"
+      },
+      "tagSearch": {
+        "url": "/genres/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/genres/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "home"
+      },
+      "detail": "/series/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
       "detail": {
-        "url": "/series/{id}/",
         "fields": {
           "title": {
             "selector": "h1.entry-title, h1",
@@ -93,6 +103,8 @@
           "tags": {
             "selector": "a[href*='genres']",
             "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
             "transform": "cleanText"
           }
         },
@@ -111,16 +123,7 @@
           }
         }
       },
-      "chapter": {
-        "url": "/{id}/",
-        "images": {
-          "mode": "html",
-          "selector": "video source",
-          "attribute": "src"
-        }
-      },
       "reader": {
-        "url": "/{id}/",
         "video": {
           "container": "body",
           "selector": "iframe",
@@ -153,6 +156,6 @@
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
-    "contentByTag": false
+    "contentByTag": true
   }
 }

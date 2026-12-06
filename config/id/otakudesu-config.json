@@ -2,7 +2,7 @@
   "source": "otakudesu",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://otakudesu.blog",
@@ -57,6 +57,10 @@
           }
         }
       },
+      "homePage": {
+        "url": "/ongoing-anime/page/{page}/",
+        "inherits": "home"
+      },
       "search": {
         "url": "/?s={query}&post_type=anime",
         "tagTransform": "urlEncode",
@@ -79,8 +83,51 @@
           }
         }
       },
+      "genreSearch": {
+        "url": "/genres/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "list": {
+          "container": "div.col-anime",
+          "fields": {
+            "id": {
+              "selector": ".col-anime-title a",
+              "attribute": "href",
+              "regex": "/anime/([^/]+)"
+            },
+            "title": {
+              "selector": ".col-anime-title a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".col-anime-cover img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "nextPage": "div.pagenavix a.next"
+          }
+        }
+      },
+      "genreSearchPage": {
+        "url": "/genres/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "genreSearch"
+      },
+      "tagSearch": {
+        "url": "/genres/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "genreSearch"
+      },
+      "tagSearchPage": {
+        "url": "/genres/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "genreSearch"
+      },
+      "detail": "/anime/{id}/",
+      "chapter": "/episode/{id}/"
+    },
+    "selectors": {
       "detail": {
-        "url": "/anime/{id}/",
         "fields": {
           "title": {
             "selector": "div.jdlrx h1, h1",
@@ -93,6 +140,8 @@
           "tags": {
             "selector": "div.infozingle a[href*='/genres/']",
             "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
             "transform": "cleanText"
           }
         },
@@ -111,16 +160,7 @@
           }
         }
       },
-      "chapter": {
-        "url": "/episode/{id}/",
-        "images": {
-          "mode": "html",
-          "selector": "video source",
-          "attribute": "src"
-        }
-      },
       "reader": {
-        "url": "/episode/{id}/",
         "video": {
           "container": "body",
           "selector": "iframe",
@@ -153,6 +193,6 @@
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
-    "contentByTag": false
+    "contentByTag": true
   }
 }

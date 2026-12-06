@@ -2,7 +2,7 @@
   "source": "hanime1",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://hanime1.me",
@@ -62,91 +62,55 @@
           }
         }
       },
+      "homePage": {
+        "url": "/search?page={page}",
+        "inherits": "home"
+      },
       "search": {
         "url": "/search?query={query}&page={page}",
         "tagTransform": "urlEncode",
-        "list": {
-          "container": ".horizontal-card",
-          "fields": {
-            "id": {
-              "selector": "a.video-link[href*='watch?v=']",
-              "attribute": "href",
-              "regex": "watch\\?v=([0-9]+)"
-            },
-            "title": {
-              "selector": ".title",
-              "transform": "cleanText"
-            },
-            "coverUrl": {
-              "selector": "img.main-thumb",
-              "attribute": "src"
-            },
-            "author": {
-              "selector": ".subtitle a",
-              "transform": "cleanText"
-            }
-          },
-          "pagination": {
-            "nextPage": "ul.pagination a[rel='next'], .pagination a[rel='next']"
-          }
-        }
+        "inherits": "home"
       },
-      "tagSearch": {
-        "url": "/search?tags%5B%5D={query}&page={page}",
-        "tagTransform": "urlEncode",
-        "list": {
-          "container": ".horizontal-card",
-          "fields": {
-            "id": {
-              "selector": "a.video-link[href*='watch?v=']",
-              "attribute": "href",
-              "regex": "watch\\?v=([0-9]+)"
-            },
-            "title": {
-              "selector": ".title",
-              "transform": "cleanText"
-            },
-            "coverUrl": {
-              "selector": "img.main-thumb",
-              "attribute": "src"
-            },
-            "author": {
-              "selector": ".subtitle a",
-              "transform": "cleanText"
-            }
-          },
-          "pagination": {
-            "nextPage": "ul.pagination a[rel='next'], .pagination a[rel='next']"
-          }
-        }
-      },
-      "author": {
+      "searchPage": {
         "url": "/search?query={query}&page={page}",
         "tagTransform": "urlEncode",
-        "list": {
-          "container": ".horizontal-card",
-          "fields": {
-            "id": {
-              "selector": "a.video-link[href*='watch?v=']",
-              "attribute": "href",
-              "regex": "watch\\?v=([0-9]+)"
-            },
-            "title": {
-              "selector": ".title",
-              "transform": "cleanText"
-            },
-            "coverUrl": {
-              "selector": "img.main-thumb",
-              "attribute": "src"
-            }
-          },
-          "pagination": {
-            "nextPage": "ul.pagination a[rel='next'], .pagination a[rel='next']"
-          }
-        }
+        "inherits": "home"
       },
+      "genreSearch": {
+        "url": "/search?tags%5B%5D={tag}&page={page}",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/search?tags%5B%5D={tag}&page={page}",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "tagSearch": {
+        "url": "/search?tags%5B%5D={tag}&page={page}",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/search?tags%5B%5D={tag}&page={page}",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "authorSearch": {
+        "url": "/search?query={tag}&page={page}",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "authorSearchPage": {
+        "url": "/search?query={tag}&page={page}",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "detail": "/watch?v={id}",
+      "chapter": "/watch?v={id}"
+    },
+    "selectors": {
       "detail": {
-        "url": "/watch?v={id}",
         "fields": {
           "title": {
             "selector": "#shareBtn-title",
@@ -158,11 +122,16 @@
           },
           "author": {
             "selector": "#video-artist-name",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "author",
             "transform": "cleanText"
           },
           "tags": {
             "selector": "a[href*=\"/search?tags\"]",
             "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
             "transform": "cleanText",
             "regex": "^([^(\\n]+)"
           }
@@ -202,16 +171,7 @@
           }
         }
       },
-      "chapter": {
-        "url": "/watch?v={id}",
-        "images": {
-          "mode": "html",
-          "selector": "video source",
-          "attribute": "src"
-        }
-      },
       "reader": {
-        "url": "/watch?v={id}",
         "video": {
           "container": "body",
           "selector": "video source, video",

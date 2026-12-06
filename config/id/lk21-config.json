@@ -2,7 +2,7 @@
   "source": "lk21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://lk21layarkaca21.cam",
@@ -58,58 +58,45 @@
           }
         }
       },
+      "homePage": {
+        "url": "/page/{page}/",
+        "inherits": "home"
+      },
       "search": {
         "url": "/page/{page}/?s={query}",
         "tagTransform": "urlEncode",
-        "list": {
-          "container": "article.item-infinite",
-          "fields": {
-            "id": {
-              "selector": "a[itemprop='url']",
-              "attribute": "href",
-              "regex": "https?://[^/]+/(.+?)/?$"
-            },
-            "title": {
-              "selector": "h2.entry-title a",
-              "transform": "cleanText"
-            },
-            "coverUrl": {
-              "selector": "img.wp-post-image, img",
-              "attribute": "src"
-            }
-          },
-          "pagination": {
-            "nextPage": "ul.page-numbers a.next"
-          }
-        }
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "genreSearch": {
+        "url": "/genre/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/genre/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "home"
       },
       "tagSearch": {
-        "url": "/genre/{query}/page/{page}/",
-        "tagTransform": "urlEncode",
-        "list": {
-          "container": "article.item-infinite",
-          "fields": {
-            "id": {
-              "selector": "a[itemprop='url']",
-              "attribute": "href",
-              "regex": "https?://[^/]+/(.+?)/?$"
-            },
-            "title": {
-              "selector": "h2.entry-title a",
-              "transform": "cleanText"
-            },
-            "coverUrl": {
-              "selector": "img.wp-post-image, img",
-              "attribute": "src"
-            }
-          },
-          "pagination": {
-            "nextPage": "ul.page-numbers a.next"
-          }
-        }
+        "url": "/genre/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "home"
       },
+      "tagSearchPage": {
+        "url": "/genre/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "home"
+      },
+      "detail": "/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
       "detail": {
-        "url": "/{id}/",
         "fields": {
           "title": {
             "selector": "h1.entry-title, h1",
@@ -122,6 +109,8 @@
           "tags": {
             "selector": ".gmr-moviedata a[href*='/genre/']",
             "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
             "transform": "cleanText"
           },
           "artists": {
@@ -147,21 +136,12 @@
           }
         }
       },
-      "chapter": {
-        "url": "/{id}/",
-        "images": {
-          "mode": "html",
-          "selector": "video source",
-          "attribute": "src"
-        }
-      },
       "reader": {
-        "url": "/{id}/",
         "video": {
           "container": "body",
-          "selector": "video source, video",
+          "selector": "iframe, video source, video",
           "attribute": "src",
-          "mode": "webviewSniff",
+          "mode": "page",
           "referer": "https://lk21layarkaca21.cam/"
         }
       }

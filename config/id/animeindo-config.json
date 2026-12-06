@@ -2,7 +2,7 @@
   "source": "animeindo",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://anime-indo.lol",
@@ -57,30 +57,20 @@
           }
         }
       },
+      "homePage": {
+        "url": "/movie/page/{page}/",
+        "inherits": "home"
+      },
       "search": {
         "url": "/search.php?q={query}",
         "tagTransform": "urlEncode",
-        "list": {
-          "container": "table.otable",
-          "fields": {
-            "id": {
-              "selector": "td.videsc a[href*='/anime/']",
-              "attribute": "href",
-              "regex": "/anime/([^/]+)"
-            },
-            "title": {
-              "selector": "td.videsc a[href]",
-              "transform": "cleanText"
-            },
-            "coverUrl": {
-              "selector": "td.vithumb img",
-              "attribute": "src"
-            }
-          }
-        }
+        "inherits": "home"
       },
+      "detail": "/anime/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
       "detail": {
-        "url": "/anime/{id}/",
         "fields": {
           "title": {
             "selector": "h1.title, h2.title, h1",
@@ -111,16 +101,7 @@
           }
         }
       },
-      "chapter": {
-        "url": "/{id}/",
-        "images": {
-          "mode": "html",
-          "selector": "video source",
-          "attribute": "src"
-        }
-      },
       "reader": {
-        "url": "/{id}/",
         "video": {
           "container": "body",
           "selector": "iframe",

@@ -2,7 +2,7 @@
   "source": "pusatfilm21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new1.pusatfilm21info.com",
@@ -22,7 +22,8 @@
       "Referer": "https://new1.pusatfilm21info.com/"
     },
     "allowedHosts": [
-      "new1.pusatfilm21info.com"
+      "new1.pusatfilm21info.com",
+      "image.tmdb.org"
     ],
     "rateLimit": {
       "enabled": true,
@@ -36,7 +37,7 @@
       "home": {
         "url": "/movie?sort=release&page={page}",
         "list": {
-          "container": ".card-grid a[href*='/movie/'], .card-grid a[href*='/series/'], a[href*='/movie/']:has(img), a[href*='/series/']:has(img)",
+          "container": ".card-grid a[href*='/movie/'], .card-grid a[href*='/series/']",
           "fields": {
             "id": {
               "selector": "self",
@@ -44,7 +45,7 @@
               "regex": "(?:https?://[^/]+)?/((?:movie|series)/[^/?#]+)"
             },
             "title": {
-              "selector": "p.truncate, h2, h3, h4, img",
+              "selector": "img",
               "attribute": "alt",
               "transform": "cleanText"
             },
@@ -55,33 +56,45 @@
           }
         }
       },
+      "homePage": {
+        "url": "/movie?sort=release&page={page}",
+        "inherits": "home"
+      },
       "search": {
         "url": "/search?q={query}",
         "tagTransform": "urlEncode",
-        "list": {
-          "container": "a[href*='/movie/']:has(img), a[href*='/series/']:has(img)",
-          "fields": {
-            "id": {
-              "selector": "self",
-              "attribute": "href",
-              "regex": "(?:https?://[^/]+)?/((?:movie|series)/[^/?#]+)"
-            },
-            "title": {
-              "selector": "p.truncate, h2, h3, h4",
-              "transform": "cleanText"
-            },
-            "coverUrl": {
-              "selector": "img",
-              "attribute": "src"
-            }
-          }
-        }
+        "inherits": "home"
       },
+      "genreSearch": {
+        "url": "/genre/{tag}?page={page}",
+        "tagTransform": "slug",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/genre/{tag}?page={page}",
+        "tagTransform": "slug",
+        "inherits": "home"
+      },
+      "tagSearch": {
+        "url": "/genre/{tag}?page={page}",
+        "tagTransform": "slug",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/genre/{tag}?page={page}",
+        "tagTransform": "slug",
+        "inherits": "home"
+      },
+      "detail": "/{id}",
+      "chapter": "/{id}"
+    },
+    "selectors": {
       "detail": {
-        "url": "/{id}",
         "fields": {
           "title": {
-            "selector": "h1, meta[property='og:title']",
+            "selector": "meta[property='og:title']",
+            "attribute": "content",
+            "regex": "^(?:Nonton\\s+)?(.+?)(?:\\s+Sub\\s+Indo.*)?$",
             "transform": "cleanText"
           },
           "coverUrl": {
@@ -91,6 +104,8 @@
           "tags": {
             "selector": "a[href*='/genre/']",
             "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
             "transform": "cleanText"
           }
         },
@@ -111,19 +126,10 @@
           }
         }
       },
-      "chapter": {
-        "url": "/{id}",
-        "images": {
-          "mode": "html",
-          "selector": "video source",
-          "attribute": "src"
-        }
-      },
       "reader": {
-        "url": "/{id}",
         "video": {
           "container": "body",
-          "selector": "iframe",
+          "selector": "iframe, video source, video",
           "attribute": "src",
           "mode": "page",
           "referer": "https://new1.pusatfilm21info.com/"
@@ -153,6 +159,6 @@
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
-    "contentByTag": false
+    "contentByTag": true
   }
 }

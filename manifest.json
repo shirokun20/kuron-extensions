@@ -1,11 +1,11 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T16:26:23.308311+07:00",
+    "lastUpdated": "2026-12-06T16:50:30.923400+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
             "id": "animeindo",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/id/animeindo-config.json",
             "meta": {
                 "displayName": "AnimeIndo",
@@ -15,11 +15,11 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 3,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "54f06e91ffbe016db173f41a2e8efe4eaa38bdc869cc9dc61fd6218020dc560d"
+            "checksum": "931e968faa3af3658f2fc3afd42b6cca8acd6433eb4c7c410da301c0ffb5d5c5"
         },
         {
             "id": "areakomik",
@@ -187,7 +187,7 @@
         },
         {
             "id": "lk21",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/id/lk21-config.json",
             "meta": {
                 "displayName": "LK21 (Layarkaca21)",
@@ -197,11 +197,11 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 4,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "aec43c91c3c6fc7888327ad2b505ca8948029c6432b3603beb5a6e65f9658b23"
+            "checksum": "1de3a005ed2ec68c11b6e348c6369349488806fa01bdb03e42bc629c55980f0d"
         },
         {
             "id": "mangaread",
@@ -241,7 +241,7 @@
         },
         {
             "id": "oploverz",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/id/oploverz-config.json",
             "meta": {
                 "displayName": "Oploverz",
@@ -255,11 +255,11 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "2c30618f0571a283bcfe78700af52e3230abf23da98cf22c8d6af857ef2a63e8"
+            "checksum": "b377abcbc5fb222fca74388227e805941cef782faf41bdd9b8ac56e7edf974bf"
         },
         {
             "id": "otakudesu",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/id/otakudesu-config.json",
             "meta": {
                 "displayName": "Otakudesu",
@@ -269,15 +269,15 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "685985b801c85d2fd13632b55bf0fc28a75f5c5690f7b3e5c30d569d16020be5"
+            "checksum": "2293ff5036c6179287953e4de1794ea004281762f11bbcd05fc4e4df776a4e99"
         },
         {
             "id": "pusatfilm21",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/id/pusatfilm21-config.json",
             "meta": {
                 "displayName": "PusatFilm21",
@@ -291,7 +291,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "d7dfaa3340f5e323c153054a698959019adfbeca1375f775505907c8e4a56f29"
+            "checksum": "aca4b60f992bcb79b11ff4015a99830905750811f94b97fd84f465245ec62675"
         },
         {
             "id": "sektedoujin",
@@ -2167,7 +2167,7 @@
         },
         {
             "id": "hanime1",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/ch/hanime1-config.json",
             "meta": {
                 "displayName": "Hanime1.me",
@@ -2177,11 +2177,11 @@
                 "language": "ch",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 7,
+                "sizeKb": 6,
                 "bypassStatus": "lazy",
                 "requiresBypass": true
             },
-            "checksum": "9cbc0aa23ebc7ae4c06252f06d6684e42c15267142c46f229b7ea54875e668ee"
+            "checksum": "708f5e3dca9b2f3fa440d533940a814f8d578019c17edd19d88fd4b82e877060"
         },
         {
             "id": "beauty3600000",
