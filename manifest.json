@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T21:41:32.136077+07:00",
+    "lastUpdated": "2026-12-06T21:57:03.252492+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -1123,7 +1123,7 @@
         },
         {
             "id": "hentaitube",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/hentaitube-config.json",
             "meta": {
                 "displayName": "HentaiTube",
@@ -1137,7 +1137,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "66b223a0137f44884bd619705d744b963c48b0e7817c7316c52ca4e93cbcb6c6"
+            "checksum": "fea1e1f6cdbe6570ebdccc195291d0a3ad89a1e45840252087d2fa0ff4dc354f"
         },
         {
             "id": "hentaixcomic",

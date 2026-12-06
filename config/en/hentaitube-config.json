@@ -2,7 +2,7 @@
   "source": "hentaitube",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://www.hentaitube.online",
@@ -36,7 +36,7 @@
       "home": {
         "url": "/hentai-list/",
         "list": {
-          "container": "#archive-content article.item.tvshows",
+          "container": "#archive-content article.item",
           "fields": {
             "id": {
               "selector": ".data h3 a[href*='/tvshows/']",
@@ -53,7 +53,7 @@
             }
           },
           "pagination": {
-            "next": ".paginacao a.atual + a[href]"
+            "mode": "paged"
           }
         }
       },
@@ -64,7 +64,7 @@
       "search": {
         "url": "/search/{query}/",
         "list": {
-          "container": "#archive-content article.item.tvshows",
+          "container": "#archive-content article.item",
           "fields": {
             "id": {
               "selector": ".data h3 a[href*='/tvshows/']",
