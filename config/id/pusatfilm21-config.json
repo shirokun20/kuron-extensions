@@ -2,7 +2,7 @@
   "source": "pusatfilm21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new1.pusatfilm21info.com",
@@ -24,7 +24,10 @@
     "allowedHosts": [
       "new1.pusatfilm21info.com",
       "image.tmdb.org",
-      "kotakajaib.me"
+      "kotakajaib.me",
+      "vikingfile.com",
+      "vik1ngf1le.online",
+      "playhydrax.com"
     ],
     "rateLimit": {
       "enabled": true,
@@ -142,14 +145,19 @@
           "attribute": "src",
           "mode": "webviewSniff",
           "fallbackToPage": true,
+          "sniffTimeoutMs": 22000,
           "referer": "https://new1.pusatfilm21info.com/",
           "inlineEmbedPattern": "embedUrl\\\\?\"\\s*:\\s*\\\\?\"(https?:(?:\\\\u[0-9a-fA-F]{4}|\\\\/|[^\"\\\\])+)",
           "excludeEmbedPatterns": [
             "youtube\\.com/embed/",
             "youtu\\.be/"
           ],
+          "expandKotakajaibMirrors": true,
           "embedHosts": [
-            "kotakajaib.me"
+            "kotakajaib.me",
+            "vikingfile.com",
+            "vik1ngf1le.online",
+            "playhydrax.com"
           ]
         }
       }
