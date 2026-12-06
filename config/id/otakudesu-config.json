@@ -1,0 +1,158 @@
+{
+  "source": "otakudesu",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://otakudesu.blog",
+  "ui": {
+    "displayName": "Otakudesu",
+    "iconPath": "./images/otakudesu.png",
+    "brandColor": "#2563EB",
+    "openInBrowserUrl": "https://otakudesu.blog"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+      "Referer": "https://otakudesu.blog/"
+    },
+    "imageHeaders": {
+      "Referer": "https://otakudesu.blog/"
+    },
+    "allowedHosts": [
+      "otakudesu.blog"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/ongoing-anime/page/{page}/",
+        "list": {
+          "container": "div.venz > ul > li",
+          "fields": {
+            "id": {
+              "selector": "a[href*='/anime/']",
+              "attribute": "href",
+              "regex": "/anime/([^/]+)"
+            },
+            "title": {
+              "selector": "h2.jdlflm",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "div.thumbz > img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "nextPage": "div.pagenavix a.next"
+          }
+        }
+      },
+      "search": {
+        "url": "/?s={query}&post_type=anime",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": "ul.chivsrc > li",
+          "fields": {
+            "id": {
+              "selector": "h2 > a[href*='/anime/']",
+              "attribute": "href",
+              "regex": "/anime/([^/]+)"
+            },
+            "title": {
+              "selector": "h2 > a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          }
+        }
+      },
+      "detail": {
+        "url": "/anime/{id}/",
+        "fields": {
+          "title": {
+            "selector": "div.jdlrx h1, h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "div.fotoanime > img",
+            "attribute": "src"
+          },
+          "tags": {
+            "selector": "div.infozingle a[href*='/genres/']",
+            "multi": true,
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "div.episodelist ul li a[href*='/episode/']",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/episode/([^/]+)"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "chapter": {
+        "url": "/episode/{id}/",
+        "images": {
+          "mode": "html",
+          "selector": "video source",
+          "attribute": "src"
+        }
+      },
+      "reader": {
+        "url": "/episode/{id}/",
+        "video": {
+          "container": "body",
+          "selector": "iframe",
+          "attribute": "src",
+          "mode": "page",
+          "referer": "https://otakudesu.blog/"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Cari judul anime..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": false
+  }
+}

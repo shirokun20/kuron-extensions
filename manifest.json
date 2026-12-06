@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T16:19:18.186048+07:00",
+    "lastUpdated": "2026-12-06T16:22:31.475001+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -220,6 +220,24 @@
                 "requiresBypass": false
             },
             "checksum": "f0fb85fbcfc39ad9d72798ddd18ae602e4c4fbc69f10840f1f9eb3378d6543b5"
+        },
+        {
+            "id": "otakudesu",
+            "version": "1.0.0",
+            "url": "config/id/otakudesu-config.json",
+            "meta": {
+                "displayName": "Otakudesu",
+                "description": "Otakudesu anime streaming (Indonesian subtitles) with ongoing/search, episode list, and in-page multi-mirror playback",
+                "iconUrl": "images/otakudesu.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 4,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "685985b801c85d2fd13632b55bf0fc28a75f5c5690f7b3e5c30d569d16020be5"
         },
         {
             "id": "sektedoujin",
