@@ -15,6 +15,7 @@ Kolom:
 ## Log
 | Jam | Aksi | Target | Hasil | Agent |
 |---|---|---|---|---|
+| 2026-12-06 18:41 | fix | `SUPPORT-CONFIG.md` stale (run 47638723936 @9926839) | ✅ Fix lokal 17:02 hilang (tree ke-reset, sebab di luar sesi ini). Redo: regen + splice 18 segmen `live`. Gate: `--check` OK, tooling 40/40, schema 134/134, presets 134/0, conformance 0 violation, manifest 134, matrix_diff 0 added/0 regression. Belum push - CI tetap merah sampai perubahan ini masuk main. | opencode |
 | 2026-12-06 17:02 | issue | #66 + bug:id (tutup #65 salah target) | ⚠️ hanime1 Detail + Chapters: rail `#playlist-scroll .related-watch-wrap` berisi 8 id berbeda di 1 halaman (arsip `/watch?v=99999`), selector chapters ikut hitung related + `addCurrentPageAsChapter:true`. Live CF 403 x2 + Playwright Just a moment (stop). #65 (hanime tv) ditutup not planned - adapter app-side, tak konklusif. Matrix hanime1 belum live → Note tak disentuh. | kuron-config-verify |
 | 2026-12-06 16:59 | fix | `SUPPORT-CONFIG.md` stale di HEAD baru (134 config) | ✅ HEAD maju (lk21/otakudesu/id×3/normalisasi video); regen + splice balik 18 segmen `live` (static baru dipertahankan). Gate: `--check` OK, tooling 40/40, schema 134/134, presets 134/0 drift, conformance 134/0 violation, manifest 134, dry-run OK, matrix_diff 2 added/0 regression. | opencode |
 | 2026-12-06 16:58 | issue | #65 + bug:id | ⚠️ hanime Detail + Chapters (DITUTUP 17:02, salah target → #66): bukti kartu video milik hanime.tv yang adapter-driven app-side, tak konklusif dari repo ini. | kuron-config-verify |
