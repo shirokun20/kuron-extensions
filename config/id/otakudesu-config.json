@@ -2,7 +2,7 @@
   "source": "otakudesu",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://otakudesu.blog",
@@ -53,7 +53,7 @@
             }
           },
           "pagination": {
-            "nextPage": "div.pagenavix a.next"
+            "next": "div.pagenavix a.next, a.next.page-numbers"
           }
         }
       },
@@ -104,7 +104,7 @@
             }
           },
           "pagination": {
-            "nextPage": "div.pagenavix a.next"
+            "next": "div.pagenavix a.next, a.next.page-numbers"
           }
         }
       },
@@ -165,7 +165,8 @@
           "container": "body",
           "selector": "iframe",
           "attribute": "src",
-          "mode": "page",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
           "referer": "https://otakudesu.blog/"
         }
       }

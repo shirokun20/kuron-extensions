@@ -2,7 +2,7 @@
   "source": "hanime1",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://hanime1.me",
@@ -58,7 +58,7 @@
             }
           },
           "pagination": {
-            "nextPage": "ul.pagination a[rel='next'], .pagination a[rel='next']"
+            "next": "ul.pagination a[rel='next'], .pagination a[rel='next']"
           }
         }
       },
@@ -137,7 +137,7 @@
           }
         },
         "chapters": {
-          "container": "#playlist-scroll a[href*='watch?v=']",
+          "container": ".no-playlist-chapters",
           "addCurrentPageAsChapter": true,
           "defaultTitle": "Watch",
           "fields": {

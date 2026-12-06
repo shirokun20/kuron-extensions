@@ -2,7 +2,7 @@
   "source": "animeindo",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://anime-indo.lol",
@@ -53,7 +53,7 @@
             }
           },
           "pagination": {
-            "nextPage": ".navi a:last-child"
+            "next": "div.pag a:last-child"
           }
         }
       },
@@ -64,7 +64,12 @@
       "search": {
         "url": "/search.php?q={query}",
         "tagTransform": "urlEncode",
-        "inherits": "home"
+        "inherits": "home",
+        "list": {
+          "pagination": {
+            "next": ".no-pagination"
+          }
+        }
       },
       "detail": "/anime/{id}/",
       "chapter": "/{id}/"
@@ -106,7 +111,8 @@
           "container": "body",
           "selector": "iframe",
           "attribute": "src",
-          "mode": "page",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
           "referer": "https://anime-indo.lol/"
         }
       }

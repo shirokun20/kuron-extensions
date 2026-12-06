@@ -2,7 +2,7 @@
   "source": "pusatfilm21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new1.pusatfilm21info.com",
@@ -53,6 +53,9 @@
               "selector": "img",
               "attribute": "src"
             }
+          },
+          "pagination": {
+            "mode": "paged"
           }
         }
       },
@@ -63,7 +66,12 @@
       "search": {
         "url": "/search?q={query}",
         "tagTransform": "urlEncode",
-        "inherits": "home"
+        "inherits": "home",
+        "list": {
+          "pagination": {
+            "next": ".no-pagination"
+          }
+        }
       },
       "genreSearch": {
         "url": "/genre/{tag}?page={page}",
@@ -131,7 +139,8 @@
           "container": "body",
           "selector": "iframe, video source, video",
           "attribute": "src",
-          "mode": "page",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
           "referer": "https://new1.pusatfilm21info.com/"
         }
       }

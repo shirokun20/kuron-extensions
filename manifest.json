@@ -1,11 +1,11 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T16:50:30.923400+07:00",
+    "lastUpdated": "2026-12-06T17:03:12.201961+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
             "id": "animeindo",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/id/animeindo-config.json",
             "meta": {
                 "displayName": "AnimeIndo",
@@ -15,11 +15,11 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 3,
+                "sizeKb": 4,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "931e968faa3af3658f2fc3afd42b6cca8acd6433eb4c7c410da301c0ffb5d5c5"
+            "checksum": "424323204501a1b828d42d16ab2aa183e745bf4e51f172ade1c7782bf4a8a7b1"
         },
         {
             "id": "areakomik",
@@ -187,7 +187,7 @@
         },
         {
             "id": "lk21",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/id/lk21-config.json",
             "meta": {
                 "displayName": "LK21 (Layarkaca21)",
@@ -201,7 +201,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "1de3a005ed2ec68c11b6e348c6369349488806fa01bdb03e42bc629c55980f0d"
+            "checksum": "45c56c59fc03d857aaa48fd9ecb08154ee94dc272d8fc5c62f6f21039615b8c5"
         },
         {
             "id": "mangaread",
@@ -241,7 +241,7 @@
         },
         {
             "id": "oploverz",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/id/oploverz-config.json",
             "meta": {
                 "displayName": "Oploverz",
@@ -255,11 +255,11 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "b377abcbc5fb222fca74388227e805941cef782faf41bdd9b8ac56e7edf974bf"
+            "checksum": "c81f330a955889f55a8db5ef421626349a5b9bb36e112ee0f5edf7bdf230274b"
         },
         {
             "id": "otakudesu",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/id/otakudesu-config.json",
             "meta": {
                 "displayName": "Otakudesu",
@@ -273,11 +273,11 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "2293ff5036c6179287953e4de1794ea004281762f11bbcd05fc4e4df776a4e99"
+            "checksum": "8512f92092f6c393ecb9826bbbe6111913954cda55cdca653faf0ea29f573130"
         },
         {
             "id": "pusatfilm21",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/id/pusatfilm21-config.json",
             "meta": {
                 "displayName": "PusatFilm21",
@@ -291,7 +291,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "aca4b60f992bcb79b11ff4015a99830905750811f94b97fd84f465245ec62675"
+            "checksum": "25526eff43dfbd84b6bb69fe1b743a1ca77363356964a0b8410d6f66da0605f5"
         },
         {
             "id": "sektedoujin",
@@ -2167,7 +2167,7 @@
         },
         {
             "id": "hanime1",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/ch/hanime1-config.json",
             "meta": {
                 "displayName": "Hanime1.me",
@@ -2181,7 +2181,7 @@
                 "bypassStatus": "lazy",
                 "requiresBypass": true
             },
-            "checksum": "708f5e3dca9b2f3fa440d533940a814f8d578019c17edd19d88fd4b82e877060"
+            "checksum": "3c4f97203122ad90bb70d32ba6f63dc6efe57213e90cde5f91c149ebfc817dd7"
         },
         {
             "id": "beauty3600000",

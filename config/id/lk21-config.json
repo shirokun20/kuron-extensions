@@ -2,7 +2,7 @@
   "source": "lk21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://lk21layarkaca21.cam",
@@ -54,7 +54,7 @@
             }
           },
           "pagination": {
-            "nextPage": "ul.page-numbers a.next"
+            "next": "ul.page-numbers a.next, a.next.page-numbers"
           }
         }
       },
@@ -141,7 +141,8 @@
           "container": "body",
           "selector": "iframe, video source, video",
           "attribute": "src",
-          "mode": "page",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
           "referer": "https://lk21layarkaca21.cam/"
         }
       }
