@@ -1,8 +1,26 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T16:22:31.475001+07:00",
+    "lastUpdated": "2026-12-06T16:26:23.308311+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
+        {
+            "id": "animeindo",
+            "version": "1.0.0",
+            "url": "config/id/animeindo-config.json",
+            "meta": {
+                "displayName": "AnimeIndo",
+                "description": "AnimeIndo anime and movie streaming (Indonesian subtitles) with search, episode list, and in-page playback",
+                "iconUrl": "images/animeindo.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 4,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "54f06e91ffbe016db173f41a2e8efe4eaa38bdc869cc9dc61fd6218020dc560d"
+        },
         {
             "id": "areakomik",
             "version": "1.0.2",
@@ -222,6 +240,24 @@
             "checksum": "f0fb85fbcfc39ad9d72798ddd18ae602e4c4fbc69f10840f1f9eb3378d6543b5"
         },
         {
+            "id": "oploverz",
+            "version": "1.0.0",
+            "url": "config/id/oploverz-config.json",
+            "meta": {
+                "displayName": "Oploverz",
+                "description": "Oploverz anime streaming (Indonesian subtitles) with series list, search, episode list, and in-page playback",
+                "iconUrl": "images/oploverz.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 4,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "2c30618f0571a283bcfe78700af52e3230abf23da98cf22c8d6af857ef2a63e8"
+        },
+        {
             "id": "otakudesu",
             "version": "1.0.0",
             "url": "config/id/otakudesu-config.json",
@@ -238,6 +274,24 @@
                 "requiresBypass": false
             },
             "checksum": "685985b801c85d2fd13632b55bf0fc28a75f5c5690f7b3e5c30d569d16020be5"
+        },
+        {
+            "id": "pusatfilm21",
+            "version": "1.0.0",
+            "url": "config/id/pusatfilm21-config.json",
+            "meta": {
+                "displayName": "PusatFilm21",
+                "description": "PusatFilm21 movie and TV series streaming (Indonesian subtitles) with search, episodes, and in-page playback",
+                "iconUrl": "images/pusatfilm21.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 4,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "d7dfaa3340f5e323c153054a698959019adfbeca1375f775505907c8e4a56f29"
         },
         {
             "id": "sektedoujin",

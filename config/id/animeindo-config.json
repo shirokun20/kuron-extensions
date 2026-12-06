@@ -1,0 +1,158 @@
+{
+  "source": "animeindo",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://anime-indo.lol",
+  "ui": {
+    "displayName": "AnimeIndo",
+    "iconPath": "./images/animeindo.png",
+    "brandColor": "#0284C7",
+    "openInBrowserUrl": "https://anime-indo.lol"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+      "Referer": "https://anime-indo.lol/"
+    },
+    "imageHeaders": {
+      "Referer": "https://anime-indo.lol/"
+    },
+    "allowedHosts": [
+      "anime-indo.lol"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/movie/page/{page}/",
+        "list": {
+          "container": "table.otable",
+          "fields": {
+            "id": {
+              "selector": "td.videsc a[href*='/anime/']",
+              "attribute": "href",
+              "regex": "/anime/([^/]+)"
+            },
+            "title": {
+              "selector": "td.videsc a[href]",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "td.vithumb img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "nextPage": ".navi a:last-child"
+          }
+        }
+      },
+      "search": {
+        "url": "/search.php?q={query}",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": "table.otable",
+          "fields": {
+            "id": {
+              "selector": "td.videsc a[href*='/anime/']",
+              "attribute": "href",
+              "regex": "/anime/([^/]+)"
+            },
+            "title": {
+              "selector": "td.videsc a[href]",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "td.vithumb img",
+              "attribute": "src"
+            }
+          }
+        }
+      },
+      "detail": {
+        "url": "/anime/{id}/",
+        "fields": {
+          "title": {
+            "selector": "h1.title, h2.title, h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "div.detail img, td.vithumb img",
+            "attribute": "src"
+          },
+          "tags": {
+            "selector": "div.detail li a",
+            "multi": true,
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "div.ep a[href]",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "(?:https?://[^/]+)?/([^/?#]+)/?$"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "chapter": {
+        "url": "/{id}/",
+        "images": {
+          "mode": "html",
+          "selector": "video source",
+          "attribute": "src"
+        }
+      },
+      "reader": {
+        "url": "/{id}/",
+        "video": {
+          "container": "body",
+          "selector": "iframe",
+          "attribute": "src",
+          "mode": "page",
+          "referer": "https://anime-indo.lol/"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Cari anime..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": false
+  }
+}

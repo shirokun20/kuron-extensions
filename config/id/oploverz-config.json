@@ -1,0 +1,158 @@
+{
+  "source": "oploverz",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://oploverz.ch",
+  "ui": {
+    "displayName": "Oploverz",
+    "iconPath": "./images/oploverz.png",
+    "brandColor": "#EF4444",
+    "openInBrowserUrl": "https://oploverz.ch"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+      "Referer": "https://oploverz.ch/"
+    },
+    "imageHeaders": {
+      "Referer": "https://oploverz.ch/"
+    },
+    "allowedHosts": [
+      "oploverz.ch"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/series/?status=&order=update&page={page}",
+        "list": {
+          "container": "div.bsx",
+          "fields": {
+            "id": {
+              "selector": "a[href*='/series/']",
+              "attribute": "href",
+              "regex": "/series/([^/]+)"
+            },
+            "title": {
+              "selector": "h2, div.tt",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "nextPage": "a.next.page-numbers, .hpage a.r"
+          }
+        }
+      },
+      "search": {
+        "url": "/?s={query}",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": "div.bsx",
+          "fields": {
+            "id": {
+              "selector": "a[href*='/series/']",
+              "attribute": "href",
+              "regex": "/series/([^/]+)"
+            },
+            "title": {
+              "selector": "h2, div.tt",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          }
+        }
+      },
+      "detail": {
+        "url": "/series/{id}/",
+        "fields": {
+          "title": {
+            "selector": "h1.entry-title, h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "div.thumb img, img.wp-post-image",
+            "attribute": "src"
+          },
+          "tags": {
+            "selector": "a[href*='genres']",
+            "multi": true,
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "div.eplister ul li a[href]",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "https?://[^/]+/(.+?)/?$"
+            },
+            "title": {
+              "selector": ".epl-num, .epl-title, self",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "chapter": {
+        "url": "/{id}/",
+        "images": {
+          "mode": "html",
+          "selector": "video source",
+          "attribute": "src"
+        }
+      },
+      "reader": {
+        "url": "/{id}/",
+        "video": {
+          "container": "body",
+          "selector": "iframe",
+          "attribute": "src",
+          "mode": "page",
+          "referer": "https://oploverz.ch/"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Cari judul anime..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": false
+  }
+}
