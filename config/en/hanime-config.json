@@ -2,7 +2,7 @@
   "source": "hanime",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hanime.tv",
@@ -41,7 +41,42 @@
     "mode": "hanime_catalog_v11",
     "catalogUrl": "https://guest.freeanimehentai.net/api/v11/search_hvs"
   },
+  "searchForm": {
+    "urlPattern": "search",
+    "params": {
+      "query": {
+        "queryParam": "q",
+        "type": "text",
+        "label": "Search",
+        "placeholder": "Search anime, brand, or keyword..."
+      },
+      "sort": {
+        "queryParam": "sort",
+        "type": "select",
+        "label": "Sort by",
+        "options": [
+          {
+            "name": "Newest",
+            "value": "recent"
+          },
+          {
+            "name": "Popular",
+            "value": "popular"
+          }
+        ]
+      }
+    }
+  },
   "features": {
-    "search": true
+    "search": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
   }
 }

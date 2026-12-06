@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T07:32:18.569829+07:00",
+    "lastUpdated": "2026-12-06T07:48:37.164938+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -619,7 +619,7 @@
         },
         {
             "id": "hanime",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/hanime-config.json",
             "meta": {
                 "displayName": "Hanime.tv",
@@ -629,11 +629,11 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": true,
-                "sizeKb": 1,
+                "sizeKb": 2,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "c26096f5d337bb53e5c7d3998fbe9f4f338b81444c347e5c488f8dfd83cc4255"
+            "checksum": "71fb331c70dce89734667481eb1857cf0d8baf84a5c80b71e601abacf16a7fd3"
         },
         {
             "id": "hentai3",
