@@ -1,8 +1,26 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T17:27:13.248558+07:00",
+    "lastUpdated": "2026-12-06T21:41:32.136077+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
+        {
+            "id": "anichin",
+            "version": "1.0.0",
+            "url": "config/id/anichin-config.json",
+            "meta": {
+                "displayName": "Anichin",
+                "description": "Anichin donghua streaming with Indonesian subtitles",
+                "iconUrl": "images/anichin.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 6,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "00c8c22bae7db22cee73b793d989fe9058ff1e4f63f43a43a1de4c36a2aac97d"
+        },
         {
             "id": "animeindo",
             "version": "1.0.2",
@@ -20,6 +38,60 @@
                 "requiresBypass": false
             },
             "checksum": "424323204501a1b828d42d16ab2aa183e745bf4e51f172ade1c7782bf4a8a7b1"
+        },
+        {
+            "id": "animexin",
+            "version": "1.0.0",
+            "url": "config/id/animexin-config.json",
+            "meta": {
+                "displayName": "AnimeXin",
+                "description": "AnimeXin donghua streaming with Indonesian and English subtitles",
+                "iconUrl": "images/animexin.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 6,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "338d34e1bd60edcfd364d2463a04f38aff6e28bc7e0b59d1195137bd914c295d"
+        },
+        {
+            "id": "anisail",
+            "version": "1.0.0",
+            "url": "config/id/anisail-config.json",
+            "meta": {
+                "displayName": "AnimeSail",
+                "description": "AnimeSail anime streaming with Indonesian subtitles",
+                "iconUrl": "images/anisail.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 6,
+                "bypassStatus": "lazy",
+                "requiresBypass": true
+            },
+            "checksum": "aa7c5785267925df8cd3e3e80869f778443ef4b38046909e3ff030430cc9b8e3"
+        },
+        {
+            "id": "anoboy",
+            "version": "1.0.0",
+            "url": "config/id/anoboy-config.json",
+            "meta": {
+                "displayName": "Anoboy",
+                "description": "Anoboy anime streaming with Indonesian subtitles",
+                "iconUrl": "images/anoboy.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 6,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "c2a7e1dfb9887864480d495cf123c5999140d60c25bacecc5cce508aa9e68d26"
         },
         {
             "id": "areakomik",
@@ -294,6 +366,24 @@
             "checksum": "25526eff43dfbd84b6bb69fe1b743a1ca77363356964a0b8410d6f66da0605f5"
         },
         {
+            "id": "samehadaku",
+            "version": "1.0.0",
+            "url": "config/id/samehadaku-config.json",
+            "meta": {
+                "displayName": "Samehadaku",
+                "description": "Samehadaku anime streaming with Indonesian subtitles",
+                "iconUrl": "images/samehadaku.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 7,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "d878dec0a6f9fae9b966c99d0c769157bc5cd635a04fc77ee8f792cc10802418"
+        },
+        {
             "id": "sektedoujin",
             "version": "1.0.3",
             "url": "config/id/sektedoujin-config.json",
@@ -382,6 +472,24 @@
                 "requiresBypass": true
             },
             "checksum": "d07b77eb2bd18b2dae10c89767afe3199388f5472e58e12a21c66618fdf89c91"
+        },
+        {
+            "id": "anihentai",
+            "version": "1.0.0",
+            "url": "config/en/anihentai-config.json",
+            "meta": {
+                "displayName": "AniHentai",
+                "description": "AniHentai 2D hentai episode streaming",
+                "iconUrl": "images/anihentai.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 4,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "e084218fa1ddeacdda496d0946819e478d0251e8ce39ea7b7f0032afe7b863f8"
         },
         {
             "id": "anisascansin",
@@ -762,6 +870,24 @@
             "checksum": "24e90267374a3e043d5c4618edbbba345859674abc8cf6ddfa7f12da3e7f9c53"
         },
         {
+            "id": "hentaibros",
+            "version": "1.0.0",
+            "url": "config/en/hentaibros-config.json",
+            "meta": {
+                "displayName": "Hentai Bros",
+                "description": "HentaiBros English-subbed 2D hentai streaming",
+                "iconUrl": "images/hentaibros.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 5,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "65b6c2fbde55d30a9df83ed16d013d24e46e70fa7301c9b541a8a334093084af"
+        },
+        {
             "id": "hentaienvy",
             "version": "1.0.4",
             "url": "config/en/hentaienvy-config.json",
@@ -814,6 +940,24 @@
                 "requiresBypass": false
             },
             "checksum": "c2d34694288ca46a8b4b89104ca6c3706943e4320740d165c1dfd68244be8cbf"
+        },
+        {
+            "id": "hentaigasm",
+            "version": "1.0.0",
+            "url": "config/en/hentaigasm-config.json",
+            "meta": {
+                "displayName": "Hentaigasm",
+                "description": "HentaiGasm English-subbed 2D hentai streaming",
+                "iconUrl": "images/hentaigasm.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 5,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "20b848d43bf1639c72a8bfbed553939f8cb16e918ef98d42e4ad2dca80735636"
         },
         {
             "id": "hentaihaven",
@@ -888,6 +1032,24 @@
             "checksum": "d9aa740a934c6fe9bf3536ed5e966da9141c9a11429058adecc0ed6bd4903fce"
         },
         {
+            "id": "hentaimoon",
+            "version": "1.0.0",
+            "url": "config/en/hentaimoon-config.json",
+            "meta": {
+                "displayName": "Hentai Moon",
+                "description": "Hentai-Moon 2D and 3D hentai streaming with direct MP4 playback",
+                "iconUrl": "images/hentaimoon.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 5,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "450ed1e146a85789e98dc9a470de6030ac71a4f08a4fc230a400a0a83954a45d"
+        },
+        {
             "id": "hentainexus",
             "version": "1.0.12",
             "url": "config/en/hentainexus-config.json",
@@ -904,6 +1066,24 @@
                 "requiresBypass": false
             },
             "checksum": "84b03105b76713ff357808403325a9ed56b3543a8b3e535f821b255a478d5bc8"
+        },
+        {
+            "id": "hentaiocean",
+            "version": "1.0.0",
+            "url": "config/en/hentaiocean-config.json",
+            "meta": {
+                "displayName": "Hentai Ocean",
+                "description": "Hentai Ocean 2D hentai streaming with episode playback",
+                "iconUrl": "images/hentaiocean.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 4,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "135b125123bf46b1b5a75b8dd8a3bb51dabf9ea74a7517de144e858c4cd89f0e"
         },
         {
             "id": "hentairead",
@@ -940,6 +1120,24 @@
                 "requiresBypass": false
             },
             "checksum": "ec878b8d1b41ed8abc6a3b95cbb7959bc9bfa472a1185ddb705c1794c9feec94"
+        },
+        {
+            "id": "hentaitube",
+            "version": "1.0.0",
+            "url": "config/en/hentaitube-config.json",
+            "meta": {
+                "displayName": "HentaiTube",
+                "description": "HentaiTube English-subbed hentai series and episode streaming",
+                "iconUrl": "images/hentaitube.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 5,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "66b223a0137f44884bd619705d744b963c48b0e7817c7316c52ca4e93cbcb6c6"
         },
         {
             "id": "hentaixcomic",
@@ -1896,6 +2094,24 @@
             "checksum": "f73d990e5c13b243dbe6e360544e4e7435f3ad96188e80e26234a7cc080e53da"
         },
         {
+            "id": "rule34video",
+            "version": "1.0.0",
+            "url": "config/en/rule34video-config.json",
+            "meta": {
+                "displayName": "Rule34Video",
+                "description": "Rule34Video 3D, 2D, and AI animation streaming with direct MP4 playback",
+                "iconUrl": "images/rule34video.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 5,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "fbdaceca910766a501e094e594f6646f43b1ba80c667d8e783e91cdf9d57d1d5"
+        },
+        {
             "id": "s2readcom",
             "version": "1.0.4",
             "url": "config/en/s2readcom-config.json",
@@ -1948,6 +2164,24 @@
                 "requiresBypass": false
             },
             "checksum": "d9a9e9a89b92a9255c84d92a9a0c2fba06f34cc76d55fd04c11697fb2a6560a6"
+        },
+        {
+            "id": "sfmcompile",
+            "version": "1.0.0",
+            "url": "config/en/sfmcompile-config.json",
+            "meta": {
+                "displayName": "SFM Compile",
+                "description": "3D SFM animation streaming with direct MP4 playback",
+                "iconUrl": "images/sfmcompile.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 5,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "f6e9b6164e73dfa6ef60157619ed5e3870b57d212f130b03a240a250743eae81"
         },
         {
             "id": "spyfakku",

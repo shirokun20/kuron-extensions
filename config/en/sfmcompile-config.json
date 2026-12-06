@@ -1,0 +1,176 @@
+{
+  "source": "sfmcompile",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://sfmcompile.club",
+  "contentIdPattern": "^(?:https://sfmcompile\\.club/|/)?([^/?#]+)/?(?:[?#].*)?$",
+  "ui": {
+    "displayName": "SFM Compile",
+    "iconPath": "./images/sfmcompile.png",
+    "brandColor": "#D73D4A",
+    "openInBrowserUrl": "https://sfmcompile.club"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://sfmcompile.club/"
+    },
+    "imageHeaders": {
+      "Referer": "https://sfmcompile.club/"
+    },
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": "article.entry-tpl-stream.post",
+          "fields": {
+            "id": {
+              "selector": ".entry-title a",
+              "attribute": "href",
+              "regex": "^https://sfmcompile\\.club/([^/?#]+)/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": ".entry-title a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".entry-featured-media video",
+              "attribute": "data-poster-image"
+            }
+          },
+          "pagination": {
+            "next": ".g1-pagination-item-next > a"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "inherits": "home"
+      },
+      "tagSearch": {
+        "url": "/tag/{tag}/",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/tag/{tag}/page/{page}/",
+        "inherits": "home"
+      },
+      "genreSearch": {
+        "url": "/category/{tag}/",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/category/{tag}/page/{page}/",
+        "inherits": "home"
+      },
+      "detail": "/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "article.entry-tpl-classic h1.entry-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": "meta[property=\"og:description\"]",
+            "attribute": "content"
+          },
+          "tags": {
+            "selector": "article.entry-tpl-classic .entry-tags a[href*=\"/tag/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          },
+          "genres": {
+            "selector": "article.entry-tpl-classic .entry-categories a[href*=\"/category/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": ".g1-more-from article.post",
+        "fields": {
+          "id": {
+            "selector": ".entry-title a",
+            "attribute": "href",
+            "regex": "^https://sfmcompile\\.club/([^/?#]+)/?(?:[?#].*)?$"
+          },
+          "title": {
+            "selector": ".entry-title a",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".entry-featured-media img.wp-post-image[data-src]",
+            "attribute": "data-src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "article.entry-tpl-classic .entry-content",
+          "selector": "video[src], video source[src]",
+          "attribute": "src"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

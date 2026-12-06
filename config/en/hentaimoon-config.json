@@ -1,0 +1,191 @@
+{
+  "source": "hentaimoon",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://hentai-moon.com",
+  "contentIdPattern": "^(?:(?:https://hentai-moon\\.com)?/videos/)?(\\d+/[^/?#]+)/?(?:[?#].*)?$",
+  "ui": {
+    "displayName": "Hentai Moon",
+    "iconPath": "./images/hentaimoon.png",
+    "brandColor": "#7355A5",
+    "openInBrowserUrl": "https://hentai-moon.com"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://hentai-moon.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://hentai-moon.com/"
+    },
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/latest-updates/",
+        "list": {
+          "container": "#list_videos_latest_videos_list_items .item > a[href*=\"/videos/\"]",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/videos/(\\d+/[^/?#]+)/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": ".title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.thumb-main-img",
+              "attribute": "srcset",
+              "regex": "^([^\\s,]+)"
+            }
+          },
+          "pagination": {
+            "next": "li.next > a[href*=\"/latest-updates/\"]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/latest-updates/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search/?q={query}",
+        "inherits": "home",
+        "list": {
+          "container": "#list_videos_videos_list_search_result_items .item > a[href*=\"/videos/\"]",
+          "pagination": {
+            "mode": "paged",
+            "next": "li.next a[href^=\"/\"]"
+          }
+        }
+      },
+      "searchPage": {
+        "url": "/search/?q={query}&from_videos={page}&from_albums={page}",
+        "inherits": "search"
+      },
+      "tagSearch": {
+        "url": "/tags/{tag}/",
+        "inherits": "home",
+        "list": {
+          "container": "#list_videos_common_videos_list_items .item > a[href*=\"/videos/\"]",
+          "pagination": {
+            "mode": "paged",
+            "next": "li.next a[href^=\"/\"]"
+          }
+        }
+      },
+      "tagSearchPage": {
+        "url": "/tags/{tag}/{page}/",
+        "inherits": "tagSearch"
+      },
+      "genreSearch": {
+        "url": "/categories/{tag}/",
+        "inherits": "tagSearch"
+      },
+      "genreSearchPage": {
+        "url": "/categories/{tag}/{page}/",
+        "inherits": "tagSearch"
+      },
+      "detail": "/videos/{id}/",
+      "chapter": "/videos/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": ".headline.view_video h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "tags": {
+            "selector": "#tab_video_info .info a[href*=\"/tags/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          },
+          "genres": {
+            "selector": "#tab_video_info .info a[href*=\"/categories/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": "#list_videos_related_videos_items .item > a[href*=\"/videos/\"]",
+        "fields": {
+          "id": {
+            "selector": "self",
+            "attribute": "href",
+            "regex": "/videos/(\\d+/[^/?#]+)/?(?:[?#].*)?$"
+          },
+          "title": {
+            "selector": ".title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img.thumb-main-img",
+            "attribute": "srcset",
+            "regex": "^([^\\s,]+)"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": ".block-video",
+          "selector": "video.fp-engine:not(.ad-video)[src*=\"/get_file/\"], video.fp-engine:not(.ad-video) source[src*=\"/get_file/\"], #tab_video_info a[data-attach-session][href^=\"https://hentai-moon.com/get_file/\"]",
+          "attribute": [
+            "src",
+            "href"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "source": "hentaibros",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://hentaibros.net",
+  "ui": {
+    "displayName": "Hentai Bros",
+    "iconPath": "./images/hentaibros.png",
+    "brandColor": "#DF6746",
+    "openInBrowserUrl": "https://hentaibros.net"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://hentaibros.net/"
+    },
+    "imageHeaders": {
+      "Referer": "https://hentaibros.net/"
+    },
+    "allowedHosts": [
+      "hentaibros.net",
+      "povblowjob.net"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": "main#main article.loop-video:not(.category-3d-hentai-new)",
+          "fields": {
+            "id": {
+              "selector": "a[title]",
+              "attribute": "href",
+              "regex": "^https://hentaibros\\.net/([^/?#]+)/?$"
+            },
+            "title": {
+              "selector": ".entry-header span",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.video-main-thumb",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": "head link[rel=\"next\"], .pagination li:not(:first-child) + li:not(:last-child) > a[href]:not(.inactive)",
+            "last": ".pagination li:last-child a:not(.inactive):not(.current)"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "inherits": "home"
+      },
+      "genreSearch": {
+        "url": "/genres/{tag}/",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "tagSearch": {
+        "url": "/genres/{tag}/",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "genreSearchPage": {
+        "url": "/genres/{tag}/page/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "tagSearchPage": {
+        "url": "/genres/{tag}/page/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "detail": "/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1.entry-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": "#video-about .video-description .desc",
+            "transform": "cleanText"
+          },
+          "tags": {
+            "selector": "#video-about .tags-list a[href*='/genres/']",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": ".under-video-block article.loop-video",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch",
+          "fields": {
+            "id": {
+              "selector": "a[title]",
+              "attribute": "href",
+              "regex": "^https://hentaibros\\.net/([^/?#]+)/?$"
+            },
+            "title": {
+              "selector": ".entry-header span",
+              "transform": "cleanText"
+            },
+            "url": {
+              "selector": "a[title]",
+              "attribute": "href"
+            }
+          }
+        }
+      },
+      "related": {
+        "container": ".under-video-block article.loop-video:not(.category-3d-hentai-new)",
+        "fields": {
+          "id": {
+            "selector": "a[title]",
+            "attribute": "href",
+            "regex": "^https://hentaibros\\.net/([^/?#]+)/?$"
+          },
+          "title": {
+            "selector": ".entry-header span",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img.video-main-thumb",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": ".responsive-player .flowplayer",
+          "selector": "video source[src], video[src]",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "allowedHosts": [
+            "hentaibros.net",
+            "povblowjob.net"
+          ]
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "source": "hentaiocean",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://hentaiocean.com",
+  "ui": {
+    "displayName": "Hentai Ocean",
+    "iconPath": "./images/hentaiocean.png",
+    "brandColor": "#5077E8",
+    "openInBrowserUrl": "https://hentaiocean.com"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://hentaiocean.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://hentaiocean.com/"
+    },
+    "allowedHosts": [
+      "hentaiocean.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/view/recent-releases",
+        "list": {
+          "container": "a.cell.card[href*='/watch/']",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/watch/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".card-content .subtitle",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".card-image img",
+              "attribute": "src"
+            }
+          }
+        }
+      },
+      "genreSearch": {
+        "url": "/genre/{tag}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearch": {
+        "url": "/genre/{tag}",
+        "inherits": "genreSearch",
+        "tagTransform": "urlEncode"
+      },
+      "detail": "/watch/{id}",
+      "chapter": "/watch/{id}"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1.title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": "meta[name=\"description\"]",
+            "attribute": "content"
+          }
+        },
+        "chapters": {
+          "container": ".related-videos-section .compact-video-card",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch",
+          "fields": {
+            "id": {
+              "selector": "a[href*='/watch/']",
+              "attribute": "href",
+              "regex": "/watch/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".compact-title",
+              "transform": "cleanText"
+            },
+            "url": {
+              "selector": "a[href*='/watch/']",
+              "attribute": "href"
+            }
+          }
+        }
+      },
+      "related": {
+        "container": ".related-videos-section .compact-video-card",
+        "fields": {
+          "id": {
+            "selector": "a[href*='/watch/']",
+            "attribute": "href",
+            "regex": "/watch/([^/?#]+)"
+          },
+          "title": {
+            "selector": ".compact-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".compact-thumbnail img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "#video",
+          "selector": "video source[src], video[src], iframe[src^=\"https://w1.hentaiocean.com/\"], iframe[src^=\"https://w2.hentaiocean.com/\"]",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "allowedHosts": [
+            "hentaiocean.com"
+          ]
+        }
+      }
+    }
+  },
+  "features": {
+    "search": false,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

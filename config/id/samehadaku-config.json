@@ -1,0 +1,246 @@
+{
+  "source": "samehadaku",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://samehadaku.video",
+  "description": "Anime subtitle Indonesia.",
+  "ui": {
+    "displayName": "Samehadaku",
+    "iconPath": "./images/samehadaku.png",
+    "brandColor": "#0E93AA",
+    "openInBrowserUrl": "https://samehadaku.video"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+      "Referer": "https://samehadaku.video/"
+    },
+    "imageHeaders": {
+      "Referer": "https://samehadaku.video/"
+    },
+    "allowedHosts": [
+      "samehadaku.video"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/anime-list-d2svk4i/",
+        "list": {
+          "container": "main .sw-grid-poster a.sw-kartu-tautan",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/anime/([^/?#]+)"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText",
+              "attribute": "title"
+            },
+            "coverUrl": {
+              "selector": "img.sw-poster-gbr",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".sw-paginasi a[rel=next]",
+            "links": ".sw-paginasi .sw-paginasi-tombol"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/anime-list-d2svk4i/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": "main .sw-grid-poster a.sw-kartu-tautan",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/anime/([^/?#]+)"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText",
+              "attribute": "title"
+            },
+            "coverUrl": {
+              "selector": "img.sw-poster-gbr",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".sw-paginasi a[rel=next]",
+            "links": ".sw-paginasi .sw-paginasi-tombol"
+          }
+        }
+      },
+      "searchPage": {
+        "url": "/?s={query}&paged={page}",
+        "tagTransform": "urlEncode",
+        "inherits": "search"
+      },
+      "genreSearch": {
+        "url": "/genre/{tag}/",
+        "tagTransform": "slug",
+        "list": {
+          "container": "main .sw-grid-poster a.sw-kartu-tautan",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/anime/([^/?#]+)"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText",
+              "attribute": "title"
+            },
+            "coverUrl": {
+              "selector": "img.sw-poster-gbr",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".sw-paginasi a[rel=next]",
+            "links": ".sw-paginasi .sw-paginasi-tombol"
+          }
+        }
+      },
+      "genreSearchPage": {
+        "url": "/genre/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "genreSearch"
+      },
+      "tagSearch": {
+        "url": "/genre/{tag}/",
+        "tagTransform": "slug",
+        "inherits": "genreSearch"
+      },
+      "tagSearchPage": {
+        "url": "/genre/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "genreSearch"
+      },
+      "detail": "/anime/{id}/",
+      "chapter": "/nonton/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": ".sw-kepala-judul h1",
+            "transform": "cleanText",
+            "regex": "^(.+?)(?:\\s+Sub Indo)?$"
+          },
+          "coverUrl": {
+            "selector": ".sw-profil-poster img",
+            "attribute": "src"
+          },
+          "description": {
+            "selector": ".sw-sinopsis-teks"
+          },
+          "tags": {
+            "selector": ".sw-judul-profil .sw-chip-genre a[href*='/genre/']",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": ".sw-eps-list-daftar a[href*='/nonton/']",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/nonton/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".sw-eps-list-judul",
+              "transform": "cleanText"
+            },
+            "url": {
+              "selector": "self",
+              "attribute": "href"
+            }
+          }
+        }
+      },
+      "related": {
+        "container": ".sw-terkait a.jat-kartu",
+        "fields": {
+          "id": {
+            "selector": "self",
+            "attribute": "href",
+            "regex": "/anime/([^/?#]+)"
+          },
+          "title": {
+            "selector": ".jat-jdl",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".jat-gbr img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "#sw-pemutar",
+          "selector": "iframe[src*='puterin.biz/e/'], iframe[src*='putarin.xyz/e/'], iframe[src*='blogger.com/video.g']",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "allowedHosts": [
+            "samehadaku.video",
+            "puterin.biz",
+            "putarin.xyz",
+            "blogger.com",
+            "googlevideo.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Cari judul..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

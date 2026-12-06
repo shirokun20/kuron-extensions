@@ -1,0 +1,177 @@
+{
+  "source": "hentaitube",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://www.hentaitube.online",
+  "ui": {
+    "displayName": "HentaiTube",
+    "iconPath": "./images/hentaitube.png",
+    "brandColor": "#E43B57",
+    "openInBrowserUrl": "https://www.hentaitube.online"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://www.hentaitube.online/"
+    },
+    "imageHeaders": {
+      "Referer": "https://www.hentaitube.online/"
+    },
+    "allowedHosts": [
+      "www.hentaitube.online"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/hentai-list/",
+        "list": {
+          "container": "#archive-content article.item.tvshows",
+          "fields": {
+            "id": {
+              "selector": ".data h3 a[href*='/tvshows/']",
+              "attribute": "href",
+              "regex": "/tvshows/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".data h3 a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".poster img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".paginacao a.atual + a[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/hentai-list/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search/{query}/",
+        "list": {
+          "container": "#archive-content article.item.tvshows",
+          "fields": {
+            "id": {
+              "selector": ".data h3 a[href*='/tvshows/']",
+              "attribute": "href",
+              "regex": "/tvshows/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".data h3 a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".poster img",
+              "attribute": "src"
+            }
+          }
+        }
+      },
+      "genreSearch": {
+        "url": "/genre/{tag}/",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "tagSearch": {
+        "url": "/genre/{tag}/",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "genreSearchPage": {
+        "url": "/genre/{tag}/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "tagSearchPage": {
+        "url": "/genre/{tag}/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "detail": "/tvshows/{id}/",
+      "chapter": "/episodes/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": ".sheader .data h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".sheader .poster img",
+            "attribute": "src"
+          },
+          "description": {
+            "selector": ".sheader .wp-content",
+            "transform": "cleanText"
+          },
+          "tags": {
+            "selector": ".sheader .sgeneros a[href*='/genre/']:not([href$='/3d']):not([href$='/3d/'])",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": ".content.series article.episodes",
+          "fields": {
+            "id": {
+              "selector": "a[href^='/episodes/']",
+              "attribute": "href",
+              "regex": "/episodes/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".season_m .c",
+              "transform": "cleanText"
+            },
+            "url": {
+              "selector": "a[href^='/episodes/']",
+              "attribute": "href"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": ".player_sist .play-box-iframe",
+          "selector": "iframe[src^=\"/new_player/\"], iframe[src^=\"/arquivos/player.php\"], iframe[src^=\"https://www.hentaitube.online/new_player/\"], iframe[src^=\"https://www.hentaitube.online/arquivos/player.php\"]",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "allowedHosts": [
+            "www.hentaitube.online"
+          ]
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

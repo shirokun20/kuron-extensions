@@ -1,0 +1,241 @@
+{
+  "source": "anichin",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://anichin.video",
+  "description": "Donghua subtitle Indonesia.",
+  "ui": {
+    "displayName": "Anichin",
+    "iconPath": "./images/anichin.png",
+    "brandColor": "#08A879",
+    "openInBrowserUrl": "https://anichin.video"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+      "Referer": "https://anichin.video/"
+    },
+    "imageHeaders": {
+      "Referer": "https://anichin.video/"
+    },
+    "allowedHosts": [
+      "anichin.video"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/donghua/",
+        "list": {
+          "container": ".acn-petak > a.acn-kartu",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/seri/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".acn-kartu-jdl",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".acn-kartu-gbr img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".acn-pag a.next",
+            "links": ".acn-pag .page-numbers"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/donghua/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": ".acn-petak > a.acn-kartu",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/seri/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".acn-kartu-jdl",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".acn-kartu-gbr img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".acn-pag a.next",
+            "links": ".acn-pag .page-numbers"
+          }
+        }
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "tagTransform": "urlEncode",
+        "inherits": "search"
+      },
+      "genreSearch": {
+        "url": "/genre/{tag}/",
+        "tagTransform": "slug",
+        "list": {
+          "container": ".acn-petak > a.acn-kartu",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/seri/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".acn-kartu-jdl",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".acn-kartu-gbr img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".acn-pag a.next",
+            "links": ".acn-pag .page-numbers"
+          }
+        }
+      },
+      "genreSearchPage": {
+        "url": "/genre/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "genreSearch"
+      },
+      "tagSearch": {
+        "url": "/genre/{tag}/",
+        "tagTransform": "slug",
+        "inherits": "genreSearch"
+      },
+      "tagSearchPage": {
+        "url": "/genre/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "genreSearch"
+      },
+      "detail": "/seri/{id}/",
+      "chapter": "/nonton/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1.acn-seri-jdl",
+            "transform": "cleanText",
+            "regex": "^(?:Nonton\\s+)?(.+?)(?:\\s+Sub Indo)?$"
+          },
+          "coverUrl": {
+            "selector": ".acn-seri-pos img",
+            "attribute": "src"
+          },
+          "description": {
+            "selector": ".acn-kotak-isi.acn-isi"
+          },
+          "tags": {
+            "selector": ".acn-seri-atas .acn-cips a[href*='/genre/']",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": ".acn-eptab a[href*='/nonton/']",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/nonton/([^/?#]+)"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText"
+            },
+            "url": {
+              "selector": "self",
+              "attribute": "href"
+            }
+          }
+        }
+      },
+      "related": {
+        "container": ".acn-seksi .acn-petak > a.acn-kartu",
+        "fields": {
+          "id": {
+            "selector": "self",
+            "attribute": "href",
+            "regex": "/seri/([^/?#]+)"
+          },
+          "title": {
+            "selector": ".acn-kartu-jdl",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".acn-kartu-gbr img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": ".acn-pemutar",
+          "selector": "iframe[src*='puterin.biz/e/'], iframe[src*='putarin.xyz/e/']",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "allowedHosts": [
+            "anichin.video",
+            "puterin.biz",
+            "putarin.xyz"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Cari judul..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

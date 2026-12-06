@@ -1,0 +1,188 @@
+{
+  "source": "rule34video",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://rule34video.com",
+  "contentIdPattern": "^(?:(?:https://rule34video\\.com)?/video/)?(\\d+/[^/?#]+)/?(?:[?#].*)?$",
+  "ui": {
+    "displayName": "Rule34Video",
+    "iconPath": "./images/rule34video.png",
+    "brandColor": "#579957",
+    "openInBrowserUrl": "https://rule34video.com"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://rule34video.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://rule34video.com/"
+    },
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/latest-updates/",
+        "list": {
+          "container": "#custom_list_videos_latest_videos_list_items .item.thumb > a.th[href*=\"/video/\"]",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/video/(\\d+/[^/?#]+)/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": ".thumb_title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.thumb",
+              "attribute": "data-rd-jpg"
+            }
+          },
+          "pagination": {
+            "next": ".fs-pager a[rel=\"next\"]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/latest-updates/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search/{query}/",
+        "inherits": "home",
+        "list": {
+          "container": "#custom_list_videos_videos_list_search_items .item.thumb > a.th[href*=\"/video/\"]"
+        }
+      },
+      "searchPage": {
+        "url": "/search/{query}/{page}/",
+        "inherits": "search"
+      },
+      "tagSearch": {
+        "url": "/tags/{tag}/",
+        "inherits": "home",
+        "list": {
+          "container": "#custom_list_videos_common_videos_items .item.thumb > a.th[href*=\"/video/\"]"
+        }
+      },
+      "tagSearchPage": {
+        "url": "/tags/{tag}/{page}/",
+        "inherits": "tagSearch"
+      },
+      "genreSearch": {
+        "url": "/categories/{tag}/",
+        "inherits": "tagSearch"
+      },
+      "genreSearchPage": {
+        "url": "/categories/{tag}/{page}/",
+        "inherits": "tagSearch"
+      },
+      "detail": "/video/{id}/",
+      "chapter": "/video/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1.title_video",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "script[type=\"application/ld+json\"]",
+            "regex": "\"thumbnailUrl\"\\s*:\\s*(?:\\[\\s*)?\"([^\"]+)\""
+          },
+          "description": {
+            "selector": "#tab_video_info .js-vp-desc"
+          },
+          "tags": {
+            "selector": "#tab_video_info a.tag_item[href*=\"/tags/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          },
+          "genres": {
+            "selector": "#tab_video_info a.video_meta_pill[href*=\"/categories/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          },
+          "author": {
+            "selector": "#tab_video_info a.video_meta_pill[href*=\"/models/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "author",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": "#custom_list_videos_related_videos_items .item.thumb > a.th[href*=\"/video/\"]",
+        "fields": {
+          "id": {
+            "selector": "self",
+            "attribute": "href",
+            "regex": "/video/(\\d+/[^/?#]+)/?(?:[?#].*)?$"
+          },
+          "title": {
+            "selector": ".thumb_title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img.thumb",
+            "attribute": "data-rd-jpg"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": ".video_tools",
+          "selector": "a[data-attach-session][href^=\"https://rule34video.com/get_file/\"]",
+          "attribute": "href"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

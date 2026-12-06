@@ -1,0 +1,163 @@
+{
+  "source": "anihentai",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://anihentai.com",
+  "ui": {
+    "displayName": "AniHentai",
+    "iconPath": "./images/anihentai.png",
+    "brandColor": "#E8677B",
+    "openInBrowserUrl": "https://anihentai.com"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://anihentai.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://anihentai.com/"
+    },
+    "allowedHosts": [
+      "anihentai.com",
+      "nhplayer.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/episodes/",
+        "list": {
+          "container": ".catalog .card-art > a[href^='/episodes/']",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/episodes/([^/?#]+)"
+            },
+            "title": {
+              "selector": "img.cover-image",
+              "transform": "cleanText",
+              "attribute": "alt"
+            },
+            "coverUrl": {
+              "selector": "img.cover-image",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": "nav.pagination a.page-direction:last-child",
+            "links": "nav.pagination .page-numbers a"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/episodes/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/?s={query}&page={page}",
+        "inherits": "home"
+      },
+      "genreSearch": {
+        "url": "/genre/{tag}/",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "tagSearch": {
+        "url": "/genre/{tag}/",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "genreSearchPage": {
+        "url": "/genre/{tag}/page/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "tagSearchPage": {
+        "url": "/genre/{tag}/page/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "detail": "/episodes/{id}/",
+      "chapter": "/episodes/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": ".watch-header h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".episode-grid .episode-card[aria-current=\"page\"] img",
+            "attribute": "src"
+          },
+          "description": {
+            "selector": ".watch-layout .detail-body",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": ".episode-grid a.episode-card[href^='/episodes/']",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/episodes/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".episode-name",
+              "transform": "cleanText"
+            },
+            "url": {
+              "selector": "self",
+              "attribute": "href"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": ".media-section .media-frame",
+          "selector": "iframe[src^=\"https://nhplayer.com/v/\"]",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "allowedHosts": [
+            "anihentai.com",
+            "nhplayer.com"
+          ]
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

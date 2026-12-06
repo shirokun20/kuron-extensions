@@ -1,0 +1,221 @@
+{
+  "source": "anisail",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://anisail.com",
+  "description": "Anime subtitle Indonesia.",
+  "ui": {
+    "displayName": "AnimeSail",
+    "iconPath": "./images/anisail.png",
+    "brandColor": "#EA4D91",
+    "openInBrowserUrl": "https://anisail.com"
+  },
+  "network": {
+    "requiresBypass": true,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+      "Referer": "https://anisail.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://anisail.com/"
+    },
+    "allowedHosts": [
+      "anisail.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/?s=&post_type=anime",
+        "list": {
+          "container": ".postbody .listupd article.bsz .bsx > a[href*='/anime/']",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/anime/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".tt h2",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".limit img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".pagination a.next",
+            "links": ".pagination a.page-numbers, .pagination span.page-numbers"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/page/{page}/?s=&post_type=anime",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": ".postbody .listupd article.bsz .bsx > a[href*='/anime/']",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/anime/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".tt h2",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".limit img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".pagination a.next",
+            "links": ".pagination a.page-numbers, .pagination span.page-numbers"
+          }
+        }
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "tagTransform": "urlEncode",
+        "inherits": "search"
+      },
+      "genreSearch": {
+        "url": "/genres/{tag}/",
+        "tagTransform": "slug",
+        "list": {
+          "container": ".postbody .listupd article.bsz .bsx > a[href*='/anime/']",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/anime/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".tt h2",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".limit img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".pagination a.next",
+            "links": ".pagination a.page-numbers, .pagination span.page-numbers"
+          }
+        }
+      },
+      "genreSearchPage": {
+        "url": "/genres/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "genreSearch"
+      },
+      "tagSearch": {
+        "url": "/genres/{tag}/",
+        "tagTransform": "slug",
+        "inherits": "genreSearch"
+      },
+      "tagSearchPage": {
+        "url": "/genres/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "genreSearch"
+      },
+      "detail": "/anime/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1.entry-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".entry-content.serial-info > img",
+            "attribute": "src"
+          },
+          "description": {
+            "selector": ".entry-content.serial-info > p"
+          },
+          "tags": {
+            "selector": ".serial-info a[href*='/genres/']",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": ".serial-info ul.daftar li > a[href]",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/([^/?#]+)/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText"
+            },
+            "url": {
+              "selector": "self",
+              "attribute": "href"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "#embed_holder",
+          "selector": "iframe[src*='filedon.co/embed/']",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "allowedHosts": [
+            "anisail.com",
+            "filedon.co"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Cari judul..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

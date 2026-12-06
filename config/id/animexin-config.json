@@ -1,0 +1,239 @@
+{
+  "source": "animexin",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://animexin.dev",
+  "description": "Donghua subtitle Indonesia dan Inggris.",
+  "ui": {
+    "displayName": "AnimeXin",
+    "iconPath": "./images/animexin.png",
+    "brandColor": "#E63B49",
+    "openInBrowserUrl": "https://animexin.dev"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+      "Referer": "https://animexin.dev/"
+    },
+    "imageHeaders": {
+      "Referer": "https://animexin.dev/"
+    },
+    "allowedHosts": [
+      "animexin.dev"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/anime/",
+        "list": {
+          "container": ".postbody .listupd article.bs .bsx > a",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/([^/?#]+)/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": ".tt h2",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".limit img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".hpage a.r"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/anime/?page={page}",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": ".postbody .listupd article.bs .bsx > a",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/([^/?#]+)/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": ".tt h2",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".limit img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".pagination a.next",
+            "links": ".pagination a.page-numbers, .pagination span.page-numbers"
+          }
+        }
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "tagTransform": "urlEncode",
+        "inherits": "search"
+      },
+      "genreSearch": {
+        "url": "/genres/{tag}/",
+        "tagTransform": "slug",
+        "list": {
+          "container": ".postbody .listupd article.bs .bsx > a",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/([^/?#]+)/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": ".tt h2",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".limit img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".pagination a.next",
+            "links": ".pagination a.page-numbers, .pagination span.page-numbers"
+          }
+        }
+      },
+      "genreSearchPage": {
+        "url": "/genres/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "genreSearch"
+      },
+      "tagSearch": {
+        "url": "/genres/{tag}/",
+        "tagTransform": "slug",
+        "inherits": "genreSearch"
+      },
+      "tagSearchPage": {
+        "url": "/genres/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "genreSearch"
+      },
+      "detail": "/anime/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": ".infox h1.entry-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".thumbook .thumb img",
+            "attribute": "src"
+          },
+          "description": {
+            "selector": ".synp .entry-content"
+          },
+          "tags": {
+            "selector": ".infox .genxed a[href*='/genres/']",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": ".eplister li > a[href]:not([href*='-information/'])",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/([^/?#]+)/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": ".epl-title",
+              "transform": "cleanText"
+            },
+            "url": {
+              "selector": "self",
+              "attribute": "href"
+            }
+          }
+        }
+      },
+      "related": {
+        "container": ".postbody article .listupd article.bs .bsx > a",
+        "fields": {
+          "id": {
+            "selector": "self",
+            "attribute": "href",
+            "regex": "/([^/?#]+)/?(?:[?#].*)?$"
+          },
+          "title": {
+            "selector": ".tt h2",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".limit img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "#embed_holder",
+          "selector": "iframe[src*='geo.dailymotion.com/player/']",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "allowedHosts": [
+            "animexin.dev",
+            "dailymotion.com",
+            "dmcdn.net"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Cari judul..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

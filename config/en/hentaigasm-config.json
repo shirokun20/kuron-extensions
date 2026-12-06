@@ -1,0 +1,182 @@
+{
+  "source": "hentaigasm",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://hentaigasm.com",
+  "ui": {
+    "displayName": "Hentaigasm",
+    "iconPath": "./images/hentaigasm.png",
+    "brandColor": "#DA4778",
+    "openInBrowserUrl": "https://hentaigasm.com"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://hentaigasm.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://hentaigasm.com/"
+    },
+    "allowedHosts": [
+      "hentaigasm.com",
+      "hgasm1.com",
+      "hgasm2.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": "#content .nag .item-post:not(.tag-3d) .thumb > a.clip-link[href^=\"https://hentaigasm.com/\"]",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "^https://hentaigasm\\.com/([^/?#]+)/?$"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText",
+              "attribute": "title"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".wp-pagenavi a.nextpostslink",
+            "last": ".wp-pagenavi a.last"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "inherits": "home"
+      },
+      "genreSearch": {
+        "url": "/genre/{tag}/",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "tagSearch": {
+        "url": "/genre/{tag}/",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "genreSearchPage": {
+        "url": "/genre/{tag}/page/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "tagSearchPage": {
+        "url": "/genre/{tag}/page/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "detail": "/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1#title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "#details .entry-content script",
+            "regex": "\\bimage:\\s*[\"'](https?://[^\"']+)[\"']"
+          },
+          "tags": {
+            "selector": "#extras a[rel='tag'][href*='/genre/']:not([href$='/3d/'])",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "html",
+          "fields": {
+            "id": {
+              "selector": "meta[property=\"og:url\"]",
+              "attribute": "content",
+              "regex": "^https://hentaigasm\\.com/([^/?#]+)/?$"
+            },
+            "title": {
+              "selector": "h1#title",
+              "transform": "cleanText"
+            }
+          },
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": ".related-posts .nag .item-post:not(.tag-3d) .thumb > a.clip-link[href^=\"https://hentaigasm.com/\"]",
+        "fields": {
+          "id": {
+            "selector": "self",
+            "attribute": "href",
+            "regex": "^https://hentaigasm\\.com/([^/?#]+)/?$"
+          },
+          "title": {
+            "selector": "self",
+            "transform": "cleanText",
+            "attribute": "title"
+          },
+          "coverUrl": {
+            "selector": "img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "#player_01",
+          "selector": "video source[src], video[src]",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "allowedHosts": [
+            "hentaigasm.com",
+            "hgasm2.com"
+          ]
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}
