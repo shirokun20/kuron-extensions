@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T21:57:03.252492+07:00",
+    "lastUpdated": "2026-12-06T22:08:05.775851+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -259,7 +259,7 @@
         },
         {
             "id": "lk21",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/id/lk21-config.json",
             "meta": {
                 "displayName": "LK21 (Layarkaca21)",
@@ -269,11 +269,11 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "45c56c59fc03d857aaa48fd9ecb08154ee94dc272d8fc5c62f6f21039615b8c5"
+            "checksum": "0f960ae3169aa7ea9a025cb9e0a34ead9dd68c99fbe34037c00d3981cd34b9e7"
         },
         {
             "id": "mangaread",
@@ -349,7 +349,7 @@
         },
         {
             "id": "pusatfilm21",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/id/pusatfilm21-config.json",
             "meta": {
                 "displayName": "PusatFilm21",
@@ -359,11 +359,11 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "25526eff43dfbd84b6bb69fe1b743a1ca77363356964a0b8410d6f66da0605f5"
+            "checksum": "e6b1deaae1769973d2a87f50d7ce5a46529b443df18fa2655d1b89a52fa667d9"
         },
         {
             "id": "samehadaku",

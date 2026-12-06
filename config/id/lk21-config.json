@@ -2,7 +2,7 @@
   "source": "lk21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://lk21layarkaca21.cam",
@@ -143,7 +143,35 @@
           "attribute": "src",
           "mode": "webviewSniff",
           "fallbackToPage": true,
-          "referer": "https://lk21layarkaca21.cam/"
+          "referer": "https://lk21layarkaca21.cam/",
+          "embedHosts": [
+            "audinifer.com",
+            "morencius.com",
+            "hgcloud.to",
+            "short.icu",
+            "playerp2p.online",
+            "live.playerp2p.online",
+            "upns.live",
+            "dm21.upns.live",
+            "sf21.upns.online",
+            "sf21.rpmvid.com",
+            "player.abyssplayer.com",
+            "dm21.embed4me.vip",
+            "minochinos.com",
+            "veev.to"
+          ],
+          "serverTabs": {
+            "mode": "formAjax",
+            "container": "#muvipro_player_content_id",
+            "tabSelector": "ul.muvipro-player-tabs > li > a[href]",
+            "postIdAttribute": "data-id",
+            "tabAttribute": "href",
+            "tabValuePattern": "^#(p[1-9][0-9]*)$",
+            "endpoint": "/wp-admin/admin-ajax.php",
+            "action": "muvipro_player_content",
+            "embedSelector": "iframe[src]",
+            "maxTabs": 12
+          }
         }
       }
     },

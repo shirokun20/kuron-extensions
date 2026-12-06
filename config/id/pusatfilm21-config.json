@@ -2,7 +2,7 @@
   "source": "pusatfilm21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new1.pusatfilm21info.com",
@@ -23,7 +23,8 @@
     },
     "allowedHosts": [
       "new1.pusatfilm21info.com",
-      "image.tmdb.org"
+      "image.tmdb.org",
+      "kotakajaib.me"
     ],
     "rateLimit": {
       "enabled": true,
@@ -137,11 +138,19 @@
       "reader": {
         "video": {
           "container": "body",
-          "selector": "iframe, video source, video",
+          "selector": "iframe[data-player], video source, video",
           "attribute": "src",
           "mode": "webviewSniff",
           "fallbackToPage": true,
-          "referer": "https://new1.pusatfilm21info.com/"
+          "referer": "https://new1.pusatfilm21info.com/",
+          "inlineEmbedPattern": "embedUrl\\\\?\"\\s*:\\s*\\\\?\"(https?:(?:\\\\u[0-9a-fA-F]{4}|\\\\/|[^\"\\\\])+)",
+          "excludeEmbedPatterns": [
+            "youtube\\.com/embed/",
+            "youtu\\.be/"
+          ],
+          "embedHosts": [
+            "kotakajaib.me"
+          ]
         }
       }
     },
