@@ -1,0 +1,161 @@
+{
+  "source": "hentaiworld",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://hentaiworld.tv",
+  "ui": {
+    "displayName": "HentaiWorld",
+    "brandColor": "#8B5CF6",
+    "openInBrowserUrl": "https://hentaiworld.tv",
+    "iconPath": "./images/hentaiworld.png"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://hentaiworld.tv/",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    },
+    "imageHeaders": {
+      "Referer": "https://hentaiworld.tv/"
+    },
+    "allowedHosts": [
+      "hentaiworld.tv",
+      "cdn.hentaiworld.tv"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/new-releases",
+        "list": {
+          "container": "article",
+          "fields": {
+            "id": {
+              "selector": "a[href^=\"/videos/\"]",
+              "attribute": "href",
+              "regex": "/videos/([^/?#]+)"
+            },
+            "title": {
+              "selector": "h3",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/new-releases?page={page}",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search?q={query}",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/search?q={query}&page={page}",
+        "inherits": "home"
+      },
+      "tagSearch": {
+        "url": "/tags/{tag}",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/tags/{tag}?page={page}",
+        "inherits": "home"
+      },
+      "authorSearch": {
+        "url": "/brands/{tag}",
+        "inherits": "home"
+      },
+      "authorSearchPage": {
+        "url": "/brands/{tag}?page={page}",
+        "inherits": "home"
+      },
+      "detail": "/videos/{id}",
+      "chapter": "/videos/{id}"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": "p.whitespace-pre-line"
+          },
+          "author": {
+            "selector": "a[href^=\"/brands/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "author"
+          },
+          "tags": {
+            "selector": "a[href^=\"/tags/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "head",
+          "selector": "script[type=\"application/ld+json\"]",
+          "regex": "\"contentUrl\"\\s*:\\s*\"([^\"]+)\"",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://hentaiworld.tv/"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

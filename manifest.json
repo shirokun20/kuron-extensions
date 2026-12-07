@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-07T23:07:27.536091+07:00",
+    "lastUpdated": "2026-12-07T23:23:27.994674+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -492,6 +492,24 @@
             "checksum": "74d80128063f03721a0dfbfeeddbf77df4b80df458242785526e74bb5f43ba2d"
         },
         {
+            "id": "aidorama",
+            "version": "1.0.0",
+            "url": "config/en/aidorama-config.json",
+            "meta": {
+                "displayName": "Aidorama",
+                "description": "AI short drama series in vertical mobile format",
+                "iconUrl": "images/aidorama.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 3,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "de41c1e91cf8dd307f2febb71576b6a4a3eefd0a6e0beff57efa17ddd7cad79c"
+        },
+        {
             "id": "akazascans",
             "version": "1.0.5",
             "url": "config/en/akazascans-config.json",
@@ -760,6 +778,24 @@
                 "requiresBypass": false
             },
             "checksum": "fd087ff821df900011773908f65b50a81d5a8ea5122c7400eeeced861bf9a09c"
+        },
+        {
+            "id": "erodrama",
+            "version": "1.0.0",
+            "url": "config/en/erodrama-config.json",
+            "meta": {
+                "displayName": "Erodrama",
+                "description": "Vertical AI porn dramas and adult short drama series with multi-server playback",
+                "iconUrl": "images/erodrama.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 4,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "b546117f848c801be51f2a1589814af047d04f6eddb8ac15d08f125e7ca7e56a"
         },
         {
             "id": "evascansnet",
@@ -1194,6 +1230,24 @@
             "checksum": "fea1e1f6cdbe6570ebdccc195291d0a3ad89a1e45840252087d2fa0ff4dc354f"
         },
         {
+            "id": "hentaiworld",
+            "version": "1.0.0",
+            "url": "config/en/hentaiworld-config.json",
+            "meta": {
+                "displayName": "HentaiWorld",
+                "description": "Censored & uncensored HD hentai streaming with direct MP4/HLS playback",
+                "iconUrl": "images/hentaiworld.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 4,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "6df4b7004890acaa7e4d4072c15c78b304132d24568d39a9338dbf7549600de8"
+        },
+        {
             "id": "hentaixcomic",
             "version": "1.0.3",
             "url": "config/en/hentaixcomic-config.json",
@@ -1282,6 +1336,24 @@
                 "requiresBypass": false
             },
             "checksum": "5c03f2242bfc5575aa8457006147e53cdcb56c304c886cc7ad73f4ee757a5209"
+        },
+        {
+            "id": "hstream",
+            "version": "1.0.0",
+            "url": "config/en/hstream-config.json",
+            "meta": {
+                "displayName": "HStream.moe",
+                "description": "HD & 4K English subbed hentai streaming with tag and studio filtering",
+                "iconUrl": "images/hstream.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 4,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "8f6eab31cb4d8376ab31bbcb15e7b2dcea46f47a588d7cdf91c6318e78dfad5a"
         },
         {
             "id": "hunlightcomics",
@@ -2308,6 +2380,24 @@
                 "requiresBypass": false
             },
             "checksum": "32f702978177c32270df67c6e620de396626dfd41fe184a6e43fb3910838e89a"
+        },
+        {
+            "id": "underhentai",
+            "version": "1.0.0",
+            "url": "config/en/underhentai-config.json",
+            "meta": {
+                "displayName": "UnderHentai",
+                "description": "English subbed hentai streaming with multi-episode support",
+                "iconUrl": "images/underhentai.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 5,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "2ad3ef89ff3bfa332322986433796c5a3437a7c3788d825cba7c09486254e8f0"
         },
         {
             "id": "violetmangacom",

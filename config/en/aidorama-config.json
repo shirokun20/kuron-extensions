@@ -1,0 +1,145 @@
+{
+  "source": "aidorama",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://aidorama.org",
+  "ui": {
+    "displayName": "Aidorama",
+    "brandColor": "#E0457E",
+    "openInBrowserUrl": "https://aidorama.org"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://aidorama.org/",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    },
+    "imageHeaders": {
+      "Referer": "https://aidorama.org/"
+    },
+    "allowedHosts": [
+      "aidorama.org",
+      "v.aidorama.org"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 3
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/en/",
+        "list": {
+          "container": "ul.latest li",
+          "fields": {
+            "id": {
+              "selector": "a",
+              "attribute": "href",
+              "regex": "/en/drama/([^/?#]+)/?"
+            },
+            "title": {
+              "selector": "span.t",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged",
+            "next": "nav.pager a[rel=\"next\"]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/en/?page={page}",
+        "inherits": "home",
+        "list": {
+          "container": "ul.grid li"
+        }
+      },
+      "search": {
+        "url": "/en/search/?q={query}",
+        "inherits": "home",
+        "list": {
+          "container": "ul.grid li"
+        }
+      },
+      "searchPage": {
+        "url": "/en/search/?q={query}&page={page}",
+        "inherits": "search"
+      },
+      "detail": "/en/drama/{id}/",
+      "chapter": "/en/drama/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": "div.synopsis"
+          }
+        },
+        "chapters": {
+          "container": "ul.eps li",
+          "fields": {
+            "id": {
+              "selector": "a",
+              "attribute": "href",
+              "regex": "/en/drama/([^?#]+/ep-\\d+)/?"
+            },
+            "title": {
+              "selector": "span",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "div.player",
+          "dataAttribute": "data-src",
+          "mode": "page",
+          "referer": "https://aidorama.org/"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "placeholder": "Search series..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": false
+  }
+}

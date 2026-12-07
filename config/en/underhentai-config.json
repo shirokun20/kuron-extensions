@@ -1,0 +1,180 @@
+{
+  "source": "underhentai",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://www.underhentai.net",
+  "contentIdPattern": "^(?:https://www\\.underhentai\\.net)?/([^/?#]+)/?(?:[?#].*)?$",
+  "ui": {
+    "displayName": "UnderHentai",
+    "iconPath": "./images/underhentai.png",
+    "brandColor": "#7C3AED",
+    "openInBrowserUrl": "https://www.underhentai.net"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://www.underhentai.net/"
+    },
+    "imageHeaders": {
+      "Referer": "https://www.underhentai.net/"
+    },
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": "main.site-main > section.post-section:first-child article.post-card",
+          "fields": {
+            "id": {
+              "selector": "a.flex-col:not([target=\"_blank\"])",
+              "attribute": "href",
+              "regex": "^(?!https?://)(?:https://www\\.underhentai\\.net)?/?([^/?#]+)/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": "a.flex-col:not([target=\"_blank\"]) h3",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "a.flex-col:not([target=\"_blank\"]) img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".post-pagination a.next"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "inherits": "home"
+      },
+      "genreSearch": {
+        "url": "/genre/{tag}/",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/genre/{tag}/page/{page}/",
+        "inherits": "home"
+      },
+      "authorSearch": {
+        "url": "/brand/{tag}/",
+        "inherits": "home"
+      },
+      "authorSearchPage": {
+        "url": "/brand/{tag}/page/{page}/",
+        "inherits": "home"
+      },
+      "detail": "/{id}/",
+      "chapter": "/watch/?id={id}"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": ".section-header h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": ".row-desc p"
+          },
+          "author": {
+            "selector": ".grid-row a[href*=\"/brand/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "author",
+            "transform": "cleanText"
+          },
+          "genres": {
+            "selector": ".row-tags a[href*=\"/genre/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": ".ep-panel a.actions-value[href*=\"/watch/\"]",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "[?&]id=(\\d+&ep=\\d+)"
+            },
+            "title": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "[?&]ep=(\\d+)",
+              "prefix": "Episode ",
+              "transform": "cleanText"
+            },
+            "url": {
+              "selector": "self",
+              "attribute": "href"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": ".watch-el .tab-content .tab-pane.active",
+          "selector": "iframe",
+          "attribute": "src",
+          "mode": "page",
+          "fallbackToPage": true,
+          "referer": "https://www.underhentai.net/",
+          "allowedHosts": [
+            "www.underhentai.net",
+            "lplaygo.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search hentai..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}
