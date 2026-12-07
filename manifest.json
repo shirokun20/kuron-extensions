@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-07T21:47:06.874362+07:00",
+    "lastUpdated": "2026-12-07T22:06:06.501613+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -403,7 +403,7 @@
         },
         {
             "id": "pusatfilm21",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/id/pusatfilm21-config.json",
             "meta": {
                 "displayName": "PusatFilm21",
@@ -417,7 +417,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "a3853a1057a02875d9eebfb4d916221e9fb63431db5d8daa0ec1177abe23aa9d"
+            "checksum": "3dc52d35c1cb4621248df8183799318c5755393242a86ae6970b4f6718f05c25"
         },
         {
             "id": "samehadaku",
