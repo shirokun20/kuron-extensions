@@ -2,7 +2,7 @@
   "source": "pusatfilm21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new1.pusatfilm21info.com",
@@ -45,7 +45,7 @@
     "enabled": true,
     "urlPatterns": {
       "home": {
-        "url": "/movie?sort=release&page={page}",
+        "url": "/movie",
         "list": {
           "container": ".card-grid a[href*='/movie/'], .card-grid a[href*='/series/']",
           "fields": {
@@ -70,7 +70,7 @@
         }
       },
       "homePage": {
-        "url": "/movie?sort=release&page={page}",
+        "url": "/movie/page/{page}",
         "inherits": "home"
       },
       "search": {
@@ -84,22 +84,22 @@
         }
       },
       "genreSearch": {
-        "url": "/genre/{tag}?page={page}",
+        "url": "/genre/{tag}",
         "tagTransform": "slug",
         "inherits": "home"
       },
       "genreSearchPage": {
-        "url": "/genre/{tag}?page={page}",
+        "url": "/genre/{tag}/page/{page}",
         "tagTransform": "slug",
         "inherits": "home"
       },
       "tagSearch": {
-        "url": "/genre/{tag}?page={page}",
+        "url": "/genre/{tag}",
         "tagTransform": "slug",
         "inherits": "home"
       },
       "tagSearchPage": {
-        "url": "/genre/{tag}?page={page}",
+        "url": "/genre/{tag}/page/{page}",
         "tagTransform": "slug",
         "inherits": "home"
       },
