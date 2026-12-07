@@ -2,7 +2,7 @@
   "source": "anisail",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://anisail.com",
@@ -181,15 +181,32 @@
       },
       "reader": {
         "video": {
-          "container": "#embed_holder",
-          "selector": "iframe[src*='filedon.co/embed/']",
+          "container": "#embed_holder, #pembed, select.mirror",
+          "selector": "iframe[src*='filedon.co/embed/'], iframe[src*='mp4upload.com/embed-']",
           "attribute": "src",
           "mode": "webviewSniff",
           "fallbackToPage": true,
+          "embedHosts": [
+            "filedon.co",
+            "mp4upload.com",
+            "www.mp4upload.com"
+          ],
           "allowedHosts": [
             "anisail.com",
-            "filedon.co"
-          ]
+            "filedon.co",
+            "mp4upload.com",
+            "www.mp4upload.com"
+          ],
+          "serverTabs": {
+            "base64Options": true,
+            "optionSelector": "#pembed[data-default], select.mirror option[data-em]",
+            "attributes": [
+              "data-default",
+              "data-em"
+            ],
+            "embedSelector": "iframe[src], iframe[data-src]",
+            "maxOptions": 24
+          }
         }
       }
     },

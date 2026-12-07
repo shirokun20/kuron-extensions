@@ -1,0 +1,207 @@
+{
+  "source": "javguru",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://jav.guru",
+  "ui": {
+    "displayName": "JAV Guru",
+    "openInBrowserUrl": "https://jav.guru/",
+    "iconPath": "./images/javguru.png",
+    "brandColor": "#F59E0B"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://jav.guru/"
+    },
+    "allowedHosts": [
+      "jav.guru"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": ".inside-article",
+          "fields": {
+            "id": {
+              "selector": ".grid1 h2 a[href]",
+              "attribute": "href",
+              "regex": "/(\\d+/[^/?#]+)/?(?:[?#]|$)"
+            },
+            "title": {
+              "selector": ".grid1 h2 a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".imgg img[src]",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".nav-links a.next.page-numbers",
+            "links": ".nav-links a.page-numbers[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/category/{tag}/",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "genreSearchPage": {
+        "url": "/category/{tag}/page/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "tagSearch": {
+        "url": "/tag/{tag}/",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "tagSearchPage": {
+        "url": "/tag/{tag}/page/{page}/",
+        "inherits": "tagSearch",
+        "tagTransform": "slug"
+      },
+      "detail": "/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1.titl",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".large-screenshot .large-screenimg img[src]",
+            "attribute": "src"
+          },
+          "tags": {
+            "selector": ".infoleft a[href*=\"/tag/\"]",
+            "transform": "cleanText",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag"
+          },
+          "artists": {
+            "selector": ".infoleft a[href*=\"/actress/\"], .infoleft a[href*=\"/actor/\"]",
+            "transform": "cleanText",
+            "multi": true
+          },
+          "genres": {
+            "selector": ".infoleft a[href*=\"/category/\"]",
+            "transform": "cleanText",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=episode][href]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Tonton video",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/(\\d+/[^/?#]+)/?(?:[?#]|$)"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": ".large-screenshot",
+          "selector": "iframe[src]:not([src=\"about:blank\"])",
+          "attribute": "src",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "embedHosts": [
+            "jav.guru",
+            "streamhihi.com",
+            "loritrainingstate.com",
+            "vidara.to",
+            "playmogo.com"
+          ],
+          "allowedHosts": [
+            "jav.guru",
+            "streamhihi.com",
+            "loritrainingstate.com",
+            "vidara.to",
+            "playmogo.com"
+          ]
+        }
+      },
+      "related": {
+        "container": ".woo-sc-related-posts li[class*=\"post-id-\"]",
+        "fields": {
+          "id": {
+            "selector": "a.related-title[href]",
+            "attribute": "href",
+            "regex": "/(\\d+/[^/?#]+)/?(?:[?#]|$)"
+          },
+          "title": {
+            "selector": "a.related-title",
+            "attribute": "title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "a.thumbnail img[src]",
+            "attribute": "src"
+          }
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "type": "text",
+          "queryParam": "s"
+        },
+        "page": {
+          "type": "page",
+          "queryParam": "page"
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "related": true,
+    "contentByTag": true
+  }
+}

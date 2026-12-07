@@ -2,7 +2,7 @@
   "source": "anichin",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://anichin.video",
@@ -202,16 +202,33 @@
       },
       "reader": {
         "video": {
-          "container": ".acn-pemutar",
-          "selector": "iframe[src*='puterin.biz/e/'], iframe[src*='putarin.xyz/e/']",
-          "attribute": "src",
+          "container": ".acn-pemutar, select#acn-srv",
+          "selector": ".acn-pemutar iframe[src], select#acn-srv option[value]",
+          "attribute": [
+            "src",
+            "value"
+          ],
           "mode": "webviewSniff",
           "fallbackToPage": true,
-          "allowedHosts": [
-            "anichin.video",
+          "embedHosts": [
             "puterin.biz",
             "putarin.xyz"
-          ]
+          ],
+          "allowedHosts": [
+            "anichin.video",
+            "anichin.moe",
+            "puterin.biz",
+            "putarin.xyz"
+          ],
+          "serverTabs": {
+            "base64Options": true,
+            "optionSelector": "select#acn-srv option[value]",
+            "attributes": [
+              "value"
+            ],
+            "embedSelector": "iframe[src], iframe[data-src]",
+            "maxOptions": 24
+          }
         }
       }
     },

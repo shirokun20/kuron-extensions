@@ -2,7 +2,7 @@
   "source": "animeindo",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://anime-indo.lol",
@@ -109,11 +109,24 @@
       "reader": {
         "video": {
           "container": "body",
-          "selector": "iframe",
-          "attribute": "src",
+          "selector": "iframe#tontonin, a.server[data-video]",
+          "attribute": [
+            "src",
+            "data-video"
+          ],
           "mode": "webviewSniff",
           "fallbackToPage": true,
-          "referer": "https://anime-indo.lol/"
+          "referer": "https://anime-indo.lol/",
+          "embedHosts": [
+            "play.xtwap.top",
+            "hls.xtwap.top"
+          ],
+          "allowedHosts": [
+            "anime-indo.lol",
+            "play.xtwap.top",
+            "hls.xtwap.top",
+            "googlevideo.com"
+          ]
         }
       }
     },

@@ -1,0 +1,176 @@
+{
+  "source": "nontonanimeid",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://nontonanime.id",
+  "ui": {
+    "displayName": "Nontonanime ID",
+    "openInBrowserUrl": "https://nontonanime.id/",
+    "iconPath": "./images/nontonanimeid.png",
+    "brandColor": "#8B5CF6"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://nontonanime.id/"
+    },
+    "allowedHosts": [
+      "nontonanime.id"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/search",
+        "list": {
+          "container": "#anime-wrapper a.anime-card[href]",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/anime/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".anime-title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.anime-poster[src]",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/search?page={page}",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search?q={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/search?q={query}&page={page}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/search?genre={tag}",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "genreSearchPage": {
+        "url": "/search?genre={tag}&page={page}",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "tagSearch": {
+        "url": "/search?genre={tag}",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "tagSearchPage": {
+        "url": "/search?genre={tag}&page={page}",
+        "inherits": "tagSearch",
+        "tagTransform": "slug"
+      },
+      "detail": "/anime/{id}",
+      "chapter": "/{id}"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1.hero-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".hero-poster img[src]",
+            "attribute": "src"
+          },
+          "description": {
+            "selector": "p.hero-description",
+            "transform": "cleanText"
+          },
+          "artists": {
+            "selector": "#character .ctpdh7e img[src*=\"/staff/\"][alt]",
+            "attribute": "alt",
+            "multi": true,
+            "transform": "cleanText"
+          },
+          "genres": {
+            "selector": ".anime-info-box > .info-item:last-child > p",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": ".hero-actions a.btn-watch[href*=\"-episode-\"]",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/(?:anime/)?([^/?#]+-episode-[^/?#]+)(?:[/?#]|$)"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "#video-player-container",
+          "selector": "iframe[src]",
+          "attribute": "src",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "embedHosts": [
+            "nontonanime.id",
+            "yoredesu.blogspot.com",
+            "storage.animekita.org"
+          ],
+          "allowedHosts": [
+            "nontonanime.id",
+            "yoredesu.blogspot.com",
+            "storage.animekita.org"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "type": "text",
+          "queryParam": "q"
+        },
+        "page": {
+          "type": "page",
+          "queryParam": "page"
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "related": false,
+    "contentByTag": true
+  }
+}

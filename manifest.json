@@ -1,11 +1,11 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-07T20:09:22.082001+07:00",
+    "lastUpdated": "2026-12-07T20:49:33.932510+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
             "id": "anichin",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/id/anichin-config.json",
             "meta": {
                 "displayName": "Anichin",
@@ -15,15 +15,15 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "4dde0f7cf383187e93b0b9d3d0705a2fdd334303c919267998b072f9f68f64f6"
+            "checksum": "a55198b172c7f0fa068d9afc83fc3718cbc416ab4588e9139fcd53930780ca40"
         },
         {
             "id": "animeindo",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/id/animeindo-config.json",
             "meta": {
                 "displayName": "AnimeIndo",
@@ -37,7 +37,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "424323204501a1b828d42d16ab2aa183e745bf4e51f172ade1c7782bf4a8a7b1"
+            "checksum": "2c64d52e9673896fe497390650fa44bb4b31bc77a80439cd94924b6eab735835"
         },
         {
             "id": "animexin",
@@ -59,7 +59,7 @@
         },
         {
             "id": "anisail",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/id/anisail-config.json",
             "meta": {
                 "displayName": "AnimeSail",
@@ -73,7 +73,7 @@
                 "bypassStatus": "lazy",
                 "requiresBypass": true
             },
-            "checksum": "aa7c5785267925df8cd3e3e80869f778443ef4b38046909e3ff030430cc9b8e3"
+            "checksum": "95605bfa0ad7a0c06e8c1d33da248f298e1fef092e4a238585ac9aa9a95fe8f1"
         },
         {
             "id": "anoboy",
@@ -166,6 +166,24 @@
                 "requiresBypass": false
             },
             "checksum": "e265b925f7c6458e6f0eb762011904edc260ade7ca36655243275797277f06b9"
+        },
+        {
+            "id": "dutamovie21",
+            "version": "1.0.0",
+            "url": "config/id/dutamovie21-config.json",
+            "meta": {
+                "displayName": "DutaMovie21",
+                "description": "DutaMovie21 movie and series catalog with player tabs and Morencius HLS",
+                "iconUrl": "images/dutamovie21.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 6,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "3e073ea6bd57790bbde33a901ea2a4c8065d36c630e0d5ffa918c284d858a4ca"
         },
         {
             "id": "komikcast",
@@ -294,6 +312,24 @@
             "checksum": "4aa84fb530d6318d6c217727d4e2b784e97ec45291c28b6fb3c7b75686eb9e54"
         },
         {
+            "id": "ngefilm",
+            "version": "1.0.0",
+            "url": "config/id/ngefilm-config.json",
+            "meta": {
+                "displayName": "Ngefilm",
+                "description": "Ngefilm movie and series catalog with player tabs and Morencius HLS",
+                "iconUrl": "images/ngefilm.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 6,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "818b7740bd2a0446f07689be485c36f3906a72c34a036e08938372cfc68713c6"
+        },
+        {
             "id": "ngomik",
             "version": "1.0.3",
             "url": "config/id/ngomik-config.json",
@@ -310,6 +346,24 @@
                 "requiresBypass": false
             },
             "checksum": "f0fb85fbcfc39ad9d72798ddd18ae602e4c4fbc69f10840f1f9eb3378d6543b5"
+        },
+        {
+            "id": "nontonanimeid",
+            "version": "1.0.0",
+            "url": "config/id/nontonanimeid-config.json",
+            "meta": {
+                "displayName": "Nontonanime ID",
+                "description": "Nontonanime ID anime catalog with episode servers and MP4 playback",
+                "iconUrl": "images/nontonanimeid.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 4,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "deaa4c3661ea33273061027ad92a8c57e066f8d8ddefcff7eb201428e982e03c"
         },
         {
             "id": "oploverz",
@@ -331,7 +385,7 @@
         },
         {
             "id": "otakudesu",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/id/otakudesu-config.json",
             "meta": {
                 "displayName": "Otakudesu",
@@ -341,11 +395,11 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "8512f92092f6c393ecb9826bbbe6111913954cda55cdca653faf0ea29f573130"
+            "checksum": "ff051f27a6026896550e433e73f568f281d5a1dd715a17f0b49967a27b1deb57"
         },
         {
             "id": "pusatfilm21",
@@ -367,7 +421,7 @@
         },
         {
             "id": "samehadaku",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/id/samehadaku-config.json",
             "meta": {
                 "displayName": "Samehadaku",
@@ -381,7 +435,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "d878dec0a6f9fae9b966c99d0c769157bc5cd635a04fc77ee8f792cc10802418"
+            "checksum": "79751e4ccbcd8bd1726d5d36c7ea9d577b9c32b789929ee38b0b7d6a6f242a24"
         },
         {
             "id": "sektedoujin",
@@ -2524,6 +2578,42 @@
                 "requiresBypass": false
             },
             "checksum": "192e1ea737c3db7631fe5320cbd380e92dd171fafcb0e6ea4f5244e4c3135ec2"
+        },
+        {
+            "id": "javguru",
+            "version": "1.0.0",
+            "url": "config/global/javguru-config.json",
+            "meta": {
+                "displayName": "JAV Guru",
+                "description": "JAV Guru catalog with search, tags and Streamhihi HLS playback",
+                "iconUrl": "images/javguru.png",
+                "contentType": "anime",
+                "language": "global",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 5,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "76fbac68c34e67e9ea66f83252bfbbab3396e3d7d5759ddd0b4da9315e0d3e36"
+        },
+        {
+            "id": "javtiful",
+            "version": "1.0.0",
+            "url": "config/global/javtiful-config.json",
+            "meta": {
+                "displayName": "Javtiful",
+                "description": "Javtiful video catalog with search, categories and direct MP4/HLS playback",
+                "iconUrl": "images/javtiful.png",
+                "contentType": "anime",
+                "language": "global",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 5,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "af38c7cc05aa620101fcf23a89c190ad3826a78eeee0c1591457751379d9fad9"
         },
         {
             "id": "manga18.club",

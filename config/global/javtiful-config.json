@@ -1,0 +1,197 @@
+{
+  "source": "javtiful",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://javtiful.com",
+  "ui": {
+    "displayName": "Javtiful",
+    "openInBrowserUrl": "https://javtiful.com/id/main",
+    "iconPath": "./images/javtiful.png",
+    "brandColor": "#F43F5E"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://javtiful.com/"
+    },
+    "allowedHosts": [
+      "javtiful.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/id/videos",
+        "list": {
+          "container": "article.video-card:not(.video-card--partner)",
+          "fields": {
+            "id": {
+              "selector": "a.video-card__title[href]",
+              "attribute": "href",
+              "regex": "/video/([0-9]+/[^/?#]+)"
+            },
+            "title": {
+              "selector": "a.video-card__title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "a.video-card__thumbnail img[data-front-lazy-src]",
+              "attribute": "data-front-lazy-src"
+            }
+          },
+          "pagination": {
+            "next": "nav.pagination a.pagination__link:last-child:not(.is-disabled)[href]:not([href=\"#\"])",
+            "links": "nav.pagination a.pagination__link[href]:not([href=\"#\"])"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/id/videos?page={page}",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/id/search?q={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/id/search?q={query}&page={page}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/en/category/{tag}",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "genreSearchPage": {
+        "url": "/en/category/{tag}?page={page}",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "tagSearch": {
+        "url": "/en/category/{tag}",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "tagSearchPage": {
+        "url": "/en/category/{tag}?page={page}",
+        "inherits": "tagSearch",
+        "tagTransform": "slug"
+      },
+      "detail": "/id/video/{id}",
+      "chapter": "/id/video/{id}"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1#watch-video-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": "meta[name=\"description\"]",
+            "attribute": "content"
+          },
+          "tags": {
+            "selector": ".watch-meta a.watch-link-chip.is-category[href]",
+            "transform": "cleanText",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre"
+          },
+          "artists": {
+            "selector": ".watch-meta a.watch-actor-card span",
+            "transform": "cleanText",
+            "multi": true
+          }
+        },
+        "chapters": {
+          "container": "a[rel=episode][href]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Tonton video",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/video/([0-9]+/[^/?#]+)"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "body",
+          "selector": "video#front-player source[src], video#front-player[src]",
+          "attribute": "src",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "embedHosts": [
+            "javtiful.com",
+            "cdn.jav.si"
+          ],
+          "allowedHosts": [
+            "javtiful.com",
+            "cdn.jav.si"
+          ]
+        }
+      },
+      "related": {
+        "container": "#watch-related-panel-list article.video-card:not(.video-card--partner)",
+        "fields": {
+          "id": {
+            "selector": "a.video-card__title[href]",
+            "attribute": "href",
+            "regex": "/video/([0-9]+/[^/?#]+)"
+          },
+          "title": {
+            "selector": "a.video-card__title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "a.video-card__thumbnail img[data-front-lazy-src]",
+            "attribute": "data-front-lazy-src"
+          }
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "type": "text",
+          "queryParam": "q"
+        },
+        "page": {
+          "type": "page",
+          "queryParam": "page"
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "related": true,
+    "contentByTag": true
+  }
+}

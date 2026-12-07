@@ -2,7 +2,7 @@
   "source": "otakudesu",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://otakudesu.blog",
@@ -163,11 +163,26 @@
       "reader": {
         "video": {
           "container": "body",
-          "selector": "iframe",
+          "selector": "#pembed iframe[src], iframe[src*='desustream.net'], iframe[src*='filedon.co/embed/']",
           "attribute": "src",
           "mode": "webviewSniff",
           "fallbackToPage": true,
-          "referer": "https://otakudesu.blog/"
+          "referer": "https://otakudesu.blog/",
+          "embedHosts": [
+            "desustream.net",
+            "dstream.desustream.net",
+            "odcdn.desustream.net",
+            "filedon.co",
+            "cdn.odcloud.net"
+          ],
+          "allowedHosts": [
+            "otakudesu.blog",
+            "desustream.net",
+            "dstream.desustream.net",
+            "odcdn.desustream.net",
+            "filedon.co",
+            "cdn.odcloud.net"
+          ]
         }
       }
     },

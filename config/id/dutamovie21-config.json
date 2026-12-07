@@ -1,0 +1,213 @@
+{
+  "source": "dutamovie21",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://arringtonaccuracy.com",
+  "ui": {
+    "displayName": "DutaMovie21",
+    "openInBrowserUrl": "https://arringtonaccuracy.com/",
+    "iconPath": "./images/dutamovie21.png",
+    "brandColor": "#10B981"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://arringtonaccuracy.com/"
+    },
+    "allowedHosts": [
+      "arringtonaccuracy.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": "main#main article.item-infinite",
+          "fields": {
+            "id": {
+              "selector": "h2.entry-title a[href]",
+              "attribute": "href",
+              "regex": "^(?:https?://[^/]+)?/((?:(?:tv|eps)/)?[^/?#]+)/?(?:[?#]|$)"
+            },
+            "title": {
+              "selector": "h2.entry-title a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.wp-post-image[src]",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".inf-pagination a.next.page-numbers, .pagination a.next.page-numbers",
+            "links": ".inf-pagination a.page-numbers[href], .pagination a.page-numbers[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/{tag}/",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "genreSearchPage": {
+        "url": "/{tag}/page/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "tagSearch": {
+        "url": "/tag/{tag}/",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "tagSearchPage": {
+        "url": "/tag/{tag}/page/{page}/",
+        "inherits": "tagSearch",
+        "tagTransform": "slug"
+      },
+      "detail": "/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1.entry-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": ".entry-content[itemprop=\"description\"]",
+            "transform": "cleanText"
+          },
+          "tags": {
+            "selector": ".tags-links-content a[href*=\"/tag/\"]",
+            "transform": "cleanText",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag"
+          },
+          "artists": {
+            "selector": ".gmr-moviedata a[href*=\"/cast/\"]",
+            "transform": "cleanText",
+            "multi": true
+          },
+          "genres": {
+            "selector": ".gmr-moviedata a[rel~=\"category\"][href]",
+            "transform": "cleanText",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre"
+          }
+        },
+        "chapters": {
+          "container": ".gmr-listseries a[href*=\"/eps/\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Tonton video",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "^(?:https?://[^/]+)?/((?:(?:tv|eps)/)?[^/?#]+)/?(?:[?#]|$)"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "body",
+          "selector": ".gmr-embed-responsive iframe[src], .gmr-embed-responsive video[src], .gmr-embed-responsive video source[src]",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "embedHosts": [
+            "player.abyssplayer.com",
+            "morencius.com"
+          ],
+          "serverTabs": {
+            "mode": "formGet",
+            "tabSelector": ".muvipro-player-tabs a[href]",
+            "tabAttribute": "href",
+            "tabValuePattern": "[?&]player=(\\d+)",
+            "embedSelector": ".gmr-embed-responsive iframe[src], .gmr-embed-responsive iframe[data-src]",
+            "maxTabs": 12
+          },
+          "allowedHosts": [
+            "arringtonaccuracy.com",
+            "morencius.com",
+            "player.abyssplayer.com"
+          ]
+        }
+      },
+      "related": {
+        "container": ".gmr-grid.idmuvi-core article.item",
+        "fields": {
+          "id": {
+            "selector": "h2.entry-title a[href]",
+            "attribute": "href",
+            "regex": "^(?:https?://[^/]+)?/((?:(?:tv|eps)/)?[^/?#]+)/?(?:[?#]|$)"
+          },
+          "title": {
+            "selector": "h2.entry-title a",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img.wp-post-image[src]",
+            "attribute": "src"
+          }
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "type": "text",
+          "queryParam": "s"
+        },
+        "page": {
+          "type": "page",
+          "queryParam": "page"
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "related": true,
+    "contentByTag": true
+  }
+}
