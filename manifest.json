@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-07T21:16:01.115461+07:00",
+    "lastUpdated": "2026-12-07T21:20:40.854314+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -2149,7 +2149,7 @@
         },
         {
             "id": "rule34video",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/rule34video-config.json",
             "meta": {
                 "displayName": "Rule34Video",
@@ -2159,11 +2159,11 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "0cb62f576ac9758c13b3701165f00257bb3fe6dfdd922854fbdf2aa7f1b4b866"
+            "checksum": "bf7b9a0b2b4bf77f5f7984859a7d9d2bf9ecdb402a7c86ea26043add3302b802"
         },
         {
             "id": "s2readcom",

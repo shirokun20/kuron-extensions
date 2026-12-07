@@ -2,7 +2,7 @@
   "source": "rule34video",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://rule34video.com",
@@ -88,6 +88,22 @@
       "genreSearchPage": {
         "url": "/categories/{tag}/{page}/",
         "inherits": "tagSearch"
+      },
+      "authorSearch": {
+        "url": "/models/{tag}/",
+        "inherits": "tagSearch"
+      },
+      "authorSearchPage": {
+        "url": "/models/{tag}/{page}/",
+        "inherits": "authorSearch"
+      },
+      "artistSearch": {
+        "url": "/models/{tag}/",
+        "inherits": "tagSearch"
+      },
+      "artistSearchPage": {
+        "url": "/models/{tag}/{page}/",
+        "inherits": "artistSearch"
       },
       "detail": "/video/{id}/",
       "chapter": "/video/{id}/"
