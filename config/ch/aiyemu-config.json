@@ -1,0 +1,180 @@
+{
+  "source": "aiyemu",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "chinese",
+  "baseUrl": "https://aiyemu.com",
+  "description": "aiyemu.com short-drama catalog: SSR MacCMS lists, class-genre browse, episode chapters, official-page video playback",
+  "ui": {
+    "displayName": "夜幕短剧",
+    "iconPath": "./images/aiyemu.png",
+    "brandColor": "#C9A24B",
+    "openInBrowserUrl": "https://aiyemu.com"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+      "Referer": "https://aiyemu.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://aiyemu.com/"
+    },
+    "allowedHosts": [
+      "aiyemu.com",
+      "vods3.v3v7ye3zj3eon9cfcm.com",
+      "pic.feifeixiang.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": "a.module-poster-item",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/detail/([^/?#]+)\\.html"
+            },
+            "title": {
+              "selector": ".module-poster-item-title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          }
+        }
+      },
+      "search": {
+        "url": "/vod/search/wd/{query}.html",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/vod/search/page/{page}/wd/{query}.html",
+        "tagTransform": "urlEncode",
+        "inherits": "search"
+      },
+      "genreSearch": {
+        "url": "/vod/search/class/{tag}.html",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/vod/search/class/{tag}/page/{page}.html",
+        "tagTransform": "urlEncode",
+        "inherits": "genreSearch"
+      },
+      "detail": "/detail/{id}.html",
+      "chapter": "/play/{id}.html"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": ".ys-web-detail__info h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".ys-web-detail__poster img",
+            "attribute": "src"
+          },
+          "description": {
+            "selector": ".ys-web-detail__desc"
+          },
+          "tags": {
+            "selector": ".ys-web-detail__cate a[href*=\"/vod/search/class/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText",
+            "regex": "^#?(.+)$"
+          }
+        },
+        "chapters": {
+          "container": ".ys-web-detail__ep-grid a.ys-episode",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/play/(.+)\\.html"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText"
+            },
+            "url": {
+              "selector": "self",
+              "attribute": "href"
+            }
+          }
+        }
+      },
+      "related": {
+        "container": "a.module-poster-item",
+        "fields": {
+          "id": {
+            "selector": "self",
+            "attribute": "href",
+            "regex": "/detail/([^/?#]+)\\.html"
+          },
+          "title": {
+            "selector": ".module-poster-item-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "mode": "directExtract",
+          "jsonAssignment": {
+            "variable": "player_aaaa",
+            "urlField": "url"
+          },
+          "fallbackToPage": true,
+          "referer": "https://aiyemu.com/"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "wd",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "输入剧名、题材或年份..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

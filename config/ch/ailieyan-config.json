@@ -1,0 +1,169 @@
+{
+  "source": "ailieyan",
+  "idType": "real",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "chinese",
+  "baseUrl": "https://ailieyan.com",
+  "ui": {
+    "displayName": "Ailieyan",
+    "iconPath": "./images/ailieyan.png",
+    "brandColor": "#7C3AED",
+    "openInBrowserUrl": "https://ailieyan.com"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+      "Referer": "https://ailieyan.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://ailieyan.com/"
+    },
+    "allowedHosts": [
+      "ailieyan.com",
+      "pic.feifeixiang.com",
+      "vods3.v3v7ye3zj3eon9cfcm.com",
+      "fffgood.com",
+      "vod.ffzy-bofang.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": "a.module-poster-item",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/detail/([^/?#]+)\\.html"
+            },
+            "title": {
+              "selector": ".module-poster-item-title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          }
+        }
+      },
+      "search": {
+        "url": "/vod/search.html?wd={query}",
+        "tagTransform": "urlEncode",
+        "inherits": "home",
+        "list": {
+          "pagination": {
+            "next": "a.page-link.page-next"
+          }
+        }
+      },
+      "searchPage": {
+        "url": "/vod/search/page/{page}/wd/{query}.html",
+        "tagTransform": "urlEncode",
+        "inherits": "search"
+      },
+      "genreSearch": {
+        "url": "/vod/search/class/{tag}.html",
+        "tagTransform": "urlEncode",
+        "inherits": "search"
+      },
+      "genreSearchPage": {
+        "url": "/vod/search/class/{tag}/page/{page}.html",
+        "tagTransform": "urlEncode",
+        "inherits": "search"
+      },
+      "detail": "/detail/{id}.html",
+      "chapter": "/play/{id}.html"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1#ly-drama-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".ly-drama-cover img",
+            "attribute": "src"
+          },
+          "tags": {
+            "selector": ".ly-drama-tags a",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText",
+            "attribute": "href",
+            "regex": "/vod/search/class/([^/?#]+)\\.html"
+          }
+        },
+        "chapters": {
+          "container": ".ly-episode-panel .ly-episode-grid a[href*='/play/']",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/play/([^/]+/\\d+/\\d+)\\.html"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "mode": "directExtract",
+          "jsonAssignment": {
+            "variable": "player_aaaa",
+            "urlField": "url"
+          },
+          "fallbackToPage": true,
+          "referer": "https://ailieyan.com/"
+        },
+        "nav": {
+          "next": {
+            "selector": ".ly-watch-step a.ly-watch-next",
+            "attribute": "href",
+            "regex": "/play/([^/]+/\\d+/\\d+)\\.html"
+          }
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "wd",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "输入剧名、演员或关键词"
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

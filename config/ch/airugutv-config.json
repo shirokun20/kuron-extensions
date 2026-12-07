@@ -1,0 +1,166 @@
+{
+  "source": "airugutv",
+  "idType": "real",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "chinese",
+  "baseUrl": "https://airugutv.com",
+  "ui": {
+    "displayName": "AiruguTV",
+    "description": "AiruguTV Chinese short drama streaming with search, episode list and in-page playback",
+    "openInBrowserUrl": "https://airugutv.com/",
+    "iconPath": "./images/airugutv.png",
+    "brandColor": "#C62828"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://airugutv.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://airugutv.com/"
+    },
+    "allowedHosts": [
+      "airugutv.com",
+      "vods3.v3v7ye3zj3eon9cfcm.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": "main a[href*=\"/detail/\"]",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/detail/([^/?#]+)\\.html"
+            },
+            "title": {
+              "selector": "h2, .module-poster-item-title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          }
+        }
+      },
+      "search": {
+        "url": "/vod/search.html?wd={query}",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/vod/search/page/{page}/wd/{query}.html",
+        "tagTransform": "urlEncode",
+        "inherits": "search",
+        "list": {
+          "pagination": {
+            "next": "a.page-link.page-next"
+          }
+        }
+      },
+      "genreSearch": {
+        "url": "/vod/search/class/{tag}.html",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/vod/search/class/{tag}/page/{page}.html",
+        "tagTransform": "urlEncode",
+        "inherits": "genreSearch",
+        "list": {
+          "pagination": {
+            "next": "a.page-link.page-next"
+          }
+        }
+      },
+      "detail": "/detail/{id}.html",
+      "chapter": "/play/{id}.html"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "header.rugu-page-banner h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img.rugu-detail-poster",
+            "attribute": "src"
+          },
+          "description": {
+            "selector": ".rugu-video-summary p",
+            "transform": "cleanText"
+          },
+          "genres": {
+            "selector": ".rugu-video-meta a[href*=\"/vod/search/class/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": ".ys-web-detail__ep-grid",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/play/([^\"?#]+)\\.html"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "mode": "directExtract",
+          "jsonAssignment": {
+            "variable": "player_aaaa",
+            "urlField": "url"
+          },
+          "fallbackToPage": true,
+          "referer": "https://airugutv.com/"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "wd",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search short drama..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

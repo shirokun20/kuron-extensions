@@ -1,0 +1,180 @@
+{
+  "source": "aimiqin",
+  "idType": "real",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "chinese",
+  "baseUrl": "https://aimiqin.com",
+  "ui": {
+    "displayName": "Aimiqin",
+    "iconPath": "./images/aimiqin.png",
+    "brandColor": "#C81E5B",
+    "openInBrowserUrl": "https://aimiqin.com"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+      "Referer": "https://aimiqin.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://aimiqin.com/"
+    },
+    "allowedHosts": [
+      "aimiqin.com",
+      "pic.feifeixiang.com",
+      "vods3.v3v7ye3zj3eon9cfcm.com",
+      "fffgood.com",
+      "vod.ffzy-bofang.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": "a.module-poster-item",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/detail/([^/?#]+)\\.html"
+            },
+            "title": {
+              "selector": ".module-poster-item-title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          }
+        }
+      },
+      "search": {
+        "url": "/vod/search.html?wd={query}",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": "article.mqs-result-card",
+          "fields": {
+            "id": {
+              "selector": "a.mqs-result-poster",
+              "attribute": "href",
+              "regex": "/detail/([^/?#]+)\\.html"
+            },
+            "title": {
+              "selector": "h3 a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "a.mqs-result-poster img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": "a.page-link.page-next"
+          }
+        }
+      },
+      "searchPage": {
+        "url": "/vod/search/page/{page}/wd/{query}.html",
+        "tagTransform": "urlEncode",
+        "inherits": "search"
+      },
+      "genreSearch": {
+        "url": "/vod/search/class/{tag}.html",
+        "tagTransform": "urlEncode",
+        "inherits": "search"
+      },
+      "genreSearchPage": {
+        "url": "/vod/search/class/{tag}/page/{page}.html",
+        "tagTransform": "urlEncode",
+        "inherits": "search"
+      },
+      "detail": "/detail/{id}.html",
+      "chapter": "/play/{id}.html"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": ".mqd-title h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".mqd-poster img",
+            "attribute": "src"
+          }
+        },
+        "chapters": {
+          "container": ".mqd-episodes .mqd-episode-grid a[href*='/play/']",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/play/([^/]+/\\d+/\\d+)\\.html"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "mode": "directExtract",
+          "jsonAssignment": {
+            "variable": "player_aaaa",
+            "urlField": "url"
+          },
+          "fallbackToPage": true,
+          "referer": "https://aimiqin.com/"
+        },
+        "nav": {
+          "next": {
+            "selector": ".mqd-play-navigation a[rel='next']",
+            "attribute": "href",
+            "regex": "/play/([^/]+/\\d+/\\d+)\\.html"
+          },
+          "prev": {
+            "selector": ".mqd-play-navigation a[rel='prev']",
+            "attribute": "href",
+            "regex": "/play/([^/]+/\\d+/\\d+)\\.html"
+          }
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "wd",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "搜索想看的短剧"
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-07T22:06:06.501613+07:00",
+    "lastUpdated": "2026-12-07T23:07:27.536091+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -2452,6 +2452,96 @@
                 "requiresBypass": true
             },
             "checksum": "453ab990ee9ad40cd503acedc3422ae4fae80e9556310c7d3a4be0c244f74d81"
+        },
+        {
+            "id": "aicuncao",
+            "version": "1.0.0",
+            "url": "config/ch/aicuncao-config.json",
+            "meta": {
+                "displayName": "Aicuncao (春潮短劇)",
+                "description": "Chinese short drama micro-theater series with native HLS playback",
+                "iconUrl": "images/aicuncao.png",
+                "contentType": "anime",
+                "language": "ch",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 5,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "0ad5c3ccb71b7c947221d82941e1370d10e5c533b205d4c739f6da3a7669b030"
+        },
+        {
+            "id": "ailieyan",
+            "version": "1.0.0",
+            "url": "config/ch/ailieyan-config.json",
+            "meta": {
+                "displayName": "Ailieyan (獵艷短劇)",
+                "description": "Chinese curated popular short drama series with native HLS playback",
+                "iconUrl": "images/ailieyan.png",
+                "contentType": "anime",
+                "language": "ch",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 4,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "0db31ebd82f2fca349282d54264709f20c8c828a2f5e41fef2e146d76d665461"
+        },
+        {
+            "id": "aimiqin",
+            "version": "1.0.0",
+            "url": "config/ch/aimiqin-config.json",
+            "meta": {
+                "displayName": "Aimiqin (迷情短剧)",
+                "description": "Chinese short drama & taboo micro-drama series with native HLS playback",
+                "iconUrl": "images/aimiqin.png",
+                "contentType": "anime",
+                "language": "ch",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 5,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "fe370cdea9ff46fa5fd89425c7bc3a2bf7949af02a7ec439a772e3613f817979"
+        },
+        {
+            "id": "airugutv",
+            "version": "1.0.0",
+            "url": "config/ch/airugutv-config.json",
+            "meta": {
+                "displayName": "Airugutv (入骨短劇)",
+                "description": "Chinese AI short dramas and adult micro-drama series with native HLS playback",
+                "iconUrl": "images/airugutv.png",
+                "contentType": "anime",
+                "language": "ch",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 4,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "5d445a34df04afb9f9aea216457ef6f7cff527928fd1a787a6f62044cafc24fc"
+        },
+        {
+            "id": "aiyemu",
+            "version": "1.0.0",
+            "url": "config/ch/aiyemu-config.json",
+            "meta": {
+                "displayName": "Aiyemu (夜幕短剧)",
+                "description": "Chinese late-night romantic & AI short drama series with native HLS playback",
+                "iconUrl": "images/aiyemu.png",
+                "contentType": "anime",
+                "language": "ch",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 5,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "checksum": "647c148b2c1c74d34de8d80f0b44798548f655bdc19be8abbd8a0cfeeffd9807"
         },
         {
             "id": "hanime1",
