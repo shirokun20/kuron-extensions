@@ -2,7 +2,7 @@
   "source": "rule34video",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://rule34video.com",
@@ -156,7 +156,8 @@
         "video": {
           "container": ".video_tools",
           "selector": "a[data-attach-session][href^=\"https://rule34video.com/get_file/\"]",
-          "attribute": "href"
+          "attribute": "href",
+          "referer": "https://rule34video.com/"
         }
       }
     },
