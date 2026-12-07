@@ -1,11 +1,11 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-06T22:39:51.102023+07:00",
+    "lastUpdated": "2026-12-07T20:09:22.082001+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
             "id": "anichin",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/id/anichin-config.json",
             "meta": {
                 "displayName": "Anichin",
@@ -19,7 +19,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "00c8c22bae7db22cee73b793d989fe9058ff1e4f63f43a43a1de4c36a2aac97d"
+            "checksum": "4dde0f7cf383187e93b0b9d3d0705a2fdd334303c919267998b072f9f68f64f6"
         },
         {
             "id": "animeindo",
@@ -349,7 +349,7 @@
         },
         {
             "id": "pusatfilm21",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/id/pusatfilm21-config.json",
             "meta": {
                 "displayName": "PusatFilm21",
@@ -363,7 +363,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "4a356f35313f2b78289320b6453fad3537c9337d9d662cabf0276c68001ec2af"
+            "checksum": "89e8681f0c0ea3cdaf30ad77491065b0a8b109ac9995c819c0d20d3552e3f56c"
         },
         {
             "id": "samehadaku",
