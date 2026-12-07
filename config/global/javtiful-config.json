@@ -2,7 +2,7 @@
   "source": "javtiful",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://javtiful.com",
@@ -89,7 +89,17 @@
         "tagTransform": "slug"
       },
       "detail": "/id/video/{id}",
-      "chapter": "/id/video/{id}"
+      "chapter": "/id/video/{id}",
+      "artistSearch": {
+        "url": "/id/search?q={tag}",
+        "tagTransform": "urlEncode",
+        "inherits": "search"
+      },
+      "artistSearchPage": {
+        "url": "/id/search?q={tag}&page={page}",
+        "tagTransform": "urlEncode",
+        "inherits": "search"
+      }
     },
     "selectors": {
       "detail": {

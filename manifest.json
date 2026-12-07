@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-07T21:20:40.854314+07:00",
+    "lastUpdated": "2026-12-07T21:22:28.542876+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -23,7 +23,7 @@
         },
         {
             "id": "animeindo",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/id/animeindo-config.json",
             "meta": {
                 "displayName": "AnimeIndo",
@@ -37,7 +37,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "2c64d52e9673896fe497390650fa44bb4b31bc77a80439cd94924b6eab735835"
+            "checksum": "7db59fb57e4dc3f40d9b80b316559b9a884f16ac7bb75e707e3957663cb3b1f9"
         },
         {
             "id": "animexin",
@@ -169,7 +169,7 @@
         },
         {
             "id": "dutamovie21",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/id/dutamovie21-config.json",
             "meta": {
                 "displayName": "DutaMovie21",
@@ -183,7 +183,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "3e073ea6bd57790bbde33a901ea2a4c8065d36c630e0d5ffa918c284d858a4ca"
+            "checksum": "1f566fc7dcc7a3bca158575384343823f39c2ada518bacfd4bb20ac4dd16d103"
         },
         {
             "id": "komikcast",
@@ -277,7 +277,7 @@
         },
         {
             "id": "lk21",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/id/lk21-config.json",
             "meta": {
                 "displayName": "LK21 (Layarkaca21)",
@@ -287,11 +287,11 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "0f960ae3169aa7ea9a025cb9e0a34ead9dd68c99fbe34037c00d3981cd34b9e7"
+            "checksum": "99ee07c27296e07e28b22c3f6d1bf567c82666aa98d3bd3c05d0b5a75b0fb6d8"
         },
         {
             "id": "mangaread",
@@ -313,7 +313,7 @@
         },
         {
             "id": "ngefilm",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/id/ngefilm-config.json",
             "meta": {
                 "displayName": "Ngefilm",
@@ -327,7 +327,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "818b7740bd2a0446f07689be485c36f3906a72c34a036e08938372cfc68713c6"
+            "checksum": "3d95f9eac6028942acf429acf65d93d251447380a096afe8f964e6a0a803c264"
         },
         {
             "id": "ngomik",
@@ -349,7 +349,7 @@
         },
         {
             "id": "nontonanimeid",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/id/nontonanimeid-config.json",
             "meta": {
                 "displayName": "Nontonanime ID",
@@ -359,11 +359,11 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "deaa4c3661ea33273061027ad92a8c57e066f8d8ddefcff7eb201428e982e03c"
+            "checksum": "8d1596266601c44764b66cabf7b03758eb3c9b3ce37812d84e7692e24647cabb"
         },
         {
             "id": "oploverz",
@@ -2581,7 +2581,7 @@
         },
         {
             "id": "javguru",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/global/javguru-config.json",
             "meta": {
                 "displayName": "JAV Guru",
@@ -2595,11 +2595,11 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "76fbac68c34e67e9ea66f83252bfbbab3396e3d7d5759ddd0b4da9315e0d3e36"
+            "checksum": "e5563f146b4ac172b9fc06391fb1f5f02fb20d7ff0ce07c577e3abd36cf611a4"
         },
         {
             "id": "javtiful",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/global/javtiful-config.json",
             "meta": {
                 "displayName": "Javtiful",
@@ -2609,11 +2609,11 @@
                 "language": "global",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "af38c7cc05aa620101fcf23a89c190ad3826a78eeee0c1591457751379d9fad9"
+            "checksum": "af130dfbb05eefaffecac4b952d84501deb7c99fc18092ac6f201898ea25d488"
         },
         {
             "id": "manga18.club",

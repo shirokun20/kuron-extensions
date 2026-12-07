@@ -2,7 +2,7 @@
   "source": "ngefilm",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new39.ngefilm.site",
@@ -89,7 +89,17 @@
         "tagTransform": "slug"
       },
       "detail": "/{id}/",
-      "chapter": "/{id}/"
+      "chapter": "/{id}/",
+      "artistSearch": {
+        "url": "/cast/{tag}/",
+        "tagTransform": "slug",
+        "inherits": "home"
+      },
+      "artistSearchPage": {
+        "url": "/cast/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "artistSearch"
+      }
     },
     "selectors": {
       "detail": {

@@ -2,7 +2,7 @@
   "source": "animeindo",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://anime-indo.lol",
@@ -72,7 +72,17 @@
         }
       },
       "detail": "/anime/{id}/",
-      "chapter": "/{id}/"
+      "chapter": "/{id}/",
+      "tagSearch": {
+        "url": "/search.php?q={tag}",
+        "tagTransform": "urlEncode",
+        "inherits": "search"
+      },
+      "genreSearch": {
+        "url": "/search.php?q={tag}",
+        "tagTransform": "urlEncode",
+        "inherits": "search"
+      }
     },
     "selectors": {
       "detail": {

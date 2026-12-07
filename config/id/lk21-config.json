@@ -2,7 +2,7 @@
   "source": "lk21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://lk21layarkaca21.cam",
@@ -93,7 +93,17 @@
         "inherits": "home"
       },
       "detail": "/{id}/",
-      "chapter": "/{id}/"
+      "chapter": "/{id}/",
+      "artistSearch": {
+        "url": "/cast/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "home"
+      },
+      "artistSearchPage": {
+        "url": "/cast/{tag}/page/{page}/",
+        "tagTransform": "slug",
+        "inherits": "home"
+      }
     },
     "selectors": {
       "detail": {
