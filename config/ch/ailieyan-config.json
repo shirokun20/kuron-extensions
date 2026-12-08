@@ -2,7 +2,7 @@
   "source": "ailieyan",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://ailieyan.com",
@@ -38,7 +38,36 @@
     "enabled": true,
     "urlPatterns": {
       "home": {
-        "url": "/",
+        "url": "/filter/2pppppp4.html",
+        "list": {
+          "container": "a.module-poster-item[href*=\"/detail/\"]",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/detail/([^/?#]+)\\.html"
+            },
+            "title": {
+              "selector": ".module-poster-item-title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": "span.page-current + a.page-number[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/filter/2pppppp4/page/{page}.html",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/vod/search.html?wd={query}",
+        "tagTransform": "urlEncode",
         "list": {
           "container": "a.module-poster-item",
           "fields": {
@@ -55,14 +84,7 @@
               "selector": "img",
               "attribute": "src"
             }
-          }
-        }
-      },
-      "search": {
-        "url": "/vod/search.html?wd={query}",
-        "tagTransform": "urlEncode",
-        "inherits": "home",
-        "list": {
+          },
           "pagination": {
             "next": "a.page-link.page-next"
           }

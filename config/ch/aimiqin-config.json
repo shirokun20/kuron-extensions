@@ -2,7 +2,7 @@
   "source": "aimiqin",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://aimiqin.com",
@@ -38,9 +38,9 @@
     "enabled": true,
     "urlPatterns": {
       "home": {
-        "url": "/",
+        "url": "/filter/UCCCCCCCi.html",
         "list": {
-          "container": "a.module-poster-item",
+          "container": "a.mqc-card[href*=\"/detail/\"]",
           "fields": {
             "id": {
               "selector": "self",
@@ -48,15 +48,22 @@
               "regex": "/detail/([^/?#]+)\\.html"
             },
             "title": {
-              "selector": ".module-poster-item-title",
+              "selector": "h3",
               "transform": "cleanText"
             },
             "coverUrl": {
               "selector": "img",
               "attribute": "src"
             }
+          },
+          "pagination": {
+            "next": "span.page-current + a.page-number[href]"
           }
         }
+      },
+      "homePage": {
+        "url": "/filter/UCCCCCCCi/page/{page}.html",
+        "inherits": "home"
       },
       "search": {
         "url": "/vod/search.html?wd={query}",

@@ -569,6 +569,12 @@
         "pagination": {
           "$ref": "#/$defs/pagination"
         },
+        "coverFallback": {
+          "type": "string",
+          "enum": [
+            "tanstackVideo"
+          ]
+        },
         "secondaryFetch": {
           "$ref": "#/$defs/secondaryFetch"
         },

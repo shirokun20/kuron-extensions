@@ -2,7 +2,7 @@
   "source": "ngefilm",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new39.ngefilm.site",
@@ -153,6 +153,7 @@
           "attribute": "src",
           "mode": "webviewSniff",
           "fallbackToPage": true,
+          "includeUnresolvedServerPages": true,
           "embedHosts": [
             "morencius.com",
             "player.abyssplayer.com",

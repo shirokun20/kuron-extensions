@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-07T23:23:27.994674+07:00",
+    "lastUpdated": "2026-12-08T18:11:26.873136+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -169,7 +169,7 @@
         },
         {
             "id": "dutamovie21",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/id/dutamovie21-config.json",
             "meta": {
                 "displayName": "DutaMovie21",
@@ -183,7 +183,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "1f566fc7dcc7a3bca158575384343823f39c2ada518bacfd4bb20ac4dd16d103"
+            "checksum": "cef79b119f5bf3c1142ba002f8da1428c952f99aebeb1f79357950abe9749781"
         },
         {
             "id": "komikcast",
@@ -277,7 +277,7 @@
         },
         {
             "id": "lk21",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/id/lk21-config.json",
             "meta": {
                 "displayName": "LK21 (Layarkaca21)",
@@ -291,7 +291,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "99ee07c27296e07e28b22c3f6d1bf567c82666aa98d3bd3c05d0b5a75b0fb6d8"
+            "checksum": "979b86481cdadc9dab70a0b628c3956a81224df77bcd56619d3b40ce482f19c1"
         },
         {
             "id": "mangaread",
@@ -313,7 +313,7 @@
         },
         {
             "id": "ngefilm",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/id/ngefilm-config.json",
             "meta": {
                 "displayName": "Ngefilm",
@@ -327,7 +327,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "3d95f9eac6028942acf429acf65d93d251447380a096afe8f964e6a0a803c264"
+            "checksum": "b048e5d7133a6ece6425fb683f2e1c04aa401221ba197cdadef038819c449f86"
         },
         {
             "id": "ngomik",
@@ -1231,7 +1231,7 @@
         },
         {
             "id": "hentaiworld",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/hentaiworld-config.json",
             "meta": {
                 "displayName": "HentaiWorld",
@@ -1245,7 +1245,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "6df4b7004890acaa7e4d4072c15c78b304132d24568d39a9338dbf7549600de8"
+            "checksum": "1203fe60421d7b1dbf8f6df6725d75a2ecdcc113cb88e15576910dc528a61da5"
         },
         {
             "id": "hentaixcomic",
@@ -2545,7 +2545,7 @@
         },
         {
             "id": "aicuncao",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/ch/aicuncao-config.json",
             "meta": {
                 "displayName": "Aicuncao (春潮短劇)",
@@ -2555,15 +2555,15 @@
                 "language": "ch",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "0ad5c3ccb71b7c947221d82941e1370d10e5c533b205d4c739f6da3a7669b030"
+            "checksum": "5d51e0a02b0217c50535906cd10962b538e4e979bdd160267061282d1904655c"
         },
         {
             "id": "ailieyan",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/ch/ailieyan-config.json",
             "meta": {
                 "displayName": "Ailieyan (獵艷短劇)",
@@ -2573,15 +2573,15 @@
                 "language": "ch",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "0db31ebd82f2fca349282d54264709f20c8c828a2f5e41fef2e146d76d665461"
+            "checksum": "4a023bd2e5f09b90448f57c3458ca8fbf1dc9ab905df18adef55782e941d716c"
         },
         {
             "id": "aimiqin",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/ch/aimiqin-config.json",
             "meta": {
                 "displayName": "Aimiqin (迷情短剧)",
@@ -2595,11 +2595,11 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "fe370cdea9ff46fa5fd89425c7bc3a2bf7949af02a7ec439a772e3613f817979"
+            "checksum": "c246ee353453b98fb9eb3a2f6c75c5d37196375e9e085319c015de5b0b1d1e8e"
         },
         {
             "id": "airugutv",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/ch/airugutv-config.json",
             "meta": {
                 "displayName": "Airugutv (入骨短劇)",
@@ -2609,15 +2609,15 @@
                 "language": "ch",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "5d445a34df04afb9f9aea216457ef6f7cff527928fd1a787a6f62044cafc24fc"
+            "checksum": "dce764943d6cfef325cde4049736753dce38614780dc270dbc5b77c9dbb2f6e3"
         },
         {
             "id": "aiyemu",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/ch/aiyemu-config.json",
             "meta": {
                 "displayName": "Aiyemu (夜幕短剧)",
@@ -2627,11 +2627,11 @@
                 "language": "ch",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "647c148b2c1c74d34de8d80f0b44798548f655bdc19be8abbd8a0cfeeffd9807"
+            "checksum": "64f9a8350606b5b40a78380818c9fe40cb87fbe06dd33a927c186ff0cb15a356"
         },
         {
             "id": "hanime1",

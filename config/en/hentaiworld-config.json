@@ -2,7 +2,7 @@
   "source": "hentaiworld",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaiworld.tv",
@@ -55,7 +55,8 @@
           },
           "pagination": {
             "mode": "paged"
-          }
+          },
+          "coverFallback": "tanstackVideo"
         }
       },
       "homePage": {

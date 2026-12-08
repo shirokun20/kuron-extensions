@@ -2,7 +2,7 @@
   "source": "aiyemu",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://aiyemu.com",
@@ -37,7 +37,36 @@
     "enabled": true,
     "urlPatterns": {
       "home": {
-        "url": "/",
+        "url": "/filter/RnnnnF.html",
+        "list": {
+          "container": "a.module-poster-item[href*=\"/detail/\"]",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/detail/([^/?#]+)\\.html"
+            },
+            "title": {
+              "selector": ".module-poster-item-title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": "span.page-current + a.page-number[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/filter/RnnnnF/page/{page}.html",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/vod/search/wd/{query}.html",
+        "tagTransform": "urlEncode",
         "list": {
           "container": "a.module-poster-item",
           "fields": {
@@ -57,11 +86,6 @@
           }
         }
       },
-      "search": {
-        "url": "/vod/search/wd/{query}.html",
-        "tagTransform": "urlEncode",
-        "inherits": "home"
-      },
       "searchPage": {
         "url": "/vod/search/page/{page}/wd/{query}.html",
         "tagTransform": "urlEncode",
@@ -70,7 +94,24 @@
       "genreSearch": {
         "url": "/vod/search/class/{tag}.html",
         "tagTransform": "urlEncode",
-        "inherits": "home"
+        "list": {
+          "container": "a.module-poster-item",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/detail/([^/?#]+)\\.html"
+            },
+            "title": {
+              "selector": ".module-poster-item-title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          }
+        }
       },
       "genreSearchPage": {
         "url": "/vod/search/class/{tag}/page/{page}.html",
