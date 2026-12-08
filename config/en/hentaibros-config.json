@@ -2,7 +2,7 @@
   "source": "hentaibros",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaibros.net",
@@ -10,7 +10,10 @@
     "displayName": "Hentai Bros",
     "iconPath": "./images/hentaibros.png",
     "brandColor": "#DF6746",
-    "openInBrowserUrl": "https://hentaibros.net"
+    "openInBrowserUrl": "https://hentaibros.net",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult"
   },
   "network": {
     "requiresBypass": false,
@@ -167,6 +170,17 @@
             "hentaibros.net",
             "povblowjob.net"
           ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
         }
       }
     }

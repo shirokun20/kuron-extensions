@@ -2,7 +2,7 @@
   "source": "hentaimama",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaimama.io",
@@ -10,7 +10,9 @@
     "displayName": "Hentaimama",
     "brandColor": "#E50914",
     "openInBrowserUrl": "https://hentaimama.io",
-    "videoLayout": "tube"
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult"
   },
   "network": {
     "requiresBypass": false,

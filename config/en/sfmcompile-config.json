@@ -2,7 +2,7 @@
   "source": "sfmcompile",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://sfmcompile.club",
@@ -12,7 +12,9 @@
     "iconPath": "./images/sfmcompile.png",
     "brandColor": "#D73D4A",
     "openInBrowserUrl": "https://sfmcompile.club",
-    "videoLayout": "tube"
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult"
   },
   "network": {
     "requiresBypass": false,

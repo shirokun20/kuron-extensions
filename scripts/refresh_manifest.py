@@ -91,6 +91,31 @@ def desired_video_layout(cfg):
         return val
     return None
 
+WATCH_ROLES = ("anime", "movie", "adult")
+EXPOSURES = ("sfw", "mixedAdult", "adult")
+
+
+def desired_watch_role(cfg):
+    """Return ui.watchRole if valid enum string, else None."""
+    ui = cfg.get("ui")
+    if not isinstance(ui, dict):
+        return None
+    val = ui.get("watchRole")
+    if isinstance(val, str) and val in WATCH_ROLES:
+        return val
+    return None
+
+
+def desired_exposure(cfg):
+    """Return ui.exposure if valid enum string, else None."""
+    ui = cfg.get("ui")
+    if not isinstance(ui, dict):
+        return None
+    val = ui.get("exposure")
+    if isinstance(val, str) and val in EXPOSURES:
+        return val
+    return None
+
 
 def main():
     check_only = "--check" in sys.argv
@@ -164,6 +189,8 @@ def main():
         want_maint, want_msg = desired_maintenance(cfg, source)
         want_bypass, want_requires = desired_bypass(cfg)
         want_layout = desired_video_layout(cfg)
+        want_role = desired_watch_role(cfg)
+        want_exposure = desired_exposure(cfg)
         meta = entry["meta"]
         maint_ok = (
             (meta.get("maintenance") is True and
@@ -180,6 +207,16 @@ def main():
             if want_layout is not None else
             ("videoLayout" not in meta)
         )
+        role_ok = (
+            meta.get("watchRole") == want_role
+            if want_role is not None else
+            ("watchRole" not in meta)
+        )
+        exposure_ok = (
+            meta.get("exposure") == want_exposure
+            if want_exposure is not None else
+            ("exposure" not in meta)
+        )
         if not check_only:
             if (
                 entry.get("version") != version
@@ -188,6 +225,8 @@ def main():
                 or not maint_ok
                 or not bypass_ok
                 or not layout_ok
+                or not role_ok
+                or not exposure_ok
             ):
                 entry["version"] = version
                 entry["checksum"] = digest
@@ -204,6 +243,14 @@ def main():
                     meta["videoLayout"] = want_layout
                 else:
                     meta.pop("videoLayout", None)
+                if want_role is not None:
+                    meta["watchRole"] = want_role
+                else:
+                    meta.pop("watchRole", None)
+                if want_exposure is not None:
+                    meta["exposure"] = want_exposure
+                else:
+                    meta.pop("exposure", None)
                 synced += 1
         else:
             if entry.get("version") != version:
@@ -236,6 +283,18 @@ def main():
                     f"{source}: videoLayout drift "
                     f"(manifest {meta.get('videoLayout')!r} != file "
                     f"{want_layout!r})"
+                )
+            if not role_ok:
+                errors.append(
+                    f"{source}: watchRole drift "
+                    f"(manifest {meta.get('watchRole')!r} != file "
+                    f"{want_role!r})"
+                )
+            if not exposure_ok:
+                errors.append(
+                    f"{source}: exposure drift "
+                    f"(manifest {meta.get('exposure')!r} != file "
+                    f"{want_exposure!r})"
                 )
 
         if entry["meta"].get("language") != bucket:

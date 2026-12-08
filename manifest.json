@@ -1,11 +1,11 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-08T20:36:59.410712+07:00",
+    "lastUpdated": "2026-12-08T21:27:41.191281+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
             "id": "anichin",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/id/anichin-config.json",
             "meta": {
                 "displayName": "Anichin",
@@ -15,15 +15,18 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 7,
+                "sizeKb": 8,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "anime",
+                "exposure": "sfw"
             },
-            "checksum": "a55198b172c7f0fa068d9afc83fc3718cbc416ab4588e9139fcd53930780ca40"
+            "checksum": "b55f2b8ad7fff2a5728bb2927cc96dc746f95040d973bcfd53fc556bab3e3ada"
         },
         {
             "id": "animeindo",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/id/animeindo-config.json",
             "meta": {
                 "displayName": "AnimeIndo",
@@ -35,13 +38,16 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 4,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "anime",
+                "exposure": "sfw"
             },
-            "checksum": "7db59fb57e4dc3f40d9b80b316559b9a884f16ac7bb75e707e3957663cb3b1f9"
+            "checksum": "bb0f8343c2c3d3cd941f969d6831f3a83f700a619485feecd9ca3702d16c6967"
         },
         {
             "id": "animexin",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/id/animexin-config.json",
             "meta": {
                 "displayName": "AnimeXin",
@@ -53,13 +59,16 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 6,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "anime",
+                "exposure": "sfw"
             },
-            "checksum": "338d34e1bd60edcfd364d2463a04f38aff6e28bc7e0b59d1195137bd914c295d"
+            "checksum": "9a0a1c06eb32e8915a00db78853ab821d4552306365fce18cec414e4e3c2e272"
         },
         {
             "id": "anisail",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/id/anisail-config.json",
             "meta": {
                 "displayName": "AnimeSail",
@@ -71,13 +80,16 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 6,
                 "bypassStatus": "lazy",
-                "requiresBypass": true
+                "requiresBypass": true,
+                "videoLayout": "poster",
+                "watchRole": "anime",
+                "exposure": "sfw"
             },
-            "checksum": "95605bfa0ad7a0c06e8c1d33da248f298e1fef092e4a238585ac9aa9a95fe8f1"
+            "checksum": "ee67e03bd431c2b82526b77b4f26350687ee5182465adb339094dac796ec3bcb"
         },
         {
             "id": "anoboy",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/id/anoboy-config.json",
             "meta": {
                 "displayName": "Anoboy",
@@ -89,9 +101,12 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 6,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "anime",
+                "exposure": "sfw"
             },
-            "checksum": "c2a7e1dfb9887864480d495cf123c5999140d60c25bacecc5cce508aa9e68d26"
+            "checksum": "4e95fb62ee1bdcd9b75bb2c55926ae34ab2ddd040f7735db2fc37dbfb2d795aa"
         },
         {
             "id": "areakomik",
@@ -169,7 +184,7 @@
         },
         {
             "id": "dutamovie21",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/id/dutamovie21-config.json",
             "meta": {
                 "displayName": "DutaMovie21",
@@ -179,11 +194,14 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "movie",
+                "exposure": "sfw"
             },
-            "checksum": "0627837c0da0a1e097a213dc9601c2bad648347b4cfd8ebf66b10f2097c25d84"
+            "checksum": "562c18739e91e069355f0c3b58b1b75a142b75b4b9efd0ea14c52ae336b904e8"
         },
         {
             "id": "komikcast",
@@ -277,7 +295,7 @@
         },
         {
             "id": "lk21",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/id/lk21-config.json",
             "meta": {
                 "displayName": "LK21 (Layarkaca21)",
@@ -287,12 +305,14 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
-                "videoLayout": "poster"
+                "videoLayout": "poster",
+                "watchRole": "movie",
+                "exposure": "sfw"
             },
-            "checksum": "d6432838ae19de1cfdc06d0b94bc44a03e80bcd39900677435202c19bd3be371"
+            "checksum": "7e1e4030c42ed65b6d889e4c6aa6b4dbf0eb02b4389a1c1fa2ea2dff60089df3"
         },
         {
             "id": "mangaread",
@@ -314,7 +334,7 @@
         },
         {
             "id": "ngefilm",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/id/ngefilm-config.json",
             "meta": {
                 "displayName": "Ngefilm",
@@ -324,11 +344,14 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 8,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "movie",
+                "exposure": "sfw"
             },
-            "checksum": "b048e5d7133a6ece6425fb683f2e1c04aa401221ba197cdadef038819c449f86"
+            "checksum": "f4ced1ef76d839dd09931ca76db804c8d8fb8ae0ba01029ad9fbd25a97711eff"
         },
         {
             "id": "ngomik",
@@ -350,7 +373,7 @@
         },
         {
             "id": "nontonanimeid",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/id/nontonanimeid-config.json",
             "meta": {
                 "displayName": "Nontonanime ID",
@@ -360,15 +383,18 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "anime",
+                "exposure": "sfw"
             },
-            "checksum": "8d1596266601c44764b66cabf7b03758eb3c9b3ce37812d84e7692e24647cabb"
+            "checksum": "eba4098a021f59f47e56d5a73629a28dc29b78bd0b3a897f2ed527e367aced43"
         },
         {
             "id": "oploverz",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/id/oploverz-config.json",
             "meta": {
                 "displayName": "Oploverz",
@@ -380,13 +406,16 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 4,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "anime",
+                "exposure": "sfw"
             },
-            "checksum": "c81f330a955889f55a8db5ef421626349a5b9bb36e112ee0f5edf7bdf230274b"
+            "checksum": "8506ea68729795051562eb9f7a9c0d9b32feaf82962503c7eefacd4707e5d222"
         },
         {
             "id": "otakudesu",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/id/otakudesu-config.json",
             "meta": {
                 "displayName": "Otakudesu",
@@ -399,13 +428,15 @@
                 "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
-                "videoLayout": "poster"
+                "videoLayout": "poster",
+                "watchRole": "anime",
+                "exposure": "sfw"
             },
-            "checksum": "efbe02417761140b01778b962a0aae61890737148e2e29b368a206c3f34dcf3b"
+            "checksum": "a8fcb15342a5cc617b06ab604e11ef824d8dcdf94546ed28992f2f53511cf657"
         },
         {
             "id": "pusatfilm21",
-            "version": "1.0.8",
+            "version": "1.0.9",
             "url": "config/id/pusatfilm21-config.json",
             "meta": {
                 "displayName": "PusatFilm21",
@@ -415,16 +446,18 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
-                "videoLayout": "poster"
+                "videoLayout": "poster",
+                "watchRole": "movie",
+                "exposure": "sfw"
             },
-            "checksum": "6b14df5aa3cb24ec6020e71fc0cf53ad6d0ac1b74d050da6092ec2e4b004517e"
+            "checksum": "1a6904487c855b7d286b0d86c9ec2a2717bbb0a3c2f5a3481a01194946f86c61"
         },
         {
             "id": "samehadaku",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/id/samehadaku-config.json",
             "meta": {
                 "displayName": "Samehadaku",
@@ -434,11 +467,14 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 7,
+                "sizeKb": 8,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "anime",
+                "exposure": "sfw"
             },
-            "checksum": "79751e4ccbcd8bd1726d5d36c7ea9d577b9c32b789929ee38b0b7d6a6f242a24"
+            "checksum": "9d708e227c3cd7ffa4bf237dfa3a079e03a75292d0c946740c5222eb58e3c4e1"
         },
         {
             "id": "sektedoujin",
@@ -496,7 +532,7 @@
         },
         {
             "id": "aidorama",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/aidorama-config.json",
             "meta": {
                 "displayName": "Aidorama",
@@ -508,9 +544,12 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 3,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "movie",
+                "exposure": "sfw"
             },
-            "checksum": "de41c1e91cf8dd307f2febb71576b6a4a3eefd0a6e0beff57efa17ddd7cad79c"
+            "checksum": "fecd4b2657e5389c28482e34d044b10eed87553cbc19a1b3dedf8c1326ea7d38"
         },
         {
             "id": "akazascans",
@@ -550,7 +589,7 @@
         },
         {
             "id": "anihentai",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/anihentai-config.json",
             "meta": {
                 "displayName": "AniHentai",
@@ -560,11 +599,14 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "e084218fa1ddeacdda496d0946819e478d0251e8ce39ea7b7f0032afe7b863f8"
+            "checksum": "31f51daadbec7faa831a0090337233788c6363cb6af3e29e2500a4d01aeb91d9"
         },
         {
             "id": "anisascansin",
@@ -784,7 +826,7 @@
         },
         {
             "id": "erodrama",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/erodrama-config.json",
             "meta": {
                 "displayName": "Erodrama",
@@ -796,9 +838,12 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 4,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "movie",
+                "exposure": "adult"
             },
-            "checksum": "b546117f848c801be51f2a1589814af047d04f6eddb8ac15d08f125e7ca7e56a"
+            "checksum": "10258fcc50bb425747ea905e6c3ce7fa32e723fc39f9ae0a5f5eef457749ae6d"
         },
         {
             "id": "evascansnet",
@@ -910,7 +955,7 @@
         },
         {
             "id": "hanime",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/en/hanime-config.json",
             "meta": {
                 "displayName": "Hanime.tv",
@@ -923,9 +968,11 @@
                 "sizeKb": 2,
                 "bypassStatus": "none",
                 "requiresBypass": false,
-                "videoLayout": "tube"
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "a7b2bf32496430396f11f224fb63ec05ff434b3e871e4c480000670c69f9bca8"
+            "checksum": "3030dbb0a814558a0b42099be960e1f620a71658611c0cedcf4fcab468daa610"
         },
         {
             "id": "hentai3",
@@ -965,7 +1012,7 @@
         },
         {
             "id": "hentaibros",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/hentaibros-config.json",
             "meta": {
                 "displayName": "Hentai Bros",
@@ -977,9 +1024,12 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 5,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "65b6c2fbde55d30a9df83ed16d013d24e46e70fa7301c9b541a8a334093084af"
+            "checksum": "4c3f838f2f593542bad5d5538abc4a27dd2fd9ca6be5c9f6df8c1247884b56d5"
         },
         {
             "id": "hentaienvy",
@@ -1037,7 +1087,7 @@
         },
         {
             "id": "hentaigasm",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/hentaigasm-config.json",
             "meta": {
                 "displayName": "Hentaigasm",
@@ -1049,13 +1099,16 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 5,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "20b848d43bf1639c72a8bfbed553939f8cb16e918ef98d42e4ad2dca80735636"
+            "checksum": "328fec6c2b10136012af767362f2140cc879c9f40bb7839d023b44d791fe4bef"
         },
         {
             "id": "hentaihaven",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/en/hentaihaven-config.json",
             "meta": {
                 "displayName": "HentaiHaven",
@@ -1068,9 +1121,11 @@
                 "sizeKb": 4,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
-                "videoLayout": "tube"
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "27f7fc439ab13595c393188ea742f23ec8d76679d4bdb36489666aa297b81af2"
+            "checksum": "7e831d021422dbe600c8fa4248134b7860f851cb95a772b2df12633b8bce5021"
         },
         {
             "id": "hentaikun",
@@ -1110,7 +1165,7 @@
         },
         {
             "id": "hentaimama",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/hentaimama-config.json",
             "meta": {
                 "displayName": "Hentaimama",
@@ -1123,13 +1178,15 @@
                 "sizeKb": 4,
                 "bypassStatus": "none",
                 "requiresBypass": false,
-                "videoLayout": "tube"
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "deed4ff60466b5713e18739d725940a9c657dafd5e087b2ff71eef00516d35c0"
+            "checksum": "c346c26df1be4bb18ef70a8799813563085f590999ced2713b90895eb126d190"
         },
         {
             "id": "hentaimoon",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/hentaimoon-config.json",
             "meta": {
                 "displayName": "Hentai Moon",
@@ -1141,9 +1198,12 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 5,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "450ed1e146a85789e98dc9a470de6030ac71a4f08a4fc230a400a0a83954a45d"
+            "checksum": "88c3444c50a447d5f27fa8484c0ffb14171ff33c1e2f8bf3ce5fa6589bb23d5c"
         },
         {
             "id": "hentainexus",
@@ -1165,7 +1225,7 @@
         },
         {
             "id": "hentaiocean",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/hentaiocean-config.json",
             "meta": {
                 "displayName": "Hentai Ocean",
@@ -1177,9 +1237,12 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 4,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "135b125123bf46b1b5a75b8dd8a3bb51dabf9ea74a7517de144e858c4cd89f0e"
+            "checksum": "750ede90b89684c6e5e7c1dbab6fe2626d816a4e070d00b8037e59d49e8ea730"
         },
         {
             "id": "hentairead",
@@ -1219,7 +1282,7 @@
         },
         {
             "id": "hentaitube",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/hentaitube-config.json",
             "meta": {
                 "displayName": "HentaiTube",
@@ -1231,13 +1294,16 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 5,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "fea1e1f6cdbe6570ebdccc195291d0a3ad89a1e45840252087d2fa0ff4dc354f"
+            "checksum": "d212debd3e1dc6279caa6f9ec2e84d9af4ae4dc435579ab4d3d037db871fb663"
         },
         {
             "id": "hentaiworld",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/hentaiworld-config.json",
             "meta": {
                 "displayName": "HentaiWorld",
@@ -1249,9 +1315,12 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 4,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "1203fe60421d7b1dbf8f6df6725d75a2ecdcc113cb88e15576910dc528a61da5"
+            "checksum": "270996384920232128c1eb8b2e3eec84b3a502dce56001ac481df55a99d4aaa7"
         },
         {
             "id": "hentaixcomic",
@@ -1345,7 +1414,7 @@
         },
         {
             "id": "hstream",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/hstream-config.json",
             "meta": {
                 "displayName": "HStream.moe",
@@ -1355,11 +1424,14 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "8f6eab31cb4d8376ab31bbcb15e7b2dcea46f47a588d7cdf91c6318e78dfad5a"
+            "checksum": "bd65fb19727ed768cf22d055fc687615869c92b448929488aac35a85b31e0911"
         },
         {
             "id": "hunlightcomics",
@@ -2083,7 +2155,7 @@
         },
         {
             "id": "missav",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/missav-config.json",
             "meta": {
                 "displayName": "MissAV",
@@ -2093,11 +2165,14 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 6,
                 "bypassStatus": "lazy",
-                "requiresBypass": true
+                "requiresBypass": true,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "1878bacf3322fd6cfc19f5af363734be9dcd8a7bad5667030c6e021958c6f387"
+            "checksum": "84760c4c6ecd0aa9a6caa3ca65250a6da6df1dd536986d3136be7d2a8c57dcb6"
         },
         {
             "id": "octopusmangacom",
@@ -2119,7 +2194,7 @@
         },
         {
             "id": "oppaistream",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/en/oppaistream-config.json",
             "meta": {
                 "displayName": "Oppai.Stream",
@@ -2131,9 +2206,12 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 6,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "089813e5bae2b2f17273fa2d66d892d9c63c5f54e3610d53c58495c82999772e"
+            "checksum": "6d39741e2117c871d8ca34525a47f7b970839862d45305bc3badde1b13f5d18a"
         },
         {
             "id": "orchisasia",
@@ -2227,7 +2305,7 @@
         },
         {
             "id": "rule34video",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/en/rule34video-config.json",
             "meta": {
                 "displayName": "Rule34Video",
@@ -2240,9 +2318,11 @@
                 "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
-                "videoLayout": "tube"
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "5a1ae46585c826c8f1bb7df49cd6ba72ec8acb2befb028594139562faba13f0b"
+            "checksum": "95f951113fcf0052c02955b999356551c10a7dee00d12d1528d2f86478e67368"
         },
         {
             "id": "s2readcom",
@@ -2300,7 +2380,7 @@
         },
         {
             "id": "sfmcompile",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/sfmcompile-config.json",
             "meta": {
                 "displayName": "SFM Compile",
@@ -2313,9 +2393,11 @@
                 "sizeKb": 5,
                 "bypassStatus": "none",
                 "requiresBypass": false,
-                "videoLayout": "tube"
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "3f11f8467b8f203883217ea11d9f82ff17055ecb9e8102b3af6928170f1ce44c"
+            "checksum": "2faeaf5915fbe3b343fd31a42c557b4d664c24c67b3a8e26a194d1d281ad49ff"
         },
         {
             "id": "spyfakku",
@@ -2391,7 +2473,7 @@
         },
         {
             "id": "underhentai",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/underhentai-config.json",
             "meta": {
                 "displayName": "UnderHentai",
@@ -2403,9 +2485,12 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 5,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "fdaf8a1e85a633c8d50e60ad5ddb83ca9dc4fbc455dfc7f722b15d7e8ac60987"
+            "checksum": "7ccf189ae390f2b761894a4b0223b90a2738413d81f1160ddac30b3469e0e81e"
         },
         {
             "id": "violetmangacom",
@@ -2553,7 +2638,7 @@
         },
         {
             "id": "aicuncao",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/ch/aicuncao-config.json",
             "meta": {
                 "displayName": "Aicuncao (春潮短劇)",
@@ -2565,13 +2650,16 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 6,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "movie",
+                "exposure": "mixedAdult"
             },
-            "checksum": "5d51e0a02b0217c50535906cd10962b538e4e979bdd160267061282d1904655c"
+            "checksum": "102a70c0b2944c67a511ab3e8bbd47caa780262d218a2313c5b796085c07b597"
         },
         {
             "id": "ailieyan",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/ch/ailieyan-config.json",
             "meta": {
                 "displayName": "Ailieyan (獵艷短劇)",
@@ -2583,13 +2671,16 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 5,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "movie",
+                "exposure": "mixedAdult"
             },
-            "checksum": "4a023bd2e5f09b90448f57c3458ca8fbf1dc9ab905df18adef55782e941d716c"
+            "checksum": "8ce41c18f88eb5f8dd32a30e25c23ffb80b7e122a0dff973f60f7cb70641abc0"
         },
         {
             "id": "aimiqin",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/ch/aimiqin-config.json",
             "meta": {
                 "displayName": "Aimiqin (迷情短剧)",
@@ -2601,13 +2692,16 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 5,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "movie",
+                "exposure": "mixedAdult"
             },
-            "checksum": "c246ee353453b98fb9eb3a2f6c75c5d37196375e9e085319c015de5b0b1d1e8e"
+            "checksum": "40cd4f4782ed7b70d5c8d01e7281c632d8599c2032e492fe2ce641b4f73dddd3"
         },
         {
             "id": "airugutv",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/ch/airugutv-config.json",
             "meta": {
                 "displayName": "Airugutv (入骨短劇)",
@@ -2619,13 +2713,16 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 5,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "movie",
+                "exposure": "mixedAdult"
             },
-            "checksum": "315c7d770ac620a4b6ad8c37c6d0c1a35879cd1c40d92a4d2d438f73f3be8de4"
+            "checksum": "c298d82a521eed8c78873b624b85d71701c22fdecfa6c6f3edd4f9d8f7a66e13"
         },
         {
             "id": "aiyemu",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/ch/aiyemu-config.json",
             "meta": {
                 "displayName": "Aiyemu (夜幕短剧)",
@@ -2637,13 +2734,16 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 6,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "movie",
+                "exposure": "mixedAdult"
             },
-            "checksum": "64f9a8350606b5b40a78380818c9fe40cb87fbe06dd33a927c186ff0cb15a356"
+            "checksum": "102f9ef1f4e24c0730965f202962ca93a4c439c2cd1743efdcdf3ba7901aa095"
         },
         {
             "id": "hanime1",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/ch/hanime1-config.json",
             "meta": {
                 "displayName": "Hanime1.me",
@@ -2656,9 +2756,11 @@
                 "sizeKb": 6,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
-                "videoLayout": "tube"
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "6b030fd045c34ea584edc8b0837849e4341f7484cdaf97e9a354373c2a912607"
+            "checksum": "4a95d849116f61ca8a5052057233e63c7b019298a94562d69886cdd385a77279"
         },
         {
             "id": "beauty3600000",
@@ -2770,7 +2872,7 @@
         },
         {
             "id": "javguru",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/global/javguru-config.json",
             "meta": {
                 "displayName": "JAV Guru",
@@ -2780,15 +2882,18 @@
                 "language": "global",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "e5563f146b4ac172b9fc06391fb1f5f02fb20d7ff0ce07c577e3abd36cf611a4"
+            "checksum": "a61badc4c13ab816a3d0f46fb5508935ba1c69a40a5be5b4a3d63a90cea8d611"
         },
         {
             "id": "javtiful",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/global/javtiful-config.json",
             "meta": {
                 "displayName": "Javtiful",
@@ -2800,9 +2905,12 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 6,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
             },
-            "checksum": "af130dfbb05eefaffecac4b952d84501deb7c99fc18092ac6f201898ea25d488"
+            "checksum": "9458b29191593dd6530b7a955ba6201f15f05737291ac4683e794d0632929d98"
         },
         {
             "id": "manga18.club",

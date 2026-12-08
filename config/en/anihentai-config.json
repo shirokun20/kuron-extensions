@@ -2,7 +2,7 @@
   "source": "anihentai",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://anihentai.com",
@@ -10,7 +10,10 @@
     "displayName": "AniHentai",
     "iconPath": "./images/anihentai.png",
     "brandColor": "#E8677B",
-    "openInBrowserUrl": "https://anihentai.com"
+    "openInBrowserUrl": "https://anihentai.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult"
   },
   "network": {
     "requiresBypass": false,
@@ -143,6 +146,17 @@
             "anihentai.com",
             "nhplayer.com"
           ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
         }
       }
     }

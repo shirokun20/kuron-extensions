@@ -2,7 +2,7 @@
   "source": "hanime",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hanime.tv",
@@ -11,7 +11,23 @@
     "iconPath": "./images/hanime.png",
     "brandColor": "#F97316",
     "openInBrowserUrl": "https://hanime.tv",
-    "videoLayout": "tube"
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "homeRails": [
+      {
+        "id": "newest",
+        "title": "Newest",
+        "patternKey": "adapter:newest",
+        "paginated": false
+      },
+      {
+        "id": "most-favorited",
+        "title": "Most Favorited",
+        "patternKey": "adapter:favorites",
+        "paginated": false
+      }
+    ]
   },
   "network": {
     "requiresBypass": false,

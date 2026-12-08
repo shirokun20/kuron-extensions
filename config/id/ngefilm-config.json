@@ -2,7 +2,7 @@
   "source": "ngefilm",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new39.ngefilm.site",
@@ -10,7 +10,37 @@
     "displayName": "Ngefilm",
     "openInBrowserUrl": "https://new39.ngefilm.site/",
     "iconPath": "./images/ngefilm.png",
-    "brandColor": "#0EA5E9"
+    "brandColor": "#0EA5E9",
+    "videoLayout": "poster",
+    "watchRole": "movie",
+    "exposure": "sfw",
+    "homeRails": [
+      {
+        "id": "latest",
+        "title": "Terbaru",
+        "patternKey": "home"
+      },
+      {
+        "id": "action",
+        "title": "Aksi",
+        "patternKey": "genreSearch",
+        "params": {
+          "tag": "action"
+        }
+      },
+      {
+        "id": "usa",
+        "title": "USA",
+        "patternKey": "countryUSA",
+        "paginated": false
+      },
+      {
+        "id": "y2025",
+        "title": "2025",
+        "patternKey": "year2025",
+        "paginated": false
+      }
+    ]
   },
   "network": {
     "requiresBypass": false,
@@ -99,6 +129,14 @@
         "url": "/cast/{tag}/page/{page}/",
         "tagTransform": "slug",
         "inherits": "artistSearch"
+      },
+      "countryUSA": {
+        "url": "/country/usa/",
+        "inherits": "home"
+      },
+      "year2025": {
+        "url": "/year/2025/",
+        "inherits": "home"
       }
     },
     "selectors": {
@@ -204,6 +242,64 @@
         "page": {
           "type": "page",
           "queryParam": "page"
+        },
+        "post_type": {
+          "queryParam": "post_type",
+          "type": "select",
+          "label": "Tipe",
+          "options": [
+            {
+              "name": "Film",
+              "value": "movie"
+            },
+            {
+              "name": "Series",
+              "value": "tv"
+            }
+          ]
+        },
+        "orderby": {
+          "queryParam": "orderby",
+          "type": "select",
+          "label": "Urut",
+          "options": [
+            {
+              "name": "Judul",
+              "value": "title"
+            },
+            {
+              "name": "Tanggal",
+              "value": "date"
+            },
+            {
+              "name": "Rating",
+              "value": "rating"
+            }
+          ]
+        },
+        "genre": {
+          "queryParam": "genre",
+          "type": "text",
+          "label": "Genre",
+          "placeholder": "cth: action"
+        },
+        "movieyear": {
+          "queryParam": "movieyear",
+          "type": "text",
+          "label": "Tahun",
+          "placeholder": "cth: 2025"
+        },
+        "country": {
+          "queryParam": "country",
+          "type": "text",
+          "label": "Negara",
+          "placeholder": "cth: usa"
+        },
+        "quality": {
+          "queryParam": "quality",
+          "type": "text",
+          "label": "Kualitas",
+          "placeholder": "cth: hd"
         }
       }
     }

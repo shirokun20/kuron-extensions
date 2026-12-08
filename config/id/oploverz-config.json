@@ -2,7 +2,7 @@
   "source": "oploverz",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://oploverz.ch",
@@ -10,7 +10,10 @@
     "displayName": "Oploverz",
     "iconPath": "./images/oploverz.png",
     "brandColor": "#EF4444",
-    "openInBrowserUrl": "https://oploverz.ch"
+    "openInBrowserUrl": "https://oploverz.ch",
+    "videoLayout": "poster",
+    "watchRole": "anime",
+    "exposure": "sfw"
   },
   "network": {
     "requiresBypass": false,

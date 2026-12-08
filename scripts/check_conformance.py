@@ -300,6 +300,96 @@ def _rule_video_layout(cfg, path):
     return []
 
 
+WATCH_ROLES = ("anime", "movie", "adult")
+EXPOSURES = ("sfw", "mixedAdult", "adult")
+
+
+def _rule_watch_role(cfg, path):
+    """R11: ui.watchRole/ui.exposure must use the rated enum values."""
+    out = []
+    ui = cfg.get("ui")
+    if not isinstance(ui, dict):
+        return out
+    src = cfg.get("source", "<unknown>")
+    role = ui.get("watchRole")
+    if role is not None and role not in WATCH_ROLES:
+        out.append(
+            f"{path}: R11 ({src}) ui.watchRole must be one of "
+            f"anime|movie|adult, got {role!r}"
+        )
+    exposure = ui.get("exposure")
+    if exposure is not None and exposure not in EXPOSURES:
+        out.append(
+            f"{path}: R11 ({src}) ui.exposure must be one of "
+            f"sfw|mixedAdult|adult, got {exposure!r}"
+        )
+    return out
+
+
+def _rule_home_rails(cfg, path):
+    """R12: ui.homeRails entries must bind to a real scraper route."""
+    out = []
+    ui = cfg.get("ui")
+    if not isinstance(ui, dict) or "homeRails" not in ui:
+        return out
+    src = cfg.get("source", "<unknown>")
+    rails = ui.get("homeRails")
+    if not isinstance(rails, list):
+        return [f"{path}: R12 ({src}) ui.homeRails must be an array"]
+    patterns = _patterns(cfg)
+    has_adapter = isinstance(cfg.get("adapterConfig"), dict)
+    seen = set()
+    for i, rail in enumerate(rails):
+        where = f"{path}: R12 ({src}) ui.homeRails[{i}]"
+        if not isinstance(rail, dict):
+            out.append(f"{where} must be an object")
+            continue
+        rid = rail.get("id")
+        if not isinstance(rid, str) or not rid:
+            out.append(f"{where} missing non-empty string 'id'")
+        elif rid in seen:
+            out.append(f"{where} duplicate rail id {rid!r}")
+        else:
+            seen.add(rid)
+        if not isinstance(rail.get("title"), str) or not rail.get("title"):
+            out.append(f"{where} missing non-empty string 'title'")
+        key = rail.get("patternKey")
+        if not isinstance(key, str) or not key:
+            out.append(f"{where} missing non-empty string 'patternKey'")
+            continue
+        if key.startswith("adapter:"):
+            if not has_adapter:
+                out.append(
+                    f"{where} patternKey {key!r} needs adapterConfig "
+                    f"(config has none)"
+                )
+            continue
+        if key not in patterns:
+            out.append(
+                f"{where} patternKey {key!r} not in scraper.urlPatterns "
+                f"(have: {sorted(patterns)})"
+            )
+        params = rail.get("params")
+        if params is not None:
+            if not isinstance(params, dict):
+                out.append(f"{where} 'params' must be an object")
+            else:
+                for pname, pval in params.items():
+                    if isinstance(pval, str):
+                        continue
+                    if (isinstance(pval, list) and pval
+                            and all(isinstance(v, str) for v in pval)):
+                        continue
+                    out.append(
+                        f"{where} params[{pname!r}] must be a string or "
+                        f"list of strings, got {pval!r}"
+                    )
+        paginated = rail.get("paginated")
+        if paginated is not None and not isinstance(paginated, bool):
+            out.append(f"{where} 'paginated' must be a boolean")
+    return out
+
+
 STATIC_RULES = (
     ("R1", _rule_r1),
     ("R2", _rule_r2),
@@ -311,6 +401,8 @@ STATIC_RULES = (
     ("R8", _rule_r8),
     ("R9", _rule_r9),
     ("R10", _rule_video_layout),
+    ("R11", _rule_watch_role),
+    ("R12", _rule_home_rails),
 )
 
 
@@ -358,7 +450,7 @@ def main(argv=None):
         print(json.dumps(report, indent=2, ensure_ascii=False))
     else:
         if not violations:
-            print(f"OK: {checked} config(s) passed R1-R9 conformance, "
+            print(f"OK: {checked} config(s) passed R1-R12 conformance, "
                   f"0 violation(s)."
                   + (f" (waived: {sorted(waived)})" if waived else ""))
         for _, msg in violations:

@@ -2,7 +2,7 @@
   "source": "ailieyan",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://ailieyan.com",
@@ -10,7 +10,10 @@
     "displayName": "Ailieyan",
     "iconPath": "./images/ailieyan.png",
     "brandColor": "#7C3AED",
-    "openInBrowserUrl": "https://ailieyan.com"
+    "openInBrowserUrl": "https://ailieyan.com",
+    "videoLayout": "poster",
+    "watchRole": "movie",
+    "exposure": "mixedAdult"
   },
   "network": {
     "requiresBypass": false,

@@ -2,7 +2,7 @@
   "source": "hentaihaven",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaihaven.xxx",
@@ -10,7 +10,9 @@
     "displayName": "HentaiHaven",
     "brandColor": "#FF003C",
     "openInBrowserUrl": "https://hentaihaven.xxx",
-    "videoLayout": "tube"
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult"
   },
   "network": {
     "requiresBypass": true,

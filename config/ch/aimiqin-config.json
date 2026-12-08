@@ -2,7 +2,7 @@
   "source": "aimiqin",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://aimiqin.com",
@@ -10,7 +10,10 @@
     "displayName": "Aimiqin",
     "iconPath": "./images/aimiqin.png",
     "brandColor": "#C81E5B",
-    "openInBrowserUrl": "https://aimiqin.com"
+    "openInBrowserUrl": "https://aimiqin.com",
+    "videoLayout": "poster",
+    "watchRole": "movie",
+    "exposure": "mixedAdult"
   },
   "network": {
     "requiresBypass": false,

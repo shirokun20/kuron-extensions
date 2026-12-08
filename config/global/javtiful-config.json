@@ -2,7 +2,7 @@
   "source": "javtiful",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://javtiful.com",
@@ -10,7 +10,44 @@
     "displayName": "Javtiful",
     "openInBrowserUrl": "https://javtiful.com/id/main",
     "iconPath": "./images/javtiful.png",
-    "brandColor": "#F43F5E"
+    "brandColor": "#F43F5E",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "homeRails": [
+      {
+        "id": "latest",
+        "title": "Terbaru",
+        "patternKey": "home"
+      },
+      {
+        "id": "trending-week",
+        "title": "Trending",
+        "patternKey": "home",
+        "params": {
+          "sort": "popular_week"
+        },
+        "paginated": false
+      },
+      {
+        "id": "most-viewed",
+        "title": "Paling Dilihat",
+        "patternKey": "home",
+        "params": {
+          "sort": "most_viewed"
+        },
+        "paginated": false
+      },
+      {
+        "id": "most-liked",
+        "title": "Paling Disukai",
+        "patternKey": "home",
+        "params": {
+          "sort": "most_liked"
+        },
+        "paginated": false
+      }
+    ]
   },
   "network": {
     "requiresBypass": false,

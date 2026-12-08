@@ -2,7 +2,7 @@
   "source": "lk21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://lk21layarkaca21.cam",
@@ -11,7 +11,34 @@
     "iconPath": "./images/lk21.png",
     "brandColor": "#0EA5E9",
     "openInBrowserUrl": "https://lk21layarkaca21.cam",
-    "videoLayout": "poster"
+    "videoLayout": "poster",
+    "watchRole": "movie",
+    "exposure": "sfw",
+    "homeRails": [
+      {
+        "id": "trending",
+        "title": "Trending",
+        "patternKey": "boxOffice"
+      },
+      {
+        "id": "series",
+        "title": "Series",
+        "patternKey": "series"
+      },
+      {
+        "id": "indonesia",
+        "title": "Indonesia",
+        "patternKey": "countryID"
+      },
+      {
+        "id": "action",
+        "title": "Aksi",
+        "patternKey": "genreSearch",
+        "params": {
+          "tag": "action"
+        }
+      }
+    ]
   },
   "network": {
     "requiresBypass": false,
@@ -103,6 +130,34 @@
       "artistSearchPage": {
         "url": "/cast/{tag}/page/{page}/",
         "tagTransform": "slug",
+        "inherits": "home"
+      },
+      "boxOffice": {
+        "url": "/genre/box-office/",
+        "inherits": "home"
+      },
+      "boxOfficePage": {
+        "url": "/genre/box-office/page/{page}/",
+        "inherits": "boxOffice"
+      },
+      "series": {
+        "url": "/tv/",
+        "inherits": "home"
+      },
+      "seriesPage": {
+        "url": "/tv/page/{page}/",
+        "inherits": "series"
+      },
+      "countryID": {
+        "url": "/country/indonesia/",
+        "inherits": "home"
+      },
+      "countryIDPage": {
+        "url": "/country/indonesia/page/{page}/",
+        "inherits": "countryID"
+      },
+      "year2025": {
+        "url": "/year/2025/",
         "inherits": "home"
       }
     },

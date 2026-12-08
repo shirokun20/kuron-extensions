@@ -2,7 +2,7 @@
   "source": "javguru",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://jav.guru",
@@ -10,7 +10,10 @@
     "displayName": "JAV Guru",
     "openInBrowserUrl": "https://jav.guru/",
     "iconPath": "./images/javguru.png",
-    "brandColor": "#F59E0B"
+    "brandColor": "#F59E0B",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult"
   },
   "network": {
     "requiresBypass": false,
