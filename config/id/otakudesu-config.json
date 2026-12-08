@@ -2,7 +2,7 @@
   "source": "otakudesu",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://otakudesu.blog",
@@ -10,7 +10,8 @@
     "displayName": "Otakudesu",
     "iconPath": "./images/otakudesu.png",
     "brandColor": "#2563EB",
-    "openInBrowserUrl": "https://otakudesu.blog"
+    "openInBrowserUrl": "https://otakudesu.blog",
+    "videoLayout": "poster"
   },
   "network": {
     "requiresBypass": false,

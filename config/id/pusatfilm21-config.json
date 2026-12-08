@@ -2,7 +2,7 @@
   "source": "pusatfilm21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new1.pusatfilm21info.com",
@@ -10,7 +10,8 @@
     "displayName": "PusatFilm21",
     "iconPath": "./images/pusatfilm21.png",
     "brandColor": "#F59E0B",
-    "openInBrowserUrl": "https://new1.pusatfilm21info.com"
+    "openInBrowserUrl": "https://new1.pusatfilm21info.com",
+    "videoLayout": "poster"
   },
   "network": {
     "requiresBypass": false,

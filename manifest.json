@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-08T18:11:26.873136+07:00",
+    "lastUpdated": "2026-12-08T18:30:25.448075+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -277,7 +277,7 @@
         },
         {
             "id": "lk21",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/id/lk21-config.json",
             "meta": {
                 "displayName": "LK21 (Layarkaca21)",
@@ -289,9 +289,10 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 6,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster"
             },
-            "checksum": "979b86481cdadc9dab70a0b628c3956a81224df77bcd56619d3b40ce482f19c1"
+            "checksum": "d6432838ae19de1cfdc06d0b94bc44a03e80bcd39900677435202c19bd3be371"
         },
         {
             "id": "mangaread",
@@ -385,7 +386,7 @@
         },
         {
             "id": "otakudesu",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/id/otakudesu-config.json",
             "meta": {
                 "displayName": "Otakudesu",
@@ -397,13 +398,14 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 6,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster"
             },
-            "checksum": "ff051f27a6026896550e433e73f568f281d5a1dd715a17f0b49967a27b1deb57"
+            "checksum": "efbe02417761140b01778b962a0aae61890737148e2e29b368a206c3f34dcf3b"
         },
         {
             "id": "pusatfilm21",
-            "version": "1.0.7",
+            "version": "1.0.8",
             "url": "config/id/pusatfilm21-config.json",
             "meta": {
                 "displayName": "PusatFilm21",
@@ -415,9 +417,10 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 5,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "poster"
             },
-            "checksum": "3dc52d35c1cb4621248df8183799318c5755393242a86ae6970b4f6718f05c25"
+            "checksum": "6b14df5aa3cb24ec6020e71fc0cf53ad6d0ac1b74d050da6092ec2e4b004517e"
         },
         {
             "id": "samehadaku",
@@ -907,7 +910,7 @@
         },
         {
             "id": "hanime",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/hanime-config.json",
             "meta": {
                 "displayName": "Hanime.tv",
@@ -919,9 +922,10 @@
                 "requiresSpecialAdapter": true,
                 "sizeKb": 2,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "tube"
             },
-            "checksum": "71fb331c70dce89734667481eb1857cf0d8baf84a5c80b71e601abacf16a7fd3"
+            "checksum": "a7b2bf32496430396f11f224fb63ec05ff434b3e871e4c480000670c69f9bca8"
         },
         {
             "id": "hentai3",
@@ -1051,7 +1055,7 @@
         },
         {
             "id": "hentaihaven",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/hentaihaven-config.json",
             "meta": {
                 "displayName": "HentaiHaven",
@@ -1063,9 +1067,10 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 4,
                 "bypassStatus": "lazy",
-                "requiresBypass": true
+                "requiresBypass": true,
+                "videoLayout": "tube"
             },
-            "checksum": "5d7b0c27e78111a16386efeacb2c878cb21c57db2366fa80751e4c8496cdcd09"
+            "checksum": "27f7fc439ab13595c393188ea742f23ec8d76679d4bdb36489666aa297b81af2"
         },
         {
             "id": "hentaikun",
@@ -1105,7 +1110,7 @@
         },
         {
             "id": "hentaimama",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/hentaimama-config.json",
             "meta": {
                 "displayName": "Hentaimama",
@@ -1117,9 +1122,10 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 4,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "tube"
             },
-            "checksum": "d9aa740a934c6fe9bf3536ed5e966da9141c9a11429058adecc0ed6bd4903fce"
+            "checksum": "deed4ff60466b5713e18739d725940a9c657dafd5e087b2ff71eef00516d35c0"
         },
         {
             "id": "hentaimoon",
@@ -2221,7 +2227,7 @@
         },
         {
             "id": "rule34video",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/en/rule34video-config.json",
             "meta": {
                 "displayName": "Rule34Video",
@@ -2233,9 +2239,10 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 6,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "tube"
             },
-            "checksum": "bf7b9a0b2b4bf77f5f7984859a7d9d2bf9ecdb402a7c86ea26043add3302b802"
+            "checksum": "5a1ae46585c826c8f1bb7df49cd6ba72ec8acb2befb028594139562faba13f0b"
         },
         {
             "id": "s2readcom",
@@ -2293,7 +2300,7 @@
         },
         {
             "id": "sfmcompile",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/sfmcompile-config.json",
             "meta": {
                 "displayName": "SFM Compile",
@@ -2305,9 +2312,10 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 5,
                 "bypassStatus": "none",
-                "requiresBypass": false
+                "requiresBypass": false,
+                "videoLayout": "tube"
             },
-            "checksum": "f6e9b6164e73dfa6ef60157619ed5e3870b57d212f130b03a240a250743eae81"
+            "checksum": "3f11f8467b8f203883217ea11d9f82ff17055ecb9e8102b3af6928170f1ce44c"
         },
         {
             "id": "spyfakku",
@@ -2635,7 +2643,7 @@
         },
         {
             "id": "hanime1",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/ch/hanime1-config.json",
             "meta": {
                 "displayName": "Hanime1.me",
@@ -2647,9 +2655,10 @@
                 "requiresSpecialAdapter": false,
                 "sizeKb": 6,
                 "bypassStatus": "lazy",
-                "requiresBypass": true
+                "requiresBypass": true,
+                "videoLayout": "tube"
             },
-            "checksum": "59a1c425c84bb0eafc7132e9d969ed311a5c03595219786c42fdaddb8fb81c8b"
+            "checksum": "6b030fd045c34ea584edc8b0837849e4341f7484cdaf97e9a354373c2a912607"
         },
         {
             "id": "beauty3600000",

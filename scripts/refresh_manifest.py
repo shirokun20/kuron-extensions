@@ -78,6 +78,20 @@ def entry_key(e):
     return (BUCKET_ORDER.get(bucket, 99), e.get("id", ""))
 
 
+VIDEO_LAYOUTS = ("none", "poster", "tube")
+
+
+def desired_video_layout(cfg):
+    """Return ui.videoLayout if valid enum string, else None."""
+    ui = cfg.get("ui")
+    if not isinstance(ui, dict):
+        return None
+    val = ui.get("videoLayout")
+    if isinstance(val, str) and val in VIDEO_LAYOUTS:
+        return val
+    return None
+
+
 def main():
     check_only = "--check" in sys.argv
     errors, warnings = [], []
@@ -149,6 +163,7 @@ def main():
         size_kb = round(len(raw) / 1024)
         want_maint, want_msg = desired_maintenance(cfg, source)
         want_bypass, want_requires = desired_bypass(cfg)
+        want_layout = desired_video_layout(cfg)
         meta = entry["meta"]
         maint_ok = (
             (meta.get("maintenance") is True and
@@ -160,6 +175,11 @@ def main():
             meta.get("bypassStatus") == want_bypass
             and meta.get("requiresBypass") is want_requires
         )
+        layout_ok = (
+            meta.get("videoLayout") == want_layout
+            if want_layout is not None else
+            ("videoLayout" not in meta)
+        )
         if not check_only:
             if (
                 entry.get("version") != version
@@ -167,6 +187,7 @@ def main():
                 or meta.get("sizeKb") != size_kb
                 or not maint_ok
                 or not bypass_ok
+                or not layout_ok
             ):
                 entry["version"] = version
                 entry["checksum"] = digest
@@ -179,6 +200,10 @@ def main():
                     meta.pop("maintenanceMessage", None)
                 meta["bypassStatus"] = want_bypass
                 meta["requiresBypass"] = want_requires
+                if want_layout is not None:
+                    meta["videoLayout"] = want_layout
+                else:
+                    meta.pop("videoLayout", None)
                 synced += 1
         else:
             if entry.get("version") != version:
@@ -205,6 +230,12 @@ def main():
                     f"(manifest {meta.get('bypassStatus')}/"
                     f"{meta.get('requiresBypass')} != file "
                     f"{want_bypass}/{want_requires})"
+                )
+            if not layout_ok:
+                errors.append(
+                    f"{source}: videoLayout drift "
+                    f"(manifest {meta.get('videoLayout')!r} != file "
+                    f"{want_layout!r})"
                 )
 
         if entry["meta"].get("language") != bucket:

@@ -2,7 +2,7 @@
   "source": "hanime1",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://hanime1.me",
@@ -10,7 +10,8 @@
     "displayName": "Hanime1.me",
     "iconPath": "./images/hanime1.png",
     "brandColor": "#D32F2F",
-    "openInBrowserUrl": "https://hanime1.me"
+    "openInBrowserUrl": "https://hanime1.me",
+    "videoLayout": "tube"
   },
   "network": {
     "requiresBypass": true,

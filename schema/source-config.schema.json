@@ -239,6 +239,14 @@
         "searchUrlTemplate": {
           "type": "string"
         },
+        "videoLayout": {
+          "type": "string",
+          "enum": [
+            "none",
+            "poster",
+            "tube"
+          ]
+        },
         "iconPath": {
           "type": "string",
           "description": "Local asset path under images/ (kuron-extensions uses images/<id>.png)."

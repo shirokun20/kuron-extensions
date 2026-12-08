@@ -2,14 +2,15 @@
   "source": "hentaimama",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaimama.io",
   "ui": {
     "displayName": "Hentaimama",
     "brandColor": "#E50914",
-    "openInBrowserUrl": "https://hentaimama.io"
+    "openInBrowserUrl": "https://hentaimama.io",
+    "videoLayout": "tube"
   },
   "network": {
     "requiresBypass": false,

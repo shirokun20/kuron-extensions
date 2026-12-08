@@ -286,6 +286,20 @@ def _rule_r9(cfg, path):
     return out
 
 
+def _rule_video_layout(cfg, path):
+    ui = cfg.get("ui")
+    if not isinstance(ui, dict) or "videoLayout" not in ui:
+        return []
+    val = ui["videoLayout"]
+    if not isinstance(val, str) or val not in ("none", "poster", "tube"):
+        src = cfg.get("source", "<unknown>")
+        return [
+            f"{path}: R10 ({src}) ui.videoLayout must be one of "
+            f"none|poster|tube, got {val!r}"
+        ]
+    return []
+
+
 STATIC_RULES = (
     ("R1", _rule_r1),
     ("R2", _rule_r2),
@@ -296,6 +310,7 @@ STATIC_RULES = (
     ("R7", _rule_r7),
     ("R8", _rule_r8),
     ("R9", _rule_r9),
+    ("R10", _rule_video_layout),
 )
 
 

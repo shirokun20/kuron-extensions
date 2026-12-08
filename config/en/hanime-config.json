@@ -2,7 +2,7 @@
   "source": "hanime",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hanime.tv",
@@ -10,7 +10,8 @@
     "displayName": "Hanime.tv",
     "iconPath": "./images/hanime.png",
     "brandColor": "#F97316",
-    "openInBrowserUrl": "https://hanime.tv"
+    "openInBrowserUrl": "https://hanime.tv",
+    "videoLayout": "tube"
   },
   "network": {
     "requiresBypass": false,
