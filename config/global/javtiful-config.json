@@ -2,7 +2,7 @@
   "source": "javtiful",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://javtiful.com",
@@ -74,7 +74,7 @@
             "id": {
               "selector": "a.video-card__title[href]",
               "attribute": "href",
-              "regex": "/video/([0-9]+/[^/?#]+)"
+              "regex": "/(?:id|en|ja|zh|ko|vi)/(video/[0-9]+/[^/?#]+|[0-9]+-[^/?#]+/preview)"
             },
             "title": {
               "selector": "a.video-card__title",
@@ -125,8 +125,8 @@
         "inherits": "tagSearch",
         "tagTransform": "slug"
       },
-      "detail": "/id/video/{id}",
-      "chapter": "/id/video/{id}",
+      "detail": "/id/{id}",
+      "chapter": "/id/{id}",
       "artistSearch": {
         "url": "/id/search?q={tag}",
         "tagTransform": "urlEncode",
@@ -142,7 +142,7 @@
       "detail": {
         "fields": {
           "title": {
-            "selector": "h1#watch-video-title",
+            "selector": "h1#watch-video-title, h1#preview-title",
             "transform": "cleanText"
           },
           "coverUrl": {
@@ -174,7 +174,7 @@
             "id": {
               "selector": "self",
               "attribute": "href",
-              "regex": "/video/([0-9]+/[^/?#]+)"
+              "regex": "/(?:id|en|ja|zh|ko|vi)/(video/[0-9]+/[^/?#]+|[0-9]+-[^/?#]+/preview)"
             },
             "title": {
               "selector": "self",

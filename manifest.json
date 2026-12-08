@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-08T21:27:41.191281+07:00",
+    "lastUpdated": "2026-12-08T22:49:04.154435+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -2893,7 +2893,7 @@
         },
         {
             "id": "javtiful",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/global/javtiful-config.json",
             "meta": {
                 "displayName": "Javtiful",
@@ -2910,7 +2910,7 @@
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "9458b29191593dd6530b7a955ba6201f15f05737291ac4683e794d0632929d98"
+            "checksum": "b68c07cb97176e5d7da9471f78407ce7aa9e5cb7070c9921457d8450ede93978"
         },
         {
             "id": "manga18.club",
