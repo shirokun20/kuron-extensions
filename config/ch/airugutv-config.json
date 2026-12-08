@@ -2,7 +2,7 @@
   "source": "airugutv",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://airugutv.com",
@@ -153,7 +153,7 @@
           }
         },
         "chapters": {
-          "container": ".ys-web-detail__ep-grid",
+          "container": ".ys-web-detail__ep-grid a.ys-episode",
           "fields": {
             "id": {
               "selector": "self",

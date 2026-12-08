@@ -2,7 +2,7 @@
   "source": "underhentai",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://www.underhentai.net",
@@ -42,11 +42,11 @@
               "regex": "^(?!https?://)(?:https://www\\.underhentai\\.net)?/?([^/?#]+)/?(?:[?#].*)?$"
             },
             "title": {
-              "selector": "a.flex-col:not([target=\"_blank\"]) h3",
+              "selector": "h3",
               "transform": "cleanText"
             },
             "coverUrl": {
-              "selector": "a.flex-col:not([target=\"_blank\"]) img",
+              "selector": "a.flex-col img",
               "attribute": "src"
             }
           },

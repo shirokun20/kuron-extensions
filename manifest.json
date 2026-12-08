@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-08T18:30:25.448075+07:00",
+    "lastUpdated": "2026-12-08T20:36:59.410712+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -169,7 +169,7 @@
         },
         {
             "id": "dutamovie21",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/id/dutamovie21-config.json",
             "meta": {
                 "displayName": "DutaMovie21",
@@ -183,7 +183,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "cef79b119f5bf3c1142ba002f8da1428c952f99aebeb1f79357950abe9749781"
+            "checksum": "0627837c0da0a1e097a213dc9601c2bad648347b4cfd8ebf66b10f2097c25d84"
         },
         {
             "id": "komikcast",
@@ -2391,7 +2391,7 @@
         },
         {
             "id": "underhentai",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/underhentai-config.json",
             "meta": {
                 "displayName": "UnderHentai",
@@ -2405,7 +2405,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "2ad3ef89ff3bfa332322986433796c5a3437a7c3788d825cba7c09486254e8f0"
+            "checksum": "fdaf8a1e85a633c8d50e60ad5ddb83ca9dc4fbc455dfc7f722b15d7e8ac60987"
         },
         {
             "id": "violetmangacom",
@@ -2607,7 +2607,7 @@
         },
         {
             "id": "airugutv",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/ch/airugutv-config.json",
             "meta": {
                 "displayName": "Airugutv (入骨短劇)",
@@ -2621,7 +2621,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "dce764943d6cfef325cde4049736753dce38614780dc270dbc5b77c9dbb2f6e3"
+            "checksum": "315c7d770ac620a4b6ad8c37c6d0c1a35879cd1c40d92a4d2d438f73f3be8de4"
         },
         {
             "id": "aiyemu",

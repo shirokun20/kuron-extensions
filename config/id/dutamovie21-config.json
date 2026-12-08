@@ -2,7 +2,7 @@
   "source": "dutamovie21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://arringtonaccuracy.com",
@@ -162,11 +162,16 @@
           "fallbackToPage": true,
           "includeUnresolvedServerPages": true,
           "embedHosts": [
+            "play.abyssplayer.com",
             "player.abyssplayer.com",
             "morencius.com",
+            "minochinos.com",
             "hgcloud.to",
             "live.playerp2p.online",
-            "dm21.upns.live"
+            "dm21.upns.live",
+            "dm21.embed4me.vip",
+            "voe.sx",
+            "veev.to"
           ],
           "serverTabs": {
             "mode": "formGet",
@@ -179,6 +184,8 @@
           "allowedHosts": [
             "arringtonaccuracy.com",
             "morencius.com",
+            "minochinos.com",
+            "play.abyssplayer.com",
             "player.abyssplayer.com"
           ]
         }
