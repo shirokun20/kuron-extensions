@@ -2,7 +2,7 @@
   "source": "anichin",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://anichin.video",
@@ -11,7 +11,37 @@
     "displayName": "Anichin",
     "iconPath": "./images/anichin.png",
     "brandColor": "#08A879",
-    "openInBrowserUrl": "https://anichin.video"
+    "openInBrowserUrl": "https://anichin.video",
+    "videoLayout": "poster",
+    "watchRole": "anime",
+    "exposure": "sfw",
+    "homeRails": [
+      {
+        "id": "ongoing",
+        "title": "Ongoing",
+        "patternKey": "ongoing",
+        "paginated": false
+      },
+      {
+        "id": "completed",
+        "title": "Completed",
+        "patternKey": "completed",
+        "paginated": false
+      },
+      {
+        "id": "action",
+        "title": "Action",
+        "patternKey": "genreSearch",
+        "params": {
+          "tag": "action"
+        }
+      },
+      {
+        "id": "latest",
+        "title": "Donghua Terbaru",
+        "patternKey": "home"
+      }
+    ]
   },
   "network": {
     "requiresBypass": false,
@@ -138,7 +168,15 @@
         "inherits": "genreSearch"
       },
       "detail": "/seri/{id}/",
-      "chapter": "/nonton/{id}/"
+      "chapter": "/nonton/{id}/",
+      "ongoing": {
+        "url": "/ongoing/",
+        "inherits": "home"
+      },
+      "completed": {
+        "url": "/completed/",
+        "inherits": "home"
+      }
     },
     "selectors": {
       "detail": {
@@ -240,6 +278,13 @@
           "type": "text",
           "label": "Search",
           "placeholder": "Cari judul..."
+        },
+        "genre": {
+          "queryParam": "tag",
+          "type": "tag",
+          "urlPattern": "genreSearch",
+          "label": "Genre",
+          "placeholder": "cth: action"
         }
       }
     }

@@ -2,7 +2,7 @@
   "source": "otakudesu",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://otakudesu.blog",
@@ -11,7 +11,30 @@
     "iconPath": "./images/otakudesu.png",
     "brandColor": "#2563EB",
     "openInBrowserUrl": "https://otakudesu.blog",
-    "videoLayout": "poster"
+    "videoLayout": "poster",
+    "watchRole": "anime",
+    "exposure": "sfw",
+    "homeRails": [
+      {
+        "id": "ongoing",
+        "title": "Ongoing",
+        "patternKey": "home"
+      },
+      {
+        "id": "completed",
+        "title": "Completed",
+        "patternKey": "completed",
+        "paginated": false
+      },
+      {
+        "id": "action",
+        "title": "Action",
+        "patternKey": "genreSearch",
+        "params": {
+          "tag": "action"
+        }
+      }
+    ]
   },
   "network": {
     "requiresBypass": false,
@@ -125,7 +148,11 @@
         "inherits": "genreSearch"
       },
       "detail": "/anime/{id}/",
-      "chapter": "/episode/{id}/"
+      "chapter": "/episode/{id}/",
+      "completed": {
+        "url": "/complete-anime/",
+        "inherits": "home"
+      }
     },
     "selectors": {
       "detail": {

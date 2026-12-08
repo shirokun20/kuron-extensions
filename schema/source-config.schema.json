@@ -247,6 +247,68 @@
             "tube"
           ]
         },
+        "watchRole": {
+          "type": "string",
+          "enum": [
+            "anime",
+            "movie",
+            "adult"
+          ]
+        },
+        "exposure": {
+          "type": "string",
+          "enum": [
+            "sfw",
+            "mixedAdult",
+            "adult"
+          ]
+        },
+        "homeRails": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "patternKey"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "patternKey": {
+                "type": "string",
+                "minLength": 1
+              },
+              "params": {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                }
+              },
+              "paginated": {
+                "type": "boolean",
+                "default": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
         "iconPath": {
           "type": "string",
           "description": "Local asset path under images/ (kuron-extensions uses images/<id>.png)."

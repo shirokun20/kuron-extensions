@@ -2,7 +2,7 @@
   "source": "hentaiocean",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaiocean.com",
@@ -10,7 +10,10 @@
     "displayName": "Hentai Ocean",
     "iconPath": "./images/hentaiocean.png",
     "brandColor": "#5077E8",
-    "openInBrowserUrl": "https://hentaiocean.com"
+    "openInBrowserUrl": "https://hentaiocean.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult"
   },
   "network": {
     "requiresBypass": false,

@@ -2,7 +2,7 @@
   "source": "underhentai",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://www.underhentai.net",
@@ -11,7 +11,29 @@
     "displayName": "UnderHentai",
     "iconPath": "./images/underhentai.png",
     "brandColor": "#7C3AED",
-    "openInBrowserUrl": "https://www.underhentai.net"
+    "openInBrowserUrl": "https://www.underhentai.net",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "homeRails": [
+      {
+        "id": "latest",
+        "title": "Latest",
+        "patternKey": "home"
+      },
+      {
+        "id": "top-week",
+        "title": "Top Week",
+        "patternKey": "topWeek",
+        "paginated": false
+      },
+      {
+        "id": "top-month",
+        "title": "Top Month",
+        "patternKey": "topMonth",
+        "paginated": false
+      }
+    ]
   },
   "network": {
     "requiresBypass": false,
@@ -84,7 +106,15 @@
         "inherits": "home"
       },
       "detail": "/{id}/",
-      "chapter": "/watch/?id={id}"
+      "chapter": "/watch/?id={id}",
+      "topWeek": {
+        "url": "/top/week/",
+        "inherits": "home"
+      },
+      "topMonth": {
+        "url": "/top/month/",
+        "inherits": "home"
+      }
     },
     "selectors": {
       "detail": {

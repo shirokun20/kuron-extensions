@@ -2,14 +2,17 @@
   "source": "oppaistream",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://oppai.stream",
   "ui": {
     "displayName": "Oppai.Stream",
     "brandColor": "#E53935",
-    "openInBrowserUrl": "https://oppai.stream"
+    "openInBrowserUrl": "https://oppai.stream",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult"
   },
   "network": {
     "requiresBypass": false,

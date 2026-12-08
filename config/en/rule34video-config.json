@@ -2,7 +2,7 @@
   "source": "rule34video",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://rule34video.com",
@@ -12,7 +12,9 @@
     "iconPath": "./images/rule34video.png",
     "brandColor": "#579957",
     "openInBrowserUrl": "https://rule34video.com",
-    "videoLayout": "tube"
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult"
   },
   "network": {
     "requiresBypass": false,

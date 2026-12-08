@@ -2,7 +2,7 @@
   "source": "hentaitube",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://www.hentaitube.online",
@@ -10,7 +10,10 @@
     "displayName": "HentaiTube",
     "iconPath": "./images/hentaitube.png",
     "brandColor": "#E43B57",
-    "openInBrowserUrl": "https://www.hentaitube.online"
+    "openInBrowserUrl": "https://www.hentaitube.online",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult"
   },
   "network": {
     "requiresBypass": false,
@@ -157,6 +160,17 @@
           "allowedHosts": [
             "www.hentaitube.online"
           ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
         }
       }
     }

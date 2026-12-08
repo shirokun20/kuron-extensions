@@ -2,7 +2,7 @@
   "source": "anoboy",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://anoboy.gg",
@@ -11,7 +11,10 @@
     "displayName": "Anoboy",
     "iconPath": "./images/anoboy.png",
     "brandColor": "#D93540",
-    "openInBrowserUrl": "https://anoboy.gg"
+    "openInBrowserUrl": "https://anoboy.gg",
+    "videoLayout": "poster",
+    "watchRole": "anime",
+    "exposure": "sfw"
   },
   "network": {
     "requiresBypass": false,

@@ -2,7 +2,7 @@
   "source": "animexin",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://animexin.dev",
@@ -11,7 +11,10 @@
     "displayName": "AnimeXin",
     "iconPath": "./images/animexin.png",
     "brandColor": "#E63B49",
-    "openInBrowserUrl": "https://animexin.dev"
+    "openInBrowserUrl": "https://animexin.dev",
+    "videoLayout": "poster",
+    "watchRole": "anime",
+    "exposure": "sfw"
   },
   "network": {
     "requiresBypass": false,

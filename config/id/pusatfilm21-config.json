@@ -2,7 +2,7 @@
   "source": "pusatfilm21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new1.pusatfilm21info.com",
@@ -11,7 +11,36 @@
     "iconPath": "./images/pusatfilm21.png",
     "brandColor": "#F59E0B",
     "openInBrowserUrl": "https://new1.pusatfilm21info.com",
-    "videoLayout": "poster"
+    "videoLayout": "poster",
+    "watchRole": "movie",
+    "exposure": "sfw",
+    "homeRails": [
+      {
+        "id": "movies",
+        "title": "Movies",
+        "patternKey": "home"
+      },
+      {
+        "id": "series",
+        "title": "Series",
+        "patternKey": "series",
+        "paginated": false
+      },
+      {
+        "id": "action",
+        "title": "Action",
+        "patternKey": "genreSearch",
+        "params": {
+          "tag": "action"
+        }
+      },
+      {
+        "id": "korea",
+        "title": "Korea",
+        "patternKey": "countryKorea",
+        "paginated": false
+      }
+    ]
   },
   "network": {
     "requiresBypass": false,
@@ -105,7 +134,15 @@
         "inherits": "home"
       },
       "detail": "/{id}",
-      "chapter": "/{id}"
+      "chapter": "/{id}",
+      "series": {
+        "url": "/series",
+        "inherits": "home"
+      },
+      "countryKorea": {
+        "url": "/country/south-korea",
+        "inherits": "home"
+      }
     },
     "selectors": {
       "detail": {

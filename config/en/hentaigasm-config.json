@@ -2,7 +2,7 @@
   "source": "hentaigasm",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaigasm.com",
@@ -10,7 +10,10 @@
     "displayName": "Hentaigasm",
     "iconPath": "./images/hentaigasm.png",
     "brandColor": "#DA4778",
-    "openInBrowserUrl": "https://hentaigasm.com"
+    "openInBrowserUrl": "https://hentaigasm.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult"
   },
   "network": {
     "requiresBypass": false,
@@ -162,6 +165,17 @@
             "hentaigasm.com",
             "hgasm2.com"
           ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
         }
       }
     }

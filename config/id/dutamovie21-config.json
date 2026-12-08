@@ -2,7 +2,7 @@
   "source": "dutamovie21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://arringtonaccuracy.com",
@@ -10,7 +10,36 @@
     "displayName": "DutaMovie21",
     "openInBrowserUrl": "https://arringtonaccuracy.com/",
     "iconPath": "./images/dutamovie21.png",
-    "brandColor": "#10B981"
+    "brandColor": "#10B981",
+    "videoLayout": "poster",
+    "watchRole": "movie",
+    "exposure": "sfw",
+    "homeRails": [
+      {
+        "id": "latest",
+        "title": "Terbaru",
+        "patternKey": "home"
+      },
+      {
+        "id": "series",
+        "title": "Series",
+        "patternKey": "series"
+      },
+      {
+        "id": "action",
+        "title": "Aksi",
+        "patternKey": "genreSearch",
+        "params": {
+          "tag": "action"
+        }
+      },
+      {
+        "id": "indonesia",
+        "title": "Indonesia",
+        "patternKey": "countryID",
+        "paginated": false
+      }
+    ]
   },
   "network": {
     "requiresBypass": false,
@@ -99,6 +128,18 @@
         "url": "/cast/{tag}/page/{page}/",
         "tagTransform": "slug",
         "inherits": "artistSearch"
+      },
+      "series": {
+        "url": "/tv/",
+        "inherits": "home"
+      },
+      "seriesPage": {
+        "url": "/tv/page/{page}/",
+        "inherits": "series"
+      },
+      "countryID": {
+        "url": "/country/indonesia/",
+        "inherits": "home"
       }
     },
     "selectors": {

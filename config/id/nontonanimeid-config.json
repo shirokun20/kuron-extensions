@@ -2,7 +2,7 @@
   "source": "nontonanimeid",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://nontonanime.id",
@@ -10,7 +10,30 @@
     "displayName": "Nontonanime ID",
     "openInBrowserUrl": "https://nontonanime.id/",
     "iconPath": "./images/nontonanimeid.png",
-    "brandColor": "#8B5CF6"
+    "brandColor": "#8B5CF6",
+    "videoLayout": "poster",
+    "watchRole": "anime",
+    "exposure": "sfw",
+    "homeRails": [
+      {
+        "id": "trending",
+        "title": "Trending",
+        "patternKey": "trending"
+      },
+      {
+        "id": "latest",
+        "title": "Terbaru",
+        "patternKey": "home"
+      },
+      {
+        "id": "action",
+        "title": "Action",
+        "patternKey": "genreSearch",
+        "params": {
+          "tag": "action"
+        }
+      }
+    ]
   },
   "network": {
     "requiresBypass": false,
@@ -98,6 +121,35 @@
         "url": "/search?q={tag}&page={page}",
         "tagTransform": "urlEncode",
         "inherits": "search"
+      },
+      "trending": {
+        "url": "/trending",
+        "inherits": "home",
+        "list": {
+          "container": "a.trending-styled-card-wrapper[href]",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/anime/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".trending-anime-title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.trending-core-img[src]",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "trendingPage": {
+        "url": "/trending?page={page}",
+        "inherits": "trending"
       }
     },
     "selectors": {
@@ -182,5 +234,34 @@
     "favorite": true,
     "related": false,
     "contentByTag": true
+  },
+  "searchForm": {
+    "urlPattern": "search",
+    "params": {
+      "year": {
+        "queryParam": "year",
+        "type": "text",
+        "label": "Year",
+        "placeholder": "cth: 2025"
+      },
+      "status": {
+        "queryParam": "status",
+        "type": "text",
+        "label": "Status",
+        "placeholder": "cth: ongoing"
+      },
+      "type": {
+        "queryParam": "type",
+        "type": "text",
+        "label": "Tipe",
+        "placeholder": "cth: movie"
+      },
+      "genre": {
+        "queryParam": "genre",
+        "type": "text",
+        "label": "Genre",
+        "placeholder": "cth: action"
+      }
+    }
   }
 }

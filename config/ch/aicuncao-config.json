@@ -2,7 +2,7 @@
   "source": "aicuncao",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://aicuncao.com",
@@ -11,7 +11,10 @@
     "displayName": "春潮短劇",
     "iconPath": "./images/aicuncao.png",
     "brandColor": "#4FA3A3",
-    "openInBrowserUrl": "https://aicuncao.com"
+    "openInBrowserUrl": "https://aicuncao.com",
+    "videoLayout": "poster",
+    "watchRole": "movie",
+    "exposure": "mixedAdult"
   },
   "network": {
     "requiresBypass": false,

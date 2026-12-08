@@ -2,14 +2,42 @@
   "source": "missav",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://missav.live",
   "ui": {
     "displayName": "MissAV",
     "brandColor": "#FE628E",
-    "openInBrowserUrl": "https://missav.live/en"
+    "openInBrowserUrl": "https://missav.live/en",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "homeRails": [
+      {
+        "id": "new",
+        "title": "New",
+        "patternKey": "home"
+      },
+      {
+        "id": "today-hot",
+        "title": "Today Hot",
+        "patternKey": "todayHot",
+        "paginated": false
+      },
+      {
+        "id": "weekly-hot",
+        "title": "Weekly Hot",
+        "patternKey": "weeklyHot",
+        "paginated": false
+      },
+      {
+        "id": "monthly-hot",
+        "title": "Monthly Hot",
+        "patternKey": "monthlyHot",
+        "paginated": false
+      }
+    ]
   },
   "network": {
     "requiresBypass": true,
@@ -102,7 +130,19 @@
         "inherits": "home"
       },
       "detail": "/en/{id}",
-      "chapter": "/en/{id}"
+      "chapter": "/en/{id}",
+      "todayHot": {
+        "url": "/en/today-hot",
+        "inherits": "home"
+      },
+      "weeklyHot": {
+        "url": "/en/weekly-hot",
+        "inherits": "home"
+      },
+      "monthlyHot": {
+        "url": "/en/monthly-hot",
+        "inherits": "home"
+      }
     },
     "selectors": {
       "detail": {
@@ -160,6 +200,21 @@
             "c.surrit.com",
             "d.surrit.com"
           ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        },
+        "page": {
+          "queryParam": "page",
+          "type": "page"
         }
       }
     }

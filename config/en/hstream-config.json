@@ -2,7 +2,7 @@
   "source": "hstream",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hstream.moe",
@@ -10,7 +10,29 @@
     "displayName": "HStream",
     "brandColor": "#F43F5E",
     "openInBrowserUrl": "https://hstream.moe",
-    "iconPath": "./images/hstream.png"
+    "iconPath": "./images/hstream.png",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "homeRails": [
+      {
+        "id": "uploaded",
+        "title": "Recently Uploaded",
+        "patternKey": "home"
+      },
+      {
+        "id": "released",
+        "title": "Recently Released",
+        "patternKey": "released",
+        "paginated": false
+      },
+      {
+        "id": "most-viewed",
+        "title": "Most Viewed",
+        "patternKey": "mostViewed",
+        "paginated": false
+      }
+    ]
   },
   "network": {
     "requiresBypass": false,
@@ -98,7 +120,15 @@
         "inherits": "home"
       },
       "detail": "/hentai/{id}/",
-      "chapter": "/hentai/{id}/"
+      "chapter": "/hentai/{id}/",
+      "released": {
+        "url": "/search?order=recently-released",
+        "inherits": "home"
+      },
+      "mostViewed": {
+        "url": "/search?order=view-count",
+        "inherits": "home"
+      }
     },
     "selectors": {
       "detail": {
@@ -141,6 +171,17 @@
           "attribute": "src",
           "mode": "page",
           "referer": "https://hstream.moe/"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "live-search",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
         }
       }
     }

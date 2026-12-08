@@ -2,7 +2,7 @@
   "source": "anisail",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://anisail.com",
@@ -11,7 +11,10 @@
     "displayName": "AnimeSail",
     "iconPath": "./images/anisail.png",
     "brandColor": "#EA4D91",
-    "openInBrowserUrl": "https://anisail.com"
+    "openInBrowserUrl": "https://anisail.com",
+    "videoLayout": "poster",
+    "watchRole": "anime",
+    "exposure": "sfw"
   },
   "network": {
     "requiresBypass": true,

@@ -2,7 +2,7 @@
   "source": "hentaimoon",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentai-moon.com",
@@ -11,7 +11,10 @@
     "displayName": "Hentai Moon",
     "iconPath": "./images/hentaimoon.png",
     "brandColor": "#7355A5",
-    "openInBrowserUrl": "https://hentai-moon.com"
+    "openInBrowserUrl": "https://hentai-moon.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult"
   },
   "network": {
     "requiresBypass": false,
