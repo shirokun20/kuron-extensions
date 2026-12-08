@@ -1,0 +1,163 @@
+{
+  "source": "aihuangdou",
+  "idType": "real",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "chinese",
+  "baseUrl": "https://aihuangdou.com",
+  "ui": {
+    "displayName": "AIHuangDou",
+    "description": "AIHuangDou Chinese AI adult short drama streaming with search, tag filter, episode list and official page playback",
+    "openInBrowserUrl": "https://aihuangdou.com/",
+    "iconPath": "./images/aihuangdou.png",
+    "brandColor": "#EC4899",
+    "videoLayout": "poster",
+    "watchRole": "movie",
+    "exposure": "adult"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://aihuangdou.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://aihuangdou.com/"
+    },
+    "allowedHosts": [
+      "aihuangdou.com",
+      "pic.gwvoos.com",
+      "expose.eisees.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/ai-duanju/",
+        "list": {
+          "container": "article.drama-card",
+          "fields": {
+            "id": {
+              "selector": "a.poster-link",
+              "attribute": "href",
+              "regex": "/drama/(\\d+)/"
+            },
+            "title": {
+              "selector": "h3",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.poster-img",
+              "attribute": "data-src"
+            }
+          },
+          "pagination": {
+            "next": "a.page-link[data-pager-dir=\"next\"]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/ai-duanju/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search/video/{query}/",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/search/video/{query}/{page}/",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "tagSearch": {
+        "url": "/tag/{tag}/",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/tag/{tag}/{page}/",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "detail": "/drama/{id}/",
+      "chapter": "/video/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": "meta[property=\"og:description\"]",
+            "attribute": "content"
+          },
+          "genres": {
+            "selector": "a[href^=\"/tag/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "#nineEpisodeGrid a",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/video/(\\d+(?:/\\d+)?)/"
+            },
+            "title": {
+              "selector": "self",
+              "attribute": "title",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "mode": "page",
+          "referer": "https://aihuangdou.com/"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search short drama..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  }
+}

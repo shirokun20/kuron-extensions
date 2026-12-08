@@ -1,0 +1,99 @@
+{
+  "source": "kemono",
+  "idType": "real",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "global",
+  "baseUrl": "https://kemono.cr",
+  "ui": {
+    "displayName": "Kemono",
+    "description": "Kemono creator post archive with offset-paginated catalog and text search (detail and video playback need engine REST-video support)",
+    "openInBrowserUrl": "https://kemono.cr/",
+    "iconPath": "./images/kemono.png",
+    "brandColor": "#F97316",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://kemono.cr/",
+      "Accept": "text/css"
+    },
+    "imageHeaders": {
+      "Referer": "https://kemono.cr/"
+    },
+    "allowedHosts": [
+      "kemono.cr",
+      "n1.kemono.cr",
+      "n2.kemono.cr",
+      "n3.kemono.cr",
+      "n4.kemono.cr"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "api": {
+    "enabled": true,
+    "endpoints": {
+      "allGalleries": "/api/v1/posts?o={offset}",
+      "search": "/api/v1/posts?q={query}&o={offset}"
+    },
+    "list": {
+      "items": "$.posts[*]",
+      "pagination": {
+        "offsetMode": true,
+        "total": {
+          "path": "$.count"
+        },
+        "pageSize": 50
+      },
+      "fields": {
+        "id": {
+          "selector": "$.id"
+        },
+        "title": {
+          "transform": "cleanText",
+          "selector": "$.title"
+        },
+        "coverUrl": {
+          "prefix": "https://kemono.cr/data",
+          "selector": "$.attachments[0].path"
+        },
+        "description": {
+          "selector": "$.content",
+          "optional": true
+        }
+      }
+    }
+  },
+  "searchForm": {
+    "urlPattern": "search",
+    "params": {
+      "query": {
+        "queryParam": "q",
+        "type": "text",
+        "label": "Search",
+        "placeholder": "Search posts..."
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": false,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": false
+  }
+}

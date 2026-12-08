@@ -1,0 +1,248 @@
+{
+  "baseUrl": "https://yeshex.com",
+  "defaultLanguage": "chinese",
+  "enabled": true,
+  "features": {
+    "advancedSearch": false,
+    "chapters": true,
+    "comments": false,
+    "contentByTag": true,
+    "download": false,
+    "favorite": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "related": false,
+    "search": true,
+    "supportsAuth": false
+  },
+  "idType": "real",
+  "network": {
+    "allowedHosts": [
+      "asms3.wztswx5izri7ulks1e.com",
+      "coms3.wztswx5izri7ulks1e.com",
+      "vods3.wztswx5izri7ulks1e.com",
+      "yeshex.com"
+    ],
+    "headers": {
+      "Referer": "https://yeshex.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://yeshex.com/"
+    },
+    "rateLimit": {
+      "enabled": true,
+      "maxConcurrentRequests": 2,
+      "requestsPerSecond": 2
+    },
+    "requiresBypass": false
+  },
+  "schemaVersion": "2.0",
+  "scraper": {
+    "enabled": true,
+    "responseTransform": "base64HtmlShell",
+    "searchForm": {
+      "params": {
+        "query": {
+          "label": "Search",
+          "placeholder": "Search videos...",
+          "queryParam": "wd",
+          "type": "text"
+        }
+      },
+      "urlPattern": "search"
+    },
+    "selectors": {
+      "detail": {
+        "chapters": {
+          "container": "a.module-read-button",
+          "fields": {
+            "id": {
+              "attribute": "href",
+              "regex": "/play/([^\"?#]+)\\.html",
+              "selector": "self"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText"
+            }
+          }
+        },
+        "fields": {
+          "coverUrl": {
+            "attribute": "data-original",
+            "selector": "div.module-image-info img"
+          },
+          "genres": {
+            "extractTagObjects": true,
+            "multi": true,
+            "selector": "p a[href*=\"/vod/search/class/\"]",
+            "tagType": "genre",
+            "transform": "cleanText"
+          },
+          "tags": {
+            "extractTagObjects": true,
+            "multi": true,
+            "selector": "div.module-info-tags a[href*=\"/vod/search/tag/\"]",
+            "tagType": "tag",
+            "transform": "cleanText"
+          },
+          "title": {
+            "selector": "div.dinfo h1",
+            "transform": "cleanText"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "fallbackToPage": true,
+          "jsonAssignment": {
+            "urlField": "url",
+            "variable": "player_aaaa"
+          },
+          "mode": "directExtract",
+          "referer": "https://yeshex.com/"
+        }
+      }
+    },
+    "urlPatterns": {
+      "chapter": "/play/{id}.html",
+      "detail": "/detail/{id}.html",
+      "genreSearch": {
+        "list": {
+          "container": "a.module-poster-item[href*=\"/play/\"]",
+          "fields": {
+            "coverUrl": {
+              "attribute": "src",
+              "selector": "img"
+            },
+            "id": {
+              "attribute": "href",
+              "regex": "/play/(\\d+)/\\d+/\\d+\\.html",
+              "selector": "self"
+            },
+            "title": {
+              "selector": ".module-poster-item-title",
+              "transform": "cleanText"
+            }
+          }
+        },
+        "tagTransform": "urlEncode",
+        "url": "/vod/search/class/{tag}.html"
+      },
+      "genreSearchPage": {
+        "inherits": "genreSearch",
+        "list": {
+          "pagination": {
+            "next": "span.page-current + a.page-number"
+          }
+        },
+        "tagTransform": "urlEncode",
+        "url": "/vod/search/class/{tag}/page/{page}.html"
+      },
+      "home": {
+        "list": {
+          "container": "a.module-poster-item[href*=\"/play/\"]",
+          "fields": {
+            "coverUrl": {
+              "attribute": "src",
+              "selector": "img"
+            },
+            "id": {
+              "attribute": "href",
+              "regex": "/play/(\\d+)/\\d+/\\d+\\.html",
+              "selector": "self"
+            },
+            "title": {
+              "selector": ".module-poster-item-title",
+              "transform": "cleanText"
+            }
+          },
+          "pagination": {
+            "next": "span.page-current + a.page-number"
+          }
+        },
+        "url": "/filter/2.html"
+      },
+      "homePage": {
+        "inherits": "home",
+        "url": "/filter/2/page/{page}.html"
+      },
+      "search": {
+        "list": {
+          "container": "a.module-poster-item[href*=\"/play/\"]",
+          "fields": {
+            "coverUrl": {
+              "attribute": "src",
+              "selector": "img"
+            },
+            "id": {
+              "attribute": "href",
+              "regex": "/play/(\\d+)/\\d+/\\d+\\.html",
+              "selector": "self"
+            },
+            "title": {
+              "selector": ".module-poster-item-title",
+              "transform": "cleanText"
+            }
+          }
+        },
+        "tagTransform": "urlEncode",
+        "url": "/vod/search.html?wd={query}"
+      },
+      "searchPage": {
+        "inherits": "search",
+        "list": {
+          "pagination": {
+            "next": "span.page-current + a.page-number"
+          }
+        },
+        "tagTransform": "urlEncode",
+        "url": "/vod/search/page/{page}/wd/{query}.html"
+      },
+      "tagSearch": {
+        "list": {
+          "container": "a.module-poster-item[href*=\"/play/\"]",
+          "fields": {
+            "coverUrl": {
+              "attribute": "src",
+              "selector": "img"
+            },
+            "id": {
+              "attribute": "href",
+              "regex": "/play/(\\d+)/\\d+/\\d+\\.html",
+              "selector": "self"
+            },
+            "title": {
+              "selector": ".module-poster-item-title",
+              "transform": "cleanText"
+            }
+          }
+        },
+        "tagTransform": "urlEncode",
+        "url": "/vod/search/tag/{tag}.html"
+      },
+      "tagSearchPage": {
+        "inherits": "tagSearch",
+        "list": {
+          "pagination": {
+            "next": "span.page-current + a.page-number"
+          }
+        },
+        "tagTransform": "urlEncode",
+        "url": "/vod/search/page/{page}/tag/{tag}.html"
+      }
+    }
+  },
+  "source": "yeshex",
+  "ui": {
+    "brandColor": "#E91E63",
+    "description": "Yeshex Chinese adult video streaming with search, genre and tag filters, episode list and in-page playback",
+    "displayName": "Yeshex",
+    "exposure": "adult",
+    "iconPath": "./images/yeshex.png",
+    "openInBrowserUrl": "https://yeshex.com/",
+    "videoLayout": "poster",
+    "watchRole": "adult"
+  },
+  "version": "1.0.0"
+}

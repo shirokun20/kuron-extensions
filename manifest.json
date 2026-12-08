@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-08T22:49:04.154435+07:00",
+    "lastUpdated": "2026-12-09T05:11:00.878645+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -607,6 +607,27 @@
                 "exposure": "adult"
             },
             "checksum": "31f51daadbec7faa831a0090337233788c6363cb6af3e29e2500a4d01aeb91d9"
+        },
+        {
+            "id": "animeidhentai",
+            "version": "1.0.0",
+            "url": "config/en/animeidhentai-config.json",
+            "meta": {
+                "displayName": "AnimeIDHentai",
+                "description": "AnimeIDHentai HD hentai episode catalog with paginated browse and text search (series detail and playback need site watch-route or engine support)",
+                "iconUrl": "images/animeidhentai.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 2,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
+            },
+            "checksum": "38315d31f21df48d01db5809fef1f70adb892d717889bad2098c82152584b598"
         },
         {
             "id": "anisascansin",
@@ -1300,6 +1321,27 @@
                 "exposure": "adult"
             },
             "checksum": "d212debd3e1dc6279caa6f9ec2e84d9af4ae4dc435579ab4d3d037db871fb663"
+        },
+        {
+            "id": "hentaitv",
+            "version": "1.0.0",
+            "url": "config/en/hentaitv-config.json",
+            "meta": {
+                "displayName": "Hentai.tv",
+                "description": "Hentai.tv HD hentai episode catalog with paginated browse and text search (series detail and playback need site watch-route or engine support)",
+                "iconUrl": "images/hentaitv.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 2,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
+            },
+            "checksum": "8f647878681d73219fb84d10e456eedd3d2cad86944e9a0c784a708820b1882e"
         },
         {
             "id": "hentaiworld",
@@ -2658,6 +2700,27 @@
             "checksum": "102a70c0b2944c67a511ab3e8bbd47caa780262d218a2313c5b796085c07b597"
         },
         {
+            "id": "aihuangdou",
+            "version": "1.0.0",
+            "url": "config/ch/aihuangdou-config.json",
+            "meta": {
+                "displayName": "AIHuangDou",
+                "description": "AIHuangDou Chinese AI adult short drama streaming with search, tag filter, episode list and official page playback",
+                "iconUrl": "images/aihuangdou.png",
+                "contentType": "anime",
+                "language": "ch",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 4,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "movie",
+                "exposure": "adult"
+            },
+            "checksum": "0422f5b90fe6940ab3dafc6935bbeebb6876ae5704247c65fcc529792a385553"
+        },
+        {
             "id": "ailieyan",
             "version": "1.0.2",
             "url": "config/ch/ailieyan-config.json",
@@ -2763,6 +2826,27 @@
             "checksum": "4a95d849116f61ca8a5052057233e63c7b019298a94562d69886cdd385a77279"
         },
         {
+            "id": "yeshex",
+            "version": "1.0.0",
+            "url": "config/ch/yeshex-config.json",
+            "meta": {
+                "displayName": "Yeshex",
+                "description": "Yeshex Chinese adult video streaming with search, genre and tag filters, episode list and in-page playback",
+                "iconUrl": "images/yeshex.png",
+                "contentType": "anime",
+                "language": "ch",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 7,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "adult",
+                "exposure": "adult"
+            },
+            "checksum": "585c281758f7c77b28b79e9ea5bf33e2d0d0757025bf49a79a74c585f93b2448"
+        },
+        {
             "id": "beauty3600000",
             "version": "1.1.2",
             "url": "config/global/beauty3600000-config.json",
@@ -2779,6 +2863,27 @@
                 "requiresBypass": true
             },
             "checksum": "169d85638e6a8c17ca6d038f0fff9c2bb234f112f01c4b9901a241acb52af954"
+        },
+        {
+            "id": "coomer",
+            "version": "1.0.0",
+            "url": "config/global/coomer-config.json",
+            "meta": {
+                "displayName": "Coomer",
+                "description": "Coomer creator post archive with offset-paginated catalog and text search (detail and video playback need engine REST-video support)",
+                "iconUrl": "images/coomer.png",
+                "contentType": "anime",
+                "language": "global",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 2,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
+            },
+            "checksum": "41497d1c9af3d4d757663d159a6d83df6f205f6ef5729015eea08901d0340619"
         },
         {
             "id": "cosplaytele",
@@ -2911,6 +3016,27 @@
                 "exposure": "adult"
             },
             "checksum": "b68c07cb97176e5d7da9471f78407ce7aa9e5cb7070c9921457d8450ede93978"
+        },
+        {
+            "id": "kemono",
+            "version": "1.0.0",
+            "url": "config/global/kemono-config.json",
+            "meta": {
+                "displayName": "Kemono",
+                "description": "Kemono creator post archive with offset-paginated catalog and text search (detail and video playback need engine REST-video support)",
+                "iconUrl": "images/kemono.png",
+                "contentType": "anime",
+                "language": "global",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 2,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult"
+            },
+            "checksum": "d53e0f7901cfcd52bc013e7f5a465f2324f2d82f1c2adce1061e2e368dab3653"
         },
         {
             "id": "manga18.club",
