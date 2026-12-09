@@ -2,7 +2,7 @@
   "source": "aidorama",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://aidorama.org",
@@ -114,9 +114,11 @@
       },
       "reader": {
         "video": {
-          "container": "div.player",
-          "dataAttribute": "data-src",
-          "mode": "page",
+          "container": "body",
+          "selector": "div.player[data-src], div.srv button[data-src]",
+          "attribute": "data-src",
+          "mode": "directExtract",
+          "fallbackToPage": true,
           "referer": "https://aidorama.org/"
         }
       }
@@ -135,7 +137,7 @@
   "features": {
     "search": true,
     "chapters": true,
-    "download": false,
+    "download": true,
     "favorite": true,
     "comments": false,
     "related": false,

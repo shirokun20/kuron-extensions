@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-09T21:32:28.171570+07:00",
+    "lastUpdated": "2026-12-09T22:54:47.367666+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -532,7 +532,7 @@
         },
         {
             "id": "aidorama",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/aidorama-config.json",
             "meta": {
                 "displayName": "Aidorama",
@@ -542,14 +542,14 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 3,
+                "sizeKb": 4,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "poster",
                 "watchRole": "movie",
                 "exposure": "sfw"
             },
-            "checksum": "fecd4b2657e5389c28482e34d044b10eed87553cbc19a1b3dedf8c1326ea7d38"
+            "checksum": "87e6472e17f26ddfc6b3049ea899ef63723a2bfbe7b3dccea53ca55d874527ef"
         },
         {
             "id": "akazascans",
@@ -847,7 +847,7 @@
         },
         {
             "id": "erodrama",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/erodrama-config.json",
             "meta": {
                 "displayName": "Erodrama",
@@ -864,7 +864,7 @@
                 "watchRole": "movie",
                 "exposure": "adult"
             },
-            "checksum": "10258fcc50bb425747ea905e6c3ce7fa32e723fc39f9ae0a5f5eef457749ae6d"
+            "checksum": "6e0a1ad43412f3f6039fd7876b8384208ad7d7b153493b197814628e3c537143"
         },
         {
             "id": "evascansnet",

@@ -2,7 +2,7 @@
   "source": "erodrama",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://erodrama.com",
@@ -26,6 +26,8 @@
     "allowedHosts": [
       "erodrama.com",
       "s2.hentaimo.com",
+      "s5.hentaimo.com",
+      "hentaimo.com",
       "player.abyssplayer.com"
     ],
     "rateLimit": {
@@ -133,9 +135,11 @@
       },
       "reader": {
         "video": {
-          "container": "div.player",
-          "dataAttribute": "data-src",
-          "mode": "page",
+          "container": "body",
+          "selector": "div.player[data-src], div.srv button[data-src]",
+          "attribute": "data-src",
+          "mode": "directExtract",
+          "fallbackToPage": true,
           "referer": "https://erodrama.com/"
         }
       }
@@ -154,7 +158,7 @@
   "features": {
     "search": true,
     "chapters": true,
-    "download": false,
+    "download": true,
     "favorite": true,
     "comments": false,
     "related": false,
