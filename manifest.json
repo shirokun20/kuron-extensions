@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-10T01:11:32.195797+07:00",
+    "lastUpdated": "2026-12-10T01:16:12.716054+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -2293,7 +2293,7 @@
         },
         {
             "id": "porntasia",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/en/porntasia-config.json",
             "meta": {
                 "displayName": "Porntasia",
@@ -2310,7 +2310,7 @@
                 "watchRole": "movie",
                 "exposure": "adult"
             },
-            "checksum": "d60d5322671defcf821a04d41bf44eea316e48f18a069983081633dc39de915b"
+            "checksum": "3507178dfcab9b81c8fabee7e4536a80ff93adfcfc676772a9b0f31a73c3b81e"
         },
         {
             "id": "rackusreadscom",

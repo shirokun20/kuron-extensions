@@ -30,8 +30,8 @@ Sumber data: `config/*/*-config.json` (kecuali `config/new/`) - regenerate: `pyt
 | Search + Pag + Total | 45 | 112 | 11 | 1 |
 | Detail + Chapters | 167 | 0 | 1 | 1 |
 | Reader (image/video) | 124 | 0 | 45 | 0 |
-| Genre + Pag | 144 | 13 | 10 | 2 |
-| Tag + Pag | 56 | 101 | 10 | 2 |
+| Genre + Pag | 145 | 13 | 9 | 2 |
+| Tag + Pag | 57 | 101 | 9 | 2 |
 | Author + Pag | 19 | 7 | 143 | 0 |
 | Artist + Pag | 21 | 4 | 144 | 0 |
 
@@ -244,7 +244,7 @@ Perbaikan berurutan: 🚫 klaim palsu → ✖️ kritis → ✖️ genre/tag →
   - search+total: pagination hanya punya `next` - total halaman tidak terbaca
   - reader: selectors.reader.images hilang
 
-### 3. ✖️ Genre/Tag tidak ada route (9 config)
+### 3. ✖️ Genre/Tag tidak ada route (8 config)
 
 - **comix** (`config/en/comix-config.json`) - genre, tag
   - home+pagination: endpoint API tanpa param page/offset
@@ -258,9 +258,6 @@ Perbaikan berurutan: 🚫 klaim palsu → ✖️ kritis → ✖️ genre/tag →
   - search+total: pagination hanya punya `next` - total halaman tidak terbaca
   - genre: tidak ada genreSearch / tagQueryMapping / endpoint API
   - tag: tidak ada tagSearch / tagQueryMapping / endpoint API
-- **porntasia** (`config/en/porntasia-config.json`) - genre, tag
-  - genre: features.contentByTag=false - fitur tag/genre dimatikan
-  - tag: features.contentByTag=false - fitur tag/genre dimatikan
 - **yakshacomicscom** (`config/en/yakshacomicscom-config.json`) - genre, tag
   - home+total: pagination hanya punya `next` - total halaman tidak terbaca
   - search+total: pagination hanya punya `next` - total halaman tidak terbaca
@@ -430,7 +427,7 @@ Author/artist route jarang dideklarasikan - ini statistik, **bukan** daftar issu
 | 120 | `config/en/oppaistream-config.json`<br>https://oppai.stream | ✅ `/api/search.php` | ⚠️ `/api/search.php` (next-only) | ✅ `/api/search.php` | ⚠️ `/api/search.php` (next-only) | ✅ listed `/watch/{id}` | ✖️ reader: selectors.reader.images hilang | ✅ `/api/search.php` +pag | ✅ `/api/search.php` +pag | ✅ `/api/search.php` +pag | ✖️ | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search+total: pagination hanya punya `next` - total halaman tidak terbaca<br>reader: selectors.reader.images hilang<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |
 | 121 | `config/en/orchisasia-config.json`<br>https://www.orchisasia.org | ✅ `/comic/` | ⚠️ `/comic/page/{page}/` (next-only) | ✅ `/?s={query}&post_type=wp-manga` | ⚠️ `/page/{page}/?s={query}&post_type=wp-manga` (next-only) | ✅ listed `/comic/{id}/` | ✅ image (chapterDataScript) | ✅ `/comic-genre/{tag}/` +pag | ⚠️ via genre route | ✖️ | ✖️ | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search+total: pagination hanya punya `next` - total halaman tidak terbaca<br>tag: config tanpa tagSearch - kemungkinan memakai route genre<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |
 | 122 | `config/en/paritehaber-config.json`<br>https://www.paritehaber.com | ✅ `/manga/` | ⚠️ `/manga/page/{page}/` (next-only) | ✅ `/?s={query}&post_type=wp-manga` | ⚠️ `/page/{page}/?s={query}&post_type=wp-manga` (next-only) | ✅ listed `/manga/{id}/` | ✅ image (chapterDataScript) | ✅ `/manga-genre/{tag}/` +pag | ⚠️ via genre route | ✖️ | ✖️ | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search+total: pagination hanya punya `next` - total halaman tidak terbaca<br>tag: config tanpa tagSearch - kemungkinan memakai route genre<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |
-| 123 | `config/en/porntasia-config.json`<br>https://porntasia.app | ✅ `/pwa/videos/{video_type}/list?order={order}&page={page}…` (API) | ✅ `/pwa/videos/{video_type}/list?order={order}&page={page}…` (API+total) | ✅ `/pwa/videos/{video_type}/keyword?keyword={query}&order=…` (API) | ✅ `/pwa/videos/{video_type}/keyword?keyword={query}&order=…` (API+total) | ✅ single `/pwa/video/info/{id1}?lang=en&platform=web&limit=25&tok…` | ✅ image (API) | ✖️ nonaktif | ✖️ nonaktif | ✖️ | ✖️ | genre: features.contentByTag=false - fitur tag/genre dimatikan<br>tag: features.contentByTag=false - fitur tag/genre dimatikan<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |
+| 123 | `config/en/porntasia-config.json`<br>https://porntasia.app | ✅ `/pwa/videos/{video_type}/list?order={order}&page={page}…` (API) | ✅ `/pwa/videos/{video_type}/list?order={order}&page={page}…` (API+total) | ✅ `/pwa/videos/{video_type}/keyword?keyword={query}&order=…` (API) | ✅ `/pwa/videos/{video_type}/keyword?keyword={query}&order=…` (API+total) | ✅ single `/pwa/video/info/{id1}?lang=en&platform=web&limit=25&tok…` | ✅ image (API) | ✅ `/pwa/videos/{video_type}/list?order={or…` API+pag | ✅ via-search | ✖️ | ✖️ | author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |
 | 124 | `config/en/rackusreadscom-config.json`<br>https://rackusreads.com | ✅ `/manga/?order=update` | ⚠️ `/manga/page/{page}/?order=update` (next-only) | ✅ `/?s={query}` | ⚠️ `/page/{page}/?s={query}` (next-only) | ✅ listed `/manga/{id}/` | ✅ image | ✅ `/genres/{tag}/` +pag | ⚠️ via genre route | ✖️ | ✖️ | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search+total: pagination hanya punya `next` - total halaman tidak terbaca<br>tag: config tanpa tagSearch - kemungkinan memakai route genre<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |
 | 125 | `config/en/ravenscansorg-config.json`<br>https://ravenscans.org | ✅ `/` | ⚠️ `/page/{page}/` (next-only) | ✅ `/?s={query}` | ⚠️ `/page/{page}/?s={query}` (next-only) | ✅ listed `/manga/{id}/` | ✅ image | ✅ `/genres/{tag}/` +pag | ⚠️ via genre route | ✖️ | ✖️ | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search+total: pagination hanya punya `next` - total halaman tidak terbaca<br>tag: config tanpa tagSearch - kemungkinan memakai route genre<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |
 | 126 | `config/en/readerdecadencescanscom-config.json`<br>https://reader.decadencescans.com | ✅ `/` | ⚠️ `/page/{page}/` (next-only) | ✅ `/?s={query}&post_type=wp-manga` | ⚠️ `/page/{page}/?s={query}&post_type=wp-manga` (next-only) | ✅ listed `/manga/{id}/` | ✅ image (chapterDataScript) | ✅ `/manga-genre/{tag}/` +pag | ⚠️ via genre route | ✖️ | ✖️ | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search+total: pagination hanya punya `next` - total halaman tidak terbaca<br>tag: config tanpa tagSearch - kemungkinan memakai route genre<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |

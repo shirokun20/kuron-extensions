@@ -2,7 +2,7 @@
   "source": "porntasia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://porntasia.app",
@@ -52,6 +52,7 @@
     "endpoints": {
       "allGalleries": "/pwa/videos/{video_type}/list?order={order}&page={page}&limit=25&lang=en&platform=web",
       "search": "/pwa/videos/{video_type}/keyword?keyword={query}&order={order}&page={page}&limit=25&lang=en&platform=web",
+      "tagSearch": "/pwa/videos/{video_type}/list?order={order}&tag_id={tagId}&page={page}&limit=25&lang=en&platform=web",
       "detail": "/pwa/video/info/{id1}?lang=en&platform=web&limit=25&token=&video_type={id0}",
       "images": "/pwa/video/info/{id1}?lang=en&platform=web&limit=25&token=&video_type={id0}"
     },
@@ -103,8 +104,8 @@
           "resolveBase": true
         },
         "tags": {
-          "selector": "$.response.video_tags[*].name",
-          "multi": true
+          "type": "tagObjects",
+          "selector": "$.response.video_tags[*]"
         }
       }
     },
@@ -116,6 +117,16 @@
       ],
       "mediaBase": "https://api.pt1269.com",
       "referer": "https://porntasia.app/"
+    }
+  },
+  "navigation": {
+    "tagQueryMapping": {
+      "default": {
+        "mode": "rawParam",
+        "valueSource": "tagId",
+        "param": "tag_id",
+        "prefixParamFromContentId": "video_type"
+      }
     }
   },
   "searchForm": {
@@ -184,6 +195,6 @@
     "offlineMode": false,
     "advancedSearch": true,
     "supportsAuth": false,
-    "contentByTag": false
+    "contentByTag": true
   }
 }
