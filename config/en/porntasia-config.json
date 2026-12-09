@@ -1,8 +1,8 @@
 {
   "source": "porntasia",
-  "idType": "real",
+  "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://porntasia.app",
@@ -11,12 +11,12 @@
   },
   "ui": {
     "displayName": "Porntasia",
-    "description": "Porntasia anime/hentai video streaming via REST API with HLS multi-resolution playback",
+    "description": "Porntasia JAV/Long, Short, and Anime video streaming via REST API with HLS playback",
     "iconPath": "./images/porntasia.png",
     "brandColor": "#FF3B7F",
-    "openInBrowserUrl": "https://porntasia.app/anime",
+    "openInBrowserUrl": "https://porntasia.app/",
     "videoLayout": "tube",
-    "watchRole": "anime",
+    "watchRole": "movie",
     "exposure": "adult"
   },
   "network": {
@@ -45,11 +45,14 @@
   "api": {
     "enabled": true,
     "url": "https://api.pt1269.com",
+    "defaultParams": {
+      "video_type": "long"
+    },
     "endpoints": {
-      "allGalleries": "/pwa/videos/anime/list?order=time&page={page}&limit=25&lang=en&platform=web",
-      "search": "/pwa/videos/anime/keyword?keyword={query}&page={page}&limit=25&lang=en&platform=web",
-      "detail": "/pwa/video/info/{id}?lang=en&platform=web&limit=25&token=&video_type=anime",
-      "images": "/pwa/video/info/{id}?lang=en&platform=web&limit=25&token=&video_type=anime"
+      "allGalleries": "/pwa/videos/{video_type}/list?order=time&page={page}&limit=25&lang=en&platform=web",
+      "search": "/pwa/videos/{video_type}/keyword?keyword={query}&page={page}&limit=25&lang=en&platform=web",
+      "detail": "/pwa/video/info/{id1}?lang=en&platform=web&limit=25&token=&video_type={id0}",
+      "images": "/pwa/video/info/{id1}?lang=en&platform=web&limit=25&token=&video_type={id0}"
     },
     "list": {
       "items": "$.response.videos[*]",
@@ -58,8 +61,15 @@
         "pageSize": 25
       },
       "fields": {
-        "id": {
+        "video_type": {
+          "selector": "$.video_type"
+        },
+        "video_id": {
           "selector": "$.video_id"
+        },
+        "id": {
+          "selector": "$.video_id",
+          "composeTemplate": "{video_type}/{video_id}"
         },
         "title": {
           "selector": "$.video_title",
@@ -73,8 +83,15 @@
     },
     "detail": {
       "fields": {
-        "id": {
+        "video_type": {
+          "selector": "$.response.video_type"
+        },
+        "video_id": {
           "selector": "$.response.video_id"
+        },
+        "id": {
+          "selector": "$.response.video_id",
+          "composeTemplate": "{video_type}/{video_id}"
         },
         "title": {
           "selector": "$.response.video_title",
@@ -104,10 +121,30 @@
     "urlPattern": "search",
     "params": {
       "query": {
-        "queryParam": "keyword",
+        "queryParam": "query",
         "type": "text",
         "label": "Search",
-        "placeholder": "Search anime videos..."
+        "placeholder": "Search JAV, short, or anime..."
+      },
+      "video_type": {
+        "queryParam": "video_type",
+        "type": "select",
+        "label": "Tab / Category",
+        "defaultValue": "long",
+        "options": [
+          {
+            "value": "long",
+            "label": "JAV / Long"
+          },
+          {
+            "value": "short",
+            "label": "Short"
+          },
+          {
+            "value": "anime",
+            "label": "Anime"
+          }
+        ]
       }
     }
   },
@@ -120,7 +157,7 @@
     "related": true,
     "generatePdf": false,
     "offlineMode": false,
-    "advancedSearch": false,
+    "advancedSearch": true,
     "supportsAuth": false,
     "contentByTag": false
   }
