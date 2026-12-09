@@ -27,7 +27,8 @@
     "allowedHosts": [
       "hentaigasm.com",
       "hgasm1.com",
-      "hgasm2.com"
+      "hgasm2.com",
+      "hgasm3.com"
     ],
     "rateLimit": {
       "enabled": true,
@@ -156,14 +157,18 @@
       },
       "reader": {
         "video": {
-          "container": "#player_01",
-          "selector": "video source[src], video[src]",
-          "attribute": "src",
-          "mode": "webviewSniff",
+          "container": "#details .entry-content",
+          "selector": "script",
+          "attribute": "",
+          "regex": "\\bfile:\\s*[\"'](https?://[^\"']+)[\"']",
+          "mode": "directExtract",
           "fallbackToPage": true,
+          "referer": "https://hentaigasm.com/",
           "allowedHosts": [
             "hentaigasm.com",
-            "hgasm2.com"
+            "hgasm1.com",
+            "hgasm2.com",
+            "hgasm3.com"
           ]
         }
       }

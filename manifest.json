@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-09T07:00:09.821004+07:00",
+    "lastUpdated": "2026-12-09T07:09:54.050236+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -1125,7 +1125,7 @@
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "328fec6c2b10136012af767362f2140cc879c9f40bb7839d023b44d791fe4bef"
+            "checksum": "d7f001a300ee92fc7d576373ee55a94344e4828cd84a4e00c8165751e5dd67ca"
         },
         {
             "id": "hentaihaven",
