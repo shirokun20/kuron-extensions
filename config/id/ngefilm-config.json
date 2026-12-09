@@ -2,7 +2,7 @@
   "source": "ngefilm",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new39.ngefilm.site",
@@ -191,6 +191,7 @@
           "attribute": "src",
           "mode": "webviewSniff",
           "fallbackToPage": true,
+          "webSourceStripSelector": "ul.muvipro-player-tabs",
           "includeUnresolvedServerPages": true,
           "embedHosts": [
             "morencius.com",

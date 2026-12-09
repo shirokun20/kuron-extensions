@@ -2,7 +2,7 @@
   "source": "lk21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://lk21layarkaca21.cam",
@@ -209,6 +209,7 @@
           "attribute": "src",
           "mode": "webviewSniff",
           "fallbackToPage": true,
+          "webSourceStripSelector": "ul.muvipro-player-tabs",
           "includeUnresolvedServerPages": true,
           "referer": "https://lk21layarkaca21.cam/",
           "embedHosts": [

@@ -2,7 +2,7 @@
   "source": "dutamovie21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://arringtonaccuracy.com",
@@ -201,6 +201,7 @@
           "attribute": "src",
           "mode": "webviewSniff",
           "fallbackToPage": true,
+          "webSourceStripSelector": "ul.muvipro-player-tabs",
           "includeUnresolvedServerPages": true,
           "embedHosts": [
             "play.abyssplayer.com",

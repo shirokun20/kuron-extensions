@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-09T22:54:47.367666+07:00",
+    "lastUpdated": "2026-12-09T23:12:00.215716+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -184,7 +184,7 @@
         },
         {
             "id": "dutamovie21",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/id/dutamovie21-config.json",
             "meta": {
                 "displayName": "DutaMovie21",
@@ -201,7 +201,7 @@
                 "watchRole": "movie",
                 "exposure": "sfw"
             },
-            "checksum": "562c18739e91e069355f0c3b58b1b75a142b75b4b9efd0ea14c52ae336b904e8"
+            "checksum": "a3477758d08b8955176a7dbbb7c918ec688c10f6663cb0efefbfa04d41f46ca8"
         },
         {
             "id": "komikcast",
@@ -295,7 +295,7 @@
         },
         {
             "id": "lk21",
-            "version": "1.0.7",
+            "version": "1.0.8",
             "url": "config/id/lk21-config.json",
             "meta": {
                 "displayName": "LK21 (Layarkaca21)",
@@ -312,7 +312,7 @@
                 "watchRole": "movie",
                 "exposure": "sfw"
             },
-            "checksum": "7e1e4030c42ed65b6d889e4c6aa6b4dbf0eb02b4389a1c1fa2ea2dff60089df3"
+            "checksum": "6d8e7195528599cab54237778f1780bead7a0c92c5b5bf11b80a7947de1890cb"
         },
         {
             "id": "mangaread",
@@ -334,7 +334,7 @@
         },
         {
             "id": "ngefilm",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/id/ngefilm-config.json",
             "meta": {
                 "displayName": "Ngefilm",
@@ -351,7 +351,7 @@
                 "watchRole": "movie",
                 "exposure": "sfw"
             },
-            "checksum": "f4ced1ef76d839dd09931ca76db804c8d8fb8ae0ba01029ad9fbd25a97711eff"
+            "checksum": "dedb2e8bb62451d380565392371b964ba596cbdcf94c85fdfd79cb1dd9ef8d1e"
         },
         {
             "id": "ngomik",
@@ -436,7 +436,7 @@
         },
         {
             "id": "pusatfilm21",
-            "version": "1.0.9",
+            "version": "1.0.10",
             "url": "config/id/pusatfilm21-config.json",
             "meta": {
                 "displayName": "PusatFilm21",
@@ -453,7 +453,7 @@
                 "watchRole": "movie",
                 "exposure": "sfw"
             },
-            "checksum": "1a6904487c855b7d286b0d86c9ec2a2717bbb0a3c2f5a3481a01194946f86c61"
+            "checksum": "bc7b0267476b2b93f29bd78c58b9f008926c1b6e8f78598f1927d9f61cc7db90"
         },
         {
             "id": "samehadaku",

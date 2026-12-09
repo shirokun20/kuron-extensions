@@ -2,7 +2,7 @@
   "source": "pusatfilm21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new1.pusatfilm21info.com",
@@ -189,6 +189,14 @@
           "attribute": "src",
           "mode": "page",
           "fallbackToPage": true,
+          "webSourceStripSelector": "#kp-bar",
+          "webSourceHostKeywords": [
+            "VIKINGFILE",
+            "STREAMTAPE",
+            "HYDRAX",
+            "GDPLAYER",
+            "KOTAKAJAIB"
+          ],
           "referer": "https://new1.pusatfilm21info.com/",
           "inlineEmbedPattern": "embedUrl\\\\?\"\\s*:\\s*\\\\?\"(https?:(?:\\\\u[0-9a-fA-F]{4}|\\\\/|[^\"\\\\])+)",
           "excludeEmbedPatterns": [
