@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-09T23:28:58.556710+07:00",
+    "lastUpdated": "2026-12-10T00:19:54.905317+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -2292,6 +2292,27 @@
             "checksum": "80766b50a643a18b3b71994973b9f9a3953637a2d8a59e7b296f8cea73ec8c4b"
         },
         {
+            "id": "porntasia",
+            "version": "1.0.0",
+            "url": "config/en/porntasia-config.json",
+            "meta": {
+                "displayName": "Porntasia",
+                "description": "Porntasia anime/hentai video streaming via REST API with HLS multi-resolution playback",
+                "iconUrl": "images/porntasia.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 3,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "anime",
+                "exposure": "adult"
+            },
+            "checksum": "6f1fd1eff92f02ae5047c887fee729c0df6abf8f4ececcd8504da6dd0c59da42"
+        },
+        {
             "id": "rackusreadscom",
             "version": "1.0.8",
             "url": "config/en/rackusreadscom-config.json",
@@ -2680,7 +2701,7 @@
         },
         {
             "id": "aicuncao",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/ch/aicuncao-config.json",
             "meta": {
                 "displayName": "Aicuncao (春潮短劇)",
@@ -2697,11 +2718,11 @@
                 "watchRole": "movie",
                 "exposure": "mixedAdult"
             },
-            "checksum": "102a70c0b2944c67a511ab3e8bbd47caa780262d218a2313c5b796085c07b597"
+            "checksum": "91d1833ae8d58b427a9cb50a870c3247f2ed3a76a1f8ef102291710e7576d6a6"
         },
         {
             "id": "aihuangdou",
-            "version": "1.0.1",
+            "version": "1.0.3",
             "url": "config/ch/aihuangdou-config.json",
             "meta": {
                 "displayName": "AIHuangDou",
@@ -2718,11 +2739,11 @@
                 "watchRole": "movie",
                 "exposure": "adult"
             },
-            "checksum": "03c481858d6780638bc91a6f7f2533e851cf849a03a480e432ea5abc4384d94a"
+            "checksum": "e4a7b976dc5fee6d4ffab821ecd0dbdd809a16156c7c8b4acff97e0840e70309"
         },
         {
             "id": "ailieyan",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/ch/ailieyan-config.json",
             "meta": {
                 "displayName": "Ailieyan (獵艷短劇)",
@@ -2739,11 +2760,11 @@
                 "watchRole": "movie",
                 "exposure": "mixedAdult"
             },
-            "checksum": "8ce41c18f88eb5f8dd32a30e25c23ffb80b7e122a0dff973f60f7cb70641abc0"
+            "checksum": "1e999fb37ed46933634b20d99c52cadccb9f16af57fb8a23ee5b7a033066ffff"
         },
         {
             "id": "aimiqin",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/ch/aimiqin-config.json",
             "meta": {
                 "displayName": "Aimiqin (迷情短剧)",
@@ -2760,11 +2781,11 @@
                 "watchRole": "movie",
                 "exposure": "mixedAdult"
             },
-            "checksum": "40cd4f4782ed7b70d5c8d01e7281c632d8599c2032e492fe2ce641b4f73dddd3"
+            "checksum": "6e70baab919127fc6b260ef2b0de6507762b101ab76e51d2f55830d1c17801b1"
         },
         {
             "id": "airugutv",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/ch/airugutv-config.json",
             "meta": {
                 "displayName": "Airugutv (入骨短劇)",
@@ -2781,11 +2802,11 @@
                 "watchRole": "movie",
                 "exposure": "mixedAdult"
             },
-            "checksum": "c298d82a521eed8c78873b624b85d71701c22fdecfa6c6f3edd4f9d8f7a66e13"
+            "checksum": "604dded20c3125959fb1effa0468aac0704ec47556cdf79f933a4ac839d5e251"
         },
         {
             "id": "aiyemu",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/ch/aiyemu-config.json",
             "meta": {
                 "displayName": "Aiyemu (夜幕短剧)",
@@ -2802,7 +2823,7 @@
                 "watchRole": "movie",
                 "exposure": "mixedAdult"
             },
-            "checksum": "102f9ef1f4e24c0730965f202962ca93a4c439c2cd1743efdcdf3ba7901aa095"
+            "checksum": "af7e36489daabd28c8a0230b3744e343bf82158e8ccacf6a96a15ab878748c8a"
         },
         {
             "id": "hanime1",
@@ -2827,7 +2848,7 @@
         },
         {
             "id": "yeshex",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/ch/yeshex-config.json",
             "meta": {
                 "displayName": "Yeshex",
@@ -2837,14 +2858,14 @@
                 "language": "ch",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "poster",
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "4f53e126c0d41727f130f5de4507df7d00fbf87c90b96d3b0343e21fa85f124f"
+            "checksum": "1ab8ad9a0ae9fc42479faa9301acd2aa2f46af8fd1583acc9d07ac2f5a6d677b"
         },
         {
             "id": "beauty3600000",

@@ -1,0 +1,126 @@
+{
+  "source": "porntasia",
+  "idType": "real",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://porntasia.app",
+  "assetHosts": {
+    "media": "https://img.pt1269.com"
+  },
+  "ui": {
+    "displayName": "Porntasia",
+    "description": "Porntasia anime/hentai video streaming via REST API with HLS multi-resolution playback",
+    "iconPath": "./images/porntasia.png",
+    "brandColor": "#FF3B7F",
+    "openInBrowserUrl": "https://porntasia.app/anime",
+    "videoLayout": "tube",
+    "watchRole": "anime",
+    "exposure": "adult"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Origin": "https://porntasia.app",
+      "Referer": "https://porntasia.app/",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    },
+    "imageHeaders": {
+      "Referer": "https://porntasia.app/"
+    },
+    "allowedHosts": [
+      "porntasia.app",
+      "api.pt1269.com",
+      "img.pt1269.com",
+      "anime.pt1269.com",
+      "files.pt1269.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 3,
+      "maxConcurrentRequests": 4
+    }
+  },
+  "api": {
+    "url": "https://api.pt1269.com",
+    "endpoints": {
+      "allGalleries": "/pwa/videos/anime/list?order=time&page={page}&limit=25&lang=en&platform=web",
+      "search": "/pwa/videos/anime/keyword?keyword={query}&page={page}&limit=25&lang=en&platform=web",
+      "detail": "/pwa/video/info/{id}?lang=en&platform=web&limit=25&token=&video_type=anime",
+      "images": "/pwa/video/info/{id}?lang=en&platform=web&limit=25&token=&video_type=anime"
+    },
+    "list": {
+      "items": "$.response.videos[*]",
+      "pagination": {
+        "total": "$.response.total_results",
+        "pageSize": 25
+      },
+      "fields": {
+        "id": {
+          "selector": "$.video_id"
+        },
+        "title": {
+          "selector": "$.video_title",
+          "transform": "cleanText"
+        },
+        "coverUrl": {
+          "selector": "$.video_thumb",
+          "resolveBase": true
+        }
+      }
+    },
+    "detail": {
+      "fields": {
+        "id": {
+          "selector": "$.response.video_id"
+        },
+        "title": {
+          "selector": "$.response.video_title",
+          "transform": "cleanText"
+        },
+        "coverUrl": {
+          "selector": "$.response.cover",
+          "resolveBase": true
+        },
+        "tags": {
+          "selector": "$.response.video_tags[*].name",
+          "multi": true
+        }
+      }
+    },
+    "images": {
+      "mode": "videoMap",
+      "videoMapPath": "$.response.video_urls",
+      "excludeKeys": [
+        "intro"
+      ],
+      "mediaBase": "https://api.pt1269.com",
+      "referer": "https://porntasia.app/"
+    }
+  },
+  "searchForm": {
+    "urlPattern": "search",
+    "params": {
+      "query": {
+        "queryParam": "keyword",
+        "type": "text",
+        "label": "Search",
+        "placeholder": "Search anime videos..."
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": false,
+    "download": true,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": false
+  }
+}

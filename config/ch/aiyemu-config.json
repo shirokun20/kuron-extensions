@@ -2,7 +2,7 @@
   "source": "aiyemu",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://aiyemu.com",
@@ -28,7 +28,8 @@
     "allowedHosts": [
       "aiyemu.com",
       "vods3.v3v7ye3zj3eon9cfcm.com",
-      "pic.feifeixiang.com"
+      "pic.feifeixiang.com",
+      "fffgood.com"
     ],
     "rateLimit": {
       "enabled": true,

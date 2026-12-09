@@ -2,7 +2,7 @@
   "source": "aimiqin",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://aimiqin.com",
@@ -29,7 +29,8 @@
       "pic.feifeixiang.com",
       "vods3.v3v7ye3zj3eon9cfcm.com",
       "fffgood.com",
-      "vod.ffzy-bofang.com"
+      "vod.ffzy-bofang.com",
+      "p.bfvp26.com"
     ],
     "rateLimit": {
       "enabled": true,
@@ -99,14 +100,14 @@
         "inherits": "search"
       },
       "genreSearch": {
-        "url": "/vod/search/class/{tag}.html",
+        "url": "/type/{tag}.html",
         "tagTransform": "urlEncode",
-        "inherits": "search"
+        "inherits": "home"
       },
       "genreSearchPage": {
-        "url": "/vod/search/class/{tag}/page/{page}.html",
+        "url": "/type/{tag}/page/{page}.html",
         "tagTransform": "urlEncode",
-        "inherits": "search"
+        "inherits": "home"
       },
       "detail": "/detail/{id}.html",
       "chapter": "/play/{id}.html"
@@ -121,6 +122,14 @@
           "coverUrl": {
             "selector": ".mqd-poster img",
             "attribute": "src"
+          },
+          "tags": {
+            "selector": ".mqd-tags a[href*=\"/type/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "preserveCase": true,
+            "tagType": "genre",
+            "transform": "cleanText"
           }
         },
         "chapters": {

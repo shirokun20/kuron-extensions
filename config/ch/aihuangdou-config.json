@@ -2,7 +2,7 @@
   "source": "aihuangdou",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://aihuangdou.com",
@@ -24,10 +24,21 @@
     "imageHeaders": {
       "Referer": "https://aihuangdou.com/"
     },
+    "imageDecryption": {
+      "algorithm": "aes-128-cbc",
+      "key": "f5d965df75336270",
+      "iv": "97b60394abc2fbe1",
+      "hosts": [
+        "pic.jshdwz.cn"
+      ]
+    },
     "allowedHosts": [
       "aihuangdou.com",
       "pic.gwvoos.com",
-      "expose.eisees.com"
+      "expose.eisees.com",
+      "pic.jshdwz.cn",
+      "tp6.jshdwz.cn",
+      "yd-ymwq-hls.tjyyjk.cn"
     ],
     "rateLimit": {
       "enabled": true,
@@ -78,12 +89,10 @@
       },
       "tagSearch": {
         "url": "/tag/{tag}/",
-        "tagTransform": "urlEncode",
         "inherits": "home"
       },
       "tagSearchPage": {
         "url": "/tag/{tag}/{page}/",
-        "tagTransform": "urlEncode",
         "inherits": "home"
       },
       "detail": "/drama/{id}/",
@@ -97,18 +106,18 @@
             "transform": "cleanText"
           },
           "coverUrl": {
-            "selector": "meta[property=\"og:image\"]",
-            "attribute": "content"
+            "selector": "img.poster-img",
+            "attribute": "data-src"
           },
           "description": {
             "selector": "meta[property=\"og:description\"]",
             "attribute": "content"
           },
-          "genres": {
+          "tags": {
             "selector": "a[href^=\"/tag/\"]",
             "multi": true,
             "extractTagObjects": true,
-            "tagType": "genre",
+            "tagType": "tag",
             "transform": "cleanText"
           }
         },

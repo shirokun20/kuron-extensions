@@ -54,7 +54,7 @@
     "selectors": {
       "detail": {
         "chapters": {
-          "container": "a.module-read-button",
+          "container": "div.chpterlist div.list a.link",
           "fields": {
             "id": {
               "attribute": "href",
@@ -73,12 +73,14 @@
             "selector": "div.module-image-info img"
           },
           "genres": {
+            "extractTagObjects": true,
             "multi": true,
             "selector": "p a[href*=\"/vod/search/class/\"]",
             "tagType": "genre",
             "transform": "cleanText"
           },
           "tags": {
+            "extractTagObjects": true,
             "multi": true,
             "selector": "div.module-info-tags a[href*=\"/vod/search/tag/\"]",
             "tagType": "tag",
@@ -104,6 +106,7 @@
     },
     "urlPatterns": {
       "chapter": "/play/{id}.html",
+      "chapters": "/play/{id}/1/1.html",
       "detail": "/detail/{id}.html",
       "genreSearch": {
         "list": {
@@ -242,5 +245,5 @@
     "videoLayout": "poster",
     "watchRole": "adult"
   },
-  "version": "1.0.1"
+  "version": "1.0.2"
 }

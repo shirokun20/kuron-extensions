@@ -2,7 +2,7 @@
   "source": "ailieyan",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://ailieyan.com",
@@ -127,9 +127,7 @@
             "multi": true,
             "extractTagObjects": true,
             "tagType": "genre",
-            "transform": "cleanText",
-            "attribute": "href",
-            "regex": "/vod/search/class/([^/?#]+)\\.html"
+            "transform": "cleanText"
           }
         },
         "chapters": {

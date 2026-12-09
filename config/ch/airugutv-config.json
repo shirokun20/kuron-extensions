@@ -2,7 +2,7 @@
   "source": "airugutv",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://airugutv.com",
@@ -26,7 +26,8 @@
     },
     "allowedHosts": [
       "airugutv.com",
-      "vods3.v3v7ye3zj3eon9cfcm.com"
+      "vods3.v3v7ye3zj3eon9cfcm.com",
+      "fffgood.com"
     ],
     "rateLimit": {
       "enabled": true,
@@ -69,7 +70,7 @@
         "url": "/vod/search.html?wd={query}",
         "tagTransform": "urlEncode",
         "list": {
-          "container": "main a[href*=\"/detail/\"]",
+          "container": "a.module-poster-item",
           "fields": {
             "id": {
               "selector": "self",
@@ -101,7 +102,7 @@
         "url": "/vod/search/class/{tag}.html",
         "tagTransform": "urlEncode",
         "list": {
-          "container": "main a[href*=\"/detail/\"]",
+          "container": "a.module-poster-item",
           "fields": {
             "id": {
               "selector": "self",

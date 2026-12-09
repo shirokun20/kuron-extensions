@@ -2,7 +2,7 @@
   "source": "aicuncao",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://aicuncao.com",
@@ -28,7 +28,8 @@
     "allowedHosts": [
       "aicuncao.com",
       "vods3.v3v7ye3zj3eon9cfcm.com",
-      "pic.feifeixiang.com"
+      "pic.feifeixiang.com",
+      "fffgood.com"
     ],
     "rateLimit": {
       "enabled": true,
@@ -95,7 +96,7 @@
         "inherits": "search"
       },
       "genreSearch": {
-        "url": "/filter/{tag}.html",
+        "url": "/vod/search/class/{tag}.html",
         "tagTransform": "urlEncode",
         "list": {
           "container": "a.module-poster-item",
@@ -117,7 +118,7 @@
         }
       },
       "genreSearchPage": {
-        "url": "/filter/{tag}/page/{page}.html",
+        "url": "/vod/search/class/{tag}/page/{page}.html",
         "tagTransform": "urlEncode",
         "inherits": "genreSearch"
       },
@@ -139,7 +140,7 @@
             "selector": ".ys-web-detail__desc"
           },
           "tags": {
-            "selector": ".ys-web-detail__cate a[href*=\"/type/\"]",
+            "selector": ".ys-web-detail__cate a[href*=\"/vod/search/class/\"]",
             "multi": true,
             "extractTagObjects": true,
             "tagType": "genre",
