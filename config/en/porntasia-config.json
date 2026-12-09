@@ -2,7 +2,7 @@
   "source": "porntasia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://porntasia.app",
@@ -46,11 +46,12 @@
     "enabled": true,
     "url": "https://api.pt1269.com",
     "defaultParams": {
-      "video_type": "long"
+      "video_type": "long",
+      "order": "time"
     },
     "endpoints": {
-      "allGalleries": "/pwa/videos/{video_type}/list?order=time&page={page}&limit=25&lang=en&platform=web",
-      "search": "/pwa/videos/{video_type}/keyword?keyword={query}&page={page}&limit=25&lang=en&platform=web",
+      "allGalleries": "/pwa/videos/{video_type}/list?order={order}&page={page}&limit=25&lang=en&platform=web",
+      "search": "/pwa/videos/{video_type}/keyword?keyword={query}&order={order}&page={page}&limit=25&lang=en&platform=web",
       "detail": "/pwa/video/info/{id1}?lang=en&platform=web&limit=25&token=&video_type={id0}",
       "images": "/pwa/video/info/{id1}?lang=en&platform=web&limit=25&token=&video_type={id0}"
     },
@@ -129,20 +130,44 @@
       "video_type": {
         "queryParam": "video_type",
         "type": "select",
-        "label": "Tab / Category",
+        "label": "Category",
         "defaultValue": "long",
         "options": [
           {
             "value": "long",
-            "label": "JAV / Long"
+            "label": "JAV"
           },
           {
             "value": "short",
-            "label": "Short"
+            "label": "Porn videos"
           },
           {
             "value": "anime",
             "label": "Anime"
+          }
+        ]
+      },
+      "order": {
+        "queryParam": "order",
+        "type": "sort",
+        "label": "Sort",
+        "defaultValue": "relevance",
+        "options": [
+          {
+            "value": "relevance",
+            "label": "Most Relevant"
+          },
+          {
+            "value": "time",
+            "label": "Newest"
+          },
+          {
+            "value": "views",
+            "label": "Most Viewed"
+          },
+          {
+            "value": "collected",
+            "label": "Most Favorited"
           }
         ]
       }
