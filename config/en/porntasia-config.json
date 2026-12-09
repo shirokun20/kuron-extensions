@@ -2,7 +2,7 @@
   "source": "porntasia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://porntasia.app",
@@ -79,6 +79,9 @@
         },
         "coverUrl": {
           "selector": "$.video_thumb",
+          "fallbackSelectors": [
+            "$.video_cover"
+          ],
           "resolveBase": true
         }
       }
@@ -101,6 +104,9 @@
         },
         "coverUrl": {
           "selector": "$.response.cover",
+          "fallbackSelectors": [
+            "$.response.thumb"
+          ],
           "resolveBase": true
         },
         "tags": {
