@@ -43,6 +43,7 @@
     }
   },
   "api": {
+    "enabled": true,
     "url": "https://api.pt1269.com",
     "endpoints": {
       "allGalleries": "/pwa/videos/anime/list?order=time&page={page}&limit=25&lang=en&platform=web",
