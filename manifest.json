@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-09T23:12:00.215716+07:00",
+    "lastUpdated": "2026-12-09T23:28:58.556710+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -847,7 +847,7 @@
         },
         {
             "id": "erodrama",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/en/erodrama-config.json",
             "meta": {
                 "displayName": "Erodrama",
@@ -864,7 +864,7 @@
                 "watchRole": "movie",
                 "exposure": "adult"
             },
-            "checksum": "6e0a1ad43412f3f6039fd7876b8384208ad7d7b153493b197814628e3c537143"
+            "checksum": "e6205b3a431b6d856de6ee8689c07d6c4cb32ae5ec66248d88c737c77735be24"
         },
         {
             "id": "evascansnet",

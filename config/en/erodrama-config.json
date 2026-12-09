@@ -2,7 +2,7 @@
   "source": "erodrama",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://erodrama.com",
@@ -86,6 +86,10 @@
       },
       "tagSearch": {
         "url": "/en/trope/{tag}/",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/en/trope/{tag}/?page={page}",
         "inherits": "home"
       },
       "detail": "/en/drama/{id}/",
