@@ -2,7 +2,7 @@
   "source": "missav",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://missav.live",
@@ -222,7 +222,7 @@
   "features": {
     "search": true,
     "chapters": true,
-    "download": false,
+    "download": true,
     "favorite": true,
     "comments": false,
     "related": false,

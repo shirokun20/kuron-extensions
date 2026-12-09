@@ -7,7 +7,7 @@
     "chapters": true,
     "comments": false,
     "contentByTag": true,
-    "download": false,
+    "download": true,
     "favorite": true,
     "generatePdf": false,
     "offlineMode": false,
@@ -242,5 +242,5 @@
     "videoLayout": "poster",
     "watchRole": "adult"
   },
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

@@ -2,7 +2,7 @@
   "source": "hanime1",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://hanime1.me",
@@ -217,7 +217,7 @@
   "features": {
     "search": true,
     "chapters": true,
-    "download": false,
+    "download": true,
     "favorite": true,
     "comments": false,
     "related": true,

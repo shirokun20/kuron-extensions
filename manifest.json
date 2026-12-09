@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-09T20:20:57.424037+07:00",
+    "lastUpdated": "2026-12-09T21:32:28.171570+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -373,7 +373,7 @@
         },
         {
             "id": "nontonanimeid",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/id/nontonanimeid-config.json",
             "meta": {
                 "displayName": "Nontonanime ID",
@@ -390,7 +390,7 @@
                 "watchRole": "anime",
                 "exposure": "sfw"
             },
-            "checksum": "eba4098a021f59f47e56d5a73629a28dc29b78bd0b3a897f2ed527e367aced43"
+            "checksum": "5d70d86f8a28efba5ccc1fa52c73f5777c20afeda7f567b12fb167e921ac8663"
         },
         {
             "id": "oploverz",
@@ -610,7 +610,7 @@
         },
         {
             "id": "animeidhentai",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/animeidhentai-config.json",
             "meta": {
                 "displayName": "AnimeIDHentai",
@@ -627,7 +627,7 @@
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "3c41f2b932fcdc9c826c3b6f3a95564d13a0fdb013f06ee855b0bf70e9b83c3c"
+            "checksum": "a73f0aa2729c10be52317dfa8411c612117044143c110f1b8ec4aa13142300ee"
         },
         {
             "id": "anisascansin",
@@ -976,7 +976,7 @@
         },
         {
             "id": "hanime",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/en/hanime-config.json",
             "meta": {
                 "displayName": "Hanime.tv",
@@ -993,7 +993,7 @@
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "3030dbb0a814558a0b42099be960e1f620a71658611c0cedcf4fcab468daa610"
+            "checksum": "443109a932c7cac147cf8fed3019bcd5d30bc7dca87c01128b5b5171e5da9ccb"
         },
         {
             "id": "hentai3",
@@ -1108,7 +1108,7 @@
         },
         {
             "id": "hentaigasm",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/hentaigasm-config.json",
             "meta": {
                 "displayName": "Hentaigasm",
@@ -1125,7 +1125,7 @@
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "d7f001a300ee92fc7d576373ee55a94344e4828cd84a4e00c8165751e5dd67ca"
+            "checksum": "21a4e9a07f06674915c90ee234b9c9368f64c63240bc62eb5e19c3b5b50be9dc"
         },
         {
             "id": "hentaihaven",
@@ -1324,7 +1324,7 @@
         },
         {
             "id": "hentaitv",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/hentaitv-config.json",
             "meta": {
                 "displayName": "Hentai.tv",
@@ -1341,7 +1341,7 @@
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "4552b41fd5fa3867686542d3da0bf92b0865373a28201e22170153161456accb"
+            "checksum": "d219f5d7b5842a8c68eae2c47800c76e88021ffa0c5035338107ec3605b00d0c"
         },
         {
             "id": "hentaiworld",
@@ -1456,7 +1456,7 @@
         },
         {
             "id": "hstream",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/hstream-config.json",
             "meta": {
                 "displayName": "HStream.moe",
@@ -1473,7 +1473,7 @@
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "bd65fb19727ed768cf22d055fc687615869c92b448929488aac35a85b31e0911"
+            "checksum": "bcacb7ffa2c034efbb37b7605d438b118208fdeba1aef0227008e2a0508f38b3"
         },
         {
             "id": "hunlightcomics",
@@ -2197,7 +2197,7 @@
         },
         {
             "id": "missav",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/en/missav-config.json",
             "meta": {
                 "displayName": "MissAV",
@@ -2214,7 +2214,7 @@
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "84760c4c6ecd0aa9a6caa3ca65250a6da6df1dd536986d3136be7d2a8c57dcb6"
+            "checksum": "58ba1fa1f06a8f4338e2bc3e9375180c400358f8c90268ebb5b8339c5f365c00"
         },
         {
             "id": "octopusmangacom",
@@ -2236,7 +2236,7 @@
         },
         {
             "id": "oppaistream",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/oppaistream-config.json",
             "meta": {
                 "displayName": "Oppai.Stream",
@@ -2253,7 +2253,7 @@
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "6d39741e2117c871d8ca34525a47f7b970839862d45305bc3badde1b13f5d18a"
+            "checksum": "93eb7f262563e79142d4712df68fd4c2629397006ec6163d7e2e2700c7171d54"
         },
         {
             "id": "orchisasia",
@@ -2347,7 +2347,7 @@
         },
         {
             "id": "rule34video",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/rule34video-config.json",
             "meta": {
                 "displayName": "Rule34Video",
@@ -2364,7 +2364,7 @@
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "95f951113fcf0052c02955b999356551c10a7dee00d12d1528d2f86478e67368"
+            "checksum": "09208c22f8125209f467c3c88042a0266cebf8dcf6a0833b5196e0c0d7f6e18f"
         },
         {
             "id": "s2readcom",
@@ -2422,7 +2422,7 @@
         },
         {
             "id": "sfmcompile",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/en/sfmcompile-config.json",
             "meta": {
                 "displayName": "SFM Compile",
@@ -2439,7 +2439,7 @@
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "2faeaf5915fbe3b343fd31a42c557b4d664c24c67b3a8e26a194d1d281ad49ff"
+            "checksum": "51f8eb2baec11af30687137c5114aac86fa7b71a4c3629a93003a579508b5e59"
         },
         {
             "id": "spyfakku",
@@ -2701,7 +2701,7 @@
         },
         {
             "id": "aihuangdou",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/ch/aihuangdou-config.json",
             "meta": {
                 "displayName": "AIHuangDou",
@@ -2718,7 +2718,7 @@
                 "watchRole": "movie",
                 "exposure": "adult"
             },
-            "checksum": "0422f5b90fe6940ab3dafc6935bbeebb6876ae5704247c65fcc529792a385553"
+            "checksum": "03c481858d6780638bc91a6f7f2533e851cf849a03a480e432ea5abc4384d94a"
         },
         {
             "id": "ailieyan",
@@ -2806,7 +2806,7 @@
         },
         {
             "id": "hanime1",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/ch/hanime1-config.json",
             "meta": {
                 "displayName": "Hanime1.me",
@@ -2823,11 +2823,11 @@
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "4a95d849116f61ca8a5052057233e63c7b019298a94562d69886cdd385a77279"
+            "checksum": "4d2ff91f7bfc2731c40a6af0e19eef6d90cdf42313c8fa26ba77779c4705c0bb"
         },
         {
             "id": "yeshex",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/ch/yeshex-config.json",
             "meta": {
                 "displayName": "Yeshex",
@@ -2844,7 +2844,7 @@
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "9f9dd197b1859b567b3e20770ca985527444ad7873f3755512bac5f69162e0c5"
+            "checksum": "4f53e126c0d41727f130f5de4507df7d00fbf87c90b96d3b0343e21fa85f124f"
         },
         {
             "id": "beauty3600000",
@@ -2866,7 +2866,7 @@
         },
         {
             "id": "coomer",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/global/coomer-config.json",
             "meta": {
                 "displayName": "Coomer",
@@ -2882,7 +2882,7 @@
                 "videoLayout": "none",
                 "exposure": "adult"
             },
-            "checksum": "0604ef6e91b26c92c1d49510dbc54a74e42d9a5a50660b7dfe22dcf7c5fec06a"
+            "checksum": "09186673311251f5fd2d08f4624344eb8efff0a940db3454d0bb286b187894bc"
         },
         {
             "id": "cosplaytele",
@@ -2976,7 +2976,7 @@
         },
         {
             "id": "javguru",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/global/javguru-config.json",
             "meta": {
                 "displayName": "JAV Guru",
@@ -2993,11 +2993,11 @@
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "a61badc4c13ab816a3d0f46fb5508935ba1c69a40a5be5b4a3d63a90cea8d611"
+            "checksum": "e891ad51803290ac8d3c5cd00839a9845c29625be9ceb07cdeaff9a94788c506"
         },
         {
             "id": "javtiful",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/global/javtiful-config.json",
             "meta": {
                 "displayName": "Javtiful",
@@ -3014,11 +3014,11 @@
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "b68c07cb97176e5d7da9471f78407ce7aa9e5cb7070c9921457d8450ede93978"
+            "checksum": "422632e5c86f995a8261ab861b6808a96dc8c46c22255ae8d057e1ccd20cf056"
         },
         {
             "id": "kemono",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/global/kemono-config.json",
             "meta": {
                 "displayName": "Kemono",
@@ -3034,7 +3034,7 @@
                 "videoLayout": "none",
                 "exposure": "adult"
             },
-            "checksum": "07c033e43c0095dcca66649207ce7e3b14b31b2216f5d49a39a7035f1b87adeb"
+            "checksum": "ea55b487eaaeeb23644acc5554461cab3341e3dd14f54a4f02c29fb2b6e7767f"
         },
         {
             "id": "manga18.club",

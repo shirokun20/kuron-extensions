@@ -2,7 +2,7 @@
   "source": "aihuangdou",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://aihuangdou.com",
@@ -150,7 +150,7 @@
   "features": {
     "search": true,
     "chapters": true,
-    "download": false,
+    "download": true,
     "favorite": true,
     "comments": false,
     "related": false,

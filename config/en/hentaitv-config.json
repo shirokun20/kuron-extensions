@@ -2,7 +2,7 @@
   "source": "hentaitv",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentai.tv",
@@ -146,7 +146,7 @@
   "features": {
     "search": true,
     "chapters": true,
-    "download": false,
+    "download": true,
     "favorite": true,
     "comments": false,
     "related": false,

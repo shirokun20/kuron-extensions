@@ -2,7 +2,7 @@
   "source": "hanime",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hanime.tv",
@@ -86,7 +86,7 @@
   },
   "features": {
     "search": true,
-    "download": false,
+    "download": true,
     "favorite": true,
     "comments": false,
     "related": true,
