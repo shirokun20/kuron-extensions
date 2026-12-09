@@ -2,18 +2,17 @@
   "source": "coomer",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "global",
   "baseUrl": "https://coomer.st",
   "ui": {
     "displayName": "Coomer",
-    "description": "Coomer creator post archive with offset-paginated catalog and text search (detail and video playback need engine REST-video support)",
+    "description": "Coomer creator post archive with offset-paginated catalog, post detail, attachments/video viewer, and text search",
     "openInBrowserUrl": "https://coomer.st/",
     "iconPath": "./images/coomer.png",
     "brandColor": "#8B5CF6",
-    "videoLayout": "tube",
-    "watchRole": "adult",
+    "videoLayout": "none",
     "exposure": "adult"
   },
   "network": {
@@ -38,11 +37,16 @@
       "maxConcurrentRequests": 2
     }
   },
+  "assetHosts": {
+    "media": "https://coomer.st/data"
+  },
   "api": {
     "enabled": true,
     "endpoints": {
       "allGalleries": "/api/v1/posts?o={offset}",
-      "search": "/api/v1/posts?q={query}&o={offset}"
+      "search": "/api/v1/posts?q={query}&o={offset}",
+      "detail": "/api/v1/{service}/user/{user}/post/{id}",
+      "images": "/api/v1/{service}/user/{user}/post/{id}"
     },
     "list": {
       "items": "$.posts[*]",
@@ -54,22 +58,84 @@
         "pageSize": 50
       },
       "fields": {
+        "service": {
+          "selector": "$.service"
+        },
+        "user": {
+          "selector": "$.user"
+        },
         "id": {
-          "selector": "$.id"
+          "selector": "$.id",
+          "composeTemplate": "{service}/{user}/{id}"
         },
         "title": {
           "transform": "cleanText",
-          "selector": "$.title"
+          "selector": "$.title",
+          "fallbackSelectors": [
+            "$.substring"
+          ]
         },
         "coverUrl": {
-          "prefix": "https://coomer.st/data",
-          "selector": "$.attachments[0].path"
+          "selector": "$.file.path",
+          "resolveBase": true,
+          "fallbackSelectors": [
+            "$.attachments[0].path"
+          ]
         },
         "description": {
           "selector": "$.content",
           "optional": true
         }
       }
+    },
+    "detail": {
+      "fields": {
+        "service": {
+          "selector": "$.post.service"
+        },
+        "user": {
+          "selector": "$.post.user"
+        },
+        "id": {
+          "selector": "$.post.id",
+          "composeTemplate": "{service}/{user}/{id}"
+        },
+        "title": {
+          "transform": "cleanText",
+          "selector": "$.post.title",
+          "fallbackSelectors": [
+            "$.post.substring",
+            "$.post.content"
+          ]
+        },
+        "coverUrl": {
+          "selector": "$.post.file.path",
+          "resolveBase": true,
+          "fallbackSelectors": [
+            "$.post.attachments[0].path"
+          ],
+          "optional": true
+        },
+        "description": {
+          "selector": "$.post.content",
+          "optional": true
+        },
+        "tags": {
+          "selector": "$.post.tags[*]",
+          "multi": true,
+          "optional": true
+        },
+        "artists": {
+          "selector": "$.post.user",
+          "multi": true,
+          "optional": true
+        }
+      }
+    },
+    "images": {
+      "mode": "attachments",
+      "postPath": "$.post",
+      "mediaBase": "https://coomer.st/data"
     }
   },
   "searchForm": {

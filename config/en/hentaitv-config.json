@@ -2,7 +2,7 @@
   "source": "hentaitv",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentai.tv",
@@ -25,7 +25,8 @@
       "Referer": "https://hentai.tv/"
     },
     "allowedHosts": [
-      "hentai.tv"
+      "hentai.tv",
+      "nhplayer.com"
     ],
     "rateLimit": {
       "enabled": true,
@@ -37,7 +38,9 @@
     "enabled": true,
     "endpoints": {
       "allGalleries": "/api/browse?page={page}",
-      "search": "/api/search?q={query}"
+      "search": "/api/search?q={query}",
+      "genreSearch": "/api/browse?page={page}&genre={tag}",
+      "tagSearch": "/api/browse?page={page}&genre={tag}"
     },
     "list": {
       "items": "$.videos[*]",
@@ -72,6 +75,63 @@
       }
     }
   },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "detail": "/hentai/{id}/",
+      "chapter": "/hentai/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "genres": {
+            "selector": "a[href*=\"/genre/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=episode][href]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch Episode",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "body",
+          "selector": "iframe[src*=\"nhplayer\"]",
+          "attribute": "src",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://hentai.tv/",
+          "allowedHosts": [
+            "hentai.tv",
+            "nhplayer.com"
+          ]
+        }
+      }
+    }
+  },
   "searchForm": {
     "urlPattern": "search",
     "params": {
@@ -85,7 +145,7 @@
   },
   "features": {
     "search": true,
-    "chapters": false,
+    "chapters": true,
     "download": false,
     "favorite": true,
     "comments": false,
@@ -94,6 +154,6 @@
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
-    "contentByTag": false
+    "contentByTag": true
   }
 }

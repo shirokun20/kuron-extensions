@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-09T05:11:00.878645+07:00",
+    "lastUpdated": "2026-12-09T07:00:09.821004+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -610,7 +610,7 @@
         },
         {
             "id": "animeidhentai",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/animeidhentai-config.json",
             "meta": {
                 "displayName": "AnimeIDHentai",
@@ -620,14 +620,14 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 2,
+                "sizeKb": 4,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "38315d31f21df48d01db5809fef1f70adb892d717889bad2098c82152584b598"
+            "checksum": "3c41f2b932fcdc9c826c3b6f3a95564d13a0fdb013f06ee855b0bf70e9b83c3c"
         },
         {
             "id": "anisascansin",
@@ -1324,7 +1324,7 @@
         },
         {
             "id": "hentaitv",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/hentaitv-config.json",
             "meta": {
                 "displayName": "Hentai.tv",
@@ -1334,14 +1334,14 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 2,
+                "sizeKb": 4,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "8f647878681d73219fb84d10e456eedd3d2cad86944e9a0c784a708820b1882e"
+            "checksum": "4552b41fd5fa3867686542d3da0bf92b0865373a28201e22170153161456accb"
         },
         {
             "id": "hentaiworld",
@@ -2837,14 +2837,14 @@
                 "language": "ch",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 7,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "poster",
                 "watchRole": "adult",
                 "exposure": "adult"
             },
-            "checksum": "585c281758f7c77b28b79e9ea5bf33e2d0d0757025bf49a79a74c585f93b2448"
+            "checksum": "9f9dd197b1859b567b3e20770ca985527444ad7873f3755512bac5f69162e0c5"
         },
         {
             "id": "beauty3600000",
@@ -2866,7 +2866,7 @@
         },
         {
             "id": "coomer",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/global/coomer-config.json",
             "meta": {
                 "displayName": "Coomer",
@@ -2876,14 +2876,13 @@
                 "language": "global",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 2,
+                "sizeKb": 4,
                 "bypassStatus": "none",
                 "requiresBypass": false,
-                "videoLayout": "tube",
-                "watchRole": "adult",
+                "videoLayout": "none",
                 "exposure": "adult"
             },
-            "checksum": "41497d1c9af3d4d757663d159a6d83df6f205f6ef5729015eea08901d0340619"
+            "checksum": "0604ef6e91b26c92c1d49510dbc54a74e42d9a5a50660b7dfe22dcf7c5fec06a"
         },
         {
             "id": "cosplaytele",
@@ -3019,7 +3018,7 @@
         },
         {
             "id": "kemono",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/global/kemono-config.json",
             "meta": {
                 "displayName": "Kemono",
@@ -3029,14 +3028,13 @@
                 "language": "global",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 2,
+                "sizeKb": 4,
                 "bypassStatus": "none",
                 "requiresBypass": false,
-                "videoLayout": "tube",
-                "watchRole": "adult",
+                "videoLayout": "none",
                 "exposure": "adult"
             },
-            "checksum": "d53e0f7901cfcd52bc013e7f5a465f2324f2d82f1c2adce1061e2e368dab3653"
+            "checksum": "07c033e43c0095dcca66649207ce7e3b14b31b2216f5d49a39a7035f1b87adeb"
         },
         {
             "id": "manga18.club",

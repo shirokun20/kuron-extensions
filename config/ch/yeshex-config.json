@@ -73,14 +73,12 @@
             "selector": "div.module-image-info img"
           },
           "genres": {
-            "extractTagObjects": true,
             "multi": true,
             "selector": "p a[href*=\"/vod/search/class/\"]",
             "tagType": "genre",
             "transform": "cleanText"
           },
           "tags": {
-            "extractTagObjects": true,
             "multi": true,
             "selector": "div.module-info-tags a[href*=\"/vod/search/tag/\"]",
             "tagType": "tag",

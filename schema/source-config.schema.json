@@ -488,6 +488,28 @@
         "template": {
           "type": "string"
         },
+        "composeTemplate": {
+          "type": "string"
+        },
+        "resolveBase": {
+          "type": "boolean"
+        },
+        "base": {
+          "type": "string"
+        },
+        "fallbackSelectors": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object"
+              }
+            ]
+          }
+        },
         "type": {
           "type": "string"
         },
