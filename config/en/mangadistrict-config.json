@@ -3,7 +3,7 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://mangadistrict.com",
@@ -143,8 +143,8 @@
             "selector": ".post-title h1, h1"
           },
           "coverUrl": {
-            "selector": ".summary_image img",
-            "attribute": "src"
+            "selector": ".mtp-cover > img, .summary_image img",
+            "attribute": ["data-default-src", "src"]
           },
           "description": {
             "selector": ".summary__content, .description-summary .summary__content"

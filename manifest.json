@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-09T07:09:54.050236+07:00",
+    "lastUpdated": "2026-12-09T20:20:57.424037+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -1729,7 +1729,7 @@
         },
         {
             "id": "mangadistrict",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/mangadistrict-config.json",
             "meta": {
                 "displayName": "Mangadistrict",
@@ -1743,7 +1743,7 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "checksum": "560f99a9fa1f58702da4507d13095679ff62bcd4f5dd8af312b33c1862613be7"
+            "checksum": "3dd0cee8f0a4b047b1bc5fdc2c610eaba31aabffe2d129864073d0ae7c4fdc24"
         },
         {
             "id": "mangafire",
