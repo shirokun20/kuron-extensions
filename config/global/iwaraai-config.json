@@ -1,0 +1,168 @@
+{
+  "source": "iwaraai",
+  "idType": "real",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "global",
+  "baseUrl": "https://api.iwara.tv",
+  "notes": "Live probe 2026-12-10: www.iwara.ai is the accessible Iwara frontend and provides the only Referer accepted by api.iwara.tv; Referer https://www.iwara.tv/ returns HTTP 403 Cloudflare. The AI-domain frontend and the .tv frontend share the same SPA and the same api.iwara.tv feed; no server-side AI-only flag exists (tags=ai returns only 2 items, so it is not used as a feed filter). List API is 0-indexed; relies on engine startPage:0 support.",
+  "ui": {
+    "displayName": "Iwara AI",
+    "description": "Iwara AI-domain frontend for the same video catalog, with paginated browse, video search, tag filter, detail and signed multi-resolution MP4 playback",
+    "openInBrowserUrl": "https://www.iwara.ai/",
+    "iconPath": "./images/iwaraai.png",
+    "brandColor": "#6D4AFF",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://www.iwara.ai/",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    },
+    "imageHeaders": {
+      "Referer": "https://www.iwara.ai/",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    },
+    "allowedHosts": [
+      "api.iwara.tv",
+      "filesq.iwara.tv",
+      "i.iwara.tv",
+      "acheron.iwara.tv",
+      "www.iwara.ai",
+      "www.iwara.tv"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "api": {
+    "enabled": true,
+    "endpoints": {
+      "allGalleries": "/videos?page={page}&limit=24",
+      "search": "/search?type=videos&query={query}&page={page}&limit=24",
+      "tagSearch": "/videos?tags={tag}&page={page}&limit=24",
+      "detail": "/video/{id}",
+      "images": "/video/{id}"
+    },
+    "list": {
+      "items": "$.results[*]",
+      "pagination": {
+        "startPage": 0,
+        "total": {
+          "path": "$.count"
+        },
+        "limit": {
+          "path": "$.limit"
+        },
+        "currentPage": {
+          "path": "$.page"
+        }
+      },
+      "fields": {
+        "id": {
+          "selector": "$.id"
+        },
+        "title": {
+          "selector": "$.title",
+          "transform": "cleanText"
+        },
+        "mediaId": {
+          "selector": "$.file.id"
+        },
+        "coverUrl": {
+          "type": "coverBuilder",
+          "mangaIdPath": "$.file.id",
+          "filenamePath": "$.file.id",
+          "template": "https://i.iwara.tv/image/thumbnail/{mangaId}/thumbnail-00.jpg"
+        },
+        "description": {
+          "selector": "$.body",
+          "transform": "cleanText",
+          "optional": true
+        },
+        "tags": {
+          "selector": "$.tags[*].id",
+          "multi": true,
+          "optional": true
+        }
+      }
+    },
+    "detail": {
+      "fields": {
+        "id": {
+          "selector": "$.id"
+        },
+        "title": {
+          "selector": "$.title",
+          "transform": "cleanText"
+        },
+        "coverUrl": {
+          "type": "coverBuilder",
+          "mangaIdPath": "$.file.id",
+          "filenamePath": "$.file.id",
+          "template": "https://i.iwara.tv/image/thumbnail/{mangaId}/thumbnail-00.jpg"
+        },
+        "description": {
+          "selector": "$.body",
+          "transform": "cleanText",
+          "optional": true
+        },
+        "tags": {
+          "selector": "$.tags[*].id",
+          "multi": true,
+          "optional": true
+        },
+        "artists": {
+          "selector": "$.user.name",
+          "multi": true,
+          "optional": true
+        }
+      }
+    },
+    "images": {
+      "mode": "fileUrl",
+      "fileUrlPath": "$.fileUrl",
+      "items": "$[*]",
+      "labelPath": "$.name",
+      "viewPath": "$.src.view",
+      "typePath": "$.type",
+      "skipLabels": [
+        "preview"
+      ],
+      "expiresQuery": "expires",
+      "videoReferer": "https://www.iwara.ai/",
+      "customThumbnail": "https://i.iwara.tv/image/thumbnail/{file.id}/thumbnail-00.jpg"
+    }
+  },
+  "searchForm": {
+    "urlPattern": "search",
+    "params": {
+      "query": {
+        "type": "text",
+        "queryParam": "query",
+        "label": "Search",
+        "placeholder": "Search iwara videos..."
+      },
+      "page": {
+        "type": "page",
+        "queryParam": "page"
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": true,
+    "favorite": true,
+    "contentByTag": true
+  },
+  "meta": {
+    "language": "global"
+  }
+}

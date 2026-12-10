@@ -2,7 +2,7 @@
   "source": "nontonanimeid",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://nontonanime.id",
@@ -175,7 +175,11 @@
           },
           "genres": {
             "selector": ".anime-info-box > .info-item:last-child > p",
-            "transform": "cleanText"
+            "transform": "cleanText",
+            "splitDelimiter": ",",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre"
           }
         },
         "chapters": {
@@ -238,6 +242,12 @@
   "searchForm": {
     "urlPattern": "search",
     "params": {
+      "query": {
+        "queryParam": "q",
+        "type": "text",
+        "label": "Judul",
+        "placeholder": "cth: naruto"
+      },
       "year": {
         "queryParam": "year",
         "type": "text",

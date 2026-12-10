@@ -2,7 +2,7 @@
   "source": "oploverz",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://oploverz.ch",
@@ -67,7 +67,25 @@
       "search": {
         "url": "/page/{page}/?s={query}",
         "tagTransform": "urlEncode",
-        "inherits": "home"
+        "inherits": "home",
+        "list": {
+          "container": ".serieslist li",
+          "fields": {
+            "id": {
+              "selector": "a.series",
+              "attribute": "href",
+              "regex": "/series/([^/]+)"
+            },
+            "title": {
+              "selector": ".leftseries a.series",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".imgseries img",
+              "attribute": "src"
+            }
+          }
+        }
       },
       "searchPage": {
         "url": "/page/{page}/?s={query}",
@@ -77,7 +95,13 @@
       "genreSearch": {
         "url": "/genres/{tag}/page/{page}/",
         "tagTransform": "slug",
-        "inherits": "home"
+        "inherits": "home",
+        "list": {
+          "pagination": {
+            "next": "a.next.page-numbers, .hpage a.r",
+            "links": ".pagination a.page-numbers, .pagination span.page-numbers"
+          }
+        }
       },
       "genreSearchPage": {
         "url": "/genres/{tag}/page/{page}/",
@@ -109,7 +133,7 @@
             "attribute": "src"
           },
           "tags": {
-            "selector": "a[href*='genres']",
+            "selector": ".infox .genxed a[href*='/genres/']",
             "multi": true,
             "extractTagObjects": true,
             "tagType": "genre",
@@ -138,7 +162,16 @@
           "attribute": "src",
           "mode": "webviewSniff",
           "fallbackToPage": true,
-          "referer": "https://oploverz.ch/"
+          "referer": "https://oploverz.ch/",
+          "serverTabs": {
+            "base64Options": true,
+            "optionSelector": "select.mirror option[value][data-index]",
+            "attributes": [
+              "value"
+            ],
+            "embedSelector": "iframe[src], iframe[data-src]",
+            "maxOptions": 24
+          }
         }
       }
     },

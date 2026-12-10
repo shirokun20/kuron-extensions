@@ -2,7 +2,7 @@
   "source": "aidorama",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://aidorama.org",
@@ -57,7 +57,9 @@
           },
           "pagination": {
             "mode": "paged",
-            "next": "nav.pager a[rel=\"next\"]"
+            "next": "nav.pager a[rel=\"next\"]",
+            "links": "nav.pager a[href]",
+            "last": "nav.pager span + a[href]"
           }
         }
       },
@@ -103,7 +105,7 @@
             "id": {
               "selector": "a",
               "attribute": "href",
-              "regex": "/en/drama/([^?#]+/ep-\\d+)/?"
+              "regex": "/en/drama/(.+?/ep-\\d+/?(?:#ep\\d+)?)"
             },
             "title": {
               "selector": "span",

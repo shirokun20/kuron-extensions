@@ -2,7 +2,7 @@
   "source": "underhentai",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://www.underhentai.net",
@@ -73,7 +73,9 @@
             }
           },
           "pagination": {
-            "next": ".post-pagination a.next"
+            "next": ".post-pagination a.next",
+            "links": ".post-pagination a.page-numbers",
+            "last": ".post-pagination span.dots + a.page-numbers"
           }
         }
       },
@@ -146,22 +148,19 @@
           }
         },
         "chapters": {
-          "container": ".ep-panel a.actions-value[href*=\"/watch/\"]",
+          "container": ".ep-panel .ep-box",
           "fields": {
             "id": {
-              "selector": "self",
+              "selector": ".variant-actions a.actions-value[href*=\"/watch/\"]",
               "attribute": "href",
               "regex": "[?&]id=(\\d+&ep=\\d+)"
             },
             "title": {
-              "selector": "self",
-              "attribute": "href",
-              "regex": "[?&]ep=(\\d+)",
-              "prefix": "Episode ",
+              "selector": ".ep-header",
               "transform": "cleanText"
             },
             "url": {
-              "selector": "self",
+              "selector": ".variant-actions a.actions-value[href*=\"/watch/\"]",
               "attribute": "href"
             }
           }

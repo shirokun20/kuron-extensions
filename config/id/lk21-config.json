@@ -2,7 +2,7 @@
   "source": "lk21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://lk21layarkaca21.cam",
@@ -226,7 +226,8 @@
             "player.abyssplayer.com",
             "dm21.embed4me.vip",
             "minochinos.com",
-            "veev.to"
+            "veev.to",
+            "voe.sx"
           ],
           "serverTabs": {
             "mode": "formAjax",

@@ -2,7 +2,7 @@
   "source": "hentaibros",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaibros.net",
@@ -121,24 +121,8 @@
           }
         },
         "chapters": {
-          "container": ".under-video-block article.loop-video",
           "addCurrentPageAsChapter": true,
-          "defaultTitle": "Watch",
-          "fields": {
-            "id": {
-              "selector": "a[title]",
-              "attribute": "href",
-              "regex": "^https://hentaibros\\.net/([^/?#]+)/?$"
-            },
-            "title": {
-              "selector": ".entry-header span",
-              "transform": "cleanText"
-            },
-            "url": {
-              "selector": "a[title]",
-              "attribute": "href"
-            }
-          }
+          "defaultTitle": "Watch"
         }
       },
       "related": {
@@ -161,15 +145,16 @@
       },
       "reader": {
         "video": {
-          "container": ".responsive-player .flowplayer",
-          "selector": "video source[src], video[src]",
-          "attribute": "src",
+          "container": ".responsive-player",
+          "selector": "div.flowplayer[data-item]",
+          "attribute": "data-item",
           "mode": "webviewSniff",
           "fallbackToPage": true,
           "allowedHosts": [
             "hentaibros.net",
             "povblowjob.net"
-          ]
+          ],
+          "regex": "\"src\":\"(https?:\\\\?/\\\\?/[^\"]+?\\.mp4)\""
         }
       }
     },

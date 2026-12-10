@@ -2,7 +2,7 @@
   "source": "samehadaku",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://samehadaku.video",
@@ -250,21 +250,23 @@
       "reader": {
         "video": {
           "container": "#sw-pemutar",
-          "selector": "iframe#sw-iframe, iframe[src*='puterin.biz/e/'], iframe[src*='putarin.xyz/e/'], iframe[src*='blogger.com/video.g']",
+          "selector": "iframe#sw-iframe, iframe[src*='puterin.biz/e/'], iframe[src*='putarin.xyz/e/'], iframe[src*='blogger.com/video.g'], iframe[src*='putarin.biz/e/']",
           "attribute": "src",
           "mode": "webviewSniff",
           "fallbackToPage": true,
           "embedHosts": [
             "puterin.biz",
             "putarin.xyz",
-            "blogger.com"
+            "blogger.com",
+            "putarin.biz"
           ],
           "allowedHosts": [
             "samehadaku.video",
             "puterin.biz",
             "putarin.xyz",
             "blogger.com",
-            "googlevideo.com"
+            "googlevideo.com",
+            "putarin.biz"
           ]
         }
       }

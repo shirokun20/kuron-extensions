@@ -2,7 +2,7 @@
   "source": "hentaitube",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://www.hentaitube.online",
@@ -25,7 +25,8 @@
       "Referer": "https://www.hentaitube.online/"
     },
     "allowedHosts": [
-      "www.hentaitube.online"
+      "www.hentaitube.online",
+      "www.watchanimehentai.com"
     ],
     "rateLimit": {
       "enabled": true,
@@ -158,7 +159,8 @@
           "mode": "webviewSniff",
           "fallbackToPage": true,
           "allowedHosts": [
-            "www.hentaitube.online"
+            "www.hentaitube.online",
+            "www.watchanimehentai.com"
           ]
         }
       }

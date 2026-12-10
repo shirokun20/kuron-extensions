@@ -2,7 +2,7 @@
   "source": "animexin",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://animexin.dev",
@@ -210,7 +210,16 @@
             "animexin.dev",
             "dailymotion.com",
             "dmcdn.net"
-          ]
+          ],
+          "serverTabs": {
+            "base64Options": true,
+            "optionSelector": "select.mirror option[value][data-index]",
+            "attributes": [
+              "value"
+            ],
+            "embedSelector": "iframe[src], iframe[data-src]",
+            "maxOptions": 24
+          }
         }
       }
     },

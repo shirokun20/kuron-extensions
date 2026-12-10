@@ -79,13 +79,6 @@
             "tagType": "genre",
             "transform": "cleanText"
           },
-          "tags": {
-            "extractTagObjects": true,
-            "multi": true,
-            "selector": "div.module-info-tags a[href*=\"/vod/search/tag/\"]",
-            "tagType": "tag",
-            "transform": "cleanText"
-          },
           "title": {
             "selector": "div.dinfo h1",
             "transform": "cleanText"
@@ -159,7 +152,8 @@
             }
           },
           "pagination": {
-            "next": "span.page-current + a.page-number"
+            "next": "span.page-current + a.page-number",
+            "last": "a.page-next[title=\"尾页\"]"
           }
         },
         "url": "/filter/2.html"
@@ -245,5 +239,5 @@
     "videoLayout": "poster",
     "watchRole": "adult"
   },
-  "version": "1.0.2"
+  "version": "1.0.3"
 }

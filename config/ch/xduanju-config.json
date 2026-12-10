@@ -1,0 +1,189 @@
+{
+  "source": "xduanju",
+  "idType": "real",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "chinese",
+  "baseUrl": "https://xduanju.net",
+  "ui": {
+    "displayName": "XDuanju",
+    "description": "XDuanju Chinese short-drama catalog with explore/browse pagination, search with sort filters, tag pages, full episode lists and native HLS playback",
+    "openInBrowserUrl": "https://xduanju.net/",
+    "iconPath": "./images/xduanju.png",
+    "brandColor": "#FF2430",
+    "videoLayout": "poster",
+    "watchRole": "movie",
+    "exposure": "adult"
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://xduanju.net/"
+    },
+    "imageHeaders": {
+      "Referer": "https://xduanju.net/"
+    },
+    "allowedHosts": [
+      "xduanju.net",
+      "stream.megafile.media"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/explore?sort=new",
+        "list": {
+          "container": ".cards > a.drama-card",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "^/drama/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".card-copy h3",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".poster img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".pager span + a[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/explore?sort=new&page={page}",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/explore?q={query}",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/explore?q={query}&page={page}",
+        "tagTransform": "urlEncode",
+        "inherits": "search"
+      },
+      "tagSearch": {
+        "url": "/tag/{tag}",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/tag/{tag}?page={page}",
+        "tagTransform": "urlEncode",
+        "inherits": "tagSearch"
+      },
+      "detail": "/drama/{id}"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1.watch-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "video#player",
+            "attribute": "poster",
+            "fallbackSelectors": [
+              {
+                "selector": "meta[property=\"og:image\"]",
+                "attribute": "content"
+              }
+            ]
+          },
+          "description": {
+            "selector": "p#drama-desc",
+            "transform": "cleanText"
+          },
+          "tags": {
+            "selector": ".chips a.chip[href^=\"/tag/\"]",
+            "transform": "cleanText",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag"
+          }
+        },
+        "chapters": {
+          "container": ".ep-grid button.ep-btn[data-src]",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "data-src"
+            },
+            "title": {
+              "selector": "self",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "mode": "directChapterUrl",
+          "referer": "https://xduanju.net/"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search short dramas..."
+        },
+        "sort": {
+          "queryParam": "sort",
+          "type": "select",
+          "label": "Sort by",
+          "options": [
+            {
+              "name": "Hot",
+              "value": "hot"
+            },
+            {
+              "name": "New",
+              "value": "new"
+            },
+            {
+              "name": "Rating",
+              "value": "rating"
+            },
+            {
+              "name": "Episodes",
+              "value": "episodes"
+            }
+          ]
+        },
+        "page": {
+          "queryParam": "page",
+          "type": "page"
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "contentByTag": true
+  },
+  "meta": {
+    "language": "ch"
+  }
+}

@@ -2,7 +2,7 @@
   "source": "aihuangdou",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://aihuangdou.com",
@@ -69,7 +69,8 @@
             }
           },
           "pagination": {
-            "next": "a.page-link[data-pager-dir=\"next\"]"
+            "next": "a.page-link[data-pager-dir=\"next\"]",
+            "links": "nav.pagination a.page-link"
           }
         }
       },

@@ -2,7 +2,7 @@
   "source": "ngefilm",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new39.ngefilm.site",
@@ -109,12 +109,12 @@
         "tagTransform": "slug"
       },
       "tagSearch": {
-        "url": "/Genre/{tag}/",
+        "url": "/tag/{tag}/",
         "inherits": "home",
         "tagTransform": "slug"
       },
       "tagSearchPage": {
-        "url": "/Genre/{tag}/page/{page}/",
+        "url": "/tag/{tag}/page/{page}/",
         "inherits": "tagSearch",
         "tagTransform": "slug"
       },
@@ -154,17 +154,24 @@
             "selector": ".entry-content[itemprop=\"description\"]",
             "transform": "cleanText"
           },
-          "tags": {
+          "artists": {
+            "selector": ".gmr-moviedata a[href*=\"/cast/\"]",
+            "transform": "cleanText",
+            "multi": true
+          },
+          "genres": {
             "selector": ".gmr-moviedata a[href*=\"/Genre/\"]",
             "transform": "cleanText",
             "multi": true,
             "extractTagObjects": true,
             "tagType": "genre"
           },
-          "artists": {
-            "selector": ".gmr-moviedata a[href*=\"/cast/\"]",
+          "tags": {
+            "selector": ".tags-links-content a[href*=\"/tag/\"]",
             "transform": "cleanText",
-            "multi": true
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag"
           }
         },
         "chapters": {
@@ -196,7 +203,9 @@
           "embedHosts": [
             "morencius.com",
             "player.abyssplayer.com",
-            "gdplayer.to"
+            "gdplayer.to",
+            "playerngefilm21.rpmlive.online",
+            "hgcloud.to"
           ],
           "serverTabs": {
             "mode": "formGet",
@@ -210,7 +219,9 @@
             "new39.ngefilm.site",
             "morencius.com",
             "player.abyssplayer.com",
-            "gdplayer.to"
+            "gdplayer.to",
+            "playerngefilm21.rpmlive.online",
+            "hgcloud.to"
           ]
         }
       },

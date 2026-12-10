@@ -2,7 +2,7 @@
   "source": "airugutv",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://airugutv.com",
@@ -58,7 +58,8 @@
             }
           },
           "pagination": {
-            "next": "span.page-current + a.page-number[href]"
+            "next": "span.page-current + a.page-number[href]",
+            "last": "a.page-next[title=\"尾頁\"]"
           }
         }
       },

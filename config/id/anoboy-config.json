@@ -2,7 +2,7 @@
   "source": "anoboy",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://anoboy.gg",
@@ -69,19 +69,19 @@
         "url": "/?s={query}",
         "tagTransform": "urlEncode",
         "list": {
-          "container": ".postbody .listupd article.bs .bsx > a[href*='/anime/']",
+          "container": ".serieslist li",
           "fields": {
             "id": {
-              "selector": "self",
+              "selector": "a.series",
               "attribute": "href",
               "regex": "/anime/([^/?#]+)"
             },
             "title": {
-              "selector": ".tt h2",
+              "selector": ".leftseries a.series",
               "transform": "cleanText"
             },
             "coverUrl": {
-              "selector": ".limit img",
+              "selector": ".imgseries img",
               "attribute": "src"
             }
           },

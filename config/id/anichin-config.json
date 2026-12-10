@@ -2,7 +2,7 @@
   "source": "anichin",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://anichin.video",
@@ -114,10 +114,6 @@
               "selector": ".acn-kartu-gbr img",
               "attribute": "src"
             }
-          },
-          "pagination": {
-            "next": ".acn-pag a.next",
-            "links": ".acn-pag .page-numbers"
           }
         }
       },

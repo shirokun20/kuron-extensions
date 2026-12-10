@@ -2,7 +2,7 @@
   "source": "javtiful",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://javtiful.com",
@@ -106,22 +106,22 @@
         "tagTransform": "urlEncode"
       },
       "genreSearch": {
-        "url": "/en/category/{tag}",
+        "url": "/id/category/{tag}",
         "inherits": "home",
         "tagTransform": "slug"
       },
       "genreSearchPage": {
-        "url": "/en/category/{tag}?page={page}",
+        "url": "/id/category/{tag}?page={page}",
         "inherits": "genreSearch",
         "tagTransform": "slug"
       },
       "tagSearch": {
-        "url": "/en/category/{tag}",
+        "url": "/id/category/{tag}",
         "inherits": "genreSearch",
         "tagTransform": "slug"
       },
       "tagSearchPage": {
-        "url": "/en/category/{tag}?page={page}",
+        "url": "/id/category/{tag}?page={page}",
         "inherits": "tagSearch",
         "tagTransform": "slug"
       },

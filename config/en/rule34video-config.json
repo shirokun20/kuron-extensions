@@ -2,7 +2,7 @@
   "source": "rule34video",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://rule34video.com",
@@ -54,7 +54,8 @@
             }
           },
           "pagination": {
-            "next": ".fs-pager a[rel=\"next\"]"
+            "next": ".fs-pager a[rel=\"next\"]",
+            "last": ".fs-pages a[data-page]:last-child"
           }
         }
       },
@@ -121,9 +122,6 @@
           "coverUrl": {
             "selector": "script[type=\"application/ld+json\"]",
             "regex": "\"thumbnailUrl\"\\s*:\\s*(?:\\[\\s*)?\"([^\"]+)\""
-          },
-          "description": {
-            "selector": "#tab_video_info .js-vp-desc"
           },
           "tags": {
             "selector": "#tab_video_info a.tag_item[href*=\"/tags/\"]",

@@ -2,7 +2,7 @@
   "source": "otakudesu",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://otakudesu.blog",
@@ -77,7 +77,8 @@
             }
           },
           "pagination": {
-            "next": "div.pagenavix a.next, a.next.page-numbers"
+            "next": "div.pagenavix a.next, a.next.page-numbers",
+            "links": "div.pagenavix a"
           }
         }
       },

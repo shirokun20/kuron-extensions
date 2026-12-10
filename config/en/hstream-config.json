@@ -2,7 +2,7 @@
   "source": "hstream",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hstream.moe",
@@ -82,7 +82,8 @@
             }
           },
           "pagination": {
-            "mode": "paged"
+            "mode": "paged",
+            "links": "a[wire:click^=\"gotoPage\"]"
           }
         }
       },
@@ -128,6 +129,14 @@
       "mostViewed": {
         "url": "/search?order=view-count",
         "inherits": "home"
+      },
+      "genreSearch": {
+        "url": "/search?order=recently-uploaded&tags%5B0%5D={tag}",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/search?order=recently-uploaded&tags%5B0%5D={tag}&page={page}",
+        "inherits": "home"
       }
     },
     "selectors": {
@@ -159,9 +168,25 @@
           }
         },
         "chapters": {
-          "container": "a[rel=\"chapter\"]",
+          "container": "div.flex.flex-col > div.pt-2:first-child a.block[href*=\"/hentai/\"]:not([href*=\"/images/\"])",
           "addCurrentPageAsChapter": true,
-          "defaultTitle": "Watch"
+          "defaultTitle": "Watch",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/hentai/([^/?#]+)"
+            },
+            "title": {
+              "selector": "img",
+              "attribute": "alt",
+              "transform": "cleanText"
+            },
+            "url": {
+              "selector": "self",
+              "attribute": "href"
+            }
+          }
         }
       },
       "reader": {

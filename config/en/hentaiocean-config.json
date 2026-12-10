@@ -2,7 +2,7 @@
   "source": "hentaiocean",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaiocean.com",
@@ -25,7 +25,8 @@
       "Referer": "https://hentaiocean.com/"
     },
     "allowedHosts": [
-      "hentaiocean.com"
+      "hentaiocean.com",
+      "w2.hentaiocean.com"
     ],
     "rateLimit": {
       "enabled": true,
@@ -121,7 +122,9 @@
           },
           "coverUrl": {
             "selector": ".compact-thumbnail img",
-            "attribute": "src"
+            "attribute": "onerror",
+            "regex": "(/assets/cover/[^'\\\"\\\\s]+)",
+            "resolveBase": true
           }
         }
       },
@@ -133,7 +136,8 @@
           "mode": "webviewSniff",
           "fallbackToPage": true,
           "allowedHosts": [
-            "hentaiocean.com"
+            "hentaiocean.com",
+            "w2.hentaiocean.com"
           ]
         }
       }

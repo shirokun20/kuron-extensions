@@ -2,7 +2,7 @@
   "source": "pusatfilm21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new1.pusatfilm21info.com",
@@ -95,7 +95,7 @@
             }
           },
           "pagination": {
-            "mode": "paged"
+            "next": "div.mt-8 a[href*=\"/page/\"]"
           }
         }
       },
@@ -108,9 +108,7 @@
         "tagTransform": "urlEncode",
         "inherits": "home",
         "list": {
-          "pagination": {
-            "next": ".no-pagination"
-          }
+          "pagination": {}
         }
       },
       "genreSearch": {
@@ -142,6 +140,10 @@
       "countryKorea": {
         "url": "/country/south-korea",
         "inherits": "home"
+      },
+      "seriesPage": {
+        "url": "/series/page/{page}",
+        "inherits": "series"
       }
     },
     "selectors": {
