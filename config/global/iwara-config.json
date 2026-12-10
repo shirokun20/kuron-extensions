@@ -2,7 +2,7 @@
   "source": "iwara",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "global",
   "baseUrl": "https://api.iwara.tv",
@@ -55,9 +55,6 @@
       "items": "$.results[*]",
       "pagination": {
         "startPage": 0,
-        "total": {
-          "path": "$.count"
-        },
         "limit": {
           "path": "$.limit"
         },

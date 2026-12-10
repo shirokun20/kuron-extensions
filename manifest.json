@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-11T04:50:39.169585+07:00",
+    "lastUpdated": "2026-12-11T04:55:41.196965+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -2848,7 +2848,7 @@
         },
         {
             "id": "xduanju",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/ch/xduanju-config.json",
             "meta": {
                 "sizeKb": 5,
@@ -2859,7 +2859,7 @@
                 "exposure": "adult",
                 "language": "ch"
             },
-            "checksum": "75a9b1db5c1f458965b62034f9583c54e2c65d7e15de1bf176aef43e7e518a14"
+            "checksum": "e0f256d0679c7cebf1d3078507cbb89c1f1ffe3f9babdd04713c0331b7363cb3"
         },
         {
             "id": "yeshex",
@@ -3012,7 +3012,7 @@
         },
         {
             "id": "iwara",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/global/iwara-config.json",
             "meta": {
                 "sizeKb": 4,
@@ -3023,11 +3023,11 @@
                 "exposure": "adult",
                 "language": "global"
             },
-            "checksum": "56451e7d9c5bd5d7d65f2557fa9f705b7375c97f30b674f965826444653f0e6c"
+            "checksum": "de7221b646e5a34938b40b9a958017aff97a9f19585647c85c712b4fcf3ef603"
         },
         {
             "id": "iwaraai",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/global/iwaraai-config.json",
             "meta": {
                 "sizeKb": 4,
@@ -3038,7 +3038,7 @@
                 "exposure": "adult",
                 "language": "global"
             },
-            "checksum": "eb3a5a16971a59b9c5107d22efad7089970968c73dc949a2aff479073cf12df4"
+            "checksum": "dbfe14852de87655e9430931549bf4633255e597a35fae1588d0f571a6970e67"
         },
         {
             "id": "javguru",
