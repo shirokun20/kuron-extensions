@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-11T04:26:51.582822+07:00",
+    "lastUpdated": "2026-12-11T04:46:44.228112+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -3012,10 +3012,10 @@
         },
         {
             "id": "iwara",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/global/iwara-config.json",
             "meta": {
-                "sizeKb": 5,
+                "sizeKb": 4,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -3023,14 +3023,14 @@
                 "exposure": "adult",
                 "language": "global"
             },
-            "checksum": "afc505bd9419b0c9194a0edf92eb5d23fb78b36f1d8ce1d4d5e114188cfd989d"
+            "checksum": "56451e7d9c5bd5d7d65f2557fa9f705b7375c97f30b674f965826444653f0e6c"
         },
         {
             "id": "iwaraai",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/global/iwaraai-config.json",
             "meta": {
-                "sizeKb": 5,
+                "sizeKb": 4,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -3038,7 +3038,7 @@
                 "exposure": "adult",
                 "language": "global"
             },
-            "checksum": "d1f03480bc6384a30234495b05dc61bda9d9bd1aa7b2104bb71f703c0099a0bf"
+            "checksum": "eb3a5a16971a59b9c5107d22efad7089970968c73dc949a2aff479073cf12df4"
         },
         {
             "id": "javguru",

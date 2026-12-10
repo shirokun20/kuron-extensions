@@ -2,11 +2,11 @@
   "source": "iwaraai",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "global",
   "baseUrl": "https://api.iwara.tv",
-  "notes": "Live probe 2026-12-10: www.iwara.ai is the accessible Iwara frontend and provides the only Referer accepted by api.iwara.tv; Referer https://www.iwara.tv/ returns HTTP 403 Cloudflare. The AI-domain frontend and the .tv frontend share the same SPA and the same api.iwara.tv feed; no server-side AI-only flag exists (tags=ai returns only 2 items, so it is not used as a feed filter). List API is 0-indexed; relies on engine startPage:0 support.",
+  "notes": "Live probe 2026-12-11: api.iwara.tv switches catalog by X-Site header (www.iwara.ai for AI videos vs www.iwara.tv for MMD/3D). List API is 0-indexed; relies on engine startPage:0 support.",
   "ui": {
     "displayName": "Iwara AI",
     "description": "Iwara AI-domain frontend for the same video catalog, with paginated browse, video search, tag filter, detail and signed multi-resolution MP4 playback",
@@ -21,7 +21,8 @@
     "requiresBypass": false,
     "headers": {
       "Referer": "https://www.iwara.ai/",
-      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "X-Site": "www.iwara.ai"
     },
     "imageHeaders": {
       "Referer": "https://www.iwara.ai/",
