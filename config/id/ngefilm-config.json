@@ -154,24 +154,24 @@
             "selector": ".entry-content[itemprop=\"description\"]",
             "transform": "cleanText"
           },
-          "artists": {
-            "selector": ".gmr-moviedata a[href*=\"/cast/\"]",
-            "transform": "cleanText",
-            "multi": true
-          },
-          "genres": {
-            "selector": ".gmr-moviedata a[href*=\"/Genre/\"]",
-            "transform": "cleanText",
-            "multi": true,
-            "extractTagObjects": true,
-            "tagType": "genre"
-          },
           "tags": {
             "selector": ".tags-links-content a[href*=\"/tag/\"]",
             "transform": "cleanText",
             "multi": true,
             "extractTagObjects": true,
             "tagType": "tag"
+          },
+          "artists": {
+            "selector": ".gmr-moviedata a[href*=\"/cast/\"]",
+            "transform": "cleanText",
+            "multi": true
+          },
+          "genres": {
+            "selector": ".gmr-moviedata a[rel~=\"category\"][href]",
+            "transform": "cleanText",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre"
           }
         },
         "chapters": {
@@ -203,9 +203,7 @@
           "embedHosts": [
             "morencius.com",
             "player.abyssplayer.com",
-            "gdplayer.to",
-            "playerngefilm21.rpmlive.online",
-            "hgcloud.to"
+            "gdplayer.to"
           ],
           "serverTabs": {
             "mode": "formGet",
@@ -219,9 +217,7 @@
             "new39.ngefilm.site",
             "morencius.com",
             "player.abyssplayer.com",
-            "gdplayer.to",
-            "playerngefilm21.rpmlive.online",
-            "hgcloud.to"
+            "gdplayer.to"
           ]
         }
       },
