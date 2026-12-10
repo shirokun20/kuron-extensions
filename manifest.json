@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-11T04:46:44.228112+07:00",
+    "lastUpdated": "2026-12-11T04:50:39.169585+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -2848,7 +2848,7 @@
         },
         {
             "id": "xduanju",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/ch/xduanju-config.json",
             "meta": {
                 "sizeKb": 5,
@@ -2859,7 +2859,7 @@
                 "exposure": "adult",
                 "language": "ch"
             },
-            "checksum": "02dd6e855b38c3c5173a609d11fcd5d3c00ea4ee29056c99f0ead2e556169737"
+            "checksum": "75a9b1db5c1f458965b62034f9583c54e2c65d7e15de1bf176aef43e7e518a14"
         },
         {
             "id": "yeshex",

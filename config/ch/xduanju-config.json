@@ -2,7 +2,7 @@
   "source": "xduanju",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://xduanju.net",
@@ -85,7 +85,8 @@
         "tagTransform": "urlEncode",
         "inherits": "tagSearch"
       },
-      "detail": "/drama/{id}"
+      "detail": "/drama/{id}",
+      "chapter": "{id}"
     },
     "selectors": {
       "detail": {
