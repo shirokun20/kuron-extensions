@@ -2,7 +2,7 @@
   "source": "aihuangdou",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://aihuangdou.com",
@@ -29,11 +29,14 @@
       "key": "f5d965df75336270",
       "iv": "97b60394abc2fbe1",
       "hosts": [
-        "pic.jshdwz.cn"
+        "pic.jshdwz.cn",
+        "pic.hfdqcn.cn"
       ]
     },
     "allowedHosts": [
       "aihuangdou.com",
+      "pic.hfdqcn.cn",
+      "tp2.hfdqcn.cn",
       "pic.gwvoos.com",
       "expose.eisees.com",
       "pic.jshdwz.cn",
@@ -140,7 +143,8 @@
       },
       "reader": {
         "video": {
-          "mode": "page",
+          "mode": "directExtract",
+          "fallbackToPage": true,
           "referer": "https://aihuangdou.com/"
         }
       }

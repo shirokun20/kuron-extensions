@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-13T10:25:22.502987+07:00",
+    "lastUpdated": "2026-12-13T12:36:02.331065+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -2722,7 +2722,7 @@
         },
         {
             "id": "aihuangdou",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/ch/aihuangdou-config.json",
             "meta": {
                 "displayName": "AIHuangDou",
@@ -2739,7 +2739,7 @@
                 "watchRole": "movie",
                 "exposure": "adult"
             },
-            "checksum": "88dc43f08310f65d9c24d19f4bfc440b841bb3b10281a0d9754e71a77e3d1bf4"
+            "checksum": "7ea8fbca8f4640abf6e5deef120161b61aea18b2360c591689628505bdbff2fa"
         },
         {
             "id": "ailieyan",
