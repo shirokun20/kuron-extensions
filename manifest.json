@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-11T04:55:41.196965+07:00",
+    "lastUpdated": "2026-12-13T10:25:22.502987+07:00",
     "minimumAppVersion": "0.9.0",
     "installableSources": [
         {
@@ -2901,26 +2901,6 @@
             "checksum": "169d85638e6a8c17ca6d038f0fff9c2bb234f112f01c4b9901a241acb52af954"
         },
         {
-            "id": "coomer",
-            "version": "1.0.2",
-            "url": "config/global/coomer-config.json",
-            "meta": {
-                "displayName": "Coomer",
-                "description": "Coomer creator post archive with offset-paginated catalog and text search (detail and video playback need engine REST-video support)",
-                "iconUrl": "images/coomer.png",
-                "contentType": "anime",
-                "language": "global",
-                "requiresAuth": false,
-                "requiresSpecialAdapter": false,
-                "sizeKb": 4,
-                "bypassStatus": "none",
-                "requiresBypass": false,
-                "videoLayout": "none",
-                "exposure": "adult"
-            },
-            "checksum": "09186673311251f5fd2d08f4624344eb8efff0a940db3454d0bb286b187894bc"
-        },
-        {
             "id": "cosplaytele",
             "version": "1.0.4",
             "url": "config/global/cosplaytele-config.json",
@@ -3012,10 +2992,10 @@
         },
         {
             "id": "iwara",
-            "version": "1.0.2",
+            "version": "1.1.0",
             "url": "config/global/iwara-config.json",
             "meta": {
-                "sizeKb": 4,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -3023,14 +3003,14 @@
                 "exposure": "adult",
                 "language": "global"
             },
-            "checksum": "de7221b646e5a34938b40b9a958017aff97a9f19585647c85c712b4fcf3ef603"
+            "checksum": "2bd66a08173bc6ea6de64ee5990504289652318f0a2baf93f72e6031b0be003a"
         },
         {
             "id": "iwaraai",
-            "version": "1.0.2",
+            "version": "1.1.0",
             "url": "config/global/iwaraai-config.json",
             "meta": {
-                "sizeKb": 4,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -3038,7 +3018,7 @@
                 "exposure": "adult",
                 "language": "global"
             },
-            "checksum": "dbfe14852de87655e9430931549bf4633255e597a35fae1588d0f571a6970e67"
+            "checksum": "0466b12d52d5d33e678d6ba4d59c7a80385a3c16ce05ab3de43c4c289ece75a0"
         },
         {
             "id": "javguru",
@@ -3081,26 +3061,6 @@
                 "exposure": "adult"
             },
             "checksum": "362beb7a291db96ed506f2ecf2b4507f70cd62e704bb23072bd5194000c17829"
-        },
-        {
-            "id": "kemono",
-            "version": "1.0.2",
-            "url": "config/global/kemono-config.json",
-            "meta": {
-                "displayName": "Kemono",
-                "description": "Kemono creator post archive with offset-paginated catalog and text search (detail and video playback need engine REST-video support)",
-                "iconUrl": "images/kemono.png",
-                "contentType": "anime",
-                "language": "global",
-                "requiresAuth": false,
-                "requiresSpecialAdapter": false,
-                "sizeKb": 4,
-                "bypassStatus": "none",
-                "requiresBypass": false,
-                "videoLayout": "none",
-                "exposure": "adult"
-            },
-            "checksum": "ea55b487eaaeeb23644acc5554461cab3341e3dd14f54a4f02c29fb2b6e7767f"
         },
         {
             "id": "manga18.club",

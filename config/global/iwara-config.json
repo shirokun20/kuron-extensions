@@ -2,7 +2,7 @@
   "source": "iwara",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "enabled": true,
   "defaultLanguage": "global",
   "baseUrl": "https://api.iwara.tv",
@@ -45,11 +45,11 @@
   "api": {
     "enabled": true,
     "endpoints": {
-      "allGalleries": "/videos?page={page}&limit=24",
-      "search": "/search?type=videos&query={query}&page={page}&limit=24",
-      "tagSearch": "/videos?tags={tag}&page={page}&limit=24",
-      "detail": "/video/{id}",
-      "images": "/video/{id}"
+      "allGalleries": "/{type}?sort=date&page={page}&limit=32",
+      "search": "/search?type={type}&query={query}&page={page}&limit=32",
+      "tagSearch": "/{type}?tags={tag}&page={page}&limit=32",
+      "detail": "/{id0}/{id1}",
+      "images": "/{id0}/{id1}"
     },
     "list": {
       "items": "$.results[*]",
@@ -77,7 +77,15 @@
           "type": "coverBuilder",
           "mangaIdPath": "$.file.id",
           "filenamePath": "$.file.id",
-          "template": "https://i.iwara.tv/image/thumbnail/{mangaId}/thumbnail-00.jpg"
+          "template": "https://i.iwara.tv/image/thumbnail/{mangaId}/thumbnail-00.jpg",
+          "fallbackSelectors": [
+            {
+              "type": "coverBuilder",
+              "mangaIdPath": "$.thumbnail.id",
+              "filenamePath": "$.thumbnail.name",
+              "template": "https://i.iwara.tv/image/thumbnail/{mangaId}/{fileName}"
+            }
+          ]
         },
         "description": {
           "selector": "$.body",
@@ -89,7 +97,8 @@
           "multi": true,
           "optional": true
         }
-      }
+      },
+      "idPrefixFromType": true
     },
     "detail": {
       "fields": {
@@ -104,7 +113,15 @@
           "type": "coverBuilder",
           "mangaIdPath": "$.file.id",
           "filenamePath": "$.file.id",
-          "template": "https://i.iwara.tv/image/thumbnail/{mangaId}/thumbnail-00.jpg"
+          "template": "https://i.iwara.tv/image/thumbnail/{mangaId}/thumbnail-00.jpg",
+          "fallbackSelectors": [
+            {
+              "type": "coverBuilder",
+              "mangaIdPath": "$.thumbnail.id",
+              "filenamePath": "$.thumbnail.name",
+              "template": "https://i.iwara.tv/image/thumbnail/{mangaId}/{fileName}"
+            }
+          ]
         },
         "description": {
           "selector": "$.body",
@@ -135,7 +152,12 @@
       ],
       "expiresQuery": "expires",
       "videoReferer": "https://www.iwara.ai/",
-      "customThumbnail": "https://i.iwara.tv/image/thumbnail/{file.id}/thumbnail-00.jpg"
+      "customThumbnail": "https://i.iwara.tv/image/thumbnail/{file.id}/thumbnail-00.jpg",
+      "imageItemsPath": "$.files[*]",
+      "imageTemplate": "https://i.iwara.tv/image/large/{id}/{name}"
+    },
+    "defaultParams": {
+      "type": "videos"
     }
   },
   "searchForm": {
@@ -146,6 +168,22 @@
         "queryParam": "query",
         "label": "Search",
         "placeholder": "Search iwara videos..."
+      },
+      "type": {
+        "type": "select",
+        "queryParam": "type",
+        "label": "Type",
+        "defaultValue": "videos",
+        "options": [
+          {
+            "value": "videos",
+            "label": "Videos"
+          },
+          {
+            "value": "images",
+            "label": "Images"
+          }
+        ]
       },
       "page": {
         "type": "page",
