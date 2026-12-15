@@ -2,7 +2,7 @@
   "source": "iwara",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "enabled": true,
   "defaultLanguage": "global",
   "baseUrl": "https://api.iwara.tv",
@@ -34,16 +34,30 @@
     },
     "allowedHosts": [
       "api.iwara.tv",
+      "files.iwara.tv",
       "filesq.iwara.tv",
       "i.iwara.tv",
       "acheron.iwara.tv",
+      "mikoto.iwara.tv",
+      "hime.iwara.tv",
+      "asta.iwara.tv",
+      "firefly.iwara.tv",
+      "hook.iwara.tv",
+      "hanya.iwara.tv",
+      "camellya.iwara.tv",
+      "welt.iwara.tv",
+      "bailu.iwara.tv",
+      "topaz.iwara.tv",
+      "sparkle.iwara.tv",
+      "pela.iwara.tv",
+      "lynx.iwara.tv",
       "www.iwara.ai",
       "www.iwara.tv"
     ],
     "rateLimit": {
       "enabled": true,
-      "requestsPerSecond": 2,
-      "maxConcurrentRequests": 2
+      "requestsPerSecond": 6,
+      "maxConcurrentRequests": 4
     }
   },
   "api": {

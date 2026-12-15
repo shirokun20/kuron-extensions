@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-15T22:03:46.942944+07:00",
+    "lastUpdated": "2026-12-16T00:38:13.390119+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -4098,7 +4098,7 @@
         },
         {
             "id": "iwara",
-            "version": "1.1.1",
+            "version": "1.1.2",
             "url": "config/global/iwara-config.json",
             "meta": {
                 "sizeKb": 6,
@@ -4120,12 +4120,12 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "0d460114a11521f54f7dff02d556c5fb4554fffb4e392959521ac5d79d82ed23",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "8b0181deb42e080eb446c9e2e50cc700006255bd5808a405065c1c5bad4c0fef",
+            "updatedAt": "2026-12-16T00:38:13.390119+07:00"
         },
         {
             "id": "iwaraai",
-            "version": "1.1.1",
+            "version": "1.1.2",
             "url": "config/global/iwaraai-config.json",
             "meta": {
                 "sizeKb": 6,
@@ -4147,8 +4147,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "0471aa3ca7304c39ee5027b9bc90db951e3aac373eebada541ae7fd5af36ae6f",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "209bec6bcee4b83caf38351f89e0b10f0b988617dd2a7aee4060b435f859029d",
+            "updatedAt": "2026-12-16T00:38:13.390119+07:00"
         },
         {
             "id": "javguru",
