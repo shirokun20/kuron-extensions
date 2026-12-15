@@ -1,17 +1,22 @@
 {
   "source": "crotpedia",
   "idType": "slug",
-  "version": "1.0.16",
+  "version": "1.0.17",
   "enabled": true,
   "defaultLanguage": "indonesian",
-  "configUrl": "https://raw.githubusercontent.com/shirokun20/nhasixapp/refs/heads/master/configs/crotpedia-config.json",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/id/crotpedia-config.json",
   "baseUrl": "https://crotpedia.net",
   "ui": {
     "displayName": "Crotpedia",
     "iconPath": "./images/crotpedia.png",
     "themeColor": "#1E88E5",
     "cardStyle": "standard",
-    "openInBrowserUrl": "https://crotpedia.net"
+    "openInBrowserUrl": "https://crotpedia.net",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "id"
+    ]
   },
   "network": {
     "requiresBypass": true,

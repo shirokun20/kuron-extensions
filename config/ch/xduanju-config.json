@@ -2,7 +2,7 @@
   "source": "xduanju",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://xduanju.net",
@@ -14,7 +14,11 @@
     "brandColor": "#FF2430",
     "videoLayout": "poster",
     "watchRole": "movie",
-    "exposure": "adult"
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "zh"
+    ]
   },
   "network": {
     "requiresBypass": false,
@@ -187,5 +191,6 @@
   },
   "meta": {
     "language": "ch"
-  }
+  },
+  "contentType": "anime"
 }

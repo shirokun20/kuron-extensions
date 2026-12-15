@@ -2,14 +2,19 @@
   "source": "rackusreadscom",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://rackusreads.com",
   "ui": {
     "displayName": "Rackus",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://rackusreads.com"
+    "openInBrowserUrl": "https://rackusreads.com",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

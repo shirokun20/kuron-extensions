@@ -3,14 +3,19 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaixyuri.com",
   "ui": {
     "displayName": "Hentaixyuri",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://hentaixyuri.com"
+    "openInBrowserUrl": "https://hentaixyuri.com",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

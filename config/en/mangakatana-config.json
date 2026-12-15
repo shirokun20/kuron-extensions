@@ -2,14 +2,19 @@
   "source": "mangakatana",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://mangakatana.com",
   "ui": {
     "displayName": "MangaKatana",
     "brandColor": "#2E7D32",
-    "openInBrowserUrl": "https://mangakatana.com"
+    "openInBrowserUrl": "https://mangakatana.com",
+    "exposure": "mixedAdult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

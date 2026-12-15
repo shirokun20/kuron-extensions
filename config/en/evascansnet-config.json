@@ -3,14 +3,19 @@
   "extends": "themesia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://evascans.net",
   "ui": {
     "displayName": "Evascans",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://evascans.net"
+    "openInBrowserUrl": "https://evascans.net",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

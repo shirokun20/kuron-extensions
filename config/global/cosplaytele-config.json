@@ -1,7 +1,7 @@
 {
   "source": "cosplaytele",
   "idType": "slug",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "global",
   "baseUrl": "https://cosplaytele.com",
@@ -9,7 +9,12 @@
     "displayName": "Cosplaytele",
     "iconPath": "./images/cosplaytele.png",
     "brandColor": "#9C27B0",
-    "openInBrowserUrl": "https://cosplaytele.com"
+    "openInBrowserUrl": "https://cosplaytele.com",
+    "exposure": "mixedAdult",
+    "contentMode": "hybrid",
+    "languages": [
+      "all"
+    ]
   },
   "network": {
     "requiresBypass": false,

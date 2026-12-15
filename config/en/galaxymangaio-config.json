@@ -3,14 +3,19 @@
   "extends": "themesia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://galaxymanga.io",
   "ui": {
     "displayName": "Galaxymanga",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://galaxymanga.io"
+    "openInBrowserUrl": "https://galaxymanga.io",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

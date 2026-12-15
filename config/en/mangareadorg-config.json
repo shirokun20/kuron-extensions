@@ -3,14 +3,19 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://www.mangaread.org",
   "ui": {
     "displayName": "Mangaread",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://www.mangaread.org"
+    "openInBrowserUrl": "https://www.mangaread.org",
+    "exposure": "mixedAdult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

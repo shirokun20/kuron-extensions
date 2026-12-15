@@ -2,14 +2,19 @@
   "source": "manga18fx",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://manga18fx.com",
   "ui": {
     "displayName": "Manga18fx",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://manga18fx.com"
+    "openInBrowserUrl": "https://manga18fx.com",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

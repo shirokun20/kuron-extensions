@@ -51,6 +51,7 @@ def _write_fixture(tmp, cfg, meta_extra=None):
         "language": "id",
         "bypassStatus": "none",
         "requiresBypass": False,
+        "exposure": "sfw",
         "sizeKb": round(len(raw) / 1024),
     }
     if meta_extra:
@@ -101,7 +102,7 @@ class VideoLayoutContractTest(unittest.TestCase):
                "baseUrl": "https://example.com",
                "enabled": True, "defaultLanguage": "id",
                "idType": "slug",
-               "ui": {"displayName": "Vid"},
+               "ui": {"displayName": "Vid", "exposure": "sfw"},
                "features": {},
                "scraper": {"urlPatterns": {}, "selectors": {}}}
         cfg["ui"].update(ui_extra)
@@ -222,6 +223,94 @@ class VideoLayoutContractTest(unittest.TestCase):
                          ["R1", "R2", "R3", "R4", "R5",
                           "R6", "R7", "R8", "R9"])
         self.assertIn("R10", ids)
+        self.assertIn("R13", ids)
+        self.assertIn("R14", ids)
+
+    def test_conformance_no_false_hybrid_and_language_rules(self):
+        # Conditional chapter-type video fallback (like mangadistrict) stays 'read'
+        madara_cfg = self.base_cfg(contentMode="read", languages=["en"])
+        madara_cfg["scraper"]["selectors"] = {
+            "reader": {
+                "images": {"selector": ".reading-content img", "attribute": "data-src"},
+                "video": {"selector": "video source", "requireChapterType": "chapter-type-video"},
+            }
+        }
+        self.assertEqual(cc._rule_content_mode(madara_cfg, "p"), [])
+        # API videoMap (like porntasia) stays 'stream', cannot be 'hybrid'
+        vmap_cfg = self.base_cfg(contentMode="stream", languages=["en"], videoLayout="tube")
+        vmap_cfg["api"] = {"enabled": True, "endpoints": {"images": "/info"}, "images": {"mode": "videoMap"}}
+        self.assertEqual(cc._rule_content_mode(vmap_cfg, "p"), [])
+        vmap_cfg["ui"]["contentMode"] = "hybrid"
+        self.assertEqual(len(cc._rule_content_mode(vmap_cfg, "p")), 1)
+        # Languages rule rejects aliases 'jp' / 'ch' and mixed 'all'
+        self.assertEqual(cc._rule_languages(self.base_cfg(languages=["zh"]), "p"), [])
+        self.assertEqual(cc._rule_languages(self.base_cfg(languages=["all"]), "p"), [])
+        for bad in (["jp"], ["ch"], ["all", "en"], ["en", "en"]):
+            self.assertEqual(len(cc._rule_languages(self.base_cfg(languages=bad), "p")), 1)
+
+    def test_manifest_syncs_new_fields_and_preserves_updated_at(self):
+        cfg = self.base_cfg(contentMode="read", languages=["id", "en"])
+        cfg["schemaVersion"] = "2.0"
+        cfg["minAppVersion"] = "1.2.0"
+        cfg["requiredPrimitives"] = ["imageMode.directUrl", "pagination.page"]
+        raw = _config_bytes(cfg)
+        cfg_dir = os.path.join(self.tmp.name, "config", "id")
+        os.makedirs(cfg_dir, exist_ok=True)
+        with open(os.path.join(cfg_dir, "vidsrc-config.json"), "wb") as f:
+            f.write(raw)
+        manifest = {
+            "schemaVersion": 2,
+            "lastUpdated": "2026-01-01T00:00:00+07:00",
+            "minimumAppVersion": "0.9.0",
+            "installableSources": [{
+                "id": "vidsrc",
+                "version": "1.0.0",
+                "url": "config/id/vidsrc-config.json",
+                "meta": {
+                    "displayName": "Vid",
+                    "description": "Vid reader",
+                    "iconUrl": "images/anichin.png",
+                    "contentType": "manga",
+                    "language": "id",
+                    "requiresAuth": False,
+                    "requiresSpecialAdapter": False,
+                    "sizeKb": round(len(raw) / 1024),
+                    "bypassStatus": "none",
+                    "requiresBypass": False,
+                },
+                "checksum": hashlib.sha256(raw).hexdigest(),
+                "updatedAt": "2026-01-01T00:00:00+07:00",
+            }],
+        }
+        # Point iconUrl to a real temp file in cwd
+        os.makedirs(os.path.join(self.tmp.name, "images"), exist_ok=True)
+        with open(os.path.join(self.tmp.name, "images", "anichin.png"), "wb") as f:
+            f.write(b"png")
+        with open(os.path.join(self.tmp.name, "manifest.json"), "w", encoding="utf-8") as f:
+            json.dump(manifest, f, indent=4)
+        self.assertEqual(_run_refresh(check=False)[0], 0)
+        m_out = _read_manifest(self.tmp.name)
+        self.assertEqual(m_out["manifestUrl"], rm.MANIFEST_URL)
+        self.assertEqual(m_out["rawBaseUrl"], rm.RAW_BASE_URL)
+        entry = m_out["installableSources"][0]
+        self.assertEqual(entry["minAppVersion"], "1.2.0")
+        # Version and checksum did not change, so existing updatedAt is preserved
+        self.assertEqual(entry["updatedAt"], "2026-01-01T00:00:00+07:00")
+        meta = entry["meta"]
+        self.assertEqual(meta["contentMode"], "read")
+        self.assertEqual(meta["languages"], ["id", "en"])
+        self.assertEqual(meta["exposure"], "sfw")
+        self.assertEqual(meta["requiredPrimitives"], ["imageMode.directUrl", "pagination.page"])
+        self.assertEqual(meta["schemaVersion"], "2.0")
+        self.assertEqual(_run_refresh(check=True)[0], 0)
+        # Bumping config version updates entry.updatedAt
+        cfg["version"] = "1.0.1"
+        with open(os.path.join(cfg_dir, "vidsrc-config.json"), "wb") as f:
+            f.write(_config_bytes(cfg))
+        self.assertEqual(_run_refresh(check=False)[0], 0)
+        entry2 = _read_manifest(self.tmp.name)["installableSources"][0]
+        self.assertNotEqual(entry2["updatedAt"], "2026-01-01T00:00:00+07:00")
+        self.assertEqual(_run_refresh(check=True)[0], 0)
 
 
 if __name__ == "__main__":

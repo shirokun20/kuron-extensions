@@ -2,14 +2,19 @@
   "source": "hunlightcomics",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hunlightcomics.com",
   "ui": {
     "displayName": "Hunlightcomics",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://hunlightcomics.com"
+    "openInBrowserUrl": "https://hunlightcomics.com",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

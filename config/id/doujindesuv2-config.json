@@ -1,7 +1,7 @@
 {
   "source": "doujindesuv2",
   "idType": "slug",
-  "version": "2.0.5",
+  "version": "2.0.6",
   "enabled": false,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://doujindesu.tv",
@@ -9,7 +9,12 @@
     "displayName": "DoujinDesu v2",
     "iconPath": "./images/doujindesuv2.png",
     "brandColor": "#d43726",
-    "openInBrowserUrl": "https://doujindesu.tv"
+    "openInBrowserUrl": "https://doujindesu.tv",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "id"
+    ]
   },
   "network": {
     "requiresBypass": true,

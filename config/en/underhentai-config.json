@@ -2,7 +2,7 @@
   "source": "underhentai",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://www.underhentai.net",
@@ -33,6 +33,10 @@
         "patternKey": "topMonth",
         "paginated": false
       }
+    ],
+    "contentMode": "stream",
+    "languages": [
+      "en"
     ]
   },
   "network": {

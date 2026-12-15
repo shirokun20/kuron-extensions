@@ -2,16 +2,21 @@
   "source": "komikindo",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "indonesian",
-  "configUrl": "",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/id/komikindo-config.json",
   "baseUrl": "https://komikindo.ch",
   "ui": {
     "displayName": "Komikindo",
     "iconPath": "./images/komikindo.png",
     "brandColor": "#E3456F",
-    "openInBrowserUrl": "https://komikindo.ch/"
+    "openInBrowserUrl": "https://komikindo.ch/",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "id"
+    ]
   },
   "network": {
     "requiresBypass": false,

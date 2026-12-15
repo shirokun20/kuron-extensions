@@ -2,7 +2,7 @@
   "source": "otakudesu",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://otakudesu.blog",
@@ -34,6 +34,10 @@
           "tag": "action"
         }
       }
+    ],
+    "contentMode": "stream",
+    "languages": [
+      "id"
     ]
   },
   "network": {

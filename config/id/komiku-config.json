@@ -1,16 +1,21 @@
 {
   "source": "komiku",
   "idType": "slug",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "enabled": true,
   "defaultLanguage": "indonesian",
-  "configUrl": "https://raw.githubusercontent.com/shirokun20/nhasixapp/refs/heads/master/configs/komiku-config.json",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/id/komiku-config.json",
   "baseUrl": "https://komiku.org",
   "ui": {
     "displayName": "Komiku",
     "iconPath": "./images/komiku.png",
     "brandColor": "#4164b2",
-    "openInBrowserUrl": "https://komiku.org"
+    "openInBrowserUrl": "https://komiku.org",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "id"
+    ]
   },
   "network": {
     "requiresBypass": true,

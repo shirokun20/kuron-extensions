@@ -237,7 +237,11 @@
     "iconPath": "./images/yeshex.png",
     "openInBrowserUrl": "https://yeshex.com/",
     "videoLayout": "poster",
-    "watchRole": "adult"
+    "watchRole": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "zh"
+    ]
   },
-  "version": "1.0.3"
+  "version": "1.0.4"
 }

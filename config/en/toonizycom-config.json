@@ -3,14 +3,19 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://toonizy.com",
   "ui": {
     "displayName": "Toonizy",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://toonizy.com"
+    "openInBrowserUrl": "https://toonizy.com",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

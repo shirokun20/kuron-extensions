@@ -2,16 +2,21 @@
   "source": "asmhentai",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
-  "configUrl": "",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/en/asmhentai-config.json",
   "baseUrl": "https://asmhentai.com",
   "ui": {
     "displayName": "AsmHentai",
     "iconPath": "./images/asmhentai.png",
     "brandColor": "#F43F5E",
-    "openInBrowserUrl": "https://asmhentai.com"
+    "openInBrowserUrl": "https://asmhentai.com",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

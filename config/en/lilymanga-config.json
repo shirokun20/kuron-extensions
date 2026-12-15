@@ -3,14 +3,19 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://lilymanga.net",
   "ui": {
     "displayName": "Lilymanga",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://lilymanga.net"
+    "openInBrowserUrl": "https://lilymanga.net",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

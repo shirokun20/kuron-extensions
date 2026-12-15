@@ -3,14 +3,19 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://apcomics.org",
   "ui": {
     "displayName": "Apcomics",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://apcomics.org"
+    "openInBrowserUrl": "https://apcomics.org",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": true,

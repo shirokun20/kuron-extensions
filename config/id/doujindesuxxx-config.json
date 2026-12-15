@@ -1,7 +1,7 @@
 {
   "source": "doujindesuxxx",
   "idType": "slug",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "enabled": false,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://doujin.desu.xxx",
@@ -9,7 +9,12 @@
     "displayName": "DoujinDesu.xxx",
     "iconPath": "./images/doujindesuxxx.png",
     "brandColor": "#181818",
-    "openInBrowserUrl": "https://doujin.desu.xxx"
+    "openInBrowserUrl": "https://doujin.desu.xxx",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "id"
+    ]
   },
   "network": {
     "requiresBypass": false,

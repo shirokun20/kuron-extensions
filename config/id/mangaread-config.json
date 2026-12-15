@@ -3,16 +3,21 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
-  "configUrl": "",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/id/mangaread-config.json",
   "baseUrl": "https://www.mangaread.org",
   "ui": {
     "displayName": "MangaRead",
     "iconPath": "./images/mangaread.png",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://www.mangaread.org"
+    "openInBrowserUrl": "https://www.mangaread.org",
+    "exposure": "mixedAdult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

@@ -2,16 +2,21 @@
   "source": "hentaizap",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
-  "configUrl": "",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/en/hentaizap-config.json",
   "baseUrl": "https://hentaizap.com",
   "ui": {
     "displayName": "HentaiZap",
     "iconPath": "./images/hentaizap.png",
     "brandColor": "#7C3AED",
-    "openInBrowserUrl": "https://hentaizap.com"
+    "openInBrowserUrl": "https://hentaizap.com",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

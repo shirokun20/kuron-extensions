@@ -1,7 +1,7 @@
 {
   "source": "mangafire",
   "idType": "slug",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "enabled": true,
   "requiresSpecialAdapter": true,
   "defaultLanguage": "en",
@@ -10,7 +10,12 @@
     "displayName": "MangaFire",
     "iconPath": "./images/mangafire.png",
     "brandColor": "#ef4444",
-    "openInBrowserUrl": "https://mangafire.to"
+    "openInBrowserUrl": "https://mangafire.to",
+    "exposure": "mixedAdult",
+    "contentMode": "read",
+    "languages": [
+      "all"
+    ]
   },
   "network": {
     "requiresBypass": true,

@@ -2,7 +2,7 @@
   "source": "animeidhentai",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://animeidhentai.com",
@@ -14,7 +14,11 @@
     "brandColor": "#7C5CFF",
     "videoLayout": "tube",
     "watchRole": "adult",
-    "exposure": "adult"
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

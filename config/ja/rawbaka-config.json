@@ -2,16 +2,21 @@
   "source": "rawbaka",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "japanese",
-  "configUrl": "",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/ja/rawbaka-config.json",
   "baseUrl": "https://rawbaka.site",
   "ui": {
     "displayName": "RawBaka",
     "iconPath": "./images/rawbaka.png",
     "brandColor": "#EB3349",
-    "openInBrowserUrl": "https://rawbaka.site"
+    "openInBrowserUrl": "https://rawbaka.site",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "ja"
+    ]
   },
   "network": {
     "requiresBypass": false,

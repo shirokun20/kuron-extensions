@@ -3,14 +3,19 @@
   "extends": "themesia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://arenascan.com",
   "ui": {
     "displayName": "Arenascan",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://arenascan.com"
+    "openInBrowserUrl": "https://arenascan.com",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

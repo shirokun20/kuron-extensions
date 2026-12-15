@@ -1,7 +1,7 @@
 {
   "source": "schale-network",
   "idType": "real",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://api.schale.network",
@@ -9,7 +9,12 @@
     "displayName": "Schale Network",
     "iconPath": "./images/schale-network.png",
     "brandColor": "#7B68EE",
-    "openInBrowserUrl": "https://niyaniya.moe/"
+    "openInBrowserUrl": "https://niyaniya.moe/",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

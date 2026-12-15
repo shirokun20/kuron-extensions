@@ -3,7 +3,7 @@
   "idType": "slug",
   "displayName": "Hentairead",
   "schemaVersion": "2.0",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "baseUrl": "https://hentairead.io",
   "enabled": true,
   "defaultLanguage": "english",
@@ -11,7 +11,12 @@
     "displayName": "Hentairead",
     "iconPath": "/favicon-32x32.png",
     "brandColor": "#ffffff",
-    "openInBrowserUrl": "https://hentairead.io"
+    "openInBrowserUrl": "https://hentairead.io",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,
@@ -25,7 +30,7 @@
       "maxConcurrentRequests": 2
     }
   },
-  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-config-providers/main/configs/hentairead.io-config.json",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/en/hentairead-config.json",
   "requiredPrimitives": [
     "imageMode.directUrl",
     "pagination.page",

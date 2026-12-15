@@ -2,7 +2,7 @@
   "source": "animexin",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://animexin.dev",
@@ -14,7 +14,12 @@
     "openInBrowserUrl": "https://animexin.dev",
     "videoLayout": "poster",
     "watchRole": "anime",
-    "exposure": "sfw"
+    "exposure": "sfw",
+    "contentMode": "stream",
+    "languages": [
+      "id",
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

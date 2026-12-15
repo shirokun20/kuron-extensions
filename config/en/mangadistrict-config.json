@@ -3,14 +3,19 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://mangadistrict.com",
   "ui": {
     "displayName": "Mangadistrict",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://mangadistrict.com"
+    "openInBrowserUrl": "https://mangadistrict.com",
+    "exposure": "mixedAdult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,
@@ -144,7 +149,10 @@
           },
           "coverUrl": {
             "selector": ".mtp-cover > img, .summary_image img",
-            "attribute": ["data-default-src", "src"]
+            "attribute": [
+              "data-default-src",
+              "src"
+            ]
           },
           "description": {
             "selector": ".summary__content, .description-summary .summary__content"

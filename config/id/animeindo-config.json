@@ -2,7 +2,7 @@
   "source": "animeindo",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://anime-indo.lol",
@@ -13,7 +13,11 @@
     "openInBrowserUrl": "https://anime-indo.lol",
     "videoLayout": "poster",
     "watchRole": "anime",
-    "exposure": "sfw"
+    "exposure": "sfw",
+    "contentMode": "stream",
+    "languages": [
+      "id"
+    ]
   },
   "network": {
     "requiresBypass": false,

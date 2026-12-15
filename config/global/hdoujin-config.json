@@ -1,7 +1,7 @@
 {
   "source": "hdoujin",
   "idType": "real",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://api.hdoujin.org",
@@ -9,7 +9,12 @@
     "displayName": "HDoujin",
     "iconPath": "./images/hdoujin.png",
     "brandColor": "#7B68EE",
-    "openInBrowserUrl": "https://hdoujin.org/"
+    "openInBrowserUrl": "https://hdoujin.org/",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "all"
+    ]
   },
   "network": {
     "requiresBypass": false,

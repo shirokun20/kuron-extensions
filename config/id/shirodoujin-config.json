@@ -3,13 +3,18 @@
   "idType": "slug",
   "displayName": "ShiroDoujin",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "baseUrl": "https://shirodoujin.com",
   "defaultLanguage": "id",
   "ui": {
     "displayName": "ShiroDoujin",
     "iconPath": "./images/shirodoujin.png",
-    "brandColor": "#b9009a"
+    "brandColor": "#b9009a",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "id"
+    ]
   },
   "features": {
     "home": true,

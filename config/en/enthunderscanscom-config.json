@@ -3,14 +3,19 @@
   "extends": "themesia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://en-thunderscans.com",
   "ui": {
     "displayName": "Enthunderscans",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://en-thunderscans.com"
+    "openInBrowserUrl": "https://en-thunderscans.com",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

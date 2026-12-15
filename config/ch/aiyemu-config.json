@@ -2,7 +2,7 @@
   "source": "aiyemu",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://aiyemu.com",
@@ -14,7 +14,11 @@
     "openInBrowserUrl": "https://aiyemu.com",
     "videoLayout": "poster",
     "watchRole": "movie",
-    "exposure": "mixedAdult"
+    "exposure": "mixedAdult",
+    "contentMode": "stream",
+    "languages": [
+      "zh"
+    ]
   },
   "network": {
     "requiresBypass": false,

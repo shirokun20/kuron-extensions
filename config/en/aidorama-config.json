@@ -2,7 +2,7 @@
   "source": "aidorama",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://aidorama.org",
@@ -12,7 +12,11 @@
     "openInBrowserUrl": "https://aidorama.org",
     "videoLayout": "poster",
     "watchRole": "movie",
-    "exposure": "sfw"
+    "exposure": "sfw",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

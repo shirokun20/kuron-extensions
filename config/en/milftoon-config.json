@@ -1,1 +1,173 @@
-{"api": {"detail": {"chapters": {"composeIdWithContentId": true, "endpoint": "/comics/{id}", "fields": {"id": {"selector": "$.slug"}, "title": {"selector": "$.name", "transform": "cleanText"}}, "items": "$.chapters[*]"}, "fields": {"author": {"selector": "$.author"}, "coverUrl": {"prefix": "https://fdc1.azhentai.com/", "selector": "$.coverPath"}, "description": {"selector": "$.synopsisHtml"}, "status": {"selector": "$.status"}, "title": {"selector": "$.title", "transform": "cleanText"}}, "tagRelations": {"mappings": [{"idPath": "slug", "namePath": "name", "sourcePath": "$.genres[*]", "tagType": "genre"}, {"idPath": "slug", "namePath": "name", "sourcePath": "$.tags[*]", "tagType": "tag"}]}}, "enabled": true, "endpoints": {"allGalleries": "/catalog?orderby=latest&page={page}", "detail": "/comics/{id}", "images": "/comics/{id}/{chapter}", "latest": "/catalog?orderby=latest&page={page}", "search": "/catalog?orderby=alphabet&q={query}&page={page}", "tagSearch": "/catalog?orderby=latest&page={page}"}, "images": {"items": "$.pages[*].src", "mode": "direct"}, "list": {"fields": {"coverUrl": {"prefix": "https://fdc1.azhentai.com/", "selector": "$.coverPath"}, "id": {"selector": "$.slug"}, "status": {"selector": "$.status"}, "title": {"selector": "$.title", "transform": "cleanText"}}, "items": "$.items[*]", "pagination": {"currentPage": {"path": "$.page"}, "limit": {"path": "$.pageSize"}, "total": {"path": "$.total"}}}, "url": "https://milftoon.xxx/api"}, "baseUrl": "https://milftoon.xxx", "contentIdPattern": "/comics/([^/]+)", "defaultLanguage": "english", "enabled": true, "features": {"chapters": true, "comments": false, "contentByTag": true, "download": true, "favorite": true, "generatePdf": true, "offlineMode": true, "related": false, "search": true}, "idType": "slug", "navigation": {"tagQueryMapping": {"genre": {"mode": "rawParam", "param": "genre", "valueSource": "tagId"}, "tag": {"mode": "rawParam", "param": "tag", "valueSource": "tagId"}}}, "network": {"headers": {"Accept": "application/json, text/plain, */*", "Referer": "https://milftoon.xxx/", "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"}, "imageHeaders": {"Referer": "https://milftoon.xxx/"}, "rateLimit": {"enabled": true, "maxConcurrentRequests": 2, "requestsPerSecond": 1}, "requiresBypass": false}, "notes": "Rebuilt 2026-11-23 as GenericRest around the site's public Elysia JSON API (was a stale Madara scraper for a Vue SPA shell). Live-verified: catalog/search/detail/chapter/pages endpoints, genre+tag filters with totals, q text search, fdc1.azhentai.com cover base, composite chapter ids via composeIdWithContentId, direct pages images. No author/artist routes exist (author is a plain string field) — those matrix columns stay closed.", "schemaVersion": "2.0", "searchForm": {"params": {"page": {"queryParam": "page", "type": "page"}, "query": {"placeholder": "Search title...", "queryParam": "q", "type": "text"}}, "urlPattern": "search"}, "source": "milftoon", "ui": {"brandColor": "#FF6B35", "displayName": "Milftoon", "openInBrowserUrl": "https://milftoon.xxx"}, "version": "1.0.3"}
+{
+  "api": {
+    "detail": {
+      "chapters": {
+        "composeIdWithContentId": true,
+        "endpoint": "/comics/{id}",
+        "fields": {
+          "id": {
+            "selector": "$.slug"
+          },
+          "title": {
+            "selector": "$.name",
+            "transform": "cleanText"
+          }
+        },
+        "items": "$.chapters[*]"
+      },
+      "fields": {
+        "author": {
+          "selector": "$.author"
+        },
+        "coverUrl": {
+          "prefix": "https://fdc1.azhentai.com/",
+          "selector": "$.coverPath"
+        },
+        "description": {
+          "selector": "$.synopsisHtml"
+        },
+        "status": {
+          "selector": "$.status"
+        },
+        "title": {
+          "selector": "$.title",
+          "transform": "cleanText"
+        }
+      },
+      "tagRelations": {
+        "mappings": [
+          {
+            "idPath": "slug",
+            "namePath": "name",
+            "sourcePath": "$.genres[*]",
+            "tagType": "genre"
+          },
+          {
+            "idPath": "slug",
+            "namePath": "name",
+            "sourcePath": "$.tags[*]",
+            "tagType": "tag"
+          }
+        ]
+      }
+    },
+    "enabled": true,
+    "endpoints": {
+      "allGalleries": "/catalog?orderby=latest&page={page}",
+      "detail": "/comics/{id}",
+      "images": "/comics/{id}/{chapter}",
+      "latest": "/catalog?orderby=latest&page={page}",
+      "search": "/catalog?orderby=alphabet&q={query}&page={page}",
+      "tagSearch": "/catalog?orderby=latest&page={page}"
+    },
+    "images": {
+      "items": "$.pages[*].src",
+      "mode": "direct"
+    },
+    "list": {
+      "fields": {
+        "coverUrl": {
+          "prefix": "https://fdc1.azhentai.com/",
+          "selector": "$.coverPath"
+        },
+        "id": {
+          "selector": "$.slug"
+        },
+        "status": {
+          "selector": "$.status"
+        },
+        "title": {
+          "selector": "$.title",
+          "transform": "cleanText"
+        }
+      },
+      "items": "$.items[*]",
+      "pagination": {
+        "currentPage": {
+          "path": "$.page"
+        },
+        "limit": {
+          "path": "$.pageSize"
+        },
+        "total": {
+          "path": "$.total"
+        }
+      }
+    },
+    "url": "https://milftoon.xxx/api"
+  },
+  "baseUrl": "https://milftoon.xxx",
+  "contentIdPattern": "/comics/([^/]+)",
+  "defaultLanguage": "english",
+  "enabled": true,
+  "features": {
+    "chapters": true,
+    "comments": false,
+    "contentByTag": true,
+    "download": true,
+    "favorite": true,
+    "generatePdf": true,
+    "offlineMode": true,
+    "related": false,
+    "search": true
+  },
+  "idType": "slug",
+  "navigation": {
+    "tagQueryMapping": {
+      "genre": {
+        "mode": "rawParam",
+        "param": "genre",
+        "valueSource": "tagId"
+      },
+      "tag": {
+        "mode": "rawParam",
+        "param": "tag",
+        "valueSource": "tagId"
+      }
+    }
+  },
+  "network": {
+    "headers": {
+      "Accept": "application/json, text/plain, */*",
+      "Referer": "https://milftoon.xxx/",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    },
+    "imageHeaders": {
+      "Referer": "https://milftoon.xxx/"
+    },
+    "rateLimit": {
+      "enabled": true,
+      "maxConcurrentRequests": 2,
+      "requestsPerSecond": 1
+    },
+    "requiresBypass": false
+  },
+  "notes": "Rebuilt 2026-11-23 as GenericRest around the site's public Elysia JSON API (was a stale Madara scraper for a Vue SPA shell). Live-verified: catalog/search/detail/chapter/pages endpoints, genre+tag filters with totals, q text search, fdc1.azhentai.com cover base, composite chapter ids via composeIdWithContentId, direct pages images. No author/artist routes exist (author is a plain string field) — those matrix columns stay closed.",
+  "schemaVersion": "2.0",
+  "searchForm": {
+    "params": {
+      "page": {
+        "queryParam": "page",
+        "type": "page"
+      },
+      "query": {
+        "placeholder": "Search title...",
+        "queryParam": "q",
+        "type": "text"
+      }
+    },
+    "urlPattern": "search"
+  },
+  "source": "milftoon",
+  "ui": {
+    "brandColor": "#FF6B35",
+    "displayName": "Milftoon",
+    "openInBrowserUrl": "https://milftoon.xxx",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
+  },
+  "version": "1.0.4"
+}

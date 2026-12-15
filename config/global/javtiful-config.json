@@ -2,7 +2,7 @@
   "source": "javtiful",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://javtiful.com",
@@ -47,6 +47,10 @@
         },
         "paginated": false
       }
+    ],
+    "contentMode": "stream",
+    "languages": [
+      "all"
     ]
   },
   "network": {

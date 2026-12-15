@@ -3,14 +3,19 @@
   "extends": "themesia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://ravenscans.org",
   "ui": {
     "displayName": "Ravenscans",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://ravenscans.org"
+    "openInBrowserUrl": "https://ravenscans.org",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": true,

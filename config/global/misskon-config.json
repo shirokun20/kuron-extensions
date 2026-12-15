@@ -1,7 +1,7 @@
 {
   "source": "misskon",
   "idType": "slug",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "enabled": true,
   "defaultLanguage": "global",
   "baseUrl": "https://misskon.com",
@@ -9,7 +9,12 @@
     "displayName": "MissKon",
     "iconPath": "./images/misskon.png",
     "brandColor": "#F44336",
-    "openInBrowserUrl": "https://misskon.com"
+    "openInBrowserUrl": "https://misskon.com",
+    "exposure": "mixedAdult",
+    "contentMode": "read",
+    "languages": [
+      "all"
+    ]
   },
   "network": {
     "requiresBypass": false,

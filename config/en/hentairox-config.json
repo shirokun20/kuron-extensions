@@ -2,14 +2,19 @@
   "source": "hentairox",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentairox.com",
   "ui": {
     "displayName": "Hentairox",
     "brandColor": "#E3456F",
-    "openInBrowserUrl": "https://hentairox.com"
+    "openInBrowserUrl": "https://hentairox.com",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

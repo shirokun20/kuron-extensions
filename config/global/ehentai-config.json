@@ -1,7 +1,7 @@
 {
   "source": "ehentai",
   "idType": "real",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "enabled": true,
   "defaultLanguage": "unknown",
   "baseUrl": "https://e-hentai.org",
@@ -9,7 +9,12 @@
     "displayName": "E-Hentai",
     "iconPath": "./images/ehentai.png",
     "brandColor": "#4CAF50",
-    "openInBrowserUrl": "https://e-hentai.org"
+    "openInBrowserUrl": "https://e-hentai.org",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "all"
+    ]
   },
   "network": {
     "requiresBypass": true,

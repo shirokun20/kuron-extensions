@@ -2,16 +2,21 @@
   "source": "areakomik",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://areakomik.com",
-  "configUrl": "",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/id/areakomik-config.json",
   "ui": {
     "displayName": "Areakomik",
     "iconPath": "./images/areakomik.png",
     "brandColor": "#D32F2F",
-    "openInBrowserUrl": "https://areakomik.com"
+    "openInBrowserUrl": "https://areakomik.com",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "id"
+    ]
   },
   "network": {
     "requiresBypass": false,

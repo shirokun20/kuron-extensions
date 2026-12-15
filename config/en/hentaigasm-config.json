@@ -2,7 +2,7 @@
   "source": "hentaigasm",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaigasm.com",
@@ -13,7 +13,11 @@
     "openInBrowserUrl": "https://hentaigasm.com",
     "videoLayout": "tube",
     "watchRole": "adult",
-    "exposure": "adult"
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

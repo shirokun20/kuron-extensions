@@ -2,7 +2,7 @@
   "source": "porntasia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://porntasia.app",
@@ -17,7 +17,11 @@
     "openInBrowserUrl": "https://porntasia.app/",
     "videoLayout": "tube",
     "watchRole": "movie",
-    "exposure": "adult"
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

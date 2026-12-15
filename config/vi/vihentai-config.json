@@ -3,7 +3,7 @@
   "idType": "slug",
   "displayName": "ViHentai",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "baseUrl": "https://vi-hentai.moe",
   "enabled": true,
   "defaultLanguage": "vi",
@@ -11,7 +11,12 @@
     "displayName": "ViHentai",
     "iconPath": "./images/vihentai.png",
     "brandColor": "#8B5CF6",
-    "openInBrowserUrl": "https://vi-hentai.moe"
+    "openInBrowserUrl": "https://vi-hentai.moe",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "vi"
+    ]
   },
   "network": {
     "requiresBypass": true,

@@ -2,7 +2,7 @@
   "source": "iwaraai",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "enabled": true,
   "defaultLanguage": "global",
   "baseUrl": "https://api.iwara.tv",
@@ -15,7 +15,11 @@
     "brandColor": "#6D4AFF",
     "videoLayout": "tube",
     "watchRole": "adult",
-    "exposure": "adult"
+    "exposure": "adult",
+    "contentMode": "hybrid",
+    "languages": [
+      "all"
+    ]
   },
   "network": {
     "requiresBypass": false,
@@ -200,5 +204,6 @@
   },
   "meta": {
     "language": "global"
-  }
+  },
+  "contentType": "anime"
 }

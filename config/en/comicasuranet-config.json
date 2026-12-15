@@ -2,14 +2,19 @@
   "source": "comicasuranet",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://comicasura.net",
   "ui": {
     "displayName": "Comicasura",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://comicasura.net"
+    "openInBrowserUrl": "https://comicasura.net",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

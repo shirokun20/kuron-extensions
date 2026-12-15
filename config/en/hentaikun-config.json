@@ -3,14 +3,19 @@
   "idType": "slug",
   "displayName": "Hentaikun",
   "schemaVersion": "2.0",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "baseUrl": "https://hentaikun.com/manga",
   "enabled": true,
   "defaultLanguage": "english",
   "ui": {
     "displayName": "Hentaikun",
     "brandColor": "#ffffff",
-    "openInBrowserUrl": "https://hentaikun.com/manga"
+    "openInBrowserUrl": "https://hentaikun.com/manga",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

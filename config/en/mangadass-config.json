@@ -2,14 +2,19 @@
   "source": "mangadass",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://mangadass.com",
   "ui": {
     "displayName": "Mangadass",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://mangadass.com"
+    "openInBrowserUrl": "https://mangadass.com",
+    "exposure": "mixedAdult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

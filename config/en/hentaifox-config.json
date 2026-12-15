@@ -1,7 +1,7 @@
 {
   "source": "hentaifox",
   "idType": "slug",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaifox.com",
@@ -9,7 +9,12 @@
     "displayName": "Hentaifox",
     "iconPath": "./images/hentaifox.png",
     "brandColor": "#E3456F",
-    "openInBrowserUrl": "https://hentaifox.com"
+    "openInBrowserUrl": "https://hentaifox.com",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

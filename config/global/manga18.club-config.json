@@ -1,15 +1,20 @@
 {
   "source": "manga18.club",
   "idType": "slug",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://manga18.club",
-  "configUrl": "",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/global/manga18.club-config.json",
   "ui": {
     "displayName": "Manga18 Club",
     "iconPath": "./images/manga18.png",
-    "brandColor": "#B71C1C"
+    "brandColor": "#B71C1C",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": true,

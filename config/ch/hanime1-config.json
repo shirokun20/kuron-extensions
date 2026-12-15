@@ -2,7 +2,7 @@
   "source": "hanime1",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://hanime1.me",
@@ -13,7 +13,11 @@
     "openInBrowserUrl": "https://hanime1.me",
     "videoLayout": "tube",
     "watchRole": "adult",
-    "exposure": "adult"
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "zh"
+    ]
   },
   "network": {
     "requiresBypass": true,

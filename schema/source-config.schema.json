@@ -49,8 +49,13 @@
       "enum": [
         "manga",
         "doujinshi",
-        "cosplay"
+        "cosplay",
+        "anime"
       ]
+    },
+    "minAppVersion": {
+      "$ref": "#/$defs/semver",
+      "description": "Minimum Kuron app version required by this source config (synced to manifest entry.minAppVersion)."
     },
     "contentIdPattern": {
       "type": "string"
@@ -217,7 +222,8 @@
     "ui": {
       "type": "object",
       "required": [
-        "displayName"
+        "displayName",
+        "exposure"
       ],
       "properties": {
         "displayName": {
@@ -261,6 +267,37 @@
             "sfw",
             "mixedAdult",
             "adult"
+          ]
+        },
+        "contentMode": {
+          "type": "string",
+          "enum": [
+            "read",
+            "stream",
+            "hybrid"
+          ]
+        },
+        "languages": {
+          "description": "Normalized ISO 639-1 language codes (e.g. [\"id\", \"en\"], [\"zh\"]) or [\"all\"] for multi-language/global aggregators.",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z]{2}$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "const": "all"
+              },
+              "minItems": 1,
+              "maxItems": 1
+            }
           ]
         },
         "homeRails": {

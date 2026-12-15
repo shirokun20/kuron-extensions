@@ -2,14 +2,19 @@
   "source": "yakshacomicscom",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://yakshacomics.com",
   "ui": {
     "displayName": "Yakshacomics",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://yakshacomics.com"
+    "openInBrowserUrl": "https://yakshacomics.com",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

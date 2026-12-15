@@ -2,7 +2,7 @@
   "source": "oploverz",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://oploverz.ch",
@@ -13,7 +13,11 @@
     "openInBrowserUrl": "https://oploverz.ch",
     "videoLayout": "poster",
     "watchRole": "anime",
-    "exposure": "sfw"
+    "exposure": "sfw",
+    "contentMode": "stream",
+    "languages": [
+      "id"
+    ]
   },
   "network": {
     "requiresBypass": false,

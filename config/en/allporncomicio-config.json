@@ -3,14 +3,19 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://allporncomic.io",
   "ui": {
     "displayName": "Allporncomic",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://allporncomic.io"
+    "openInBrowserUrl": "https://allporncomic.io",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": true,

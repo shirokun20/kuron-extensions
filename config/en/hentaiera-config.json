@@ -2,16 +2,21 @@
   "source": "hentaiera",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
-  "configUrl": "",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/en/hentaiera-config.json",
   "baseUrl": "https://hentaiera.com",
   "ui": {
     "displayName": "HentaiEra",
     "iconPath": "./images/hentaiera.png",
     "brandColor": "#E3456F",
-    "openInBrowserUrl": "https://hentaiera.com"
+    "openInBrowserUrl": "https://hentaiera.com",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

@@ -3,16 +3,21 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
-  "configUrl": "",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/en/manhwaclubnet-config.json",
   "baseUrl": "https://manhwaclub.net",
   "ui": {
     "displayName": "ManhwaClub",
     "iconPath": "./images/manhwaclubnet.png",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://manhwaclub.net"
+    "openInBrowserUrl": "https://manhwaclub.net",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

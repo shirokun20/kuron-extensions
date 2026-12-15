@@ -26,7 +26,10 @@ import sys
 from datetime import datetime, timezone, timedelta
 
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
+ISO_639_1 = re.compile(r"^[a-z]{2}$")
 BUCKETS = ("id", "en", "ja", "vi", "ch", "global")
+MANIFEST_URL = "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json"
+RAW_BASE_URL = "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main"
 # Refs #63: bypass states exported to every manifest meta entry.
 BYPASS_NONE = "none"
 BYPASS_LAZY = "lazy"
@@ -93,6 +96,7 @@ def desired_video_layout(cfg):
 
 WATCH_ROLES = ("anime", "movie", "adult")
 EXPOSURES = ("sfw", "mixedAdult", "adult")
+CONTENT_MODES = ("read", "stream", "hybrid")
 
 
 def desired_watch_role(cfg):
@@ -117,6 +121,70 @@ def desired_exposure(cfg):
     return None
 
 
+def desired_content_mode(cfg):
+    """Return ui.contentMode if valid enum string, else None."""
+    ui = cfg.get("ui")
+    if not isinstance(ui, dict):
+        return None
+    val = ui.get("contentMode")
+    if isinstance(val, str) and val in CONTENT_MODES:
+        return val
+    return None
+
+
+def desired_languages(cfg):
+    """Return normalized ui.languages list (['all'] or ISO 639-1 codes), else None."""
+    ui = cfg.get("ui")
+    if not isinstance(ui, dict):
+        return None
+    val = ui.get("languages")
+    if not isinstance(val, list) or not val or not all(isinstance(x, str) for x in val):
+        return None
+    if val == ["all"]:
+        return ["all"]
+    if len(val) == len(set(val)) and all(ISO_639_1.match(x) for x in val):
+        return list(val)
+    return None
+
+
+def desired_required_primitives(cfg):
+    """Return top-level requiredPrimitives list if non-empty string list, else None."""
+    val = cfg.get("requiredPrimitives")
+    if isinstance(val, list) and val and all(isinstance(x, str) and x for x in val):
+        return list(val)
+    return None
+
+
+def desired_schema_version(cfg):
+    """Return normalized cfg.schemaVersion string if present, else None."""
+    val = cfg.get("schemaVersion")
+    if isinstance(val, str) and val:
+        return val
+    if isinstance(val, int) and not isinstance(val, bool):
+        return f"{val}.0"
+    return None
+
+
+def desired_min_app_version(cfg):
+    """Return cfg.minAppVersion if valid semver string, else None."""
+    val = cfg.get("minAppVersion")
+    if isinstance(val, str) and SEMVER.match(val):
+        return val
+    return None
+
+
+def desired_icon_url(cfg, existing_icon, source):
+    """Return canonical relative iconUrl (preserving existing non-empty iconUrl)."""
+    if isinstance(existing_icon, str) and existing_icon:
+        return existing_icon
+    ui = cfg.get("ui") if isinstance(cfg.get("ui"), dict) else {}
+    icon_path = ui.get("iconPath")
+    if isinstance(icon_path, str) and icon_path:
+        return icon_path[2:] if icon_path.startswith("./") else icon_path
+    fallback = f"images/{source}.png"
+    return fallback if os.path.exists(fallback) else None
+
+
 def main():
     check_only = "--check" in sys.argv
     errors, warnings = [], []
@@ -126,6 +194,17 @@ def main():
     except (OSError, ValueError) as e:
         print(f"ERROR: cannot read manifest.json: {e}")
         return 2
+    now_iso = datetime.now(timezone(timedelta(hours=7))).isoformat()
+    has_root_schema = "schemaVersion" in manifest
+    if check_only and has_root_schema:
+        if manifest.get("manifestUrl") != MANIFEST_URL:
+            errors.append(
+                f"manifest: manifestUrl drift ({manifest.get('manifestUrl')!r} != {MANIFEST_URL!r})"
+            )
+        if manifest.get("rawBaseUrl") != RAW_BASE_URL:
+            errors.append(
+                f"manifest: rawBaseUrl drift ({manifest.get('rawBaseUrl')!r} != {RAW_BASE_URL!r})"
+            )
     entries = {}
     for e in manifest.get("installableSources", []):
         if e.get("id") in entries:
@@ -191,7 +270,19 @@ def main():
         want_layout = desired_video_layout(cfg)
         want_role = desired_watch_role(cfg)
         want_exposure = desired_exposure(cfg)
+        want_content_mode = desired_content_mode(cfg)
+        want_languages = desired_languages(cfg)
+        want_primitives = desired_required_primitives(cfg)
+        want_schema_ver = desired_schema_version(cfg)
+        want_min_app = desired_min_app_version(cfg)
         meta = entry["meta"]
+        ui = cfg.get("ui") if isinstance(cfg.get("ui"), dict) else {}
+        want_display_name = meta.get("displayName") or ui.get("displayName") or cfg.get("displayName")
+        want_description = meta.get("description") or ui.get("description")
+        want_icon_url = desired_icon_url(cfg, meta.get("iconUrl"), source)
+        want_content_type = cfg.get("contentType") or meta.get("contentType")
+        want_requires_auth = meta["requiresAuth"] if "requiresAuth" in meta else bool((cfg.get("features") or {}).get("supportsAuth", False))
+        want_requires_special = meta["requiresSpecialAdapter"] if "requiresSpecialAdapter" in meta else bool(cfg.get("requiresSpecialAdapter", False))
         maint_ok = (
             (meta.get("maintenance") is True and
              meta.get("maintenanceMessage") == want_msg)
@@ -217,20 +308,84 @@ def main():
             if want_exposure is not None else
             ("exposure" not in meta)
         )
+        content_mode_ok = (
+            meta.get("contentMode") == want_content_mode
+            if want_content_mode is not None else
+            ("contentMode" not in meta)
+        )
+        languages_ok = (
+            meta.get("languages") == want_languages
+            if want_languages is not None else
+            ("languages" not in meta)
+        )
+        primitives_ok = (
+            meta.get("requiredPrimitives") == want_primitives
+            if want_primitives is not None else
+            ("requiredPrimitives" not in meta)
+        )
+        schema_ver_ok = (
+            meta.get("schemaVersion") == want_schema_ver
+            if want_schema_ver is not None else
+            ("schemaVersion" not in meta)
+        )
+        min_app_ok = (
+            entry.get("minAppVersion") == want_min_app
+            if want_min_app is not None else
+            ("minAppVersion" not in entry)
+        )
+        core_meta_ok = (
+            meta.get("displayName") == want_display_name
+            and meta.get("description") == want_description
+            and meta.get("iconUrl") == want_icon_url
+            and meta.get("contentType") == want_content_type
+            and meta.get("requiresAuth") is want_requires_auth
+            and meta.get("requiresSpecialAdapter") is want_requires_special
+        )
+        version_or_checksum_changed = (
+            entry.get("version") != version
+            or entry.get("checksum") != digest
+        )
+        need_updated_at = has_root_schema and (
+            version_or_checksum_changed
+            or not isinstance(entry.get("updatedAt"), str)
+            or not entry.get("updatedAt")
+        )
         if not check_only:
             if (
-                entry.get("version") != version
-                or entry.get("checksum") != digest
+                version_or_checksum_changed
                 or meta.get("sizeKb") != size_kb
                 or not maint_ok
                 or not bypass_ok
                 or not layout_ok
                 or not role_ok
                 or not exposure_ok
+                or not content_mode_ok
+                or not languages_ok
+                or not primitives_ok
+                or not schema_ver_ok
+                or not min_app_ok
+                or not core_meta_ok
+                or need_updated_at
             ):
+                if need_updated_at:
+                    entry["updatedAt"] = now_iso
                 entry["version"] = version
                 entry["checksum"] = digest
+                if want_min_app is not None:
+                    entry["minAppVersion"] = want_min_app
+                else:
+                    entry.pop("minAppVersion", None)
                 meta["sizeKb"] = size_kb
+                if want_display_name is not None:
+                    meta["displayName"] = want_display_name
+                if want_description is not None:
+                    meta["description"] = want_description
+                if want_icon_url is not None:
+                    meta["iconUrl"] = want_icon_url
+                if want_content_type is not None:
+                    meta["contentType"] = want_content_type
+                meta["requiresAuth"] = want_requires_auth
+                meta["requiresSpecialAdapter"] = want_requires_special
                 if want_maint:
                     meta["maintenance"] = True
                     meta["maintenanceMessage"] = want_msg
@@ -251,6 +406,22 @@ def main():
                     meta["exposure"] = want_exposure
                 else:
                     meta.pop("exposure", None)
+                if want_content_mode is not None:
+                    meta["contentMode"] = want_content_mode
+                else:
+                    meta.pop("contentMode", None)
+                if want_languages is not None:
+                    meta["languages"] = want_languages
+                else:
+                    meta.pop("languages", None)
+                if want_primitives is not None:
+                    meta["requiredPrimitives"] = want_primitives
+                else:
+                    meta.pop("requiredPrimitives", None)
+                if want_schema_ver is not None:
+                    meta["schemaVersion"] = want_schema_ver
+                else:
+                    meta.pop("schemaVersion", None)
                 synced += 1
         else:
             if entry.get("version") != version:
@@ -296,6 +467,45 @@ def main():
                     f"(manifest {meta.get('exposure')!r} != file "
                     f"{want_exposure!r})"
                 )
+            if not content_mode_ok:
+                errors.append(
+                    f"{source}: contentMode drift "
+                    f"(manifest {meta.get('contentMode')!r} != file "
+                    f"{want_content_mode!r})"
+                )
+            if not languages_ok:
+                errors.append(
+                    f"{source}: languages drift "
+                    f"(manifest {meta.get('languages')!r} != file "
+                    f"{want_languages!r})"
+                )
+            if not primitives_ok:
+                errors.append(
+                    f"{source}: requiredPrimitives drift "
+                    f"(manifest {meta.get('requiredPrimitives')!r} != file "
+                    f"{want_primitives!r})"
+                )
+            if not schema_ver_ok:
+                errors.append(
+                    f"{source}: schemaVersion drift "
+                    f"(manifest {meta.get('schemaVersion')!r} != file "
+                    f"{want_schema_ver!r})"
+                )
+            if not min_app_ok:
+                errors.append(
+                    f"{source}: minAppVersion drift "
+                    f"(manifest {entry.get('minAppVersion')!r} != file "
+                    f"{want_min_app!r})"
+                )
+            if has_root_schema:
+                if not isinstance(entry.get("updatedAt"), str) or not entry.get("updatedAt"):
+                    errors.append(f"{source}: missing entry.updatedAt")
+                for req in ("displayName", "description", "iconUrl", "contentType"):
+                    if not meta.get(req):
+                        errors.append(f"{source}: missing meta.{req}")
+                for req in ("requiresAuth", "requiresSpecialAdapter"):
+                    if not isinstance(meta.get(req), bool):
+                        errors.append(f"{source}: missing/non-bool meta.{req}")
 
         if entry["meta"].get("language") != bucket:
             errors.append(
@@ -335,9 +545,17 @@ def main():
     manifest["installableSources"] = sorted(
         manifest.get("installableSources", []), key=entry_key
     )
-    manifest["lastUpdated"] = datetime.now(
-        timezone(timedelta(hours=7))
-    ).isoformat()
+    manifest["lastUpdated"] = now_iso
+    manifest["manifestUrl"] = MANIFEST_URL
+    manifest["rawBaseUrl"] = RAW_BASE_URL
+    ordered_manifest = {}
+    for k in ("schemaVersion", "lastUpdated", "minimumAppVersion", "manifestUrl", "rawBaseUrl"):
+        if k in manifest:
+            ordered_manifest[k] = manifest[k]
+    for k, v in manifest.items():
+        if k not in ordered_manifest:
+            ordered_manifest[k] = v
+    manifest = ordered_manifest
     with open("manifest.json", "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=4, ensure_ascii=False)
         f.write("\n")

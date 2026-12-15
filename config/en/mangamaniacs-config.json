@@ -3,14 +3,19 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://mangamaniacs.org",
   "ui": {
     "displayName": "Mangamaniacs",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://mangamaniacs.org"
+    "openInBrowserUrl": "https://mangamaniacs.org",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

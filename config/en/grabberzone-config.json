@@ -2,14 +2,19 @@
   "source": "grabberzone",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://grabber.zone",
   "ui": {
     "displayName": "Grabber",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://grabber.zone"
+    "openInBrowserUrl": "https://grabber.zone",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

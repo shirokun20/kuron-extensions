@@ -1,7 +1,7 @@
 {
   "source": "komikcast",
   "idType": "slug",
-  "version": "1.2.7",
+  "version": "1.2.8",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://13.voratoon.com",
@@ -11,7 +11,12 @@
     "iconPath": "./images/komikcast.png",
     "brandColor": "#FF7043",
     "browseUrlTemplate": "{baseUrl}/browse",
-    "searchUrlTemplate": "{baseUrl}/browse?q={query}"
+    "searchUrlTemplate": "{baseUrl}/browse?q={query}",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "id"
+    ]
   },
   "network": {
     "requiresBypass": true,

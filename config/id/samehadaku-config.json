@@ -2,7 +2,7 @@
   "source": "samehadaku",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://samehadaku.video",
@@ -41,6 +41,10 @@
         "title": "Terbaru",
         "patternKey": "home"
       }
+    ],
+    "contentMode": "stream",
+    "languages": [
+      "id"
     ]
   },
   "network": {

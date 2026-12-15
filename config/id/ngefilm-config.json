@@ -2,7 +2,7 @@
   "source": "ngefilm",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new39.ngefilm.site",
@@ -40,6 +40,10 @@
         "patternKey": "year2025",
         "paginated": false
       }
+    ],
+    "contentMode": "stream",
+    "languages": [
+      "id"
     ]
   },
   "network": {

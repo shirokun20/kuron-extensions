@@ -3,14 +3,19 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://www.paritehaber.com",
   "ui": {
     "displayName": "Paritehaber",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://www.paritehaber.com"
+    "openInBrowserUrl": "https://www.paritehaber.com",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

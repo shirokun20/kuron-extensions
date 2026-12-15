@@ -2,14 +2,19 @@
   "source": "culturedworkscom",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://culturedworks.com",
   "ui": {
     "displayName": "Culturedworks",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://culturedworks.com"
+    "openInBrowserUrl": "https://culturedworks.com",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

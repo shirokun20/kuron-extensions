@@ -1,7 +1,7 @@
 {
   "source": "mangadex",
   "idType": "real",
-  "version": "1.1.14",
+  "version": "1.1.15",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://api.mangadex.org",
@@ -9,7 +9,12 @@
     "displayName": "MangaDex",
     "iconPath": "./images/mangadex.png",
     "brandColor": "#FF6740",
-    "openInBrowserUrl": "https://mangadex.org"
+    "openInBrowserUrl": "https://mangadex.org",
+    "exposure": "mixedAdult",
+    "contentMode": "read",
+    "languages": [
+      "all"
+    ]
   },
   "network": {
     "requiresBypass": false,

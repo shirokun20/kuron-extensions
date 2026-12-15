@@ -100,7 +100,7 @@ class SchemaTest(unittest.TestCase):
             "enabled": True,
             "defaultLanguage": "english",
             "idType": "slug",
-            "ui": {"displayName": "Demo"},
+            "ui": {"displayName": "Demo", "exposure": "sfw"},
             "features": {"search": True, "chapters": True},
             "scraper": {"enabled": True,
                         "urlPatterns": {"home": "/"}},
@@ -141,6 +141,31 @@ class SchemaTest(unittest.TestCase):
         cfg = json.loads(json.dumps(self.base))
         cfg["version"] = "1.0.0-beta"
         self.assertTrue(list(self.validator.iter_errors(cfg)))
+
+    def test_ui_exposure_content_mode_languages_and_content_type(self):
+        cfg = json.loads(json.dumps(self.base))
+        del cfg["ui"]["exposure"]
+        self.assertTrue(list(self.validator.iter_errors(cfg)))
+
+        for mode in ("read", "stream", "hybrid"):
+            cfg = json.loads(json.dumps(self.base))
+            cfg["ui"]["contentMode"] = mode
+            cfg["contentType"] = "anime"
+            self.assertEqual(list(self.validator.iter_errors(cfg)), [])
+
+        cfg = json.loads(json.dumps(self.base))
+        cfg["ui"]["contentMode"] = "podcast"
+        self.assertTrue(list(self.validator.iter_errors(cfg)))
+
+        for langs in (["en"], ["id", "en"], ["all"]):
+            cfg = json.loads(json.dumps(self.base))
+            cfg["ui"]["languages"] = langs
+            self.assertEqual(list(self.validator.iter_errors(cfg)), [])
+
+        for bad_langs in ([], ["english"], ["all", "en"], ["en", "en"]):
+            cfg = json.loads(json.dumps(self.base))
+            cfg["ui"]["languages"] = bad_langs
+            self.assertTrue(list(self.validator.iter_errors(cfg)), bad_langs)
 
     def test_real_configs_validate(self):
         rows = lib.load_configs()

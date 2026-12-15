@@ -3,14 +3,19 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://www.manhwaden.com",
   "ui": {
     "displayName": "Manhwaden",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://www.manhwaden.com"
+    "openInBrowserUrl": "https://www.manhwaden.com",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

@@ -1,7 +1,7 @@
 {
   "source": "photos18",
   "idType": "slug",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://www.photos18.com",
@@ -9,7 +9,12 @@
     "displayName": "Photos18",
     "iconPath": "./images/photos18.png",
     "brandColor": "#212121",
-    "openInBrowserUrl": "https://www.photos18.com"
+    "openInBrowserUrl": "https://www.photos18.com",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "zh"
+    ]
   },
   "network": {
     "requiresBypass": false,

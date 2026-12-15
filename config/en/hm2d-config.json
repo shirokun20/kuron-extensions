@@ -3,14 +3,19 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://doujindistrict.com",
   "ui": {
     "displayName": "Doujindistrict",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://doujindistrict.com"
+    "openInBrowserUrl": "https://doujindistrict.com",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

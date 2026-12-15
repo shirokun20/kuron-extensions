@@ -2,7 +2,7 @@
   "source": "pusatfilm21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new1.pusatfilm21info.com",
@@ -40,6 +40,10 @@
         "patternKey": "countryKorea",
         "paginated": false
       }
+    ],
+    "contentMode": "stream",
+    "languages": [
+      "id"
     ]
   },
   "network": {

@@ -42,6 +42,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -302,6 +303,9 @@ def _rule_video_layout(cfg, path):
 
 WATCH_ROLES = ("anime", "movie", "adult")
 EXPOSURES = ("sfw", "mixedAdult", "adult")
+CONTENT_MODES = ("read", "stream", "hybrid")
+ISO_639_1_RE = re.compile(r"^[a-z]{2}$")
+INVALID_LANG_ALIASES = {"jp", "ch"}
 
 
 def _rule_watch_role(cfg, path):
@@ -318,12 +322,150 @@ def _rule_watch_role(cfg, path):
             f"anime|movie|adult, got {role!r}"
         )
     exposure = ui.get("exposure")
-    if exposure is not None and exposure not in EXPOSURES:
+    if exposure is None:
+        out.append(
+            f"{path}: R11 ({src}) ui.exposure is required "
+            f"(sfw|mixedAdult|adult)"
+        )
+    elif exposure not in EXPOSURES:
         out.append(
             f"{path}: R11 ({src}) ui.exposure must be one of "
             f"sfw|mixedAdult|adult, got {exposure!r}"
         )
     return out
+
+
+def _has_image_capability(cfg):
+    """True when the config declares an image-reading surface.
+
+    Notice: api.images with mode=videoMap or fileUrl without imageItemsPath
+    (e.g. porntasia) is a video stream block, NOT image reading.
+    """
+    selectors = (cfg.get("scraper") or {}).get("selectors") or {}
+    reader = selectors.get("reader") or {}
+    if isinstance(reader, dict) and (
+        reader.get("images")
+        or reader.get("readerImageSelector")
+        or (reader.get("response") or {}).get("images")
+        or reader.get("cdnPathRegex")
+        or reader.get("thumbSelector")
+    ):
+        return True
+    detail = selectors.get("detail") or {}
+    if isinstance(detail, dict) and detail.get("imageUrls"):
+        return True
+    if cfg.get("decryption") or cfg.get("hitomiProtocol"):
+        return True
+    if isinstance((cfg.get("webviewSelectors") or {}).get("reader"), dict):
+        return True
+    api = cfg.get("api") or {}
+    if isinstance(api, dict) and api.get("enabled") is True:
+        api_img = api.get("images") or {}
+        if isinstance(api_img, dict) and api_img:
+            if api_img.get("imageItemsPath"):
+                return True
+            if api_img.get("mode") not in ("videoMap", "fileUrl"):
+                return True
+        eps = api.get("endpoints") or {}
+        if isinstance(eps, dict) and any(
+            k in eps for k in ("images", "pages", "contentUrl")
+        ):
+            if not (isinstance(api_img, dict)
+                    and api_img.get("mode") in ("videoMap", "fileUrl")):
+                return True
+    return False
+
+
+def _has_video_capability(cfg, unconditional_only=False):
+    """True when the config declares video/streaming capability.
+
+    When unconditional_only=True, conditional chapter-type video fallbacks
+    (e.g. Madara mangadistrict with requireChapterType) do not count as
+    forcing stream/hybrid mode.
+    """
+    ui = cfg.get("ui") or {}
+    if ui.get("videoLayout") in ("poster", "tube"):
+        return True
+    if cfg.get("contentType") == "anime":
+        return True
+    api_img = (cfg.get("api") or {}).get("images") or {}
+    if isinstance(api_img, dict) and api_img.get("mode") in ("videoMap", "fileUrl"):
+        return True
+    selectors = (cfg.get("scraper") or {}).get("selectors") or {}
+    reader = selectors.get("reader") or {}
+    video = reader.get("video") if isinstance(reader, dict) else None
+    if isinstance(video, dict) and video:
+        if unconditional_only and video.get("requireChapterType"):
+            return False
+        return True
+    return False
+
+
+def _rule_content_mode(cfg, path):
+    """R13: ui.contentMode must be valid and consistent with engine surfaces."""
+    out = []
+    ui = cfg.get("ui")
+    if not isinstance(ui, dict):
+        return out
+    src = cfg.get("source", "<unknown>")
+    mode = ui.get("contentMode")
+    if mode is None:
+        return [f"{path}: R13 ({src}) ui.contentMode is required (read|stream|hybrid)"]
+    if not isinstance(mode, str) or mode not in CONTENT_MODES:
+        return [
+            f"{path}: R13 ({src}) ui.contentMode must be one of "
+            f"read|stream|hybrid, got {mode!r}"
+        ]
+    has_img = _has_image_capability(cfg)
+    has_vid_any = _has_video_capability(cfg, unconditional_only=False)
+    has_vid_uncond = _has_video_capability(cfg, unconditional_only=True)
+    if mode == "read" and has_vid_uncond:
+        out.append(
+            f"{path}: R13 ({src}) ui.contentMode='read' conflicts with "
+            f"unconditional video/stream config"
+        )
+    elif mode == "stream" and not has_vid_any:
+        out.append(
+            f"{path}: R13 ({src}) ui.contentMode='stream' requires video "
+            f"selector, videoLayout, or video API mode"
+        )
+    elif mode == "hybrid" and not (has_img and has_vid_any):
+        out.append(
+            f"{path}: R13 ({src}) ui.contentMode='hybrid' requires both "
+            f"image and video capabilities"
+        )
+    return out
+
+
+def _rule_languages(cfg, path):
+    """R14: ui.languages must be ['all'] or unique ISO 639-1 codes."""
+    ui = cfg.get("ui")
+    if not isinstance(ui, dict):
+        return []
+    src = cfg.get("source", "<unknown>")
+    langs = ui.get("languages")
+    if langs is None:
+        return [f"{path}: R14 ({src}) ui.languages is required"]
+    if not isinstance(langs, list) or not langs:
+        return [f"{path}: R14 ({src}) ui.languages must be a non-empty array"]
+    if not all(isinstance(x, str) for x in langs):
+        return [f"{path}: R14 ({src}) ui.languages entries must be strings"]
+    if "all" in langs:
+        if langs != ["all"]:
+            return [
+                f"{path}: R14 ({src}) ui.languages 'all' cannot be combined "
+                f"with specific languages: {langs!r}"
+            ]
+        return []
+    if len(langs) != len(set(langs)):
+        return [f"{path}: R14 ({src}) ui.languages contains duplicates: {langs!r}"]
+    bad = [x for x in langs if not ISO_639_1_RE.match(x) or x in INVALID_LANG_ALIASES]
+    if bad:
+        return [
+            f"{path}: R14 ({src}) ui.languages must use normalized ISO 639-1 "
+            f"codes (use 'zh'/'ja', not 'ch'/'jp'), got {bad!r}"
+        ]
+    return []
 
 
 def _rule_home_rails(cfg, path):
@@ -403,6 +545,8 @@ STATIC_RULES = (
     ("R10", _rule_video_layout),
     ("R11", _rule_watch_role),
     ("R12", _rule_home_rails),
+    ("R13", _rule_content_mode),
+    ("R14", _rule_languages),
 )
 
 
@@ -450,7 +594,7 @@ def main(argv=None):
         print(json.dumps(report, indent=2, ensure_ascii=False))
     else:
         if not violations:
-            print(f"OK: {checked} config(s) passed R1-R12 conformance, "
+            print(f"OK: {checked} config(s) passed R1-R14 conformance, "
                   f"0 violation(s)."
                   + (f" (waived: {sorted(waived)})" if waived else ""))
         for _, msg in violations:

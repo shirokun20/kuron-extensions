@@ -3,16 +3,21 @@
   "extends": "themesia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "indonesian",
-  "configUrl": "",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/id/komikdewasa-config.json",
   "baseUrl": "https://komikdewasa.mom",
   "ui": {
     "displayName": "KomikDewasa",
     "iconPath": "./images/komikdewasa.png",
     "brandColor": "#F44336",
-    "openInBrowserUrl": "https://komikdewasa.mom"
+    "openInBrowserUrl": "https://komikdewasa.mom",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "id"
+    ]
   },
   "network": {
     "requiresBypass": false,

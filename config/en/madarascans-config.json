@@ -3,14 +3,19 @@
   "extends": "themesia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://madarascans.net",
   "ui": {
     "displayName": "Madarascans",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://madarascans.net"
+    "openInBrowserUrl": "https://madarascans.net",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

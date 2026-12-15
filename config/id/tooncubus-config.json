@@ -3,14 +3,19 @@
   "idType": "slug",
   "displayName": "ToonCubus",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "baseUrl": "https://www.tooncubus.top",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "ui": {
     "displayName": "ToonCubus",
     "iconPath": "./images/tooncubus.png",
-    "brandColor": "#b9009a"
+    "brandColor": "#b9009a",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "id"
+    ]
   },
   "features": {
     "home": true,

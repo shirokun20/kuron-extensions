@@ -1,16 +1,21 @@
 {
     "source": "komiktap",
-  "idType": "slug",
-    "version": "1.1.11",
+    "idType": "slug",
+    "version": "1.1.12",
     "enabled": true,
     "defaultLanguage": "indonesian",
-    "configUrl": "https://raw.githubusercontent.com/shirokun20/nhasixapp/refs/heads/master/configs/komiktap-config.json",
+    "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/id/komiktap-config.json",
     "baseUrl": "https://ktapk.org",
     "ui": {
         "displayName": "KomikTap",
         "iconPath": "./images/komiktap.png",
         "brandColor": "#4CAF50",
-        "openInBrowserUrl": "https://komiktap.info"
+        "openInBrowserUrl": "https://komiktap.info",
+        "exposure": "adult",
+        "contentMode": "read",
+        "languages": [
+            "id"
+        ]
     },
     "network": {
         "requiresBypass": false,

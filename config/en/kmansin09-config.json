@@ -3,14 +3,19 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://kmansin09.top",
   "ui": {
     "displayName": "Kmansin09",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://kmansin09.top"
+    "openInBrowserUrl": "https://kmansin09.top",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

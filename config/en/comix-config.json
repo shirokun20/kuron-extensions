@@ -1,7 +1,7 @@
 {
   "source": "comix",
   "idType": "slug",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://comix.to",
@@ -9,7 +9,12 @@
     "displayName": "Comix",
     "iconPath": "./images/comix.png",
     "brandColor": "#7C4DFF",
-    "openInBrowserUrl": "https://comix.to"
+    "openInBrowserUrl": "https://comix.to",
+    "exposure": "mixedAdult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": true,

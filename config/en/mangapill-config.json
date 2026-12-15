@@ -3,16 +3,21 @@
   "idType": "real",
   "displayName": "MangaPill",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://mangapill.com",
-  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-config-providers/main/configs/mangapill-config.json",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/en/mangapill-config.json",
   "ui": {
     "displayName": "MangaPill",
     "iconPath": "./images/mangapill.png",
     "brandColor": "#a855f7",
-    "openInBrowserUrl": "https://mangapill.com"
+    "openInBrowserUrl": "https://mangapill.com",
+    "exposure": "mixedAdult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

@@ -3,14 +3,19 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaixcomic.com",
   "ui": {
     "displayName": "Hentaixcomic",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://hentaixcomic.com"
+    "openInBrowserUrl": "https://hentaixcomic.com",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

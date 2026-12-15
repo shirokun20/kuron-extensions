@@ -2,14 +2,19 @@
   "source": "miauscan",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://leemiau.com",
   "ui": {
     "displayName": "Leemiau",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://leemiau.com"
+    "openInBrowserUrl": "https://leemiau.com",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "es"
+    ]
   },
   "network": {
     "requiresBypass": false,

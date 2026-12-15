@@ -1,7 +1,7 @@
 {
   "source": "rawdevart",
   "idType": "real",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://rawdevart.art",
@@ -9,7 +9,13 @@
     "displayName": "RawDevArt",
     "iconPath": "./images/rawdevart.png",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://rawdevart.art"
+    "openInBrowserUrl": "https://rawdevart.art",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "ja",
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

@@ -3,14 +3,19 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://reader.decadencescans.com",
   "ui": {
     "displayName": "Decadencescans",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://reader.decadencescans.com"
+    "openInBrowserUrl": "https://reader.decadencescans.com",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

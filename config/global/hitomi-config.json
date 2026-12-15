@@ -1,7 +1,7 @@
 {
   "source": "hitomi",
   "idType": "real",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hitomi.la",
@@ -9,7 +9,12 @@
     "displayName": "Hitomi.la",
     "iconPath": "./images/hitomi.png",
     "brandColor": "#F25E32",
-    "openInBrowserUrl": "https://hitomi.la"
+    "openInBrowserUrl": "https://hitomi.la",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "all"
+    ]
   },
   "network": {
     "requiresBypass": false,

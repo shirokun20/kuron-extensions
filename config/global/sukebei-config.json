@@ -2,14 +2,19 @@
   "source": "sukebei",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "unknown",
   "baseUrl": "https://sukebei.nyaa.si",
   "ui": {
     "displayName": "Sukebei",
     "brandColor": "#3582F7",
-    "openInBrowserUrl": "https://sukebei.nyaa.si"
+    "openInBrowserUrl": "https://sukebei.nyaa.si",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "all"
+    ]
   },
   "network": {
     "requiresBypass": false,

@@ -1,7 +1,7 @@
 {
   "source": "beauty3600000",
   "idType": "slug",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "enabled": true,
   "defaultLanguage": "global",
   "baseUrl": "https://3600000.xyz",
@@ -9,7 +9,12 @@
     "displayName": "3600000 Beauty",
     "iconPath": "./images/beauty3600000.png",
     "brandColor": "#FF5722",
-    "openInBrowserUrl": "https://3600000.xyz"
+    "openInBrowserUrl": "https://3600000.xyz",
+    "exposure": "mixedAdult",
+    "contentMode": "read",
+    "languages": [
+      "all"
+    ]
   },
   "network": {
     "requiresBypass": true,

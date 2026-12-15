@@ -1,8 +1,8 @@
 {
   "source": "hentainexus",
   "idType": "real",
-  "version": "1.0.12",
-  "configUrl": "https://raw.githubusercontent.com/shirokun20/nhasixapp/refs/heads/master/configs/hentainexus-config.json",
+  "version": "1.0.13",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/en/hentainexus-config.json",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentainexus.com",
@@ -10,7 +10,12 @@
     "displayName": "HentaiNexus",
     "iconPath": "./images/hentainexus.png",
     "brandColor": "#2F7DDE",
-    "openInBrowserUrl": "https://hentainexus.com"
+    "openInBrowserUrl": "https://hentainexus.com",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

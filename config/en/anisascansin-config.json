@@ -3,14 +3,19 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://anisascans.in",
   "ui": {
     "displayName": "Anisascans",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://anisascans.in"
+    "openInBrowserUrl": "https://anisascans.in",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

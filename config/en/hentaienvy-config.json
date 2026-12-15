@@ -2,16 +2,21 @@
   "source": "hentaienvy",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
-  "configUrl": "",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/en/hentaienvy-config.json",
   "baseUrl": "https://hentaienvy.com",
   "ui": {
     "displayName": "HentaiEnvy",
     "iconPath": "./images/hentaienvy.png",
     "brandColor": "#EC4899",
-    "openInBrowserUrl": "https://hentaienvy.com"
+    "openInBrowserUrl": "https://hentaienvy.com",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

@@ -2,16 +2,21 @@
   "source": "manhwa18cc",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
-  "configUrl": "",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/en/manhwa18cc-config.json",
   "baseUrl": "https://manhwa18.cc",
   "ui": {
     "displayName": "Manhwa18CC",
     "iconPath": "./images/manhwa18cc.png",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://manhwa18.cc"
+    "openInBrowserUrl": "https://manhwa18.cc",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

@@ -3,16 +3,21 @@
   "extends": "themesia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "indonesian",
-  "configUrl": "",
+  "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/id/sektedoujin-config.json",
   "baseUrl": "https://sektedoujin.cc",
   "ui": {
     "displayName": "SekteDoujin",
     "iconPath": "./images/sektedoujin.png",
     "brandColor": "#9C27B0",
-    "openInBrowserUrl": "https://sektedoujin.cc"
+    "openInBrowserUrl": "https://sektedoujin.cc",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "id"
+    ]
   },
   "network": {
     "requiresBypass": false,

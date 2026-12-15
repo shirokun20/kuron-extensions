@@ -2,7 +2,7 @@
   "source": "hentaiworld",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaiworld.tv",
@@ -13,7 +13,11 @@
     "iconPath": "./images/hentaiworld.png",
     "videoLayout": "tube",
     "watchRole": "adult",
-    "exposure": "adult"
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

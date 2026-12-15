@@ -1,7 +1,7 @@
 {
   "source": "hentaicosplay",
   "idType": "slug",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentai-cosplay-xxx.com",
@@ -9,7 +9,12 @@
     "displayName": "Hentai Cosplay",
     "iconPath": "./images/hentaicosplay.png",
     "brandColor": "#E91E63",
-    "openInBrowserUrl": "https://hentai-cosplay-xxx.com"
+    "openInBrowserUrl": "https://hentai-cosplay-xxx.com",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "all"
+    ]
   },
   "network": {
     "requiresBypass": true,

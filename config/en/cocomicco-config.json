@@ -3,14 +3,19 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://cocomic.co",
   "ui": {
     "displayName": "Cocomic",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://cocomic.co"
+    "openInBrowserUrl": "https://cocomic.co",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

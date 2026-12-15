@@ -2,14 +2,19 @@
   "source": "mangago",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://www.mangago.me",
   "ui": {
     "displayName": "MangaGo",
     "brandColor": "#E91E63",
-    "openInBrowserUrl": "https://www.mangago.me"
+    "openInBrowserUrl": "https://www.mangago.me",
+    "exposure": "mixedAdult",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": true,
@@ -108,7 +113,10 @@
           },
           "coverUrl": {
             "selector": "meta[property='og:image'][content]:not([content='']), .cover img",
-            "attribute": ["content", "src"]
+            "attribute": [
+              "content",
+              "src"
+            ]
           },
           "description": {
             "selector": ".manga_summary"

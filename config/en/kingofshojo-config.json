@@ -3,14 +3,19 @@
   "extends": "themesia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://kingofshojo.com",
   "ui": {
     "displayName": "Kingofshojo",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://kingofshojo.com"
+    "openInBrowserUrl": "https://kingofshojo.com",
+    "exposure": "sfw",
+    "contentMode": "read",
+    "languages": [
+      "en"
+    ]
   },
   "network": {
     "requiresBypass": false,

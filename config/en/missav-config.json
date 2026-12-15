@@ -2,7 +2,7 @@
   "source": "missav",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://missav.live",
@@ -37,6 +37,10 @@
         "patternKey": "monthlyHot",
         "paginated": false
       }
+    ],
+    "contentMode": "stream",
+    "languages": [
+      "en"
     ]
   },
   "network": {
