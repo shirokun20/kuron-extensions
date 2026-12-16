@@ -2,7 +2,7 @@
   "source": "lk21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://lk21layarkaca21.cam",
@@ -13,7 +13,7 @@
     "openInBrowserUrl": "https://lk21layarkaca21.cam",
     "videoLayout": "poster",
     "watchRole": "movie",
-    "exposure": "sfw",
+    "exposure": "mixedAdult",
     "homeRails": [
       {
         "id": "trending",
@@ -64,7 +64,21 @@
       "acek-cdn.com",
       "retirementpension.cfd",
       "tiktokcdn.com",
-      "storage.googleapis.com"
+      "storage.googleapis.com",
+      "bysevepoin.com",
+      "bxpway.org",
+      "owphbf24.com",
+      "vibuxer.com",
+      "callistanise.com",
+      "filesunny-play.com",
+      "allisonargueworker.com",
+      "short.icu",
+      "minochinos.com",
+      "voe.sx",
+      "huntrexus.com",
+      "pixibay.cc",
+      "img-place.com",
+      "imgsite1.wordpress.com"
     ],
     "rateLimit": {
       "enabled": true,
@@ -218,7 +232,7 @@
       "reader": {
         "video": {
           "container": "body",
-          "selector": "iframe, video source, video",
+          "selector": ".gmr-embed-responsive iframe[src], .gmr-embed-responsive iframe[data-src], .gmr-embed-responsive video[src], .gmr-embed-responsive video source[src]",
           "attribute": "src",
           "mode": "webviewSniff",
           "fallbackToPage": true,
@@ -236,7 +250,21 @@
             "acek-cdn.com",
             "retirementpension.cfd",
             "tiktokcdn.com",
-            "storage.googleapis.com"
+            "storage.googleapis.com",
+            "bysevepoin.com",
+            "bxpway.org",
+            "owphbf24.com",
+            "vibuxer.com",
+            "callistanise.com",
+            "filesunny-play.com",
+            "allisonargueworker.com",
+            "short.icu",
+            "minochinos.com",
+            "voe.sx",
+            "huntrexus.com",
+            "pixibay.cc",
+            "img-place.com",
+            "imgsite1.wordpress.com"
           ],
           "embedHosts": [
             "audinifer.com",
@@ -253,7 +281,13 @@
             "dm21.embed4me.vip",
             "minochinos.com",
             "veev.to",
-            "voe.sx"
+            "voe.sx",
+            "bysevepoin.com",
+            "bxpway.org",
+            "vibuxer.com",
+            "callistanise.com",
+            "filesunny-play.com",
+            "allisonargueworker.com"
           ],
           "serverTabs": {
             "mode": "formAjax",
