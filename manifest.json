@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-16T00:38:13.390119+07:00",
+    "lastUpdated": "2026-12-16T01:47:00.148424+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -398,7 +398,7 @@
         },
         {
             "id": "lk21",
-            "version": "1.0.10",
+            "version": "1.0.11",
             "url": "config/id/lk21-config.json",
             "meta": {
                 "displayName": "LK21 (Layarkaca21)",
@@ -408,7 +408,7 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 7,
+                "sizeKb": 8,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "poster",
@@ -420,8 +420,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "dae2fc20a581472fad8fa11c940b29d8d28a2fd48bf73dd6bac813c23d033353",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "309e18878e45379623f7d7e4c6fab3c2b284b124d8341d924671e05280b53195",
+            "updatedAt": "2026-12-16T01:47:00.148424+07:00"
         },
         {
             "id": "mangaread",

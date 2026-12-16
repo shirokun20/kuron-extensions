@@ -2,7 +2,7 @@
   "source": "lk21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://lk21layarkaca21.cam",
@@ -55,7 +55,16 @@
     },
     "allowedHosts": [
       "lk21layarkaca21.cam",
-      "audinifer.com"
+      "audinifer.com",
+      "hgcloud.to",
+      "morencius.com",
+      "player.abyssplayer.com",
+      "iamcdn.net",
+      "abyss.to",
+      "acek-cdn.com",
+      "retirementpension.cfd",
+      "tiktokcdn.com",
+      "storage.googleapis.com"
     ],
     "rateLimit": {
       "enabled": true,
@@ -216,6 +225,19 @@
           "webSourceStripSelector": "ul.muvipro-player-tabs",
           "includeUnresolvedServerPages": true,
           "referer": "https://lk21layarkaca21.cam/",
+          "allowedHosts": [
+            "lk21layarkaca21.cam",
+            "audinifer.com",
+            "hgcloud.to",
+            "morencius.com",
+            "player.abyssplayer.com",
+            "iamcdn.net",
+            "abyss.to",
+            "acek-cdn.com",
+            "retirementpension.cfd",
+            "tiktokcdn.com",
+            "storage.googleapis.com"
+          ],
           "embedHosts": [
             "audinifer.com",
             "morencius.com",
@@ -242,7 +264,7 @@
             "tabValuePattern": "^#(p[1-9][0-9]*)$",
             "endpoint": "/wp-admin/admin-ajax.php",
             "action": "muvipro_player_content",
-            "embedSelector": "iframe[src]",
+            "embedSelector": ".gmr-embed-responsive iframe[src], .gmr-embed-responsive iframe[data-src]",
             "maxTabs": 12
           }
         }
