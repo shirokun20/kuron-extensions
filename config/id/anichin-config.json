@@ -2,7 +2,7 @@
   "source": "anichin",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://anichin.video",
@@ -45,7 +45,17 @@
     "contentMode": "stream",
     "languages": [
       "id"
-    ]
+    ],
+    "directory": {
+      "enabled": true,
+      "title": "A-Z List",
+      "icon": "sort_by_alpha",
+      "patternKey": "directory",
+      "letterPatternKey": "letterSearch",
+      "mode": "letter",
+      "layout": "text",
+      "cacheTtlHours": 6
+    }
   },
   "network": {
     "requiresBypass": false,
@@ -166,6 +176,28 @@
         "url": "/genre/{tag}/page/{page}/",
         "tagTransform": "slug",
         "inherits": "genreSearch"
+      },
+      "directory": {
+        "url": "/az-lists/",
+        "list": {
+          "container": "ul.acn-azlist li",
+          "fields": {
+            "id": {
+              "selector": "a[href*='/seri/']",
+              "attribute": "href",
+              "regex": "/seri/([^/?#]+)"
+            },
+            "title": {
+              "selector": "a[href*='/seri/']",
+              "transform": "cleanText"
+            }
+          },
+          "coverOptional": true
+        }
+      },
+      "letterSearch": {
+        "url": "/az-lists/?abjad={letter}",
+        "inherits": "directory"
       },
       "detail": "/seri/{id}/",
       "chapter": "/nonton/{id}/",
@@ -300,6 +332,7 @@
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
-    "contentByTag": true
+    "contentByTag": true,
+    "directory": true
   }
 }

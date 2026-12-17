@@ -2,7 +2,7 @@
   "source": "samehadaku",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://samehadaku.video",
@@ -45,7 +45,16 @@
     "contentMode": "stream",
     "languages": [
       "id"
-    ]
+    ],
+    "directory": {
+      "enabled": true,
+      "title": "Anime Directory",
+      "icon": "grid_view",
+      "patternKey": "directory",
+      "mode": "paginated",
+      "layout": "card",
+      "cacheTtlHours": 0
+    }
   },
   "network": {
     "requiresBypass": false,
@@ -171,6 +180,36 @@
         "url": "/genre/{tag}/page/{page}/",
         "tagTransform": "slug",
         "inherits": "genreSearch"
+      },
+      "directory": {
+        "url": "/anime-list-d2svk4i/",
+        "list": {
+          "container": "main .sw-grid-poster article.sw-kartu",
+          "fields": {
+            "id": {
+              "selector": "a.sw-kartu-tautan",
+              "attribute": "href",
+              "regex": "/anime/([^/?#]+)"
+            },
+            "title": {
+              "selector": "a.sw-kartu-tautan",
+              "attribute": "title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.sw-poster-gbr",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": "nav.sw-paginasi a[rel=next]",
+            "links": ".sw-paginasi-tombol"
+          }
+        }
+      },
+      "directoryPage": {
+        "url": "/anime-list-d2svk4i/page/{page}/",
+        "inherits": "directory"
       },
       "detail": "/anime/{id}/",
       "chapter": "/nonton/{id}/",
@@ -305,6 +344,7 @@
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
-    "contentByTag": true
+    "contentByTag": true,
+    "directory": true
   }
 }

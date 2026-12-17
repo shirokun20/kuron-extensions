@@ -2,7 +2,7 @@
   "source": "hentaimama",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaimama.io",
@@ -16,7 +16,16 @@
     "contentMode": "stream",
     "languages": [
       "en"
-    ]
+    ],
+    "directory": {
+      "enabled": true,
+      "title": "Hentai List",
+      "icon": "list_alt",
+      "patternKey": "directory",
+      "mode": "azIndex",
+      "layout": "text",
+      "cacheTtlHours": 24
+    }
   },
   "network": {
     "requiresBypass": false,
@@ -101,6 +110,24 @@
         "url": "/studio/{tag}/page/{page}/",
         "inherits": "home"
       },
+      "directory": {
+        "url": "/hentai-list/",
+        "list": {
+          "container": "div.list_wrap .list_wrap_inner ul li",
+          "fields": {
+            "id": {
+              "selector": "a.anm_det_pop.pop_info[href*='/tvshows/']",
+              "attribute": "href",
+              "regex": "/tvshows/([^/?#]+)"
+            },
+            "title": {
+              "selector": "a.anm_det_pop.pop_info[href*='/tvshows/']",
+              "transform": "cleanText"
+            }
+          },
+          "coverOptional": true
+        }
+      },
       "detail": "/tvshows/{id}/",
       "chapter": "/episodes/{id}/"
     },
@@ -182,6 +209,7 @@
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
-    "contentByTag": true
+    "contentByTag": true,
+    "directory": true
   }
 }

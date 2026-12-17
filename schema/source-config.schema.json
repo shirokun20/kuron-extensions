@@ -346,6 +346,57 @@
             "additionalProperties": false
           }
         },
+        "directory": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "icon": {
+              "type": "string"
+            },
+            "patternKey": {
+              "type": "string",
+              "minLength": 1
+            },
+            "letterPatternKey": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "azIndex",
+                "letter",
+                "paginated"
+              ]
+            },
+            "layout": {
+              "type": "string",
+              "enum": [
+                "text",
+                "card"
+              ]
+            },
+            "cacheTtlHours": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "letters": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "additionalProperties": false
+        },
         "iconPath": {
           "type": "string",
           "description": "Local asset path under images/ (kuron-extensions uses images/<id>.png)."
@@ -425,6 +476,9 @@
           "type": "boolean"
         },
         "supportsAuth": {
+          "type": "boolean"
+        },
+        "directory": {
           "type": "boolean"
         }
       },
@@ -698,6 +752,9 @@
         "pagination": {
           "$ref": "#/$defs/pagination"
         },
+        "coverOptional": {
+          "type": "boolean"
+        },
         "coverFallback": {
           "type": "string",
           "enum": [
@@ -757,6 +814,13 @@
             },
             "tagTransform": {
               "type": "string"
+            },
+            "letterTransform": {
+              "type": "string",
+              "enum": [
+                "upper",
+                "lower"
+              ]
             },
             "list": {
               "$ref": "#/$defs/listBlock"

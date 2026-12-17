@@ -2,7 +2,7 @@
   "source": "otakudesu",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://otakudesu.blog",
@@ -38,7 +38,16 @@
     "contentMode": "stream",
     "languages": [
       "id"
-    ]
+    ],
+    "directory": {
+      "enabled": true,
+      "title": "Anime List",
+      "icon": "list_alt",
+      "patternKey": "directory",
+      "mode": "azIndex",
+      "layout": "text",
+      "cacheTtlHours": 24
+    }
   },
   "network": {
     "requiresBypass": false,
@@ -152,6 +161,24 @@
         "tagTransform": "slug",
         "inherits": "genreSearch"
       },
+      "directory": {
+        "url": "/anime-list/",
+        "list": {
+          "container": "#abtext .bariskelom .penzbar .jdlbar ul li",
+          "fields": {
+            "id": {
+              "selector": "a.hodebgst[href*='/anime/']",
+              "attribute": "href",
+              "regex": "/anime/([^/]+)"
+            },
+            "title": {
+              "selector": "a.hodebgst[href*='/anime/']",
+              "transform": "cleanText"
+            }
+          },
+          "coverOptional": true
+        }
+      },
       "detail": "/anime/{id}/",
       "chapter": "/episode/{id}/",
       "completed": {
@@ -242,6 +269,7 @@
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
-    "contentByTag": true
+    "contentByTag": true,
+    "directory": true
   }
 }

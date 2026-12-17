@@ -59,6 +59,11 @@ SEARCH_KEYS = (
     "artistSearchPage",
 )
 
+LETTER_SEARCH_KEYS = (
+    "letterSearch",
+    "letterSearchPage",
+)
+
 # ruleId -> (check(config, path) -> list[str] violations)
 
 
@@ -67,24 +72,39 @@ def _patterns(cfg):
     return scraper.get("urlPatterns") or {}
 
 
+def _entry_url_and_blob(entry):
+    """Return (url, searchable blob) for a urlPattern entry.
+
+    POST patterns carry the placeholder in the form body, not the URL
+    (e.g. Rawkuma admin-ajax advanced_search with genre: ["{tag}"]).
+    """
+    url = entry if isinstance(entry, str) else entry.get("url", "")
+    blob = url if isinstance(url, str) else ""
+    if isinstance(entry, dict) and \
+            str(entry.get("method", "")).lower() == "post":
+        form = entry.get("form") or {}
+        blob += " " + " ".join(str(v) for v in form.values())
+    return url, blob
+
+
 def _rule_r1(cfg, path):
     out = []
     for key in SEARCH_KEYS:
         entry = _patterns(cfg).get(key)
         if entry is None:
             continue
-        url = entry if isinstance(entry, str) else entry.get("url", "")
-        if "{tag}" in url or "{query}" in url:
+        url, blob = _entry_url_and_blob(entry)
+        if "{tag}" in blob or "{query}" in blob:
             continue
-        # POST patterns carry the placeholder in the form body, not the URL
-        # (e.g. Rawkuma admin-ajax advanced_search with genre: ["{tag}"]).
-        if isinstance(entry, dict) and \
-                str(entry.get("method", "")).lower() == "post":
-            form = entry.get("form") or {}
-            blob = " ".join(str(v) for v in form.values())
-            if "{tag}" in blob or "{query}" in blob:
-                continue
         out.append(f"{path}: R1 {key} has no {{tag}}/{{query}} placeholder: {url}")
+    for key in LETTER_SEARCH_KEYS:
+        entry = _patterns(cfg).get(key)
+        if entry is None:
+            continue
+        url, blob = _entry_url_and_blob(entry)
+        if "{letter}" in blob:
+            continue
+        out.append(f"{path}: R1 {key} has no {{letter}} placeholder: {url}")
     return out
 
 
@@ -272,6 +292,20 @@ def _rule_r9(cfg, path):
             return True
         return has_adapter
 
+    def directory_ok():
+        ui = cfg.get("ui") or {}
+        d = ui.get("directory") or {}
+        if not isinstance(d, dict) or d.get("enabled") is False:
+            return False
+        key = d.get("patternKey")
+        if isinstance(key, str) and key.startswith("adapter:"):
+            return True
+        if isinstance(key, str) and key and key in patterns:
+            return True
+        if "directory" in patterns:
+            return True
+        return has_adapter
+
     checks = (
         ("search", "search route (urlPatterns.search/searchForm/api)",
          search_ok),
@@ -279,6 +313,8 @@ def _rule_r9(cfg, path):
          chapters_ok),
         ("contentByTag", "tag route (genreSearch/tagSearch/mapping/api)",
          content_by_tag_ok),
+        ("directory", "directory route (ui.directory/scraper.urlPatterns.directory)",
+         directory_ok),
     )
     for feat, need, ok_fn in checks:
         if features.get(feat) is True and not ok_fn():
@@ -532,6 +568,71 @@ def _rule_home_rails(cfg, path):
     return out
 
 
+def _rule_directory(cfg, path):
+    """R15: ui.directory must bind patternKey/letterPatternKey to real routes."""
+    out = []
+    ui = cfg.get("ui")
+    if not isinstance(ui, dict) or "directory" not in ui:
+        return out
+    src = cfg.get("source", "<unknown>")
+    where = f"{path}: R15 ({src}) ui.directory"
+    d = ui.get("directory")
+    if not isinstance(d, dict):
+        return [f"{where} must be an object"]
+    if d.get("enabled") is False:
+        return out
+    patterns = _patterns(cfg)
+    has_adapter = isinstance(cfg.get("adapterConfig"), dict)
+    for field in ("patternKey", "letterPatternKey"):
+        val = d.get(field)
+        if field == "patternKey" and (not isinstance(val, str) or not val):
+            out.append(f"{where} missing non-empty string 'patternKey'")
+            continue
+        if val is None:
+            continue
+        if not isinstance(val, str) or not val:
+            out.append(f"{where} {field} must be a non-empty string, "
+                       f"got {val!r}")
+            continue
+        if val.startswith("adapter:"):
+            if not has_adapter:
+                out.append(
+                    f"{where} {field} {val!r} needs adapterConfig "
+                    f"(config has none)"
+                )
+            continue
+        if val not in patterns:
+            out.append(
+                f"{where} {field} {val!r} not in scraper.urlPatterns "
+                f"(have: {sorted(patterns)})"
+            )
+    mode = d.get("mode")
+    if mode is not None and mode not in ("azIndex", "letter", "paginated"):
+        out.append(
+            f"{where} 'mode' must be one of azIndex|letter|paginated, "
+            f"got {mode!r}"
+        )
+    layout = d.get("layout")
+    if layout is not None and layout not in ("text", "card"):
+        out.append(
+            f"{where} 'layout' must be one of text|card, got {layout!r}"
+        )
+    ttl = d.get("cacheTtlHours")
+    if ttl is not None and (isinstance(ttl, bool) or not isinstance(ttl, int)
+                            or ttl < 0):
+        out.append(
+            f"{where} 'cacheTtlHours' must be an integer >= 0, got {ttl!r}"
+        )
+    letters = d.get("letters")
+    if letters is not None and (
+            not isinstance(letters, list)
+            or not all(isinstance(x, str) and x for x in letters)):
+        out.append(
+            f"{where} 'letters' must be a list of non-empty strings"
+        )
+    return out
+
+
 STATIC_RULES = (
     ("R1", _rule_r1),
     ("R2", _rule_r2),
@@ -547,6 +648,7 @@ STATIC_RULES = (
     ("R12", _rule_home_rails),
     ("R13", _rule_content_mode),
     ("R14", _rule_languages),
+    ("R15", _rule_directory),
 )
 
 
@@ -594,7 +696,7 @@ def main(argv=None):
         print(json.dumps(report, indent=2, ensure_ascii=False))
     else:
         if not violations:
-            print(f"OK: {checked} config(s) passed R1-R14 conformance, "
+            print(f"OK: {checked} config(s) passed R1-R15 conformance, "
                   f"0 violation(s)."
                   + (f" (waived: {sorted(waived)})" if waived else ""))
         for _, msg in violations:

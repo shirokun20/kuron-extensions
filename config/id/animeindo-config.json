@@ -2,7 +2,7 @@
   "source": "animeindo",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://anime-indo.lol",
@@ -17,7 +17,16 @@
     "contentMode": "stream",
     "languages": [
       "id"
-    ]
+    ],
+    "directory": {
+      "enabled": true,
+      "title": "Anime List",
+      "icon": "list_alt",
+      "patternKey": "directory",
+      "mode": "azIndex",
+      "layout": "text",
+      "cacheTtlHours": 24
+    }
   },
   "network": {
     "requiresBypass": false,
@@ -77,6 +86,24 @@
           "pagination": {
             "next": ".no-pagination"
           }
+        }
+      },
+      "directory": {
+        "url": "/anime-list/",
+        "list": {
+          "container": "div.anime-list li",
+          "fields": {
+            "id": {
+              "selector": "a[href*='/anime/']",
+              "attribute": "href",
+              "regex": "/anime/([^/]+)"
+            },
+            "title": {
+              "selector": "a[href*='/anime/']",
+              "transform": "cleanText"
+            }
+          },
+          "coverOptional": true
         }
       },
       "detail": "/anime/{id}/",
@@ -173,6 +200,7 @@
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
-    "contentByTag": false
+    "contentByTag": false,
+    "directory": true
   }
 }
