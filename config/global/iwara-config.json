@@ -2,7 +2,7 @@
   "source": "iwara",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "enabled": true,
   "defaultLanguage": "global",
   "baseUrl": "https://api.iwara.tv",
@@ -71,6 +71,7 @@
       "search": "/search?type={type}&query={query}&page={page}&limit=32",
       "tagSearch": "/{type}?tags={tag}&page={page}&limit=32",
       "detail": "/{id0}/{id1}",
+      "contentUrl": "/{contentId}",
       "images": "/{id0}/{id1}"
     },
     "list": {
