@@ -2,7 +2,7 @@
   "source": "lk21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://lk21layarkaca21.cam",
@@ -15,6 +15,11 @@
     "watchRole": "movie",
     "exposure": "mixedAdult",
     "homeRails": [
+      {
+        "id": "latest",
+        "title": "Film Terbaru",
+        "patternKey": "home"
+      },
       {
         "id": "trending",
         "title": "Trending",
@@ -78,7 +83,13 @@
       "huntrexus.com",
       "pixibay.cc",
       "img-place.com",
-      "imgsite1.wordpress.com"
+      "imgsite1.wordpress.com",
+      "sssrr.org",
+      "trycloudflare.com",
+      "streamrevlino.xyz",
+      "latencywriter-uplink.com",
+      "youtube.com",
+      "www.youtube.com"
     ],
     "rateLimit": {
       "enabled": true,
@@ -90,7 +101,7 @@
     "enabled": true,
     "urlPatterns": {
       "home": {
-        "url": "/page/{page}/",
+        "url": "/",
         "list": {
           "container": "article.item-infinite",
           "fields": {
@@ -109,7 +120,8 @@
             }
           },
           "pagination": {
-            "next": "ul.page-numbers a.next, a.next.page-numbers"
+            "next": "ul.page-numbers a.next, a.next.page-numbers",
+            "links": ".pagination a.page-numbers[href], ul.page-numbers a.page-numbers[href]"
           }
         }
       },
@@ -128,7 +140,7 @@
         "inherits": "home"
       },
       "genreSearch": {
-        "url": "/genre/{tag}/page/{page}/",
+        "url": "/genre/{tag}/",
         "tagTransform": "slug",
         "inherits": "home"
       },
@@ -138,7 +150,7 @@
         "inherits": "home"
       },
       "tagSearch": {
-        "url": "/genre/{tag}/page/{page}/",
+        "url": "/genre/{tag}/",
         "tagTransform": "slug",
         "inherits": "home"
       },
@@ -150,7 +162,7 @@
       "detail": "/{id}/",
       "chapter": "/{id}/",
       "artistSearch": {
-        "url": "/cast/{tag}/page/{page}/",
+        "url": "/cast/{tag}/",
         "tagTransform": "slug",
         "inherits": "home"
       },
@@ -264,7 +276,13 @@
             "huntrexus.com",
             "pixibay.cc",
             "img-place.com",
-            "imgsite1.wordpress.com"
+            "imgsite1.wordpress.com",
+            "sssrr.org",
+            "trycloudflare.com",
+            "streamrevlino.xyz",
+            "latencywriter-uplink.com",
+            "youtube.com",
+            "www.youtube.com"
           ],
           "embedHosts": [
             "audinifer.com",
@@ -287,7 +305,13 @@
             "vibuxer.com",
             "callistanise.com",
             "filesunny-play.com",
-            "allisonargueworker.com"
+            "allisonargueworker.com",
+            "sssrr.org",
+            "trycloudflare.com",
+            "streamrevlino.xyz",
+            "latencywriter-uplink.com",
+            "youtube.com",
+            "www.youtube.com"
           ],
           "serverTabs": {
             "mode": "formAjax",

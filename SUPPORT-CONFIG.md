@@ -25,9 +25,9 @@ Sumber data: `config/*/*-config.json` (kecuali `config/new/`) - regenerate: `pyt
 | Kolom | ✅ | ⚠️ | ✖️ | 🚫 |
 |---|---:|---:|---:|---:|
 | Home | 169 | 0 | 1 | 0 |
-| Home + Pag + Total | 60 | 108 | 2 | 0 |
+| Home + Pag + Total | 61 | 107 | 2 | 0 |
 | Search | 165 | 1 | 3 | 1 |
-| Search + Pag + Total | 47 | 109 | 13 | 1 |
+| Search + Pag + Total | 48 | 108 | 13 | 1 |
 | Detail + Chapters | 166 | 0 | 1 | 3 |
 | Reader (image/video) | 124 | 0 | 46 | 0 |
 | Genre + Pag | 148 | 13 | 7 | 2 |
@@ -84,8 +84,6 @@ Perbaikan berurutan: 🚫 klaim palsu → ✖️ kritis → ✖️ genre/tag →
   - search+pagination: list tanpa blok pagination
   - tag: config tanpa tagSearch - kemungkinan memakai route genre
 - **lk21** (`config/id/lk21-config.json`) - kolom: reader
-  - home+total: pagination hanya punya `next` - total halaman tidak terbaca
-  - search+total: pagination hanya punya `next` - total halaman tidak terbaca
   - reader: selectors.reader.images hilang
 - **ngefilm** (`config/id/ngefilm-config.json`) - kolom: reader
   - reader: selectors.reader.images hilang
@@ -306,7 +304,7 @@ Author/artist route jarang dideklarasikan - ini statistik, **bukan** daftar issu
 | 13 | `config/id/komikindo-config.json`<br>https://komikindo.ch | ✅ `/komik-terbaru/` | ✅ `/komik-terbaru/page/{page}/` | ✅ `/?s={query}` | ✅ `/page/{page}/?s={query}` | ✅ listed `/komik/{id}/` | ✅ image | ✅ `/genres/{tag}/` +pag | ⚠️ via genre route | ✖️ | ✖️ | tag: config tanpa tagSearch - kemungkinan memakai route genre<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |
 | 14 | `config/id/komiktap-config.json`<br>https://ktapk.org | ✅ `/api/v2/catalog/comics?page={page}&perPage=20&orderBy=l…` (API) | ✅ `/api/v2/catalog/comics?page={page}&perPage=20&orderBy=l…` (API+total) | ✅ `/api/v2/catalog/comics?search={query}&page={page}&perPa…` (API) | ✅ `/api/v2/catalog/comics?search={query}&page={page}&perPa…` (API+total) | ✅ listed `/api/v2/catalog/comics/{id}` | ✅ image (API) | ✅ `/api/v2/catalog/genres/{tagId}?page={pa…` API+pag | ✅ via-search | ✖️ | ✖️ | author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |
 | 15 | `config/id/komiku-config.json`<br>https://komiku.org | ✅ `https://api.komiku.org/manga/` | ⚠️ `https://api.komiku.org/manga/page/{page}/` (next-only) | ✅ `https://api.komiku.org/?post_type=manga&s={query}` | ✖️ tanpa pagination | ✅ listed `https://komiku.org/manga/{id}/` | ✅ image | ✅ `https://api.komiku.org/genre/{tag}/` +pag | ⚠️ via genre route | ✖️ | ✖️ | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search+pagination: list tanpa blok pagination<br>tag: config tanpa tagSearch - kemungkinan memakai route genre<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |
-| 16 | `config/id/lk21-config.json`<br>https://lk21layarkaca21.cam | ✅ `/page/{page}/` | ⚠️ `/page/{page}/` (next-only) | ✅ `/page/{page}/?s={query}` | ⚠️ `/page/{page}/?s={query}` (next-only) | ✅ listed `/{id}/` | ✖️ reader: selectors.reader.images hilang | ✅ `/genre/{tag}/page/{page}/` +pag | ✅ `/genre/{tag}/page/{page}/` +pag | ✖️ | ✅ `/cast/{tag}/page/{page}/` +pag | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search+total: pagination hanya punya `next` - total halaman tidak terbaca<br>reader: selectors.reader.images hilang<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author |
+| 16 | `config/id/lk21-config.json`<br>https://lk21layarkaca21.cam | ✅ `/` | ✅ `/page/{page}/` | ✅ `/page/{page}/?s={query}` | ✅ `/page/{page}/?s={query}` | ✅ listed `/{id}/` | ✖️ reader: selectors.reader.images hilang | ✅ `/genre/{tag}/` +pag | ✅ `/genre/{tag}/` +pag | ✖️ | ✅ `/cast/{tag}/` +pag | reader: selectors.reader.images hilang<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author |
 | 17 | `config/id/mangaread-config.json`<br>https://www.mangaread.org | ✅ `/` | ⚠️ `/page/{page}/` (next-only) | ✅ `/?s={query}&post_type=wp-manga` | ⚠️ `/page/{page}/?s={query}&post_type=wp-manga` (next-only) | ✅ listed `/manga/{id}/` | ✅ image (chapterDataScript) | ✅ `/genres/{tag}/` +pag | ⚠️ via genre route | ⚠️ `/m-author/{tag}/` | ⚠️ `/artist/{tag}/` | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search+total: pagination hanya punya `next` - total halaman tidak terbaca<br>tag: config tanpa tagSearch - kemungkinan memakai route genre<br>author: route authorSearch ada tapi authorSearchPage hilang<br>artist: route artistSearch ada tapi artistSearchPage hilang |
 | 18 | `config/id/ngefilm-config.json`<br>https://new39.ngefilm.site | ✅ `/` | ✅ `/page/{page}/` | ✅ `/?s={query}` | ✅ `/page/{page}/?s={query}` | ✅ listed `/{id}/` | ✖️ reader: selectors.reader.images hilang | ✅ `/Genre/{tag}/` +pag | ✅ `/tag/{tag}/` +pag | ✖️ | ✅ `/cast/{tag}/` +pag | reader: selectors.reader.images hilang<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author |
 | 19 | `config/id/ngomik-config.json`<br>https://02.ngomik.cc | ✅ `/` | ⚠️ `/page/{page}/` (next-only) | ✅ `/?s={query}&paged={page}` | ⚠️ `/page/{page}/?s={query}` (next-only) | ✅ listed `/manga/{id}/` | ✅ image | ✅ `/genres/{tag}/` +pag | ⚠️ via genre route | ✖️ | ✖️ | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search+total: pagination hanya punya `next` - total halaman tidak terbaca<br>tag: config tanpa tagSearch - kemungkinan memakai route genre<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |

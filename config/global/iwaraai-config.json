@@ -2,7 +2,7 @@
   "source": "iwaraai",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "enabled": true,
   "defaultLanguage": "global",
   "baseUrl": "https://api.iwara.tv",
@@ -53,7 +53,10 @@
       "lynx.iwara.tv",
       "www.iwara.ai",
       "www.iwara.tv",
-      "clara.iwara.tv"
+      "clara.iwara.tv",
+      "lumi.iwara.tv",
+      "zani.iwara.tv",
+      "himeko.iwara.tv"
     ],
     "rateLimit": {
       "enabled": true,
@@ -173,7 +176,27 @@
       "videoReferer": "https://www.iwara.ai/",
       "customThumbnail": "https://i.iwara.tv/image/thumbnail/{file.id}/thumbnail-00.jpg",
       "imageItemsPath": "$.files[*]",
-      "imageTemplate": "https://i.iwara.tv/image/large/{id}/{name}"
+      "imageTemplate": "https://i.iwara.tv/image/large/{id}/{name}",
+      "cdnFallbackHosts": [
+        "mikoto.iwara.tv",
+        "hime.iwara.tv",
+        "lumi.iwara.tv",
+        "hanya.iwara.tv",
+        "sparkle.iwara.tv",
+        "acheron.iwara.tv",
+        "asta.iwara.tv",
+        "firefly.iwara.tv",
+        "hook.iwara.tv",
+        "camellya.iwara.tv",
+        "welt.iwara.tv",
+        "bailu.iwara.tv",
+        "topaz.iwara.tv",
+        "pela.iwara.tv",
+        "clara.iwara.tv",
+        "lynx.iwara.tv",
+        "zani.iwara.tv",
+        "himeko.iwara.tv"
+      ]
     },
     "defaultParams": {
       "type": "videos"

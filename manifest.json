@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-17T00:50:20.671342+07:00",
+    "lastUpdated": "2026-12-17T22:28:38.479531+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -398,7 +398,7 @@
         },
         {
             "id": "lk21",
-            "version": "1.0.12",
+            "version": "1.0.13",
             "url": "config/id/lk21-config.json",
             "meta": {
                 "displayName": "LK21 (Layarkaca21)",
@@ -420,8 +420,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "6e65c329676bf67c86ea42ec4c5c923f04c89f541598d7c335d46bb1eaedb4ee",
-            "updatedAt": "2026-12-17T00:50:20.671342+07:00"
+            "checksum": "170e9e40d2c7426231beb153f85fc11f87f0e2856cbbd76793d844701aa7402d",
+            "updatedAt": "2026-12-17T21:16:02.600401+07:00"
         },
         {
             "id": "mangaread",
@@ -1648,7 +1648,7 @@
         },
         {
             "id": "hentaimoon",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/en/hentaimoon-config.json",
             "meta": {
                 "displayName": "Hentai Moon",
@@ -1658,7 +1658,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -1670,8 +1670,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "f01a623039aae3f1c1323591eda5d4064af85b2610e30d2a5dd2816d6a067f08",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "cf240a5c108a8ef18c24107e5f3bdcf532f82180452da105f673a58546a7853b",
+            "updatedAt": "2026-12-17T22:28:38.479531+07:00"
         },
         {
             "id": "hentainexus",
@@ -4098,10 +4098,10 @@
         },
         {
             "id": "iwara",
-            "version": "1.1.3",
+            "version": "1.1.4",
             "url": "config/global/iwara-config.json",
             "meta": {
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -4120,15 +4120,15 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "7dcf97ded3a6a1f3a6a10daf9c5e7620ebae9f79d1b337f8bd127526e01f7463",
-            "updatedAt": "2026-12-17T00:50:20.671342+07:00"
+            "checksum": "f9cc8ab07aeb520eea2342c51bdc663dc7279d57616786de8987d946f93ba745",
+            "updatedAt": "2026-12-17T21:16:02.600401+07:00"
         },
         {
             "id": "iwaraai",
-            "version": "1.1.3",
+            "version": "1.1.4",
             "url": "config/global/iwaraai-config.json",
             "meta": {
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -4147,8 +4147,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "6c4b6e0cf78976dc1bb317b3b9304159936f9d86cc0abbd7ce9c673152972f3f",
-            "updatedAt": "2026-12-17T00:50:20.671342+07:00"
+            "checksum": "5615286f01762a6b00fead5bb2e4de8a96267d9f3013dc32ffbab5c990c08be9",
+            "updatedAt": "2026-12-17T21:16:02.600401+07:00"
         },
         {
             "id": "javguru",

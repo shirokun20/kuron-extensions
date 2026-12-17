@@ -2,7 +2,7 @@
   "source": "hentaimoon",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentai-moon.com",
@@ -29,6 +29,10 @@
     "imageHeaders": {
       "Referer": "https://hentai-moon.com/"
     },
+    "allowedHosts": [
+      "hentai-moon.com",
+      "cloudnet.hentai-moon.com"
+    ],
     "rateLimit": {
       "enabled": true,
       "requestsPerSecond": 2,
@@ -161,11 +165,27 @@
       },
       "reader": {
         "video": {
-          "container": ".block-video",
-          "selector": "video.fp-engine:not(.ad-video)[src*=\"/get_file/\"], video.fp-engine:not(.ad-video) source[src*=\"/get_file/\"], #tab_video_info a[data-attach-session][href^=\"https://hentai-moon.com/get_file/\"]",
-          "attribute": [
-            "src",
-            "href"
+          "container": "#tab_video_info",
+          "selector": "a[data-attach-session][href*=\"get_file\"]",
+          "attribute": "href",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://hentai-moon.com/",
+          "allowedHosts": [
+            "hentai-moon.com",
+            "cloudnet.hentai-moon.com"
+          ],
+          "extraAdHosts": [
+            "deductgreedyheadroom.com",
+            "go.awdeliverynet.com",
+            "awdeliverynet.com",
+            "ad.twinrdengine.com",
+            "cdn.twinrdengine.com",
+            "twinrdengine.com",
+            "go.aawdlvr.com",
+            "aawdlvr.com",
+            "go.rmhfrtnd.com",
+            "rmhfrtnd.com"
           ]
         }
       }
