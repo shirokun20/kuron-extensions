@@ -2139,7 +2139,7 @@
         },
         {
             "id": "lhtranslation",
-            "version": "1.0.5",
+            "version": "1.0.7",
             "url": "config/en/lhtranslation-config.json",
             "meta": {
                 "displayName": "Lhtranslation",
@@ -2149,7 +2149,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 7,
+                "sizeKb": 8,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "sfw",
@@ -2159,8 +2159,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "b7612d102eea8a46ddcc8bea5d8f1f8dab0132d5dae38e6482b45a26f4b7c823",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "7b9eab980ad7770323310d6c6f82c83bedab07d92fea5961dd2afaf288f98471",
+            "updatedAt": "2026-12-18T23:40:19.722903+07:00"
         },
         {
             "id": "likemangain",
@@ -3225,7 +3225,7 @@
         },
         {
             "id": "readerdecadencescanscom",
-            "version": "1.0.4",
+            "version": "1.0.6",
             "url": "config/en/readerdecadencescanscom-config.json",
             "meta": {
                 "displayName": "Decadencescans",
@@ -3235,7 +3235,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "sfw",
@@ -3245,8 +3245,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "97f410713e53f275c12bd142b4df0222670307e4e7cdabdafb99702b60b4f7bf",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "b18986d4856bfdb5b879680d8f43d736a6fa5c11529cf2eca05d99713f1e31aa",
+            "updatedAt": "2026-12-18T23:40:19.722903+07:00"
         },
         {
             "id": "rule34video",

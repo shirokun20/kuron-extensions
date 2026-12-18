@@ -3,7 +3,7 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://reader.decadencescans.com",
@@ -178,6 +178,10 @@
       "reader": {
         "mode": "chapterDataScript",
         "images": {
+          "scriptJson": {
+            "id": "chapter_preloaded_images",
+            "items": ""
+          },
           "selector": ".reading-content img.wp-manga-chapter-img, .reading-content .page-break img",
           "attribute": "data-src"
         },
@@ -226,6 +230,7 @@
       }
     }
   },
+  "notes": "2026-12-18: reader images moved from single DOM img to script#chapter_preloaded_images array body (chapterDataScript + node text + regex; vihentai uses the same keys with script:contains); DOM held 1 img while 28 content pages + recruitment ad live in the script, ordered, same dir. 2026-12-19: paired scriptJson {id: chapter_preloaded_images, items: ''} (hentaikun-shaped; array-of-strings so no url key) with the DOM selector kept as fallback: new parser reads the full ordered list, older parsers ignore scriptJson and keep today's 1-img DOM behavior. Deploy only together with / after the reviewed Android build that parses scriptJson; minAppVersion gating pending that build number.",
   "contentIdPattern": "/manga/([^/]+)",
   "features": {
     "search": false,
