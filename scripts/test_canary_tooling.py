@@ -277,6 +277,540 @@ class TargetTest(unittest.TestCase):
                          ("html", "https://demo.test/manga/abc/"))
         self.assertEqual(lib.resolve_list_block(cfg, "home"), None)
 
+    def test_composed_list_id_joiner(self):
+        cfg = {
+            "source": "hdoujin", "baseUrl": "https://api.hdoujin.org",
+            "api": {
+                "url": "https://api.hdoujin.org",
+                "endpoints": {"detail": {"path": "/books/detail/{id}"}},
+                "list": {"fields": {"id": {
+                    "selector": "$.id",
+                    "composeWith": {"field": "key", "joiner": "/"},
+                }}},
+            },
+        }
+        item = {"id": 251263, "key": "6aca05373ef7", "title": "demo"}
+        self.assertEqual(lib.composed_list_id(cfg, item),
+                         "251263/6aca05373ef7")
+        self.assertEqual(lib.detail_target(cfg, lib.composed_list_id(cfg, item)),
+                         ("api", "https://api.hdoujin.org/books/detail/"
+                          "251263/6aca05373ef7"))
+        # missing key -> None so callers keep raw-key fallbacks
+        self.assertIsNone(lib.composed_list_id(cfg, {"id": 251263}))
+        # no composeWith -> plain string of the selected field
+        plain = {"api": {"list": {"fields": {"id": {"selector": "$.id"}}}}}
+        self.assertEqual(lib.composed_list_id(plain, item), "251263")
+        # no id spec at all -> None
+        self.assertIsNone(lib.composed_list_id({"api": {}}, item))
+
+    def test_shirodoujin_chapter_selectors(self):
+        # Sanitized fixture: trimmed li nodes from a live /series/ page
+        # (corner-shop, 33 chapters, newest first). Old container scores 0.
+        fixture = (
+            '<ul data-chapter-list>'
+            '<li data-reading-chapter="16740" data-chapter-number="33 End">'
+            '<a href="/corner-shop-chapter-33-end-bahasa-indonesia/"'
+            ' title="Corner Shop Chapter 33 End Bahasa Indonesia">'
+            '<strong>Chapter 33 End</strong>'
+            '<span><i class="fa-regular fa-clock"></i> 2y ago</span></a></li>'
+            '<li data-reading-chapter="16600" data-chapter-number="1">'
+            '<a href="/corner-shop-chapter-1-bahasa-indonesia/"'
+            ' title="Corner Shop Chapter 1 Bahasa Indonesia">'
+            '<strong>Chapter 1</strong>'
+            '<span><i class="fa-regular fa-clock"></i> 2y ago</span></a></li>'
+            '</ul>'
+        )
+        self.assertEqual(lib.count_items(fixture, ".series-chapterlist li"), 0)
+        nodes = lib.select(
+            lib.parse_html(fixture),
+            "ul[data-chapter-list] li[data-reading-chapter]")
+        self.assertEqual(len(nodes), 2)
+        title_spec = {"transform": "cleanText", "selector": "a strong"}
+        id_spec = {"selector": "a", "attribute": "href"}
+        self.assertEqual(lib.field_value(nodes[0], title_spec), "Chapter 33 End")
+        self.assertEqual(lib.field_value(nodes[1], title_spec), "Chapter 1")
+        self.assertEqual(
+            lib.field_value(nodes[0], id_spec),
+            "/corner-shop-chapter-33-end-bahasa-indonesia/")
+        # date span stays out of the title: no regex needed
+        self.assertNotIn("ago", lib.field_value(nodes[0], title_spec))
+
+    def test_cocomicco_reader_images(self):
+        # Sanitized fixture: trimmed chapter DOM from live cocomic.co
+        # (chapter-1: 72 pages, src == data-src, site logos excluded).
+        fixture = (
+            '<header><img src="https://cocomic.co/wp-content/themes/logo.png"'
+            ' alt="COCOMIC"></header>'
+            '<div class="asura-stream-images">'
+            '<img src="https://img.cocomic.co/s/chapter-1/001.webp"'
+            ' data-src="https://img.cocomic.co/s/chapter-1/001.webp"'
+            ' data-page="1" alt="Series - Chapter 1 - Page 1"'
+            ' class="asura-webtoon-slice no-lazy skip-lazy">'
+            '<img src="https://img.cocomic.co/s/chapter-1/002.webp"'
+            ' data-src="https://img.cocomic.co/s/chapter-1/002.webp"'
+            ' data-page="2" alt="Series - Chapter 1 - Page 2"'
+            ' class="asura-webtoon-slice no-lazy skip-lazy">'
+            '</div>'
+        )
+        old = (".reading-content img.wp-manga-chapter-img, "
+               ".reading-content .page-break img")
+        new = ".asura-stream-images img.asura-webtoon-slice"
+        self.assertEqual(lib.count_items(fixture, old), 0)
+        nodes = lib.select(lib.parse_html(fixture), new)
+        self.assertEqual(len(nodes), 2)
+        urls = [n.attrs.get("data-src", "") for n in nodes]
+        self.assertTrue(all(u.startswith("https://img.cocomic.co/") for u in urls))
+        self.assertTrue(all("logo" not in u and "wp-content" not in u for u in urls))
+        # lazy-load field present and equal to src, order preserved
+        self.assertEqual([n.attrs.get("src", "") for n in nodes], urls)
+        self.assertEqual([u.rsplit("/", 1)[-1] for u in urls],
+                         ["001.webp", "002.webp"])
+
+    def test_cocomicco_reader_nav(self):
+        # Sanitized fixture: two nav sets (top + bottom) as served live.
+        # First chapter: prev points at the notice-/ stub (no disabled
+        # marker exists); last chapter: no next anchor at all.
+        first = (
+            '<nav><a href="https://cocomic.co/m/s/chapter-2/"'
+            ' class="asura-btn-nav asura-btn-next"><span>Next</span></a>'
+            '<a href="https://cocomic.co/m/s/"'
+            ' class="asura-btn-nav asura-btn-overview"><span>List</span></a>'
+            '<a href="https://cocomic.co/m/s/notice-/"'
+            ' class="asura-btn-nav asura-btn-prev"><span>Prev</span></a></nav>'
+        )
+        last = (
+            '<nav><a href="https://cocomic.co/m/s/chapter-75/"'
+            ' class="asura-btn-nav asura-btn-prev"><span>Prev</span></a>'
+            '<a href="https://cocomic.co/m/s/"'
+            ' class="asura-btn-nav asura-btn-overview"><span>List</span></a></nav>'
+        )
+        old_next = ".next_page, .nav-links .next"
+        old_prev = ".prev_page, .nav-links .prev"
+        for page in (first, last):
+            self.assertEqual(lib.count_items(page, old_next), 0)
+            self.assertEqual(lib.count_items(page, old_prev), 0)
+        root = lib.parse_html(first)
+        nxt = lib.select(root, "a.asura-btn-next")
+        prv = lib.select(root, "a.asura-btn-prev")
+        self.assertEqual([n.attrs["href"] for n in nxt],
+                         ["https://cocomic.co/m/s/chapter-2/"])
+        self.assertTrue(all("notice-/" in n.attrs["href"] for n in prv))
+        # overview link never leaks into nav
+        self.assertFalse(any("overview" in " ".join(n.classes()) for n in nxt + prv))
+        root = lib.parse_html(last)
+        self.assertEqual(lib.select(root, "a.asura-btn-next"), [])
+        prv = lib.select(root, "a.asura-btn-prev")
+        self.assertEqual([n.attrs["href"] for n in prv],
+                         ["https://cocomic.co/m/s/chapter-75/"])
+        # split suffix passes through the href untouched
+        mid = ('<a href="https://cocomic.co/m/s/chapter-41-2/"'
+               ' class="asura-btn-nav asura-btn-prev">x</a>')
+        self.assertEqual(
+            lib.select(lib.parse_html(mid), "a.asura-btn-prev")[0].attrs["href"],
+            "https://cocomic.co/m/s/chapter-41-2/")
+
+    def test_cocomicco_prev_excludes_notice_stub(self):
+        # First chapter: prev must be absent (was: notice-/ stub opening an
+        # empty reader). Middle: split suffix intact. Next/images untouched
+        # (covered by test_cocomicco_reader_images).
+        first = ('<a href="https://cocomic.co/m/s/notice-"'
+                 ' class="asura-btn-nav asura-btn-prev">x</a>'
+                 '<a href="https://cocomic.co/m/s/chapter-2/"'
+                 ' class="asura-btn-nav asura-btn-next">x</a>')
+        root = lib.parse_html(first)
+        self.assertEqual(lib.select(root, "a.asura-btn-prev[href*=chapter-]"), [])
+        self.assertEqual(len(lib.select(root, "a.asura-btn-next")), 1)
+        mid = ('<a href="https://cocomic.co/m/s/chapter-41-2/"'
+               ' class="asura-btn-nav asura-btn-prev">x</a>')
+        self.assertEqual(
+            lib.select(lib.parse_html(mid),
+                       "a.asura-btn-prev[href*=chapter-]")[0].attrs["href"],
+            "https://cocomic.co/m/s/chapter-41-2/")
+
+    def test_ts_theme_bsx_cover_fallback(self):
+        # Sanitized fixture: mixed thumbnail classes as served live
+        # (ts-post-image vs wp-post-image vs classless). Scoped .bsx img
+        # covers all cards in order with absolute src.
+        fixture = (
+            '<div class="bsx"><img class="ts-post-image"'
+            ' src="https://violetmanga.com/u/a.jpg"></div>'
+            '<div class="bsx"><img class="wp-post-image"'
+            ' src="https://violetmanga.com/u/b.jpg"></div>'
+            '<div class="bsx"><img src="https://en-thunderscans.com/u/c.webp"></div>'
+        )
+        self.assertEqual(lib.count_items(fixture, "img.ts-post-image"), 1)
+        root = lib.parse_html(fixture)
+        nodes = lib.select(root, ".bsx img")
+        self.assertEqual([n.attrs.get("src", "") for n in nodes],
+                         ["https://violetmanga.com/u/a.jpg",
+                          "https://violetmanga.com/u/b.jpg",
+                          "https://en-thunderscans.com/u/c.webp"])
+
+    def test_manga18x_ajax_chapters_shape(self):
+        # Sanitized fixture mirroring the live ajax/chapters/ payload:
+        # li.wp-manga-chapter rows, newest first, raw-suffixed titles kept.
+        fixture = (
+            '<ul><li class="wp-manga-chapter">'
+            '<a href="https://manga18x.net/manga/s/chapter-90-raw/">'
+            'Chapter 90 raw</a></li>'
+            '<li class="wp-manga-chapter">'
+            '<a href="https://manga18x.net/manga/s/chapter-1/">'
+            'Chapter 1</a></li></ul>'
+        )
+        self.assertEqual(lib.count_items(fixture, ".list-chapter li"), 0)
+        nodes = lib.select(lib.parse_html(fixture), "li.wp-manga-chapter")
+        self.assertEqual(len(nodes), 2)
+        self.assertEqual(
+            lib.field_value(nodes[0], {"selector": "a", "attribute": "href"}),
+            "https://manga18x.net/manga/s/chapter-90-raw/")
+        self.assertEqual(
+            lib.field_value(nodes[0], {"transform": "cleanText",
+                                       "selector": "a"}).strip(),
+            "Chapter 90 raw")
+        self.assertEqual(
+            lib.field_value(nodes[1], {"transform": "cleanText",
+                                       "selector": "a"}).strip(),
+            "Chapter 1")
+
+    def test_preloaded_script_reader_pairing(self):
+        # Sanitized fixtures mirroring live Madara chapter pages
+        # (decadence: 29 URLs incl. recruitment tail; lh: 16 jpgs).
+        # The DOM fallback yields exactly 1 image (the reported bug, and the
+        # honest older-parser behavior); scriptJson carries the full list
+        # for the new parser. Array-of-strings, so no url key is set.
+        import re as _re
+        fixture = (
+            '<div class="reading-content">'
+            '<img class="wp-manga-chapter-img"'
+            ' src="https://reader.decadencescans.com/u/p001.png"></div>'
+            '<script id="chapter_preloaded_images">'
+            'var chapter_preloaded_images = ['
+            '"https:\\/\\/reader.decadencescans.com\\/u\\/p001.png",'
+            '"https:\\/\\/reader.decadencescans.com\\/u\\/p002.png",'
+            '"https:\\/\\/reader.decadencescans.com\\/u\\/pRecruitment.png"];'
+            "</script>"
+        )
+        script_body = ('var chapter_preloaded_images = ['
+                       '"https:\\/\\/reader.decadencescans.com\\/u\\/p001.png",'
+                       '"https:\\/\\/reader.decadencescans.com\\/u\\/p002.png",'
+                       '"https:\\/\\/reader.decadencescans.com\\/u\\/pRecruitment.png"];')
+        for cfg_path in ("config/en/readerdecadencescanscom-config.json",
+                         "config/en/lhtranslation-config.json"):
+            with open(cfg_path, encoding="utf-8") as fh:
+                images = json.load(fh)["scraper"]["selectors"]["reader"]["images"]
+            # pairing shape matches the hentaikun precedent exactly
+            self.assertEqual(images.get("scriptJson"),
+                             {"id": "chapter_preloaded_images", "items": ""})
+            self.assertNotIn("url", images.get("scriptJson", {}))
+            self.assertIn("selector", images)
+            self.assertIn("attribute", images)
+            # DOM fallback: exactly the 1 reported image
+            self.assertEqual(lib.count_items(fixture, images["selector"]), 1)
+            # script node present with the paired id; ordered array provable
+            # from the raw body (repo parser drops <script> text)
+            nodes = lib.select(lib.parse_html(fixture),
+                                "script#chapter_preloaded_images")
+            self.assertEqual(len(nodes), 1)
+            m = _re.search(r"chapter_preloaded_images\s*=\s*\[(.*?)\];",
+                            script_body)
+            self.assertIsNotNone(m)
+            urls = _re.findall(r"https?:(?:\\.|[^\"\\])+?\.(?:png|jpe?g|webp)",
+                               m.group(1))
+            self.assertEqual(len(urls), 3)
+            self.assertTrue(urls[0].endswith("p001.png"))
+            self.assertTrue(urls[-1].endswith("pRecruitment.png"))
+
+    def test_ajax_chapter_id_shapes(self):
+        # Decadence volume-style ids and lh split-decimal ids both pass
+        # their config id regex untouched (no merging).
+        import re as _re
+        cases = [
+            ("config/en/readerdecadencescanscom-config.json",
+             "https://reader.decadencescans.com/manga/ashi-girl/volume-10/68th-battle/",
+             "ashi-girl/volume-10/68th-battle/"),
+            ("config/en/lhtranslation-config.json",
+             "https://lhtranslation.net/manga/genjitsushugi-yuusha-no-oukoku-saikenki/chapter-80-1/",
+             "genjitsushugi-yuusha-no-oukoku-saikenki/chapter-80-1/"),
+        ]
+        for cfg_path, href, expected in cases:
+            with open(cfg_path, encoding="utf-8") as fh:
+                regex = json.load(fh)["scraper"]["selectors"]["detail"]["chapters"]["fields"]["id"]["regex"]
+            m = _re.search(regex, href)
+            self.assertIsNotNone(m, cfg_path)
+            self.assertEqual(m.group(1) if m.groups() else m.group(0), expected)
+
+    def test_manhwatoon_mt_card_listing(self):
+        # Sanitized fixture mirroring live www.manhwatoon.com cards.
+        fixture = (
+            '<article class="mt-card"><a class="mt-cover"'
+            ' href="https://www.manhwatoon.com/manhwa/demo-one/">'
+            '<img src="https://cdn.manhwatoon.com/demo-one-1.webp"></a>'
+            '<div class="mt-card-info"><h3>'
+            '<a href="https://www.manhwatoon.com/manhwa/demo-one/">Demo One</a>'
+            "</h3></div></article>"
+            '<article class="mt-card"><a class="mt-cover"'
+            ' href="https://www.manhwatoon.com/manhwa/demo-two/">'
+            '<img src="https://cdn.manhwatoon.com/demo-two-2.webp"></a>'
+            '<div class="mt-card-info"><h3>'
+            '<a href="https://www.manhwatoon.com/manhwa/demo-two/">Demo Two</a>'
+            "</h3></div></article>"
+            '<a class="next page-numbers"'
+            ' href="https://www.manhwatoon.com/manhwa/page/2/">Next</a>'
+        )
+        self.assertEqual(lib.count_items(fixture, ".page-item-detail"), 0)
+        self.assertEqual(
+            lib.count_items(fixture, ".row.c-tabs-item__content"), 0)
+        nodes = lib.select(lib.parse_html(fixture), "article.mt-card")
+        self.assertEqual(len(nodes), 2)
+        self.assertEqual(
+            lib.field_value(nodes[0], {"selector": "a.mt-cover[href*='/manhwa/']",
+                                       "attribute": "href",
+                                       "transform": "slug"}),
+            "demo-one")
+        self.assertEqual(
+            lib.field_value(nodes[1], {"transform": "cleanText",
+                                       "selector": ".mt-card-info h3 a"}),
+            "Demo Two")
+        covers = [lib.field_value(n, {"selector": "a.mt-cover img",
+                                       "attribute": "src"}) for n in nodes]
+        self.assertTrue(all(u.startswith("https://cdn.manhwatoon.com/")
+                            for u in covers))
+        nxt = lib.select(lib.parse_html(fixture), "a.next.page-numbers")
+        self.assertEqual(len(nxt), 1)
+        self.assertIn("/page/2/", nxt[0].attrs.get("href", ""))
+
+    def test_hentaizap_gallery_thumbs(self):
+        # Sanitized fixture mirroring live hentaizap gallery pages.
+        fixture = (
+            '<img class="hz-gallery-thumb__img"'
+            ' src="https://m11.hentaizap.com/033/4png98qzwt/1t.jpg">'
+            '<img class="hz-gallery-thumb__img"'
+            ' src="https://m11.hentaizap.com/033/4png98qzwt/2t.jpg">'
+            '<p class="hz-gallery-pages">Pages: 107</p>'
+        )
+        self.assertEqual(
+            lib.count_items(fixture, ".hz-gallery-card__media img"), 0)
+        nodes = lib.select(lib.parse_html(fixture), "img.hz-gallery-thumb__img")
+        self.assertEqual(len(nodes), 2)
+        import re as _re
+        with open("config/en/hentaizap-config.json", encoding="utf-8") as fh:
+            reader = json.load(fh)["scraper"]["selectors"]["reader"]
+        m = _re.search(reader["cdnPathRegex"],
+                       nodes[0].attrs.get("src", ""))
+        self.assertEqual(m.groups(), ("m11.hentaizap.com", "033/4png98qzwt"))
+
+    def test_komikcast_host_consistency(self):
+        # Every domain-derived URL in the config must agree with baseUrl.
+        with open("config/id/komikcast-config.json", encoding="utf-8") as fh:
+            cfg = json.load(fh)
+        base = cfg["baseUrl"]
+        self.assertEqual(base, "https://14.voratoon.com")
+        self.assertIn(base, cfg["network"]["headers"]["Referer"])
+        self.assertIn(base, cfg["network"]["imageHeaders"]["Referer"])
+        for key in ("baseUrl",):
+            self.assertNotIn("13.voratoon.com", cfg[key])
+
+    def test_hentaicosplay_image_list(self):
+        # Sanitized fixture: ad divs break the old adjacent chain, while
+        # #image-list > li scopes exactly the content cards.
+        fixture = (
+            '<div id="center"><div id="top_ad">ad</div>'
+            '<div id="display_area_image"><div id="other">x</div>'
+            '<ul id="image-list">'
+            '<li><div class="image-list-item-image">'
+            '<a href="https://hentai-cosplay-xxx.com/image/demo-one/">'
+            '<img src="https://hentai-cosplay-xxx.com/u/one.jpg"></a></div>'
+            '<div class="image-list-item-title">'
+            '<a href="https://hentai-cosplay-xxx.com/image/demo-one/">'
+            "Demo One</a></div></li>"
+            '<li><div class="image-list-item-image">'
+            '<a href="https://hentai-cosplay-xxx.com/image/demo-two/">'
+            '<img src="https://hentai-cosplay-xxx.com/u/two.jpg"></a></div>'
+            '<div class="image-list-item-title">'
+            '<a href="https://hentai-cosplay-xxx.com/image/demo-two/">'
+            "Demo Two</a></div></li>"
+            "</ul></div></div>"
+        )
+        old = ("#center > #top_ad + #post_list_title "
+               "+ #display_area_image > #image-list > li")
+        self.assertEqual(lib.count_items(fixture, old), 0)
+        nodes = lib.select(lib.parse_html(fixture), "#image-list > li")
+        self.assertEqual(len(nodes), 2)
+        self.assertEqual(
+            lib.field_value(nodes[0], {"selector": ".image-list-item-title a[href*='/image/']",
+                                       "attribute": "href",
+                                       "transform": "slug"}),
+            "demo-one")
+        self.assertEqual(
+            lib.field_value(nodes[1], {"transform": "cleanText",
+                                       "selector": ".image-list-item-title a"}),
+            "Demo Two")
+        covers = [lib.field_value(n, {"selector": ".image-list-item-image img",
+                                       "attribute": "src"}) for n in nodes]
+        self.assertTrue(all(u.startswith("https://hentai-cosplay-xxx.com/u/")
+                            for u in covers))
+
+    def test_quote_url_encodes_non_ascii(self):
+        # Rawbaka Japanese slugs crashed urllib with UnicodeEncodeError.
+        raw = ("https://rawbaka.site/manga/\u30ef\u30f3\u30d4\u30fc\u30b9"
+               "raw-free/?chapter=1202")
+        quoted = lib.quote_url(raw)
+        quoted.encode("ascii")
+        self.assertIn("/manga/%E3%83%AF", quoted)
+        self.assertTrue(quoted.endswith("?chapter=1202"))
+        # already-encoded and pure-ascii URLs pass through unchanged
+        ascii_url = "https://example.com/a/b?x=1&y=2"
+        self.assertEqual(lib.quote_url(ascii_url), ascii_url)
+
+    def test_hentainexus_gallery_extraction(self):
+        # Sanitized fixture mirroring live hentainexus home/detail shape.
+        # Covers carry the .thumb.jpg pattern that ImageUrlTransformPlugin
+        # consumes engine-side; page count and detail fields resolve here.
+        home = (
+            '<div class="columns is-multiline is-mobile">'
+            '<div class="column"><div class="card-header-title">'
+            '<a href="/view/22589/">Demo Title</a></div>'
+            '<a href="/view/22589/"><img'
+            ' src="https://images.hentainexus.com/v2/abc/001.png.thumb.jpg">'
+            "</a></div></div>"
+            '<nav class="pagination"><a class="pagination-link"'
+            ' href="/page/2">2</a><a class="pagination-next"'
+            ' href="/page/2">Next</a></nav>'
+        )
+        nodes = lib.select(lib.parse_html(home),
+                            ".columns.is-multiline.is-mobile > .column")
+        self.assertEqual(len(nodes), 1)
+        self.assertEqual(
+            lib.field_value(nodes[0], {"selector": "a",
+                                       "attribute": "href",
+                                       "regex": "/view/([0-9]+)"}),
+            "22589")
+        cover = lib.field_value(nodes[0], {"selector": "img",
+                                            "attribute": "src"})
+        self.assertTrue(cover.endswith(".thumb.jpg"))
+        self.assertEqual(lib.count_items(home, "nav.pagination a.pagination-next"), 1)
+
+    def test_sektedoujin_public_api_shapes(self):
+        # Sanitized fixtures mirroring the site's own public JSON API
+        # (same endpoints its SPA calls): latest/search/series/read.
+        latest = {"items": [{"slug": "s1", "title": "S1",
+                             "cover_image": "/uploads/c1.jpg"}],
+                  "total": 5056, "page": 1}
+        self.assertEqual(len(latest["items"]), 1)
+        self.assertEqual(latest["total"], 5056)
+        read = {"chapter": {"chapter_number": "45",
+                            "images": ["https://cdn/x/1.jpg",
+                                       "https://cdn/x/2.jpg"]},
+                "prevChapter": "44", "nextChapter": None}
+        self.assertEqual(len(read["chapter"]["images"]), 2)
+        self.assertEqual(read["prevChapter"], "44")
+        self.assertIsNone(read["nextChapter"])
+
+    def test_rawbaka_plain_vs_protected_reader(self):
+        # Newer chapters hide images behind encrypted mr-page tokens
+        # (client-side restoration: engine/JS territory, not plain HTTP).
+        protected = ('<div class="reader-images">'
+                     '<figure class="mr-page" data-r="5d6d36d4">'
+                     "<span>Loading image...</span></figure></div>")
+        plain = ('<div class="reader-images">'
+                 '<img referrerpolicy="no-referrer"'
+                 ' src="https://cdn.rawbaka.site/1onepiece/x/1.jpg">'
+                 '<img referrerpolicy="no-referrer"'
+                 ' src="https://cdn.rawbaka.site/1onepiece/x/2.jpg"></div>')
+        self.assertEqual(lib.count_items(protected, ".reader-images img"), 0)
+        self.assertEqual(lib.count_items(plain, ".reader-images img"), 2)
+        # nav direction comes from explicit link text, not config order
+        nav = ('<nav class="chapter-navigation">'
+               '<a class="button" href="/m/?chapter=1196">Prev</a>'
+               '<a class="button" href="/m/#chapter-list">List</a>'
+               '<a class="button" href="/m/?chapter=1198">Next</a></nav>')
+        links = [n.text().strip() for n in
+                 lib.select(lib.parse_html(nav),
+                             ".chapter-navigation a[href*='?chapter=']")]
+        self.assertEqual(links, ["Prev", "Next"])
+
+    def test_sektedoujin_api_mapping(self):
+        # Sanitized fixtures mirroring the site's public JSON API
+        # (same endpoints its SPA calls). Proves the config mapping against
+        # the Generic REST engine contract verified in kuron_generic.
+        with open("config/id/sektedoujin-config.json", encoding="utf-8") as fh:
+            api = json.load(fh)["api"]
+        self.assertTrue(api["enabled"])
+        eps = api["endpoints"]
+        # URL building mirrors GenericUrlBuilder.resolve + buildSearchUrl.
+        home = eps["allGalleries"].replace("{page}", "2")
+        self.assertEqual(home, "/api/latest?page=2")
+        search = eps["search"].replace("{query}", "solo").replace("{page}", "1")
+        self.assertEqual(search, "/api/search?q=solo&page=1")
+        detail = eps["detail"].replace("{id}", "solo-farming-in-the-tower")
+        self.assertEqual(detail, "/api/series/solo-farming-in-the-tower")
+        # List item fields (prefix prepends like FieldSelector.prefix).
+        item = {"slug": "s1", "title": "S1",
+                "cover_image": "/uploads/c1.jpg", "author": "A",
+                "status": "Ongoing"}
+        cover = (api["list"]["fields"]["coverUrl"]["prefix"] +
+                 item["cover_image"])
+        self.assertEqual(cover, "https://sektedoujin.cc/uploads/c1.jpg")
+        self.assertEqual(api["list"]["items"], "$.items[*]")
+        self.assertEqual(api["list"]["pagination"]["totalPages"],
+                         {"path": "$.totalPages"})
+        # Inline chapter auto-compose: {slug}/{chapter_number}.
+        chapters = [{"chapter_number": "45", "title": "S Ch 45",
+                     "published_at": "2026-12-05T21:51:50.930Z"},
+                    {"chapter_number": "01 bahasas indonesia",
+                     "title": "S Ch 01", "published_at": "2026-12-05T21:51:50.886Z"}]
+        ids = ["solo-farming-in-the-tower/" + c["chapter_number"]
+               for c in chapters]
+        self.assertEqual(ids[0], "solo-farming-in-the-tower/45")
+        # Direct-mode split mirrors the engine: first segment is content.
+        content, chapter = ids[0].split("/", 1)
+        reader = eps["images"].replace("{id}", content).replace(
+            "{chapter}", chapter)
+        self.assertEqual(reader, "/api/read/solo-farming-in-the-tower/45")
+        self.assertEqual(api["images"]["mode"], "direct")
+        self.assertEqual(api["images"]["items"], "$.chapter.images[*]")
+        # Split chapter numbers carry raw spaces: engine must Uri-encode
+        # (Dio Uri.parse rejects them); config cannot transform JSON scalars.
+        self.assertIn(" ", ids[1])
+
+    def test_reader_target_splits_composite_chapter(self):
+        # Engine direct-mode parity: "series/45" must not duplicate the slug.
+        cfg = {"api": {"url": "https://sektedoujin.cc"},
+               "scraper": {"selectors": {}}}
+        kind, url, _ = lib.reader_target(
+            dict(cfg, **{"api": {"url": "https://sektedoujin.cc",
+                                 "endpoints": {"images": "/api/read/{id}/{chapter}"}}}),
+            "solo-farming-in-the-tower",
+            "solo-farming-in-the-tower/45")
+        self.assertEqual(kind, "api")
+        self.assertEqual(url, "https://sektedoujin.cc/api/read/"
+                              "solo-farming-in-the-tower/45")
+        # Single-token ids keep the old behavior.
+        kind, url, _ = lib.reader_target(
+            dict(cfg, **{"api": {"url": "https://x.test",
+                                 "endpoints": {"images": "/api/read/{id}/{chapter}"}}}),
+            "abc", "45")
+        self.assertEqual(url, "https://x.test/api/read/abc/45")
+    def test_api_inline_first_chapter_id(self):
+        import sys
+        sys.path.insert(0, "scripts")
+        import canary_smoke_runner as smoke
+        cfg = {"api": {"detail": {"chapters": {
+            "items": "$.chapters[*]",
+            "idJoiner": "/",
+            "fields": {"id": {"selector": "$.chapter_number"}}}}}}
+        payload = {"chapters": [{"chapter_number": "45"},
+                                {"chapter_number": "44"}]}
+        self.assertEqual(
+            smoke.api_inline_first_chapter_id(cfg, payload, "some-series"),
+            "some-series/45")
+        # Already-prefixed ids pass through untouched.
+        payload2 = {"chapters": [{"chapter_number": "some-series/45"}]}
+        self.assertEqual(
+            smoke.api_inline_first_chapter_id(cfg, payload2, "some-series"),
+            "some-series/45")
+        self.assertIsNone(smoke.api_inline_first_chapter_id(cfg, {}, "s"))
+
     def test_rest_home_substitutes_page(self):
         cfg = {
             "source": "demo", "baseUrl": "https://demo.test",

@@ -3,14 +3,14 @@
   "extends": "themesia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "enabled": true,
   "defaultLanguage": "english",
-  "baseUrl": "https://lagoonscans.com",
+  "baseUrl": "https://lagoonscans.net",
   "ui": {
     "displayName": "Lagoonscans",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://lagoonscans.com",
+    "openInBrowserUrl": "https://lagoonscans.net",
     "exposure": "sfw",
     "contentMode": "read",
     "languages": [
@@ -20,11 +20,11 @@
   "network": {
     "requiresBypass": false,
     "headers": {
-      "Referer": "https://lagoonscans.com/",
+      "Referer": "https://lagoonscans.net/",
       "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     },
     "imageHeaders": {
-      "Referer": "https://lagoonscans.com/"
+      "Referer": "https://lagoonscans.net/"
     },
     "rateLimit": {
       "enabled": true,
@@ -240,5 +240,5 @@
       }
     }
   },
-  "notes": "2026-11-23: search enabled after live verify (#59 audit: search 200 + matching items for 'supernatural', config container/id selectors match; minimal searchForm added)."
+  "notes": "2026-11-23: search enabled after live verify (#59 audit: search 200 + matching items for 'supernatural', config container/id selectors match; minimal searchForm added). 2026-12-19: baseUrl lagoonscans.com -> lagoonscans.net (.net self-canonical, full site; .com is a 200 gateway page; network + imageHeaders Referer follow)."
 }

@@ -1,7 +1,7 @@
 {
   "source": "hentaicosplay",
   "idType": "slug",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentai-cosplay-xxx.com",
@@ -34,7 +34,7 @@
       "home": {
         "url": "/search/",
         "list": {
-          "container": "#center > #top_ad + #post_list_title + #display_area_image > #image-list > li",
+          "container": "#image-list > li",
           "fields": {
             "id": {
               "selector": ".image-list-item-title a[href*='/image/']",
@@ -132,6 +132,7 @@
       }
     }
   },
+  "notes": "2026-12-19: home list container simplified to #image-list > li (old ad-adjacent chain #top_ad + #post_list_title matched 0 nodes; 32/32 live cards with valid title/slug/cover, 0 ad elements inside, pagination next/last intact; reader unchanged).",
   "contentIdPattern": "/image/([^/]+)",
   "features": {
     "comments": false,

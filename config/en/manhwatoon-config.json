@@ -3,14 +3,14 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "english",
-  "baseUrl": "https://www.manhwatoon.me",
+  "baseUrl": "https://www.manhwatoon.com",
   "ui": {
     "displayName": "Manhwatoon",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://www.manhwatoon.me",
+    "openInBrowserUrl": "https://www.manhwatoon.com",
     "exposure": "adult",
     "contentMode": "read",
     "languages": [
@@ -20,11 +20,11 @@
   "network": {
     "requiresBypass": false,
     "headers": {
-      "Referer": "https://www.manhwatoon.me/",
+      "Referer": "https://www.manhwatoon.com/",
       "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     },
     "imageHeaders": {
-      "Referer": "https://www.manhwatoon.me/"
+      "Referer": "https://www.manhwatoon.com/"
     },
     "rateLimit": {
       "enabled": true,
@@ -38,25 +38,26 @@
       "home": {
         "url": "/manhwa/",
         "list": {
-          "container": ".page-item-detail",
+          "container": "article.mt-card",
           "fields": {
             "id": {
-              "selector": ".item-thumb a[href*='/manhwa/'], .post-title a[href*='/manhwa/']",
+              "selector": "a.mt-cover[href*='/manhwa/']",
               "attribute": "href",
               "transform": "slug"
             },
             "title": {
               "transform": "cleanText",
-              "selector": ".post-title h3 a, .post-title a"
+              "selector": ".mt-card-info h3 a"
             },
             "coverUrl": {
-              "selector": ".item-thumb img",
-              "attribute": "data-src"
+              "selector": "a.mt-cover img",
+              "attribute": "src"
             }
           },
           "pagination": {
             "mode": "paged",
-            "next": ".nav-links .nav-previous a, a[rel='next']"
+            "next": "a.next.page-numbers",
+            "links": "a.page-numbers"
           }
         }
       },
@@ -67,48 +68,50 @@
       "search": {
         "url": "/?s={query}&post_type=wp-manga",
         "list": {
-          "container": ".row.c-tabs-item__content",
+          "container": "article.mt-card",
           "fields": {
             "id": {
-              "selector": "a[href*='/manhwa/']",
+              "selector": "a.mt-cover[href*='/manhwa/']",
               "attribute": "href",
               "transform": "slug"
             },
             "title": {
               "transform": "cleanText",
-              "selector": ".post-title h3 a, .post-title a"
+              "selector": ".mt-card-info h3 a"
             },
             "coverUrl": {
-              "selector": ".tab-thumb img",
-              "attribute": "data-src"
+              "selector": "a.mt-cover img",
+              "attribute": "src"
             }
           },
           "pagination": {
-            "next": ".nav-links .nav-previous a, a[rel='next']"
+            "next": "a.next.page-numbers",
+            "links": "a.page-numbers"
           }
         }
       },
       "searchPage": {
         "url": "/page/{page}/?s={query}&post_type=wp-manga",
         "list": {
-          "container": ".row.c-tabs-item__content",
+          "container": "article.mt-card",
           "fields": {
             "id": {
-              "selector": "a[href*='/manhwa/']",
+              "selector": "a.mt-cover[href*='/manhwa/']",
               "attribute": "href",
               "transform": "slug"
             },
             "title": {
               "transform": "cleanText",
-              "selector": ".post-title h3 a, .post-title a"
+              "selector": ".mt-card-info h3 a"
             },
             "coverUrl": {
-              "selector": ".tab-thumb img",
-              "attribute": "data-src"
+              "selector": "a.mt-cover img",
+              "attribute": "src"
             }
           },
           "pagination": {
-            "next": ".nav-links .nav-previous a, a[rel='next']"
+            "next": "a.next.page-numbers",
+            "links": "a.page-numbers"
           }
         }
       },
@@ -231,7 +234,7 @@
     }
   },
   "contentIdPattern": "/manhwa/([^/]+)",
-  "notes": "Manhwa Toon (Madara family). Pagination markup SAGA bukan wp-pagenavi: nav.navigation.paging-navigation > .nav-links > .nav-previous a = \"Older Posts\" (page+1), .nav-next a = \"Newer posts\" (page-1) - selector a[rel=next]/wp-pagenavi nol match di semua route listing. Situs tidak punya penanda total sama sekali (nol \"N results\"/wp-pagenavi span di page 1 maupun page 2) sehingga Home/Search + Pag + Total hanya bisa (next-only). Reader: 26 img .reading-content img.wp-manga-chapter-img @data-src (SSR, no script payload), nav a.next_page/a.prev_page pada .select-pagination .nav-links.",
+  "notes": "2026-12-19: baseUrl www.manhwatoon.me -> www.manhwatoon.com (.me 301s to .com root; deep .me paths land on homepage, not preserved; Referer/imageHeaders/openInBrowser follow). Listing migrated to article.mt-card cards (a.mt-cover href/slug, .mt-card-info h3 a title, a.mt-cover img@src CDN; p1/p2/p3 distinct, p999 non-empty) + a.next/a.page-numbers pagination; old .page-item-detail/.row.c-tabs-item__content matched 0 nodes. Manhwa Toon (Madara family). Pagination markup SAGA bukan wp-pagenavi: nav.navigation.paging-navigation > .nav-links > .nav-previous a = \"Older Posts\" (page+1), .nav-next a = \"Newer posts\" (page-1) - selector a[rel=next]/wp-pagenavi nol match di semua route listing. Situs tidak punya penanda total sama sekali (nol \"N results\"/wp-pagenavi span di page 1 maupun page 2) sehingga Home/Search + Pag + Total hanya bisa (next-only). Reader: 26 img .reading-content img.wp-manga-chapter-img @data-src (SSR, no script payload), nav a.next_page/a.prev_page pada .select-pagination .nav-links.",
   "features": {
     "search": true,
     "chapters": true,

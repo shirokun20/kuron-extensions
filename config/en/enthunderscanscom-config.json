@@ -3,7 +3,7 @@
   "extends": "themesia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://en-thunderscans.com",
@@ -50,7 +50,7 @@
               "selector": ".tt"
             },
             "coverUrl": {
-              "selector": "img.ts-post-image",
+              "selector": ".bsx img",
               "attribute": "src"
             }
           },
@@ -79,7 +79,7 @@
               "selector": ".tt"
             },
             "coverUrl": {
-              "selector": "img.ts-post-image",
+              "selector": ".bsx img",
               "attribute": "src"
             }
           },
@@ -104,7 +104,7 @@
               "selector": ".tt"
             },
             "coverUrl": {
-              "selector": "img.ts-post-image",
+              "selector": ".bsx img",
               "attribute": "src"
             }
           },
@@ -235,5 +235,5 @@
       }
     }
   },
-  "notes": "2026-11-23: search enabled after live verify (#59 audit: search 200 + matching items for 'expectations', config container/id selectors match; minimal searchForm added)."
+  "notes": "2026-11-23: search enabled after live verify (#59 audit: search 200 + matching items for 'expectations', config container/id selectors match; minimal searchForm added). 2026-12-18: home/search covers img.ts-post-image -> .bsx img (new uploads carry no class; 76/76 live)."
 }

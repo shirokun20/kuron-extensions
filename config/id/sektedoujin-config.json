@@ -3,7 +3,7 @@
   "extends": "themesia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/id/sektedoujin-config.json",
@@ -31,246 +31,69 @@
       "maxConcurrentRequests": 2
     }
   },
-  "scraper": {
+  "api": {
     "enabled": true,
-    "urlPatterns": {
-      "home": {
-        "url": "/",
-        "list": {
-          "container": ".listupd .utao",
-          "fields": {
-            "id": {
-              "selector": "a.series[href*='/manga/'], .imgu a[href*='/manga/']",
-              "attribute": "href",
-              "transform": "slug"
-            },
-            "title": {
-              "transform": "cleanText",
-              "selector": ".luf h4, .luf a h4"
-            },
-            "coverUrl": {
-              "selector": ".imgu img, img.ts-post-image",
-              "attribute": "src"
-            }
-          },
-          "pagination": {
-            "next": ".hpage a.r, .pagination .next.page-numbers",
-            "mode": "paged"
-          }
-        }
+    "url": "https://sektedoujin.cc",
+    "endpoints": {
+      "allGalleries": "/api/latest?page={page}",
+      "search": "/api/search?q={query}&page={page}",
+      "detail": "/api/series/{id}",
+      "images": "/api/read/{id}/{chapter}"
+    },
+    "list": {
+      "items": "$.items[*]",
+      "pagination": {
+        "totalPages": {"path": "$.totalPages"},
+        "currentPage": {"path": "$.page"}
       },
-      "homePage": {
-        "url": "/page/{page}/",
-        "inherits": "home"
-      },
-      "search": {
-        "url": "/?s={query}&paged={page}",
-        "list": {
-          "container": ".listupd .bs .bsx",
-          "fields": {
-            "id": {
-              "selector": "a[href]",
-              "attribute": "href",
-              "transform": "slug"
-            },
-            "title": {
-              "transform": "cleanText",
-              "selector": ".tt"
-            },
-            "coverUrl": {
-              "selector": ".limit img",
-              "attribute": "src"
-            }
-          },
-          "pagination": {
-            "next": ".hpage a.r, .pagination .next.page-numbers",
-            "mode": "paged"
-          }
-        }
-      },
-      "genreSearch": {
-        "url": "/genres/{tag}/",
-        "list": {
-          "container": ".listupd .bs .bsx",
-          "fields": {
-            "id": {
-              "selector": "a[href]",
-              "attribute": "href",
-              "transform": "slug"
-            },
-            "title": {
-              "transform": "cleanText",
-              "selector": ".tt"
-            },
-            "coverUrl": {
-              "selector": ".limit img",
-              "attribute": "src"
-            }
-          },
-          "pagination": {
-            "next": ".hpage a.r, .pagination .next.page-numbers"
-          }
-        },
-        "inherits": "home"
-      },
-      "genreSearchPage": {
-        "url": "/genres/{tag}/page/{page}/",
-        "list": {
-          "container": ".listupd .bs .bsx",
-          "fields": {
-            "id": {
-              "selector": "a[href]",
-              "attribute": "href",
-              "transform": "slug"
-            },
-            "title": {
-              "transform": "cleanText",
-              "selector": ".tt"
-            },
-            "coverUrl": {
-              "selector": ".limit img",
-              "attribute": "src"
-            }
-          },
-          "pagination": {
-            "next": ".hpage a.r, .pagination .next.page-numbers"
-          }
-        },
-        "inherits": "home"
-      },
-      "detail": "/manga/{id}/",
-      "chapter": "/{id}",
-      "searchPage": {
-        "list": {
-          "container": ".listupd .bsx",
-          "fields": {
-            "coverUrl": {
-              "attribute": "src",
-              "selector": "img.ts-post-image"
-            },
-            "id": {
-              "attribute": "href",
-              "selector": "a",
-              "transform": "slug"
-            },
-            "title": {
-              "selector": ".tt",
-              "transform": "cleanText"
-            }
-          },
-          "pagination": {
-            "mode": "paged",
-            "next": "a[rel='next'], .pagination .next.page-numbers, li.pagination-next a"
-          }
-        },
-        "url": "/page/{page}/?s={query}"
+      "fields": {
+        "id": {"selector": "$.slug"},
+        "title": {"selector": "$.title", "transform": "cleanText"},
+        "coverUrl": {"prefix": "https://sektedoujin.cc", "selector": "$.cover_image"},
+        "author": {"selector": "$.author"},
+        "status": {"selector": "$.status"}
       }
     },
-    "selectors": {
-      "detail": {
+    "detail": {
+      "fields": {
+        "title": {"selector": "$.series.title", "transform": "cleanText"},
+        "description": {"selector": "$.series.synopsis"},
+        "coverUrl": {"prefix": "https://sektedoujin.cc", "selector": "$.series.cover_image"},
+        "author": {"selector": "$.series.author"},
+        "artist": {"selector": "$.series.artist"},
+        "status": {"selector": "$.series.status"}
+      },
+      "chapters": {
+        "items": "$.chapters[*]",
+        "composeIdWithContentId": true,
+        "idJoiner": "/",
         "fields": {
-          "title": {
-            "transform": "cleanText",
-            "selector": ".entry-title, h1.post-title"
-          },
-          "coverUrl": {
-            "selector": ".thumb img",
-            "attribute": "src"
-          },
-          "tags": {
-            "selector": ".seriestugenre a, .mgen a",
-            "multi": true,
-            "extractTagObjects": true,
-            "attribute": "href",
-            "transform": "slug"
-          }
-        },
-        "chapters": {
-          "container": "#chapterlist li",
-          "fields": {
-            "id": {
-              "selector": ".chbox .eph-num a, a[href]",
-              "attribute": "href",
-              "transform": "slug",
-              "regex": "/([^?#/]+)/?$"
-            },
-            "title": {
-              "transform": "cleanText",
-              "selector": ".chbox .chapternum, .chapternum"
-            },
-            "date": {
-              "selector": ".chbox .chapterdate, .chapterdate"
-            }
-          }
-        }
-      },
-      "reader": {
-        "tsReaderRegex": "ts_reader\\.run\\((.*?)\\);",
-        "container": "#readerarea",
-        "images": {
-          "selector": "#readerarea img",
-          "attribute": "src"
-        },
-        "nav": {
-          "next": ".nextprev a.next, .nav-links a.next, .ch-next-btn",
-          "prev": ".nextprev a.prev, .nav-links a.prev, .ch-prev-btn"
+          "id": {"selector": "$.chapter_number"},
+          "chapterNum": {"selector": "$.chapter_number"},
+          "title": {"selector": "$.title", "transform": "cleanText"},
+          "date": {"selector": "$.published_at"}
         }
       }
     },
-    "searchForm": {
-      "enabled": true,
-      "params": {
-        "query": {
-          "placeholder": "Search manga...",
-          "queryParam": "s",
-          "type": "text"
-        },
-        "sort": {
-          "label": "Sort by",
-          "options": [
-            {
-              "name": "Relevance",
-              "value": ""
-            },
-            {
-              "name": "Popular",
-              "value": "popular"
-            },
-            {
-              "name": "Latest",
-              "value": "latest"
-            },
-            {
-              "name": "A-Z",
-              "value": "alphabet"
-            },
-            {
-              "name": "Rating",
-              "value": "rating"
-            }
-          ],
-          "queryParam": "m_orderby",
-          "type": "select"
-        }
-      },
-      "urlPattern": "search"
+    "images": {
+      "mode": "direct",
+      "items": "$.chapter.images[*]"
     }
   },
   "searchForm": {
     "urlPattern": "search",
     "params": {
       "query": {
-        "queryParam": "s",
+        "queryParam": "q",
         "type": "text",
         "placeholder": "Cari doujin..."
       },
       "page": {
-        "queryParam": "paged",
+        "queryParam": "page",
         "type": "page"
       }
     }
   },
-  "contentIdPattern": "/manga/([^/]+)",
   "features": {
     "chapters": true,
     "download": true,
@@ -280,5 +103,5 @@
     "generatePdf": true,
     "offlineMode": true
   },
-  "notes": "| Reader images selector self-scoped (img -> #readerarea img): engine ignores reader.container; unscoped selector let a SERIES-slug download scrape junk imgs from detail page."
+  "notes": "2026-12-19: migrated scraper->api (site is now a Vite SPA; old selectors match 0 nodes). Public JSON API verified live: /api/latest (5056, 20/page, totalPages), /api/search (items, single page), /api/series/{slug} (series+45 newest-first chapters), /api/read/{series}/{chapterNumber} (chapter.images[] absolute CDN URLs + string prevChapter/nextChapter). Chapter IDs compose slug/number (inline auto-compose + idJoiner). Known gaps, no config fix possible: genres arrive as one comma-joined string (engine has no split transform, left unmapped); chapter numbers with raw spaces (e.g. '01 bahasas indonesia') substitute unencoded into the read URL (engine needs Uri-encoding); prev/next strings are not consumed by the REST adapter (navigation follows chapter order). Genres/tag archives dropped (no API endpoint). No minAppVersion bump: only established engine paths used (direct/inline-chapters/prefix/compose)."
 }

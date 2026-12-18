@@ -3,7 +3,7 @@
   "idType": "slug",
   "displayName": "ShiroDoujin",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "baseUrl": "https://shirodoujin.com",
   "defaultLanguage": "id",
   "ui": {
@@ -148,14 +148,14 @@
         "fields": {
           "title": {
             "transform": "cleanText",
-            "selector": ".series-title h2, .series-titlex h2"
+            "selector": "h1.series-main-title"
           },
           "coverUrl": {
-            "selector": ".series-thumb img",
+            "selector": ".series-cover-card img",
             "attribute": "src"
           },
           "description": {
-            "selector": ".series-infoz, .series-infolist"
+            "selector": ".series-synopsis p"
           },
           "genres": {
             "selector": "a[href*='/genre/']",
@@ -168,7 +168,7 @@
           }
         },
         "chapters": {
-          "container": ".series-chapterlist li",
+          "container": "ul[data-chapter-list] li[data-reading-chapter]",
           "fields": {
             "id": {
               "selector": "a",
@@ -176,8 +176,7 @@
             },
             "title": {
               "transform": "cleanText",
-              "selector": ".flexch-infoz a",
-              "regex": "^\\s*(.*?)(?=(?:[A-Za-zÀ-ÿ]+\\s+\\d{1,2},\\s+\\d{4})|$)"
+              "selector": "a strong"
             }
           }
         }
@@ -196,7 +195,7 @@
     "genreQueryPrefix": "genre:",
     "genreTagType": "genre"
   },
-  "notes": "ZManga theme. Title from .series-title h2, covers from ShortPixel CDN, chapter list from .series-chapterlist li.",
+  "notes": "ZManga theme. Title from h1.series-main-title, covers from ShortPixel CDN (.series-cover-card img), synopsis from .series-synopsis p, chapter list from ul[data-chapter-list] li[data-reading-chapter] with titles in a > strong.",
   "searchForm": {
     "urlPattern": "search",
     "params": {

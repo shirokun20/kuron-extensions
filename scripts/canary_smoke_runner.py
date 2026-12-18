@@ -80,6 +80,33 @@ def api_detail_title(cfg, payload):
     return str(value or "").strip()
 
 
+def api_inline_first_chapter_id(cfg, payload, item_id):
+    """Emulate the engine's inline-chapter ID composition for api detail.
+
+    When chapters live inside the detail response (no separate endpoint),
+    the engine auto-composes ``{contentId}/{chapterId}`` unless the chapter
+    id already carries the prefix. Returns None when nothing is extractable.
+    """
+    chapters = ((cfg.get("api") or {}).get("detail") or {}).get(
+        "chapters") or {}
+    items_path = chapters.get("items")
+    if not items_path:
+        return None
+    items = lib.jlist(payload, items_path)
+    if not items or not isinstance(items[0], dict):
+        return None
+    fields = chapters.get("fields") or {}
+    id_spec = (fields.get("id") or {}).get("selector")
+    raw = str(lib.jget(items[0], id_spec) if id_spec else
+              items[0].get("slug") or items[0].get("id") or "") or ""
+    raw = raw.strip()
+    if not raw:
+        return None
+    joiner = chapters.get("idJoiner", "/")
+    if "/" in raw or not str(item_id or "").strip():
+        return raw
+    return "%s%s%s" % (item_id, joiner, raw)
+
 def api_chapters_target(cfg, item_id):
     api = cfg.get("api") or {}
     chapters = (api.get("detail") or {}).get("chapters") or {}
@@ -200,6 +227,8 @@ def check_home(cfg, fetcher):
         id_spec = (detail_api.get("fields") or {}).get("id") or {}
         if id_spec.get("selector"):
             sample_id = str(lib.jget(item, id_spec["selector"]) or "") or None
+        if not sample_id:
+            sample_id = lib.composed_list_id(cfg, item)
         for key in ("slug", "id", "key", "url"):
             if sample_id:
                 break
@@ -318,6 +347,11 @@ def check_detail(cfg, fetcher, item_id):
         chapters_url, items_path = api_chapters_target(cfg, item_id)
         chapters_cfg = ((cfg.get("api") or {}).get("detail") or {}).get(
             "chapters") or {}
+        if features.get("chapters") and not chapters_url:
+            chapter_id = api_inline_first_chapter_id(cfg, payload, item_id)
+            if chapter_id:
+                result["chapter_count"] = lib.json_item_count(
+                    payload, chapters_cfg.get("items"))
         if features.get("chapters") and chapters_url:
             chapters_fetch = fetcher.get(cfg["source"], "detail_chapters",
                                          chapters_url, lib.headers_for(cfg),

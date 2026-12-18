@@ -2,7 +2,7 @@
   "source": "hentaizap",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/en/hentaizap-config.json",
@@ -154,7 +154,7 @@
         "readerImageAttr": "src",
         "readerPageCountSelector": "[data-reader-total]",
         "readerPageCountAttr": "data-reader-total",
-        "thumbSelector": ".hz-gallery-card__media img",
+        "thumbSelector": "img.hz-gallery-thumb__img",
         "thumbSrcAttr": "src",
         "cdnPathRegex": "(?:https?:)?//([^/]+)/(.+?)/\\d+t\\.(?:jpg|webp)"
       }
@@ -179,5 +179,6 @@
         "placeholder": "Search title or tag..."
       }
     }
-  }
+  },
+  "notes": "2026-12-19: reader thumbSelector .hz-gallery-card__media img -> img.hz-gallery-thumb__img (old matched 0 nodes on gallery pages; detail fields, #readerImg, [data-reader-total], cdnPathRegex verified live; m11 images serve 200 with and without Referer)."
 }

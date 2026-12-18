@@ -234,6 +234,35 @@ def coverage_notes(cfg):
     return notes
 
 
+def composed_list_id(cfg, item):
+    """Emulate the app engine's list id composition for a home/search item.
+
+    Configs like hdoujin declare ``api.list.fields.id`` as ``$.id`` composed
+    with the ``key`` field (joiner ``"/"``); their detail route only serves
+    the composed form (``/books/detail/{id}/{key}``), so probing the raw
+    numeric id 404s on a URL the app never generates. Returns None when the
+    declared pieces are absent so callers fall back to raw keys.
+    """
+    if not isinstance(item, dict):
+        return None
+    fields = ((cfg.get("api") or {}).get("list") or {}).get("fields") or {}
+    spec = fields.get("id") or {}
+    selector = spec.get("selector")
+    if not selector:
+        return None
+    base = jget(item, selector)
+    if base is None or base == "":
+        return None
+    compose = spec.get("composeWith") or {}
+    other = compose.get("field")
+    if not other:
+        return str(base)
+    extra = jget(item, "$." + str(other))
+    if extra is None or extra == "":
+        return None
+    return "%s%s%s" % (base, compose.get("joiner", ""), extra)
+
+
 def detail_target(cfg, item_id):
     if not item_id:
         return None, "no sample item id from home"
@@ -255,8 +284,16 @@ def reader_target(cfg, item_id, chapter_id=None):
     if api_endpoint(cfg, "images", "pages"):
         url = api_endpoint(cfg, "images", "pages")
         base = (cfg.get("api") or {}).get("url") or cfg.get("baseUrl")
+        # Mirror the engine's direct-mode composite split: chapterId
+        # "series/45" provides contentIdToken="series", chapterToken="45".
+        chapter_full = str(chapter_id or item_id or "")
+        if "/" in chapter_full:
+            parts = chapter_full.split("/")
+            id_token, chapter_token = parts[0], "/".join(parts[1:])
+        else:
+            id_token, chapter_token = str(item_id or ""), chapter_full
         return "api", base.rstrip("/") + "/" + substitute(
-            url, {"id": item_id, "chapter": chapter_id or item_id}).lstrip("/"), {}
+            url, {"id": id_token, "chapter": chapter_token}).lstrip("/"), {}
     if reader and chapter_id and str(chapter_id).startswith(("http://", "https://")):
         return "html", str(chapter_id), reader
     if reader:
@@ -338,7 +375,8 @@ class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
         if scheme not in ALLOWED_SCHEMES:
             raise urllib.error.URLError(
                 "disallowed redirect scheme: %r" % (scheme,))
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
+        return super().redirect_request(req, fp, code, msg, headers,
+                                        quote_url(newurl))
 
 
 _OPENER = urllib.request.build_opener(_SafeRedirectHandler())
@@ -359,9 +397,27 @@ def _decompress_bounded(raw, encoding, max_bytes):
     return raw[:max_bytes]
 
 
+def quote_url(url):
+    """Percent-encode non-ASCII path/query so urllib never emits raw UTF-8.
+
+    http.client requires an ASCII request line; configs with CJK slugs
+    (e.g. rawbaka Japanese manga paths) otherwise crash the harness with
+    UnicodeEncodeError before any byte is sent.
+    """
+    try:
+        parts = urllib.parse.urlsplit(url or "")
+    except Exception:
+        return url
+    path = urllib.parse.quote(parts.path, safe="/%:@")
+    query = urllib.parse.quote(parts.query, safe="=&%+;:@$,/?")
+    return urllib.parse.urlunsplit(
+        (parts.scheme, parts.netloc, path, query, parts.fragment))
+
+
 def http_get(url, headers=None, timeout=20, attempts=2, backoff=2.0,
              max_bytes=MAX_RESPONSE_BYTES):
     """GET with bounded retries, redirects, timeout, and response size."""
+    url = quote_url(url)
     scheme = urllib.parse.urlparse(url or "").scheme.lower()
     if scheme not in ALLOWED_SCHEMES:
         return Fetch(url=url or "",

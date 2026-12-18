@@ -3,7 +3,7 @@
   "extends": "themesia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://violetmanga.com",
@@ -50,7 +50,7 @@
               "selector": ".tt"
             },
             "coverUrl": {
-              "selector": "img.ts-post-image",
+              "selector": ".bsx img",
               "attribute": "src"
             }
           },
@@ -79,7 +79,7 @@
               "selector": ".tt"
             },
             "coverUrl": {
-              "selector": "img.ts-post-image",
+              "selector": ".bsx img",
               "attribute": "src"
             }
           },
@@ -104,7 +104,7 @@
               "selector": ".tt"
             },
             "coverUrl": {
-              "selector": "img.ts-post-image",
+              "selector": ".bsx img",
               "attribute": "src"
             }
           },
@@ -220,5 +220,6 @@
     "generatePdf": true,
     "offlineMode": true
   },
-  "displayName": "Violetmanga"
+  "displayName": "Violetmanga",
+  "notes": "2026-12-18: home/search covers img.ts-post-image -> .bsx img (new uploads use wp-post-image class; 112/112 live). Chapters #chapterlist li verified (43, desc, identical to .bxcl li)."
 }
