@@ -427,6 +427,113 @@ class TargetTest(unittest.TestCase):
                        "a.asura-btn-prev[href*=chapter-]")[0].attrs["href"],
             "https://cocomic.co/m/s/chapter-41-2/")
 
+    def test_cocomicco_static_chapters_suffice(self):
+        # Sanitized fixtures mirroring live cocomic.co responses for the
+        # populated control 175521-the-mating-of-elves (101 chapters).
+        # The ajax endpoint serves classic Madara li.wp-manga-chapter
+        # markup where the configured .asura-chap-card container matches
+        # 0 nodes (the reported empty-chapters root cause); the static
+        # detail page carries the same 101 cards with id/title/date per
+        # the configured selectors. A 404 slug stays honestly empty.
+        ajax = (
+            '<ul class="main version-chap no-volumn">'
+            '<li class="wp-manga-chapter free-chap">'
+            '<a href="https://cocomic.co/manga/m/s/chapter-77/">'
+            'Chapter 77</a>'
+            '<span class="chapter-release-date"><i>November 6, 2026</i>'
+            '</span></li>'
+            '<li class="wp-manga-chapter free-chap">'
+            '<a href="https://cocomic.co/manga/m/s/chapter-1/">'
+            'Chapter 1</a>'
+            '<span class="chapter-release-date"><i>December 30, 2024</i>'
+            '</span></li></ul>'
+        )
+        self.assertEqual(lib.count_items(ajax, ".asura-chap-card"), 0)
+        self.assertEqual(
+            lib.count_items(ajax, "li.wp-manga-chapter"), 2)
+        static = (
+            '<div class="asura-chap-card " data-index="77">'
+            '<a href="https://cocomic.co/manga/m/s/chapter-77/"'
+            ' class="chap-card-left">'
+            '<span class="chap-bolt">x</span>'
+            '<span class="chap-name">Ch. 77</span></a>'
+            '<div class="chap-card-right">'
+            '<span class="chap-time">1mo ago</span></div></div>'
+            '<div class="asura-chap-card " data-index="1">'
+            '<a href="https://cocomic.co/manga/m/s/chapter-1/"'
+            ' class="chap-card-left">'
+            '<span class="chap-bolt">x</span>'
+            '<span class="chap-name">Ch. 1</span></a>'
+            '<div class="chap-card-right">'
+            '<span class="chap-time">1y ago</span></div></div>'
+            '<div class="asura-chap-card " data-index="0">'
+            '<a href="https://cocomic.co/manga/m/s/notice-/"'
+            ' class="chap-card-left">'
+            '<span class="chap-name">notice.</span></a>'
+            '<div class="chap-card-right">'
+            '<span class="chap-time">9mo ago</span></div></div>'
+        )
+        root = lib.parse_html(static)
+        nodes = lib.select(root, ".asura-chap-card")
+        self.assertEqual(len(nodes), 3)
+        id_spec = {"selector": "a.chap-card-left", "attribute": "href",
+                   "regex": "/manga/([^?#]+?)/?$"}
+        self.assertEqual(lib.field_value(nodes[0], id_spec),
+                         "m/s/chapter-77")
+        self.assertEqual(lib.field_value(nodes[2], id_spec),
+                         "m/s/notice-")
+        self.assertEqual(
+            lib.field_value(nodes[0], {"transform": "cleanText",
+                                       "selector": ".chap-name"}).strip(),
+            "Ch. 77")
+        self.assertEqual(
+            lib.field_value(nodes[1], {"selector": ".chap-time"}).strip(),
+            "1y ago")
+        # nonexistent slug: no cards, no crash, nothing fabricated
+        self.assertEqual(lib.count_items("", ".asura-chap-card"), 0)
+
+    def test_enthunder_genre_taxonomy_mapping(self):
+        # Sanitized fixture mirroring the live .mgen block on
+        # en-thunderscans.com series pages (novel: 4 links; manga: 3).
+        # The links point at /genres/{tag}/ (no tag archive exists), so
+        # the explicit mapping is genres with tagType genre; display
+        # comes from anchor text, slug/url metadata from href.
+        with open("config/en/enthunderscanscom-config.json",
+                  encoding="utf-8") as fh:
+            fields = json.load(fh)["scraper"]["selectors"]["detail"][
+                "fields"]
+        self.assertNotIn("tags", fields)
+        spec = fields["genres"]
+        self.assertEqual(spec["selector"], ".mgen a")
+        self.assertEqual(spec["tagType"], "genre")
+        self.assertTrue(spec["multi"])
+        self.assertTrue(spec["extractTagObjects"])
+        fixture = (
+            '<span class="mgen">'
+            '<a href="https://en-thunderscans.com/genres/action/"'
+            ' rel="tag">Action</a> '
+            '<a href="https://en-thunderscans.com/genres/fantasy/"'
+            ' rel="tag">Fantasy</a> '
+            '<a href="https://en-thunderscans.com/genres/harem/"'
+            ' rel="tag">Harem</a> '
+            '<a href="https://en-thunderscans.com/genres/romance/"'
+            ' rel="tag">Romance</a></span>'
+        )
+        nodes = lib.select(lib.parse_html(fixture), spec["selector"])
+        self.assertEqual(len(nodes), 4)
+        labels = [n.text().strip() for n in nodes]
+        self.assertEqual(labels,
+                         ["Action", "Fantasy", "Harem", "Romance"])
+        self.assertEqual(len(set(labels)), len(labels))
+        slugs = [lib.field_value(n, {"attribute": "href",
+                                     "transform": spec["transform"]})
+                 for n in nodes]
+        self.assertEqual(slugs,
+                         ["action", "fantasy", "harem", "romance"])
+        urls = [n.attrs.get("href", "") for n in nodes]
+        self.assertTrue(all(u.startswith(
+            "https://en-thunderscans.com/genres/") for u in urls))
+
     def test_ts_theme_bsx_cover_fallback(self):
         # Sanitized fixture: mixed thumbnail classes as served live
         # (ts-post-image vs wp-post-image vs classless). Scoped .bsx img

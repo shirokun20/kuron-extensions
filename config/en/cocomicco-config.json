@@ -3,7 +3,7 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://cocomic.co",
@@ -165,7 +165,6 @@
           }
         },
         "chapters": {
-          "mode": "ajaxHtml",
           "container": ".asura-chap-card",
           "fields": {
             "id": {
@@ -259,5 +258,5 @@
       }
     }
   },
-  "notes": "2026-11-23: search enabled after live verify (#59 audit: search 200 + matching items for 'webtoons', config container/id selectors match; minimal searchForm added). 2026-11-26: home/detail migrated to live article.asura-card / asura-series layout (24 cards, search .row.c-tabs-item__content unchanged); Item #61 canary drift. 2026-12-18: reader images migrated to live .asura-stream-images img.asura-webtoon-slice (72/89/141 pages, src==data-src, logos/ads excluded); old .reading-content selectors matched 0 nodes. 2026-12-18: reader nav migrated to a.asura-btn-next/a.asura-btn-prev (direction from explicit classes; old .next_page/.nav-links matched 0 nodes; split suffixes e.g. chapter-41-2 pass through href; first-chapter prev points to notice-/ stub, last chapter has no next). 2026-12-18: prev narrowed to a.asura-btn-prev[href*=chapter-] (first-chapter prev now absent instead of notice-/ stub; splits pass through)."
+  "notes": "2026-11-23: search enabled after live verify (#59 audit: search 200 + matching items for 'webtoons', config container/id selectors match; minimal searchForm added). 2026-11-26: home/detail migrated to live article.asura-card / asura-series layout (24 cards, search .row.c-tabs-item__content unchanged); Item #61 canary drift. 2026-12-18: reader images migrated to live .asura-stream-images img.asura-webtoon-slice (72/89/141 pages, src==data-src, logos/ads excluded); old .reading-content selectors matched 0 nodes. 2026-12-18: reader nav migrated to a.asura-btn-next/a.asura-btn-prev (direction from explicit classes; old .next_page/.nav-links matched 0 nodes; split suffixes e.g. chapter-41-2 pass through href; first-chapter prev points to notice-/ stub, last chapter has no next). 2026-12-18: prev narrowed to a.asura-btn-prev[href*=chapter-] (first-chapter prev now absent instead of notice-/ stub; splits pass through). 2026-12-19: dropped chapters mode ajaxHtml (static detail carries all cards): the live ajax endpoint returns classic Madara li.wp-manga-chapter markup where .asura-chap-card matches 0 nodes, so chapter lists came back empty despite detail metadata; static detail holds the same 101 chapters with id/title/date per the configured selectors (sets equal, cleaner titles, splits pass through href). No selector changes; nonexistent slugs stay honestly empty (no fabrication)."
 }

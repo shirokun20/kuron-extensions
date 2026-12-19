@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-19T00:22:31.896264+07:00",
+    "lastUpdated": "2026-12-19T08:13:08.365900+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -998,7 +998,7 @@
         },
         {
             "id": "cocomicco",
-            "version": "1.0.9",
+            "version": "1.0.10",
             "url": "config/en/cocomicco-config.json",
             "meta": {
                 "displayName": "Cocomic",
@@ -1018,8 +1018,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "7cc3724f84d8a1d6593a197dbe7e5fda199fa9ef78710bc2e7f81abcd97cd728",
-            "updatedAt": "2026-12-18T23:07:13.245938+07:00"
+            "checksum": "e5ac3e643e9c87f448024bd1df1cfca9187c02b7627d604b7aa6cb43b0178546",
+            "updatedAt": "2026-12-19T07:53:24.782280+07:00"
         },
         {
             "id": "comicasuranet",
@@ -1122,7 +1122,7 @@
         },
         {
             "id": "enthunderscanscom",
-            "version": "1.0.9",
+            "version": "1.0.10",
             "url": "config/en/enthunderscanscom-config.json",
             "meta": {
                 "displayName": "Enthunderscans",
@@ -1132,7 +1132,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "sfw",
@@ -1142,8 +1142,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "3e4a942be5ca7884323e998b0ba55773ae2f86ee08af49b063e8acba9f7f7837",
-            "updatedAt": "2026-12-18T23:07:13.245938+07:00"
+            "checksum": "425b0cabd53e7e7e05568349095a08737d111944e0ca6221f6c1110644420dc6",
+            "updatedAt": "2026-12-19T08:13:08.365900+07:00"
         },
         {
             "id": "erodrama",
