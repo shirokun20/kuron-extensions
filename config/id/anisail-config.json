@@ -2,7 +2,7 @@
   "source": "anisail",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://anisail.com",
@@ -206,9 +206,8 @@
           ],
           "serverTabs": {
             "base64Options": true,
-            "optionSelector": "#pembed[data-default], select.mirror option[data-em]",
+            "optionSelector": "select.mirror option[data-em]",
             "attributes": [
-              "data-default",
               "data-em"
             ],
             "embedSelector": "iframe[src], iframe[data-src]",

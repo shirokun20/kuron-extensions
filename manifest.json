@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-19T09:13:14.137701+07:00",
+    "lastUpdated": "2026-12-19T10:08:12.591846+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -89,7 +89,7 @@
         },
         {
             "id": "anisail",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/id/anisail-config.json",
             "meta": {
                 "displayName": "AnimeSail",
@@ -99,7 +99,7 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 7,
+                "sizeKb": 6,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
                 "videoLayout": "poster",
@@ -111,8 +111,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "00a9767b305f9ce115a9b7ec1e8e906620241d57e228f917f8dc4d698e99cfa8",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "0e3051ddda7aa49ce14c8a80236d4da6730bdb78eb8f16d8d5b5a47f8dada427",
+            "updatedAt": "2026-12-19T10:08:12.591846+07:00"
         },
         {
             "id": "anoboy",
