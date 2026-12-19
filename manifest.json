@@ -1648,7 +1648,7 @@
         },
         {
             "id": "hentaimoon",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/en/hentaimoon-config.json",
             "meta": {
                 "displayName": "Hentai Moon",
@@ -1670,8 +1670,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "cf240a5c108a8ef18c24107e5f3bdcf532f82180452da105f673a58546a7853b",
-            "updatedAt": "2026-12-17T22:28:38.479531+07:00"
+            "checksum": "dcb9414a16c3dbd31a8819dc27a9cdbb58c68eef00c7e43d3b0db19ddf71b695",
+            "updatedAt": "2026-12-19T07:59:23.585768+07:00"
         },
         {
             "id": "hentainexus",

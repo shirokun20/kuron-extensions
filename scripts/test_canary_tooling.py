@@ -599,6 +599,94 @@ class TargetTest(unittest.TestCase):
                        nodes[0].attrs.get("src", ""))
         self.assertEqual(m.groups(), ("m11.hentaizap.com", "033/4png98qzwt"))
 
+    def test_hentaimoon_reader_primary_pin(self):
+        # Sanitized fixtures mirroring the live #tab_video_info shape:
+        # an ad anchor carrying data-attach-session with get_file in its
+        # path sits FIRST, before the real primary file links and the
+        # player progress/duration decoys (no adult content anywhere).
+        with open("config/en/hentaimoon-config.json", encoding="utf-8") as fh:
+            cfg = json.load(fh)
+        video = cfg["scraper"]["selectors"]["reader"]["video"]
+        self.assertEqual(video["container"], "#tab_video_info")
+        self.assertEqual(video["attribute"], "href")
+        approved = ("hentai-moon.com", "cloudnet.hentai-moon.com")
+        self.assertEqual(tuple(video["allowedHosts"]), approved)
+        self.assertEqual(tuple(cfg["network"]["allowedHosts"]), approved)
+        old_selector = 'a[data-attach-session][href*="get_file"]'
+        info = (
+            '<div id="tab_video_info">'
+            '<a data-attach-session'
+            ' href="https://deductgreedyheadroom.com/click/get_file/aff-9">'
+            "ad</a>"
+            '<div class="fp-progress"><div class="fp-bar"></div></div>'
+            '<span class="fp-duration">12:34</span>'
+            '<a href="https://hentai-moon.com/videos/123/slug/">more</a>'
+            '<a data-attach-session'
+            ' href="https://cloudnet.hentai-moon.com/get_file/vid-abc123">'
+            "primary</a>"
+            '<a data-attach-session'
+            ' href="https://hentai-moon.com/get_file/vid-def456?t=7">'
+            "mirror</a></div>"
+        )
+        root = lib.parse_html(info)
+        scope = lib.select(root, video["container"])
+        self.assertEqual(len(scope), 1)
+        # RED: the loose v1.0.3 selector picks the ad as first candidate.
+        old_hits = [n.attrs.get("href", "") for n in
+                    lib.select(scope[0], old_selector)]
+        self.assertTrue(old_hits)
+        self.assertIn("deductgreedyheadroom.com", old_hits[0])
+        # GREEN: the pinned selector starts at the real primary and only
+        # ever yields the two approved hosts under /get_file/.
+        hits = [n.attrs.get("href", "") for n in
+                lib.select(scope[0], video["selector"])]
+        self.assertEqual(
+            hits,
+            ["https://cloudnet.hentai-moon.com/get_file/vid-abc123",
+             "https://hentai-moon.com/get_file/vid-def456?t=7"])
+        import urllib.parse as _u
+        for url in hits:
+            host = _u.urlparse(url).hostname or ""
+            self.assertIn(host, approved)
+            self.assertTrue(_u.urlparse(url).path.startswith("/get_file/"))
+        # Ad-only page: nothing matches, scoped or page-wide, so the
+        # fallbackToPage path cannot reintroduce the ad either.
+        ad_only = (
+            '<div id="tab_video_info">'
+            '<a data-attach-session'
+            ' href="https://deductgreedyheadroom.com/click/get_file/aff-9">'
+            "ad</a>"
+            '<span class="fp-duration">00:15</span></div>'
+        )
+        ad_root = lib.parse_html(ad_only)
+        ad_scope = lib.select(ad_root, video["container"])
+        self.assertEqual(len(ad_scope), 1)
+        self.assertEqual(lib.select(ad_scope[0], video["selector"]), [])
+        self.assertEqual(lib.select(ad_root, video["selector"]), [])
+        # A valid short primary on an approved host is still allowed,
+        # while untrusted and lookalike URLs are rejected.
+        short = (
+            '<div id="tab_video_info"><a data-attach-session'
+            ' href="https://hentai-moon.com/get_file/x">s</a></div>'
+        )
+        short_scope = lib.select(lib.parse_html(short), video["container"])
+        self.assertEqual(
+            [n.attrs.get("href", "") for n in
+             lib.select(short_scope[0], video["selector"])],
+            ["https://hentai-moon.com/get_file/x"])
+        for bad in ("https://hentai-moon.com.evil.test/get_file/x",
+                    "https://evil.test/get_file/x",
+                    "https://hentai-moon.com/ads/get_file/x",
+                    "https://hentai-moon.com/watch/x",
+                    "https://cloudnet.hentai-moon.com.evil.test/get_file/x"):
+            fixture = (
+                '<div id="tab_video_info"><a data-attach-session href="%s">'
+                "x</a></div>" % bad
+            )
+            scope = lib.select(lib.parse_html(fixture), video["container"])
+            self.assertEqual(lib.select(scope[0], video["selector"]), [],
+                             bad)
+
     def test_komikcast_host_consistency(self):
         # Every domain-derived URL in the config must agree with baseUrl.
         with open("config/id/komikcast-config.json", encoding="utf-8") as fh:

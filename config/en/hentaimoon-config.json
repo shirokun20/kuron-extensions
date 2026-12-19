@@ -2,7 +2,7 @@
   "source": "hentaimoon",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentai-moon.com",
@@ -166,7 +166,7 @@
       "reader": {
         "video": {
           "container": "#tab_video_info",
-          "selector": "a[data-attach-session][href*=\"get_file\"]",
+          "selector": "a[data-attach-session][href^=\"https://hentai-moon.com/get_file/\"], a[data-attach-session][href^=\"https://cloudnet.hentai-moon.com/get_file/\"]",
           "attribute": "href",
           "mode": "directExtract",
           "fallbackToPage": true,
@@ -214,5 +214,6 @@
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "2026-12-19: reader primary pinned to exact approved hosts (hentai-moon.com, cloudnet.hentai-moon.com) + /get_file/ path via ^= prefix. The loose [href*=get_file] matched an ad anchor as first candidate; the pinned selector rejects ad/lookalike hosts and keeps container (#tab_video_info) + attribute (href) shape."
 }
