@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-19T08:13:08.365900+07:00",
+    "lastUpdated": "2026-12-19T09:13:14.137701+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1122,7 +1122,7 @@
         },
         {
             "id": "enthunderscanscom",
-            "version": "1.0.10",
+            "version": "1.0.11",
             "url": "config/en/enthunderscanscom-config.json",
             "meta": {
                 "displayName": "Enthunderscans",
@@ -1142,8 +1142,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "425b0cabd53e7e7e05568349095a08737d111944e0ca6221f6c1110644420dc6",
-            "updatedAt": "2026-12-19T08:13:08.365900+07:00"
+            "checksum": "a4c35a785d9f3928981459e38ced7a0fa9c2584f9a67c45d31d832f86262835b",
+            "updatedAt": "2026-12-19T09:13:14.137701+07:00"
         },
         {
             "id": "erodrama",
