@@ -968,6 +968,45 @@ class TargetTest(unittest.TestCase):
         # (Dio Uri.parse rejects them); config cannot transform JSON scalars.
         self.assertIn(" ", ids[1])
 
+    def test_sektedoujin_genre_split_mapping(self):
+        # Sanitized fixture mirroring live /api/series/kinjo-tsuma-mida-life
+        # (slug-based identifier from normal fixtures, 5 chapters, exact
+        # genre string as served). Proves the configured payload path and
+        # the bounded split contract the new REST parser implements:
+        # harness resolves the path, split expectation documents the
+        # parser behavior on the real joined value.
+        with open("config/id/sektedoujin-config.json", encoding="utf-8") as fh:
+            fields = json.load(fh)["api"]["detail"]["fields"]
+        spec = fields["genres"]
+        self.assertEqual(spec["selector"], "$.series.genres")
+        self.assertEqual(spec["splitDelimiter"], ",")
+        self.assertTrue(spec["multi"])
+        self.assertTrue(spec["extractTagObjects"])
+        self.assertEqual(spec["tagType"], "genre")
+        payload = {
+            "series": {
+                "id": 5072,
+                "slug": "kinjo-tsuma-mida-life",
+                "title": "Kinjo Tsuma Mida Life",
+                "genres": "Adult,Mature,MILF,Romance,Virgin",
+            },
+            "chapters": [
+                {"chapter_number": "5", "title": "Ch 5"},
+                {"chapter_number": "3", "title": "Ch 3"},
+                {"chapter_number": "1", "title": "Ch 1"},
+            ],
+        }
+        raw = lib.jget(payload, spec["selector"])
+        self.assertEqual(raw, "Adult,Mature,MILF,Romance,Virgin")
+        # Parser contract: split on the single-char delimiter, trim,
+        # drop empties, preserve order.
+        items = [p.strip() for p in raw.split(spec["splitDelimiter"])]
+        items = [p for p in items if p]
+        self.assertEqual(items,
+                         ["Adult", "Mature", "MILF", "Romance", "Virgin"])
+        # Missing genres stay honestly empty (no fabrication).
+        self.assertIsNone(lib.jget({"series": {}}, spec["selector"]))
+
     def test_reader_target_splits_composite_chapter(self):
         # Engine direct-mode parity: "series/45" must not duplicate the slug.
         cfg = {"api": {"url": "https://sektedoujin.cc"},

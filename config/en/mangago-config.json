@@ -2,7 +2,7 @@
   "source": "mangago",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://www.mangago.me",
@@ -163,6 +163,12 @@
           "last": "#dropdown-menu-page li:last-child a[href]",
           "pagePathSuffix": "/pg-([0-9]+)/?$",
           "maxPages": 200
+        },
+        "visibleOnly": true,
+        "contentFilter": {
+          "hideSelectors": [
+            "div.chapter_top_adv"
+          ]
         }
       }
     }

@@ -637,7 +637,7 @@
         },
         {
             "id": "sektedoujin",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/id/sektedoujin-config.json",
             "meta": {
                 "displayName": "SekteDoujin",
@@ -657,8 +657,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "16dc5683e2d2fee2fa922e1ec1a26e5f5407071a33c5f35d6fa2238b04a83d71",
-            "updatedAt": "2026-12-19T00:22:20.075215+07:00"
+            "checksum": "9ceb0c7e997d47274a6ca1d3d2485355eb7d5f344a60484fa82fbe55cf982598",
+            "updatedAt": "2026-12-19T07:59:23.585768+07:00"
         },
         {
             "id": "shirodoujin",
@@ -2488,7 +2488,7 @@
         },
         {
             "id": "mangago",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/en/mangago-config.json",
             "meta": {
                 "displayName": "MangaGo",
@@ -2508,8 +2508,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "d84d44c36e01467f8bde3fbdb8ec96a8720b196b4dbea8e17bea9ec19f95e8bc",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "310a2845d92486ce45f3b1b9c2429355572eff00eef78c772a9a983ef960265a",
+            "updatedAt": "2026-12-19T08:07:24.129100+07:00"
         },
         {
             "id": "mangakatana",

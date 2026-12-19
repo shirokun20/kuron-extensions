@@ -634,6 +634,12 @@
         "tagTypeMap": {
           "$ref": "#/$defs/stringMap"
         },
+        "splitDelimiter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1,
+          "description": "Opt-in delimiter for splitting one joined string value into a list (REST parsers with split support). Older parsers ignore this key and read the raw joined value. Bounded to a single character."
+        },
         "composeWith": {
           "type": "object",
           "properties": {
@@ -919,6 +925,45 @@
       },
       "additionalProperties": true
     },
+    "hideSelector": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "\\A[A-Za-z][A-Za-z0-9_-]*\\.[A-Za-z0-9_-]+\\Z",
+      "description": "Shared safe active subset of the Mobile grammar for reader.contentFilter.hideSelectors entries: ASCII tag.class only (mandatory dot, max 64 chars). Bare tags are intentionally rejected (Android renders them inert); bare classes, ids, combinators, attribute selectors, pseudo-classes, non-ASCII, and leading/trailing whitespace or newlines are rejected. Absolute \\A...\\Z anchors enforce full-string match identically on Python re (builtin and jsonschema engines) and leave no trailing-newline gap versus ECMA/Dart. Broad-but-grammatical values (e.g. div.adv) still pass the schema and are fenced by review policy, not by this pattern."
+    },
+    "readerContentFilter": {
+      "type": "object",
+      "properties": {
+        "hideSelectors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hideSelector"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "hideSelectors"
+      ],
+      "additionalProperties": false,
+      "description": "Opt-in reader ad-slot filter. Any malformed entry fails validation; at runtime a malformed entry disables the whole filter (fail-closed). Older parsers ignore the block."
+    },
+    "readerBlock": {
+      "type": "object",
+      "properties": {
+        "visibleOnly": {
+          "type": "boolean",
+          "description": "Opt-in strict boolean; default false when absent. Non-boolean values fail validation."
+        },
+        "contentFilter": {
+          "$ref": "#/$defs/readerContentFilter"
+        }
+      },
+      "additionalProperties": true,
+      "description": "Reader selector block: explicit opt-in keys plus all pre-existing open fields (mode, images, pagination, video, ...)."
+    },
     "scraper": {
       "type": "object",
       "properties": {
@@ -939,6 +984,11 @@
         },
         "selectors": {
           "type": "object",
+          "properties": {
+            "reader": {
+              "$ref": "#/$defs/readerBlock"
+            }
+          },
           "additionalProperties": {
             "type": "object",
             "additionalProperties": true

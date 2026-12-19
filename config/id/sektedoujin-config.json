@@ -3,7 +3,7 @@
   "extends": "themesia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/id/sektedoujin-config.json",
@@ -61,6 +61,7 @@
         "coverUrl": {"prefix": "https://sektedoujin.cc", "selector": "$.series.cover_image"},
         "author": {"selector": "$.series.author"},
         "artist": {"selector": "$.series.artist"},
+        "genres": {"selector": "$.series.genres", "splitDelimiter": ",", "multi": true, "extractTagObjects": true, "tagType": "genre"},
         "status": {"selector": "$.series.status"}
       },
       "chapters": {
@@ -103,5 +104,5 @@
     "generatePdf": true,
     "offlineMode": true
   },
-  "notes": "2026-12-19: migrated scraper->api (site is now a Vite SPA; old selectors match 0 nodes). Public JSON API verified live: /api/latest (5056, 20/page, totalPages), /api/search (items, single page), /api/series/{slug} (series+45 newest-first chapters), /api/read/{series}/{chapterNumber} (chapter.images[] absolute CDN URLs + string prevChapter/nextChapter). Chapter IDs compose slug/number (inline auto-compose + idJoiner). Known gaps, no config fix possible: genres arrive as one comma-joined string (engine has no split transform, left unmapped); chapter numbers with raw spaces (e.g. '01 bahasas indonesia') substitute unencoded into the read URL (engine needs Uri-encoding); prev/next strings are not consumed by the REST adapter (navigation follows chapter order). Genres/tag archives dropped (no API endpoint). No minAppVersion bump: only established engine paths used (direct/inline-chapters/prefix/compose)."
+  "notes": "2026-12-19: migrated scraper->api (site is now a Vite SPA; old selectors match 0 nodes). Public JSON API verified live: /api/latest (5056, 20/page, totalPages), /api/search (items, single page), /api/series/{slug} (series+45 newest-first chapters), /api/read/{series}/{chapterNumber} (chapter.images[] absolute CDN URLs + string prevChapter/nextChapter). Chapter IDs compose slug/number (inline auto-compose + idJoiner). Known gaps: genres arrive as one comma-joined string (mapped 2026-12-19 via splitDelimiter ',', needs a parser build with REST split support); chapter numbers with raw spaces (e.g. '01 bahasas indonesia') substitute unencoded into the read URL (engine needs Uri-encoding); prev/next strings are not consumed by the REST adapter (navigation follows chapter order). Genres/tag archives dropped (no API endpoint). No minAppVersion set: shipping parser build with REST split support not confirmed; older parsers ignore splitDelimiter and read the raw joined string. Not ready for publication until that build ships."
 }
