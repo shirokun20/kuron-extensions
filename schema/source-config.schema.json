@@ -950,6 +950,52 @@
       "additionalProperties": false,
       "description": "Opt-in reader ad-slot filter. Any malformed entry fails validation; at runtime a malformed entry disables the whole filter (fail-closed). Older parsers ignore the block."
     },
+    "readerTextChapter": {
+      "type": "object",
+      "properties": {
+        "selector": {
+          "description": "Declarative marker for text-only chapters: one CSS selector or a list of 1-4 selectors, each 1-128 chars. A selector only matches when it yields an element with non-empty prose text; at runtime an empty, oversized, or mistyped value disables the rule (fail-closed). Older parsers ignore the block.",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "minItems": 1,
+              "maxItems": 4
+            }
+          ]
+        },
+        "tsReaderFlag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "\\A[A-Za-z][A-Za-z0-9_]*\\Z",
+          "description": "Top-level JSON key of the ts_reader payload treated as a structured text-only marker (e.g. is_novel). Matches only on strictly boolean true; at runtime an empty, oversized, or off-grammar value disables the rule (fail-closed). Older parsers ignore the block."
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "selector"
+          ]
+        },
+        {
+          "required": [
+            "tsReaderFlag"
+          ]
+        }
+      ],
+      "additionalProperties": false,
+      "description": "Opt-in declarative text-chapter marker (ReaderTextChapterRule contract: selector 1-4 x 1-128 chars, tsReaderFlag 1-64 chars of [A-Za-z][A-Za-z0-9_]*, at least one required). Consulted only when images, video, and fallback page are all empty, so comic and video chapters keep native behavior. Older parsers ignore the block."
+    },
     "readerBlock": {
       "type": "object",
       "properties": {
@@ -959,6 +1005,9 @@
         },
         "contentFilter": {
           "$ref": "#/$defs/readerContentFilter"
+        },
+        "textChapter": {
+          "$ref": "#/$defs/readerTextChapter"
         }
       },
       "additionalProperties": true,

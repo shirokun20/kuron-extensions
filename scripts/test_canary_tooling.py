@@ -189,6 +189,47 @@ class SchemaTest(unittest.TestCase):
         self.assertTrue(errors)
         self.assertIn("depth exceeded", errors[0])
 
+    def test_reader_text_chapter_opt_in(self):
+        # ReaderTextChapterRule contract (kuron_generic
+        # src/readers/reader_text_chapter_rule.dart): the reader block may
+        # omit textChapter entirely (rule disabled); a present block needs
+        # selector (string or 1-4 items, each 1-128 chars) and/or
+        # tsReaderFlag (1-64 chars of [A-Za-z][A-Za-z0-9_]*), nothing else.
+        def reader_with(text_chapter):
+            cfg = json.loads(json.dumps(self.base))
+            cfg["scraper"]["selectors"] = {
+                "reader": {
+                    "images": {"selector": "#readerarea img",
+                               "attribute": "src"},
+                    "textChapter": text_chapter,
+                }
+            }
+            return cfg
+
+        for valid in ({"tsReaderFlag": "is_novel"},
+                      {"selector": "#readerarea.novel-reader"},
+                      {"selector": ["#readerarea.novel-reader", ".prose p"]},
+                      {"selector": "#readerarea.novel-reader",
+                       "tsReaderFlag": "is_novel"}):
+            self.assertEqual(
+                list(self.validator.iter_errors(reader_with(valid))), [],
+                "textChapter=%r should pass" % (valid,))
+        for invalid in ({},
+                        {"selector": ""},
+                        {"selector": []},
+                        {"selector": ["a"] * 5},
+                        {"selector": "x" * 129},
+                        {"selector": 42},
+                        {"selector": ["ok", 42]},
+                        {"tsReaderFlag": ""},
+                        {"tsReaderFlag": "is-novel"},
+                        {"tsReaderFlag": "x" * 65},
+                        {"tsReaderFlag": 42},
+                        {"selector": "#readerarea", "extra": True}):
+            self.assertTrue(
+                list(self.validator.iter_errors(reader_with(invalid))),
+                "textChapter=%r should fail" % (invalid,))
+
 
 class MatrixTest(unittest.TestCase):
     def test_row_with_pipe_in_note(self):
@@ -533,6 +574,146 @@ class TargetTest(unittest.TestCase):
         urls = [n.attrs.get("href", "") for n in nodes]
         self.assertTrue(all(u.startswith(
             "https://en-thunderscans.com/genres/") for u in urls))
+
+    def test_enthunder_text_chapter_routing(self):
+        # Harness-level mirror of the GenericScraperAdapter textChapter gate
+        # (ReaderTextChapterRule.tryParse + matches consulted only when
+        # images, video, and fallback page are all empty; textPageUrl is the
+        # same-origin chapter URL). Sanitized fixtures mirror the verified
+        # live shapes: novel chapters carry ts_reader is_novel=true with
+        # images[] and no prose HTML, comic chapters carry images, broken
+        # comics carry a NO IMAGE YET placeholder with is_novel=false.
+        import re as _re
+        with open("config/en/enthunderscanscom-config.json",
+                  encoding="utf-8") as fh:
+            cfg = json.load(fh)
+        self.assertEqual(cfg["version"], "1.0.11")
+        reader = cfg["scraper"]["selectors"]["reader"]
+        self.assertEqual(reader["textChapter"], {"tsReaderFlag": "is_novel"})
+        # Genre fix intact: the taxonomy mapping is untouched by this change.
+        self.assertEqual(
+            cfg["scraper"]["selectors"]["detail"]["fields"]["genres"]
+            ["tagType"], "genre")
+
+        flag_grammar = _re.compile(r"\A[A-Za-z][A-Za-z0-9_]*\Z")
+
+        def try_parse(raw):
+            # Mirrors ReaderTextChapterRule.tryParse bounds exactly.
+            if not isinstance(raw, dict) or not raw:
+                return None
+            selectors = []
+            if "selector" in raw and raw["selector"] is not None:
+                sel = raw["selector"]
+                candidates = [sel] if isinstance(sel, str) else sel
+                if not isinstance(candidates, list) or not candidates \
+                        or len(candidates) > 4:
+                    return None
+                for entry in candidates:
+                    if not isinstance(entry, str):
+                        return None
+                    trimmed = entry.strip()
+                    if not trimmed or len(trimmed) > 128:
+                        return None
+                    selectors.append(trimmed)
+            flag = None
+            if "tsReaderFlag" in raw and raw["tsReaderFlag"] is not None:
+                raw_flag = raw["tsReaderFlag"]
+                if not isinstance(raw_flag, str):
+                    return None
+                trimmed = raw_flag.strip()
+                if not trimmed or len(trimmed) > 64 \
+                        or not flag_grammar.match(trimmed):
+                    return None
+                flag = trimmed
+            if not selectors and flag is None:
+                return None
+            return {"selectors": selectors, "tsReaderFlag": flag}
+
+        def matches(rule, root, ts_data):
+            # Mirrors ReaderTextChapterRule.matches: structured flag first,
+            # then selector-with-non-empty-text. No guessing from title,
+            # source id, or domain.
+            flag = rule["tsReaderFlag"]
+            if flag is not None and isinstance(ts_data, dict) \
+                    and ts_data.get(flag) is True:
+                return True
+            for sel in rule["selectors"]:
+                for node in lib.select(root, sel):
+                    if node.text().strip():
+                        return True
+            return False
+
+        def route(html, chapter_url):
+            root = lib.parse_html(html)
+            match = _re.search(reader["tsReaderRegex"], html, _re.DOTALL)
+            ts_data = json.loads(match.group(1)) if match else None
+            images = [n.attrs.get("src", "") for n in
+                      lib.select(root, reader["images"]["selector"])]
+            images = [u for u in images if u]
+            if images or "<video" in html:
+                return ("native", images or None)
+            rule = try_parse(reader.get("textChapter"))
+            if rule is not None and matches(rule, root, ts_data):
+                if chapter_url.startswith(cfg["baseUrl"] + "/"):
+                    return ("text", chapter_url)
+            return ("empty", None)
+
+        novel = (
+            '<div id="readerarea" class="rdminimal"></div>'
+            '<script>ts_reader.run({"is_novel":true,'
+            '"prevUrl":"https://en-thunderscans.com/comics/s/ch-1/",'
+            '"nextUrl":"https://en-thunderscans.com/comics/s/ch-3/",'
+            '"sources":[{"source":"Server 1","images":[]}]});</script>'
+        )
+        comic = (
+            '<div id="readerarea" class="rdminimal">'
+            '<img src="https://cdn.en-thunderscans.com/ch1/001.jpg">'
+            '<img src="https://cdn.en-thunderscans.com/ch1/002.jpg">'
+            "</div>"
+            '<script>ts_reader.run({"is_novel":false,'
+            '"sources":[{"source":"Server 1",'
+            '"images":["https://cdn.en-thunderscans.com/ch1/001.jpg",'
+            '"https://cdn.en-thunderscans.com/ch1/002.jpg"]}]});</script>'
+        )
+        broken = (
+            '<div id="readerarea" class="rdminimal">NO IMAGE YET</div>'
+            '<script>ts_reader.run({"is_novel":false,'
+            '"sources":[{"source":"Server 1","images":[]}]});</script>'
+        )
+        video = (
+            '<div id="readerarea" class="rdminimal"></div>'
+            '<video><source src="https://cdn.en-thunderscans.com/s/x.m3u8">'
+            "</video>"
+            '<script>ts_reader.run({"is_novel":true,'
+            '"sources":[{"source":"Server 1","images":[]}]});</script>'
+        )
+        novel_url = "https://en-thunderscans.com/comics/s/ch-2/"
+        comic_url = "https://en-thunderscans.com/comics/s/ch-1/"
+        # Positive: text-only novel chapter routes to textPageUrl.
+        self.assertEqual(route(novel, novel_url), ("text", novel_url))
+        # Negatives: comic chapters stay on the image reader, broken and
+        # video chapters never route to text (video wins even with the
+        # novel flag set, since the gate runs before the text rule).
+        kind, payload = route(comic, comic_url)
+        self.assertEqual(kind, "native")
+        self.assertEqual(payload,
+                         ["https://cdn.en-thunderscans.com/ch1/001.jpg",
+                          "https://cdn.en-thunderscans.com/ch1/002.jpg"])
+        self.assertEqual(
+            route(broken, "https://en-thunderscans.com/comics/s/bad/"),
+            ("empty", None))
+        kind, payload = route(
+            video, "https://en-thunderscans.com/comics/s/vid/")
+        self.assertEqual(kind, "native")
+        self.assertIsNone(payload)
+        # Mixed series on the same config: per-chapter routing.
+        self.assertEqual(route(comic, comic_url)[0], "native")
+        self.assertEqual(route(novel, novel_url), ("text", novel_url))
+        # Fail closed: missing or malformed marker leaves the novel shape
+        # unrouted, mirroring tryParse returning null.
+        for bad in (None, "novel", 42, {}, {"selector": ""},
+                    {"selector": []}, {"tsReaderFlag": "is-novel"}):
+            self.assertIsNone(try_parse(bad), "failed closed for %r" % (bad,))
 
     def test_ts_theme_bsx_cover_fallback(self):
         # Sanitized fixture: mixed thumbnail classes as served live

@@ -3,7 +3,7 @@
   "extends": "themesia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://en-thunderscans.com",
@@ -168,7 +168,10 @@
           "selector": "#readerarea img",
           "attribute": "src"
         },
-        "tsReaderRegex": "ts_reader\\.run\\((\\{.*?\\})\\);"
+        "tsReaderRegex": "ts_reader\\.run\\((\\{.*?\\})\\);",
+        "textChapter": {
+          "tsReaderFlag": "is_novel"
+        }
       }
     },
     "searchForm": {
@@ -236,5 +239,5 @@
       }
     }
   },
-  "notes": "2026-11-23: search enabled after live verify (#59 audit: search 200 + matching items for 'expectations', config container/id selectors match; minimal searchForm added). 2026-12-18: home/search covers img.ts-post-image -> .bsx img (new uploads carry no class; 76/76 live). 2026-12-19: detail taxonomy tags -> genres with tagType genre (selector/attribute/transform unchanged): .mgen a links point at /genres/{tag}/ (site has no tag archive; untyped plural tags leaked into extracted type and genre fallback duplicated the same row, e.g. /genres/action/). Labels from URL slugs (action/fantasy/harem/romance distinct; Title-Case anchor text is not used for display), slug/url metadata stable, genre click path /genres/action/ serves 200 with items; chapters/reader untouched (novel chapters stay genuine text-only empty, manga variant images intact, no dedup)."
+  "notes": "2026-11-23: search enabled after live verify (#59 audit: search 200 + matching items for 'expectations', config container/id selectors match; minimal searchForm added). 2026-12-18: home/search covers img.ts-post-image -> .bsx img (new uploads carry no class; 76/76 live). 2026-12-19: detail taxonomy tags -> genres with tagType genre (selector/attribute/transform unchanged): .mgen a links point at /genres/{tag}/ (site has no tag archive; untyped plural tags leaked into extracted type and genre fallback duplicated the same row, e.g. /genres/action/). Labels from URL slugs (action/fantasy/harem/romance distinct; Title-Case anchor text is not used for display), slug/url metadata stable, genre click path /genres/action/ serves 200 with items; chapters/reader untouched (novel chapters stay genuine text-only empty, manga variant images intact, no dedup). 2026-12-19: reader.textChapter opt-in {tsReaderFlag is_novel} (flag-only: no novel-prose DOM selector verified live, so no selector ships; structured ts_reader is_novel=true routes text-only novels to textPageUrl while comic chapters keep the image reader, including on mixed series)."
 }
