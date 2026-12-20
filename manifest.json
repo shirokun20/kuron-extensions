@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-20T09:52:14.556663+07:00",
+    "lastUpdated": "2026-12-20T10:22:28.358313+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -61,7 +61,7 @@
         },
         {
             "id": "animexin",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/id/animexin-config.json",
             "meta": {
                 "displayName": "AnimeXin",
@@ -84,8 +84,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "ac34fd966cde8b8161d54d6637b5e36d2afebfbbc25aa840c36bf9e22b119d20",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "94bafd58461964452badc69a80d746b81cda5f147a7469ebab928823b0643931",
+            "updatedAt": "2026-12-20T10:22:28.358313+07:00"
         },
         {
             "id": "anisail",

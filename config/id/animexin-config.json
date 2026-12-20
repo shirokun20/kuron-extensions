@@ -2,7 +2,7 @@
   "source": "animexin",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://animexin.dev",
@@ -211,10 +211,22 @@
           "attribute": "src",
           "mode": "webviewSniff",
           "fallbackToPage": true,
+          "includeUnresolvedServerPages": true,
+          "embedHosts": [
+            "dailymotion.com",
+            "youtube.com",
+            "www.youtube.com",
+            "youtube-nocookie.com",
+            "youtu.be"
+          ],
           "allowedHosts": [
             "animexin.dev",
             "dailymotion.com",
-            "dmcdn.net"
+            "dmcdn.net",
+            "youtube.com",
+            "www.youtube.com",
+            "youtube-nocookie.com",
+            "youtu.be"
           ],
           "serverTabs": {
             "base64Options": true,
