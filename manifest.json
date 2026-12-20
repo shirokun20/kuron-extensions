@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-20T09:38:34.516349+07:00",
+    "lastUpdated": "2026-12-20T09:52:14.556663+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -583,7 +583,7 @@
         },
         {
             "id": "pusatfilm21",
-            "version": "1.0.13",
+            "version": "1.0.14",
             "url": "config/id/pusatfilm21-config.json",
             "meta": {
                 "displayName": "PusatFilm21",
@@ -593,7 +593,7 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "poster",
@@ -605,8 +605,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "966b30d54a1a28a42efee72a0a28dedec1715ac073e5fb3307e6e9d0c4a56eb0",
-            "updatedAt": "2026-12-20T09:38:34.516349+07:00"
+            "checksum": "4cec958e335f6cb2519bd8b6231149650ab88bdf2431c497948163aa0b337a37",
+            "updatedAt": "2026-12-20T09:52:14.556663+07:00"
         },
         {
             "id": "samehadaku",
