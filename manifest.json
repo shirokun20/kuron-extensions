@@ -1,13 +1,13 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-19T10:08:12.591846+07:00",
+    "lastUpdated": "2026-12-20T09:38:34.516349+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
     "installableSources": [
         {
             "id": "anichin",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/id/anichin-config.json",
             "meta": {
                 "displayName": "Anichin",
@@ -17,7 +17,7 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 8,
+                "sizeKb": 9,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "poster",
@@ -29,8 +29,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "70d814b077d4a963054641f4da9b5c61c68f424e97e3fede204f653d5b9e0740",
-            "updatedAt": "2026-12-17T22:41:52.243661+07:00"
+            "checksum": "b1f0f690269962c76f9a20a5a84cf6d6bfcc1f2b33b66b6c5375298b301c6ba8",
+            "updatedAt": "2026-12-20T09:38:34.516349+07:00"
         },
         {
             "id": "animeindo",
@@ -556,7 +556,7 @@
         },
         {
             "id": "otakudesu",
-            "version": "1.0.8",
+            "version": "1.0.9",
             "url": "config/id/otakudesu-config.json",
             "meta": {
                 "displayName": "Otakudesu",
@@ -578,12 +578,12 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "c1320a0f87fd3fbf9fbea74a2526aa7fce6bff7b6274326a37a9339fb444e491",
-            "updatedAt": "2026-12-17T22:41:52.243661+07:00"
+            "checksum": "5fedc1b87aa34eb2090fbb9c1f8a6540f55bbc9810d74d83decc13b89232b3b2",
+            "updatedAt": "2026-12-20T09:38:34.516349+07:00"
         },
         {
             "id": "pusatfilm21",
-            "version": "1.0.12",
+            "version": "1.0.13",
             "url": "config/id/pusatfilm21-config.json",
             "meta": {
                 "displayName": "PusatFilm21",
@@ -605,8 +605,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "7850b2b9db377be120aa89295499db19482404d0068136b2a95da7ca938611c6",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "966b30d54a1a28a42efee72a0a28dedec1715ac073e5fb3307e6e9d0c4a56eb0",
+            "updatedAt": "2026-12-20T09:38:34.516349+07:00"
         },
         {
             "id": "samehadaku",
@@ -1534,7 +1534,7 @@
         },
         {
             "id": "hentaihaven",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/hentaihaven-config.json",
             "meta": {
                 "displayName": "HentaiHaven",
@@ -1556,8 +1556,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "7fbaf072e945980ac1ca6f1a0e4e77e881ddf83845fb7abc31100d64c5d4c4bc",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "7cfb900729b7f0b8bd6c1ad9b6908cc154c6aca7d9d2f2fe7bf8eb8ef29e1c93",
+            "updatedAt": "2026-12-20T09:38:34.516349+07:00"
         },
         {
             "id": "hentaikun",

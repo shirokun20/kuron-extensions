@@ -2,7 +2,7 @@
   "source": "hentaihaven",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaihaven.xxx",
@@ -138,7 +138,7 @@
       "reader": {
         "video": {
           "container": "main",
-          "selector": "video[data-hhaven-primary-video] source, video source, video",
+          "selector": "video[data-hhaven-primary-video] source, video[data-hhaven-primary-video]",
           "attribute": "src",
           "mode": "webviewSniff",
           "referer": "https://hentaihaven.xxx/"

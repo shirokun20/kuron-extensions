@@ -2,15 +2,15 @@
   "source": "pusatfilm21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "enabled": true,
   "defaultLanguage": "indonesian",
-  "baseUrl": "https://new1.pusatfilm21info.com",
+  "baseUrl": "https://new3.pusatfilm21info.com",
   "ui": {
     "displayName": "PusatFilm21",
     "iconPath": "./images/pusatfilm21.png",
     "brandColor": "#F59E0B",
-    "openInBrowserUrl": "https://new1.pusatfilm21info.com",
+    "openInBrowserUrl": "https://new3.pusatfilm21info.com",
     "videoLayout": "poster",
     "watchRole": "movie",
     "exposure": "sfw",
@@ -50,12 +50,13 @@
     "requiresBypass": false,
     "headers": {
       "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
-      "Referer": "https://new1.pusatfilm21info.com/"
+      "Referer": "https://new3.pusatfilm21info.com/"
     },
     "imageHeaders": {
-      "Referer": "https://new1.pusatfilm21info.com/"
+      "Referer": "https://new3.pusatfilm21info.com/"
     },
     "allowedHosts": [
+      "new3.pusatfilm21info.com",
       "new1.pusatfilm21info.com",
       "image.tmdb.org",
       "kotakajaib.me",
@@ -191,7 +192,7 @@
       "reader": {
         "video": {
           "container": "body",
-          "selector": "iframe[data-player], video source, video",
+          "selector": "iframe[src*=\"kotakajaib.me/embed/\"], iframe[data-player], video source, video",
           "attribute": "src",
           "mode": "page",
           "fallbackToPage": true,
@@ -203,7 +204,7 @@
             "GDPLAYER",
             "KOTAKAJAIB"
           ],
-          "referer": "https://new1.pusatfilm21info.com/",
+          "referer": "https://new3.pusatfilm21info.com/",
           "inlineEmbedPattern": "embedUrl\\\\?\"\\s*:\\s*\\\\?\"(https?:(?:\\\\u[0-9a-fA-F]{4}|\\\\/|[^\"\\\\])+)",
           "excludeEmbedPatterns": [
             "youtube\\.com/embed/",

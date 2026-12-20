@@ -2,7 +2,7 @@
   "source": "anichin",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://anichin.video",
@@ -282,16 +282,18 @@
           "fallbackToPage": true,
           "embedHosts": [
             "puterin.biz",
-            "putarin.xyz"
+            "putarin.xyz",
+            "putarin.biz"
           ],
           "allowedHosts": [
             "anichin.video",
             "anichin.moe",
             "puterin.biz",
-            "putarin.xyz"
+            "putarin.xyz",
+            "putarin.biz"
           ],
           "serverTabs": {
-            "base64Options": true,
+            "base64Options": false,
             "optionSelector": "select#acn-srv option[value]",
             "attributes": [
               "value"
