@@ -2,7 +2,7 @@
   "source": "hentaimoon",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentai-moon.com",
@@ -171,6 +171,12 @@
           "mode": "directExtract",
           "fallbackToPage": true,
           "referer": "https://hentai-moon.com/",
+          "inlineEmbedPattern": "video_url:\\s*\\x27(https://hentai-moon\\.com/get_file/1/[^\\x27]+)\\x27",
+          "excludeEmbedPatterns": [
+            "candyai",
+            "hm_nat",
+            "logivanta"
+          ],
           "allowedHosts": [
             "hentai-moon.com",
             "cloudnet.hentai-moon.com"
@@ -215,5 +221,5 @@
     "supportsAuth": false,
     "contentByTag": true
   },
-  "notes": "2026-12-19: reader primary pinned to exact approved hosts (hentai-moon.com, cloudnet.hentai-moon.com) + /get_file/ path via ^= prefix. The loose [href*=get_file] matched an ad anchor as first candidate; the pinned selector rejects ad/lookalike hosts and keeps container (#tab_video_info) + attribute (href) shape."
+  "notes": "2026-12-19: reader primary pinned to exact approved hosts (hentai-moon.com, cloudnet.hentai-moon.com) + /get_file/ path via ^= prefix. The loose [href*=get_file] matched an ad anchor as first candidate; the pinned selector rejects ad/lookalike hosts and keeps container (#tab_video_info) + attribute (href) shape. 2026-12-21 (1.0.5, Item 184): added flashvars-anchored inlineEmbedPattern video_url -> get_file/1 tokenized MP4 (group 1) + excludeEmbedPatterns [candyai, hm_nat, logivanta] so inline extraction never picks ad URLs; #tab_video_info anchor selector kept for older multi-quality pages (e.g. 954 HD download anchors); mode directExtract + fallbackToPage unchanged. cloudnet.hentai-moon.com KEPT in network.allowedHosts and reader.video.allowedHosts: live get_file/1 URL 302-redirects to cloudnet.hentai-moon.com/remote_control.php?...mp4 (200 video/mp4), so dropping it would break playback. Companion nhasixapp patch (outside this repo): trailing-slash directMediaKind fix so the /get_file/1/.../*.mp4/?v-acctoken=... URL (trailing slash before query) is classified as direct media instead of page/embed."
 }

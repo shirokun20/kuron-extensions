@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-21T22:20:35.363167+07:00",
+    "lastUpdated": "2026-12-21T22:54:44.416812+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1675,7 +1675,7 @@
         },
         {
             "id": "hentaimoon",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/hentaimoon-config.json",
             "meta": {
                 "displayName": "Hentai Moon",
@@ -1685,7 +1685,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -1697,8 +1697,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "dcb9414a16c3dbd31a8819dc27a9cdbb58c68eef00c7e43d3b0db19ddf71b695",
-            "updatedAt": "2026-12-19T07:59:23.585768+07:00"
+            "checksum": "4d65c94c9344263c061e195d3d3e6ef0142ef779fbc79c88d7c91957751765b7",
+            "updatedAt": "2026-12-21T22:54:44.416812+07:00"
         },
         {
             "id": "hentainexus",
