@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-21T20:02:24.462446+07:00",
+    "lastUpdated": "2026-12-21T20:06:14.157920+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -4077,7 +4077,7 @@
         },
         {
             "id": "hentaicosplay",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/global/hentaicosplay-config.json",
             "meta": {
                 "displayName": "Hentai Cosplay",
@@ -4087,17 +4087,17 @@
                 "language": "global",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 8,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
                 "exposure": "adult",
-                "contentMode": "read",
+                "contentMode": "hybrid",
                 "languages": [
                     "all"
                 ]
             },
-            "checksum": "d058b1324c5e6ff201fd8f32050d566862b57f38da103eca098eaa72206561b3",
-            "updatedAt": "2026-12-21T20:02:24.462446+07:00"
+            "checksum": "baa1d68c3db4dd663c1dfbd04d9b5588cb5d3c73c1e0e11ba91cf51132fead9a",
+            "updatedAt": "2026-12-21T20:06:14.157920+07:00"
         },
         {
             "id": "hitomi",
