@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-21T21:37:42.913589+07:00",
+    "lastUpdated": "2026-12-21T21:57:15.324594+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1588,7 +1588,7 @@
         },
         {
             "id": "hentaikun",
-            "version": "1.0.9",
+            "version": "1.0.10",
             "url": "config/en/hentaikun-config.json",
             "meta": {
                 "displayName": "Hentaikun",
@@ -1598,7 +1598,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "adult",
@@ -1613,8 +1613,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "9665210b572369aaa405f5a62fff7506bc21c9c6487c8bda852c25da195a5769",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "965762a242371ca6fdd001f18831b9d45f0af9619925d49151eea3d5d5e1b553",
+            "updatedAt": "2026-12-21T21:57:15.324594+07:00"
         },
         {
             "id": "hentailoop",
@@ -3636,7 +3636,7 @@
         },
         {
             "id": "zazamangacom",
-            "version": "1.0.10",
+            "version": "1.0.11",
             "url": "config/en/zazamangacom-config.json",
             "meta": {
                 "displayName": "Zazamanga",
@@ -3646,7 +3646,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 9,
+                "sizeKb": 10,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "sfw",
@@ -3656,8 +3656,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "5cfe4fa0480456733d88231cc3251d2c1f7232da4a2dae3ac8b3436f60a7cafb",
-            "updatedAt": "2026-12-21T19:56:15.538720+07:00"
+            "checksum": "5b82edc027be9b1d66f94ca3e73e7a726dc23b60aa940ca5807e86d417dffc89",
+            "updatedAt": "2026-12-21T21:57:15.324594+07:00"
         },
         {
             "id": "nicomanga",

@@ -3,7 +3,7 @@
   "idType": "slug",
   "displayName": "Hentaikun",
   "schemaVersion": "2.0",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "baseUrl": "https://hentaikun.com/manga",
   "enabled": true,
   "defaultLanguage": "english",
@@ -68,7 +68,7 @@
         "inherits": "home"
       },
       "search": {
-        "url": "/search/title/{query}",
+        "url": "/search/title/{query}/",
         "inherits": "home"
       },
       "searchPage": {
@@ -171,5 +171,5 @@
     "offlineMode": true,
     "related": false
   },
-  "notes": "Custom PHP (templates/anime2016), bukan Madara. Reader 1 gambar per URL .../read/{n}/, gambar berurutan {dir}/{n}.jpg."
+  "notes": "Custom PHP (templates/anime2016), bukan Madara. Search canonical path ends with trailing slash: /search/title/{query}/ (live: no-slash /search/title/love returns HTTP 302 to .../love/; slash returns HTTP 200, 0 redirects; searchPage /search/title/{query}/{page}/ already canonical). Reader: cookies {\"{slug}/read\":\"2\"} set the all-pages read mode (verified live, issue #51 re-verify: 27/27 chapter images CDN 200); images primarily via scriptJson {id: jsondata, items: \"\"} (var jsondata holds the full image list for all pages in a single read response) with DOM fallback selector .image-show img, .r_thumb img @src; pagination.next div.next a (maxPages 100) retained for paged fallback. Base path /manga prefix applies to all routes (baseUrl https://hentaikun.com/manga)."
 }
