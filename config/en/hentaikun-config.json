@@ -3,7 +3,7 @@
   "idType": "slug",
   "displayName": "Hentaikun",
   "schemaVersion": "2.0",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "baseUrl": "https://hentaikun.com/manga",
   "enabled": true,
   "defaultLanguage": "english",
@@ -18,7 +18,7 @@
     ]
   },
   "network": {
-    "requiresBypass": false,
+    "requiresBypass": true,
     "headers": {
       "Referer": "https://hentaikun.com/manga/",
       "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.230 Mobile Safari/537.36"
@@ -169,5 +169,5 @@
     "offlineMode": true,
     "related": false
   },
-  "notes": "Custom PHP (templates/anime2016), bukan Madara. Search canonical path ends with trailing slash: /search/title/{query}/ (live: no-slash /search/title/love returns HTTP 302 to .../love/; slash returns HTTP 200, 0 redirects; searchPage /search/title/{query}/{page}/ already canonical). Reader (1.0.11): switched to MangaGo-style WebView reader (mode webviewDom + visibleOnly, mirroring config/en/mangago-config.json) because the native reader stayed stuck on Loading content... on device; cookies {\"{slug}/read\":\"2\"} set the all-pages read mode (verified live, issue #51 re-verify: 27/27 chapter images CDN 200); images now via DOM selector .image-show img, .r_thumb img @src rendered in WebView (scriptJson jsondata path dropped with the native reader); pagination.next div.next a (maxPages 100) retained for paged fallback. Base path /manga prefix applies to all routes (baseUrl https://hentaikun.com/manga)."
+  "notes": "Custom PHP (templates/anime2016), bukan Madara. Search canonical path ends with trailing slash: /search/title/{query}/ (live: no-slash /search/title/love returns HTTP 302 to .../love/; slash returns HTTP 200, 0 redirects; searchPage /search/title/{query}/{page}/ already canonical). Reader (1.0.12): open chapter DIRECTLY in the visible WebView reader, not the native Flutter reader. Root cause of 1.0.11 staying native: mode webviewDom + visibleOnly:true alone are ignored unless the source is created via GenericBypassSourceFactory, which nhasixapp only selects when network.requiresBypass=true (sourceRequiresBypass); 1.0.11 had requiresBypass:false, so GenericSourceFactory served it and visibleOnly never took effect. MangaGo (config/en/mangago-config.json 1.0.4) is the real exemplar: requiresBypass:true + reader.mode webviewDom + visibleOnly:true -> WebViewDomReaderSource wraps it and detail_cubit opens the exact chapter page in the visible WebView and returns (never a fetch job, never the native reader route). MangaKatana has NO webview flags (native scriptArrayRegex reader) and is not a direct-WebView exemplar. cookies {\"{slug}/read\":\"2\"} retained for the all-pages read mode (verified live, issue #51 re-verify: 27/27 chapter images CDN 200); images selector .image-show img, .r_thumb img @src and pagination.next div.next a (maxPages 100) retained for the WebViewDom extractor fallback/download paths (scriptJson jsondata path dropped with the native reader in 1.0.11). Base path /manga prefix applies to all routes (baseUrl https://hentaikun.com/manga)."
 }
