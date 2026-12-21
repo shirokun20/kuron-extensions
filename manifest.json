@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-20T10:22:28.358313+07:00",
+    "lastUpdated": "2026-12-21T20:02:24.462446+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -662,7 +662,7 @@
         },
         {
             "id": "shirodoujin",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/id/shirodoujin-config.json",
             "meta": {
                 "displayName": "ShiroDoujin",
@@ -687,8 +687,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "9bf916e9b5e8930bc21c332b0cc9d368dcb4451976014dc9508fac5110b9ae87",
-            "updatedAt": "2026-12-18T22:48:27.540792+07:00"
+            "checksum": "29c079968535a1db63be6d0fa57ddecf11bcccfe2bca9a145d52ab8240496d57",
+            "updatedAt": "2026-12-21T19:37:55.472975+07:00"
         },
         {
             "id": "tooncubus",
@@ -1274,7 +1274,7 @@
         },
         {
             "id": "gedecomixcom",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/gedecomixcom-config.json",
             "meta": {
                 "displayName": "Gedecomix",
@@ -1284,7 +1284,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 7,
+                "sizeKb": 8,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "adult",
@@ -1294,8 +1294,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "d210dc5b3c1ab7b389b034d8fd064c18d722317adbb5d199c8e5876cd2e8304a",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "935d086979c364dc0f7dfadf28f908adfdea2231a7a6c651da672de4400ecea2",
+            "updatedAt": "2026-12-21T19:56:15.538720+07:00"
         },
         {
             "id": "grabberzone",
@@ -2688,7 +2688,7 @@
         },
         {
             "id": "mangazinorg",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/mangazinorg-config.json",
             "meta": {
                 "displayName": "Zinmanga",
@@ -2698,7 +2698,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "sfw",
@@ -2708,8 +2708,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "3c85bea28c0e3484d25952c87d60a89e7fe6d4cf56718ec95c9d339d41a000d0",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "acdd11d22f2f3985b4c70b539be1774dd2e1bae618e1b26a8b577e7b56a2430b",
+            "updatedAt": "2026-12-21T19:37:55.472975+07:00"
         },
         {
             "id": "manhuanext",
@@ -3174,6 +3174,33 @@
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
         },
         {
+            "id": "pornvideo",
+            "version": "1.0.0",
+            "url": "config/en/pornvideo-config.json",
+            "meta": {
+                "displayName": "PornVideo",
+                "description": "PornVideo adult tube streaming with direct HLS playback",
+                "iconUrl": "images/pornvideo.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 5,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0"
+            },
+            "checksum": "add6a4b86e019508f093e78a93660eb0965ac93ff7386373c62d0a187e6b17a3",
+            "updatedAt": "2026-12-21T19:56:15.538720+07:00"
+        },
+        {
             "id": "rackusreadscom",
             "version": "1.0.9",
             "url": "config/en/rackusreadscom-config.json",
@@ -3555,7 +3582,7 @@
         },
         {
             "id": "zazamangacom",
-            "version": "1.0.9",
+            "version": "1.0.10",
             "url": "config/en/zazamangacom-config.json",
             "meta": {
                 "displayName": "Zazamanga",
@@ -3565,7 +3592,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 7,
+                "sizeKb": 9,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "sfw",
@@ -3575,8 +3602,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "f849bc4549082951a68881e090de61580f4411d92daf92f1c893a0c89cb8960a",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "5cfe4fa0480456733d88231cc3251d2c1f7232da4a2dae3ac8b3436f60a7cafb",
+            "updatedAt": "2026-12-21T19:56:15.538720+07:00"
         },
         {
             "id": "nicomanga",
@@ -4070,7 +4097,7 @@
                 ]
             },
             "checksum": "d058b1324c5e6ff201fd8f32050d566862b57f38da103eca098eaa72206561b3",
-            "updatedAt": "2026-12-18T23:55:49.194208+07:00"
+            "updatedAt": "2026-12-21T20:02:24.462446+07:00"
         },
         {
             "id": "hitomi",

@@ -3,7 +3,7 @@
   "idType": "slug",
   "displayName": "ShiroDoujin",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "baseUrl": "https://shirodoujin.com",
   "defaultLanguage": "id",
   "ui": {
@@ -148,7 +148,7 @@
         "fields": {
           "title": {
             "transform": "cleanText",
-            "selector": "h1.series-main-title"
+            "selector": "h1.series-title"
           },
           "coverUrl": {
             "selector": ".series-cover-card img",
@@ -195,7 +195,7 @@
     "genreQueryPrefix": "genre:",
     "genreTagType": "genre"
   },
-  "notes": "ZManga theme. Title from h1.series-main-title, covers from ShortPixel CDN (.series-cover-card img), synopsis from .series-synopsis p, chapter list from ul[data-chapter-list] li[data-reading-chapter] with titles in a > strong.",
+  "notes": "ZManga theme. Title from h1.series-title (live-verified 2026-12-21; old h1.series-main-title matched 0), covers from ShortPixel CDN (.series-cover-card img), synopsis from .series-synopsis p, chapter list from ul[data-chapter-list] li[data-reading-chapter] with titles in a > strong.",
   "searchForm": {
     "urlPattern": "search",
     "params": {

@@ -3,14 +3,14 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
-  "baseUrl": "https://mangazin.org",
+  "baseUrl": "https://www.zinmanga.net",
   "ui": {
     "displayName": "Zinmanga",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://mangazin.org",
+    "openInBrowserUrl": "https://www.zinmanga.net",
     "exposure": "sfw",
     "contentMode": "read",
     "languages": [
@@ -20,11 +20,11 @@
   "network": {
     "requiresBypass": false,
     "headers": {
-      "Referer": "https://mangazin.org/",
+      "Referer": "https://www.zinmanga.net/",
       "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     },
     "imageHeaders": {
-      "Referer": "https://mangazin.org/"
+      "Referer": "https://www.zinmanga.net/"
     },
     "rateLimit": {
       "enabled": true,
@@ -36,7 +36,7 @@
     "enabled": true,
     "urlPatterns": {
       "home": {
-        "url": "/",
+        "url": "/manga",
         "list": {
           "container": ".page-item-detail",
           "fields": {
@@ -51,17 +51,18 @@
             },
             "coverUrl": {
               "selector": ".item-thumb img",
-              "attribute": "data-src"
+              "attribute": "src"
             }
           },
           "pagination": {
             "mode": "paged",
-            "next": "a[rel='next'], .pagination .next.page-numbers, li.pagination-next a"
+            "next": "a[aria-label='Next']",
+            "last": "a[aria-label='Last']"
           }
         }
       },
       "homePage": {
-        "url": "/page/{page}/",
+        "url": "/manga/page/{page}",
         "inherits": "home"
       },
       "search": {
@@ -84,7 +85,8 @@
             }
           },
           "pagination": {
-            "next": "a[rel='next'], .pagination .next.page-numbers, li.pagination-next a"
+            "next": "a[aria-label='Next']",
+            "last": "a[aria-label='Last']"
           }
         }
       },
@@ -108,7 +110,8 @@
             }
           },
           "pagination": {
-            "next": "a[rel='next'], .pagination .next.page-numbers, li.pagination-next a"
+            "next": "a[aria-label='Next']",
+            "last": "a[aria-label='Last']"
           }
         }
       },
@@ -132,7 +135,7 @@
           },
           "coverUrl": {
             "selector": ".summary_image img",
-            "attribute": "data-src"
+            "attribute": "src"
           },
           "description": {
             "selector": ".summary__content, .description-summary .summary__content"
@@ -157,7 +160,7 @@
           }
         },
         "chapters": {
-          "mode": "ajaxHtml",
+          "mode": "dom",
           "container": "li.wp-manga-chapter",
           "fields": {
             "id": {
@@ -228,7 +231,7 @@
   },
   "contentIdPattern": "/manga/([^/]+)",
   "features": {
-    "search": false,
+    "search": true,
     "chapters": true,
     "download": true,
     "favorite": true,
@@ -236,5 +239,6 @@
     "related": false,
     "generatePdf": true,
     "offlineMode": true
-  }
+  },
+  "notes": "2026-12-21: migrated mangazin.org (dead) -> https://www.zinmanga.net/ (HTTP 200, no challenge). Live: /manga 12 .page-item-detail covers @src (src==data-src), pagination a[aria-label=Next/Last] -> /manga/page/2; search /?s=reincarnation&post_type=wp-manga 12 .row.c-tabs-item__content (cover data-src only there) -> features.search enabled; detail cover .summary_image img @src (data-src absent live), genres .genres-content a verified live. CHAPTERS GAP: live detail renders chapters client-side from GET /api/comics/{slug}/chapters?per_page=-1&order=desc ($.data.chapters[] chapter_slug/chapter_num, 55 for hwansaeng-boss newest-first); static detail HTML has 0 li.wp-manga-chapter. Scraper chapters kept as mode=dom on the JS-rendered li.wp-manga-chapter DOM (cleanest schema-supported fields); fetching the JSON endpoint + composing /manga/{slug}/{chapter_slug} needs an nhasixapp generic-adapter extension (not config-expressible). Reader: .reading-content img.wp-manga-chapter-img (115 static) on img-r*.2xstorage.com — requires origin Referer (no-Referer 403), imageHeaders Referer set."
 }

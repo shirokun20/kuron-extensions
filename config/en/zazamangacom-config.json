@@ -3,7 +3,7 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://www.zazamanga.com",
@@ -56,8 +56,8 @@
             }
           },
           "pagination": {
-            "mode": "paged",
-            "next": "ul.pagination li:last-child a[href]"
+            "next": "ul.pagination li:last-child a[href*=\"page=\"]",
+            "last": "ul.pagination li.disabled + li a[href*=\"page=\"]"
           }
         }
       },
@@ -86,31 +86,34 @@
             }
           },
           "pagination": {
-            "next": "ul.pagination li:last-child a[href]"
+            "next": "ul.pagination li:last-child a[href*=\"page=\"]",
+            "last": "ul.pagination li.disabled + li a[href*=\"page=\"]"
           }
         }
       },
       "searchPage": {
         "url": "/?s={query}&post_type=wp-manga&page={page}",
         "list": {
-          "container": ".row.c-tabs-item__content",
+          "container": ".page-item-detail",
           "fields": {
             "id": {
-              "selector": "a[href*='/manga/']",
+              "selector": ".comic-thumbnail a[href*='/manga/']",
               "attribute": "href",
               "transform": "slug"
             },
             "title": {
               "transform": "cleanText",
-              "selector": ".post-title h3 a, .post-title a"
+              "selector": ".comic-thumbnail a",
+              "attribute": "title"
             },
             "coverUrl": {
-              "selector": ".tab-thumb img",
-              "attribute": "data-src"
+              "selector": ".comic-thumbnail img",
+              "attribute": "src"
             }
           },
           "pagination": {
-            "next": "ul.pagination li:last-child a[href]"
+            "next": "ul.pagination li:last-child a[href*=\"page=\"]",
+            "last": "ul.pagination li.disabled + li a[href*=\"page=\"]"
           }
         }
       },
@@ -184,8 +187,16 @@
           "attribute": "data-src"
         },
         "nav": {
-          "next": ".next_page, .nav-links .next",
-          "prev": ".prev_page, .nav-links .prev"
+          "next": {
+            "selector": ".next_page, .chapter-dropdown-content + a[href*='/chapter-'], .chapter-dropdown-content-bottom + a[href*='/chapter-']",
+            "attribute": "href",
+            "regex": "/manga/([^?#]+)"
+          },
+          "prev": {
+            "selector": ".prev_page, .nav-links .prev",
+            "attribute": "href",
+            "regex": "/manga/([^?#]+)"
+          }
         }
       }
     },
@@ -253,5 +264,5 @@
       }
     }
   },
-  "notes": "2026-11-23: search enabled after live verify (#59 audit: search 200 + matching items for 'reincarnation', config container/id selectors match; minimal searchForm added)."
+  "notes": "2026-11-23: search enabled after live verify (#59 audit). 2026-12-21: searchPage page-2 bug fix — old searchPage list (.row.c-tabs-item__content) matched 0 on page 2 (live page 1+2 both use .page-item-detail via .comic-thumbnail cards); searchPage list now mirrors the first search list (explicit list kept for preset conformance). Next tightened to the right-arrow link (ul.pagination li:last-child a[href*=\"page=\"] — arrow li is last child; the Last number link is the preceding li, kept separate); href*=\"page=\" also excludes the disabled empty-href arrow on the last page. Live: /manga 24 .page-item-detail (12 thumbs x2 layouts), search p1/p2 24 thumbs, detail .wp-manga-chapter newest-first, reader .reading-content img.wp-manga-chapter-img. 2026-12-21 Codex re-audit fixes: reader nav switched to object-form {selector, attribute:href, regex:/manga/([^?#]+)} (same capture as chapters.fields.id) per generic_scraper_adapter_reader.dart _extractNavChapterId object path; live chapter-35 next anchor is a bare <a href=.../chapter-36> after .chapter-dropdown-content(-bottom) containing div.next_page_icon (old .next_page matched nothing), prev is a.btn.prev_page — selectors corrected accordingly. Removed forced mode:paged on home (explicit next arrow a[href*=\"page=\"] present; disabled empty-href arrow on last page stops the adapter). Added scoped Last selector ul.pagination li.disabled + li a[href*=\"page=\"] (ellipsis li.disabled followed by last-number li; live home p1 last=8164, p2 last=8160, search test last=16) to home/search/searchPage paginations for totals where available."
 }

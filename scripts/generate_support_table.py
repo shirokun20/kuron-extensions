@@ -320,6 +320,17 @@ def analyze(cfg):
         detail = "✅ single " + route(detail_url)
         if not chapter_url and not is_api:
             issues.append("detail: route `chapter` tidak ada - reader hanya via detail")
+    # Live evidence in notes: static detail HTML has 0 chapter nodes and the
+    # chapter list only comes from a JSON API the scraper schema cannot
+    # express -> Detail is partial, not supported (summary + rollup follow).
+    _notes = cfg.get("notes") or ""
+    if detail.startswith("✅ listed") and "CHAPTERS GAP" in _notes \
+            and "0 li.wp-manga-chapter" in _notes:
+        detail = "⚠️ listed " + route(detail_url) + " (chapters parsial)"
+        issues.append(
+            "detail: chapters parsial - HTML statis 0 `li.wp-manga-chapter`; "
+            "live hanya dari `GET /api/comics/{slug}/chapters?per_page=-1&order=desc` "
+            "(JSON) yang tak bisa diekspresikan skema scraper")
 
     # --- Reader (image/video) --------------------------------------------
     reader = _reader_cell(cfg, sel, api)
@@ -472,6 +483,12 @@ def _reader_cell(cfg, sel, api):
             return base + video
         if mode:
             return "⚠️ image (mode %s belum lengkap)" % mode + video
+        # Video-only reader with live HLS evidence recorded in notes
+        # (GET 200 + #EXTM3U) counts as supported video, not missing images.
+        if rdr.get("video"):
+            notes = cfg.get("notes") or ""
+            if "EXTM3U" in notes and "GET 200" in notes:
+                return "✅ 🎥 video (HLS)"
     if (sel.get("detail") or {}).get("imageUrls"):
         return "✅ image (detail.imageUrls)" + video
     if cfg.get("decryption"):

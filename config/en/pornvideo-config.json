@@ -1,0 +1,152 @@
+{
+  "source": "pornvideo",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://porn-video-xxx.com",
+  "contentIdPattern": "/video/([^/]+)/",
+  "ui": {
+    "displayName": "PornVideo",
+    "iconPath": "./images/pornvideo.png",
+    "brandColor": "#A0145A",
+    "openInBrowserUrl": "https://porn-video-xxx.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://porn-video-xxx.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://porn-video-xxx.com/"
+    },
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/latest/",
+        "list": {
+          "container": "ul.list-container > li[data-grid-item]",
+          "fields": {
+            "id": {
+              "selector": "a.board-item--value",
+              "attribute": "href",
+              "regex": "/video/([^/]+)/"
+            },
+            "title": {
+              "selector": ".board-item--title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".board-item--img img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".paginator-container ul li:not(:first-child) a[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/latest/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search/keyword/{query}/",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/search/keyword/{query}/page/{page}/",
+        "inherits": "search"
+      },
+      "tagSearch": {
+        "url": "/search/tag/{tag}/",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/search/tag/{tag}/page/{page}/",
+        "inherits": "tagSearch"
+      },
+      "detail": "/video/{id}/",
+      "chapter": "/video/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1.blog-info--title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "tags": {
+            "selector": ".blog-info--tag a[href*='/search/tag/']",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "video#video_1",
+          "selector": "source, video",
+          "attribute": "src",
+          "regex": "(https://(?:[a-z0-9-]+\\.)*videos-uploader\\.com/video/[^\"'\\s]+\\.m3u8)",
+          "allowedHosts": [
+            "videos-uploader.com",
+            "video17.videos-uploader.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": true,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "2026-12-21: new adult tube source (sibling markup family of hentaicosplay: Fluid Player, /video/{slug}/, video17.videos-uploader.com HLS). Live verified: /latest/ + /latest/page/2/ (20 cards/page, next-only .paginator-container ul li:not(:first-child) a[href] — excludes the prev/navigate_before link; live p1 prev li has no anchor, p2/p3 prev href=/latest/(page/N-1)/, next=navigate_next anchor; positional li:last-child replaced per Codex re-audit), /search/keyword/{q}/ + page/2/, /search/tag/{tag}/ + page/2/ (tag cosplay 20+20). Listing ul.list-container > li[data-grid-item], a.board-item--value @href /video/{slug}/, .board-item--title, .board-item--img img @src. Detail /video/{id}/: h1.blog-info--title, og:image, .blog-info--tag a[href*=/search/tag/], static video#video_1 > source @src -> video17.videos-uploader.com/.../video.m3u8 (GET 200 application/vnd.apple.mpegurl #EXTM3U with browser UA, with and without Referer; direct HLS, no webviewSniff, no Referer override). reader.video.regex constrains static candidates to HTTPS *.videos-uploader.com/video/*.m3u8 (allowedHosts only governs sniffing)."
+}

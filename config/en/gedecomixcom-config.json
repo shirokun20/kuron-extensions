@@ -3,7 +3,7 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://gedecomix.com",
@@ -36,79 +36,81 @@
     "enabled": true,
     "urlPatterns": {
       "home": {
-        "url": "/porn-comics/",
+        "url": "/porncomic/",
         "list": {
-          "container": ".page-item-detail",
+          "container": ".mc-card",
           "fields": {
             "id": {
-              "selector": ".item-thumb a[href*='/porncomic/'], .post-title a[href*='/porncomic/']",
+              "selector": ".mc-card__title a[href*='/porncomic/']",
               "attribute": "href",
               "transform": "slug"
             },
             "title": {
               "transform": "cleanText",
-              "selector": ".post-title h3 a, .post-title a"
+              "selector": ".mc-card__title a"
             },
             "coverUrl": {
-              "selector": ".item-thumb img",
+              "selector": ".mc-card__cover img",
               "attribute": "src"
             }
           },
           "pagination": {
-            "mode": "paged",
-            "next": "a[rel='next'], .pagination .next.page-numbers, li.pagination-next a"
+            "next": ".mc-pager__step--next",
+            "last": "a[aria-label^=\"Last page\"]"
           }
         }
       },
       "homePage": {
-        "url": "/page/{page}/",
+        "url": "/porncomic/page/{page}/",
         "inherits": "home"
       },
       "search": {
         "url": "/?s={query}&post_type=wp-manga",
         "list": {
-          "container": ".row.c-tabs-item__content",
+          "container": ".mc-card",
           "fields": {
             "id": {
-              "selector": "a[href*='/porncomic/']",
+              "selector": ".mc-card__title a[href*='/porncomic/']",
               "attribute": "href",
               "transform": "slug"
             },
             "title": {
               "transform": "cleanText",
-              "selector": ".post-title h3 a, .post-title a"
+              "selector": ".mc-card__title a"
             },
             "coverUrl": {
-              "selector": ".tab-thumb img",
-              "attribute": "data-src"
+              "selector": ".mc-card__cover img",
+              "attribute": "src"
             }
           },
           "pagination": {
-            "next": "a[rel='next'], .pagination .next.page-numbers, li.pagination-next a"
+            "next": ".mc-pager__step--next",
+            "last": "a[aria-label^=\"Last page\"]"
           }
         }
       },
       "searchPage": {
         "url": "/page/{page}/?s={query}&post_type=wp-manga",
         "list": {
-          "container": ".row.c-tabs-item__content",
+          "container": ".mc-card",
           "fields": {
             "id": {
-              "selector": "a[href*='/porncomic/']",
+              "selector": ".mc-card__title a[href*='/porncomic/']",
               "attribute": "href",
               "transform": "slug"
             },
             "title": {
               "transform": "cleanText",
-              "selector": ".post-title h3 a, .post-title a"
+              "selector": ".mc-card__title a"
             },
             "coverUrl": {
-              "selector": ".tab-thumb img",
-              "attribute": "data-src"
+              "selector": ".mc-card__cover img",
+              "attribute": "src"
             }
           },
           "pagination": {
-            "next": "a[rel='next'], .pagination .next.page-numbers, li.pagination-next a"
+            "next": ".mc-pager__step--next",
+            "last": "a[aria-label^=\"Last page\"]"
           }
         }
       },
@@ -120,6 +122,14 @@
         "url": "/comics-genre/{tag}/page/{page}/",
         "inherits": "home"
       },
+      "tagSearch": {
+        "url": "/comics-tag/{tag}/",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/comics-tag/{tag}/page/{page}/",
+        "inherits": "home"
+      },
       "detail": "/porncomic/{id}/",
       "chapter": "/porncomic/{id}/"
     },
@@ -128,10 +138,10 @@
         "fields": {
           "title": {
             "transform": "cleanText",
-            "selector": ".post-title h1, h1"
+            "selector": ".mc-hero__title, .post-title h1, h1"
           },
           "coverUrl": {
-            "selector": ".summary_image img",
+            "selector": ".mc-hero__img",
             "attribute": "src"
           },
           "description": {
@@ -144,21 +154,21 @@
             "tagType": "author"
           },
           "artist": {
-            "selector": ".artist-content a",
+            "selector": "a[href*='/comics-artist/']",
             "multi": true,
             "extractTagObjects": true,
             "tagType": "artist"
           },
           "tags": {
-            "selector": ".genres-content a",
+            "selector": "a[href*='/comics-tag/']",
             "multi": true,
             "extractTagObjects": true,
             "tagType": "tag"
           }
         },
         "chapters": {
-          "mode": "ajaxHtml",
-          "container": "li.wp-manga-chapter",
+          "mode": "dom",
+          "container": ".mc-chapter-list .mc-chapter",
           "fields": {
             "id": {
               "selector": "a",
@@ -167,10 +177,10 @@
             },
             "title": {
               "transform": "cleanText",
-              "selector": "a"
+              "selector": ".mc-chapter__name"
             },
             "date": {
-              "selector": ".chapter-release-date i, .chapter-release-date a"
+              "selector": "time"
             }
           }
         }
@@ -178,12 +188,20 @@
       "reader": {
         "mode": "chapterDataScript",
         "images": {
-          "selector": ".reading-content img.wp-manga-chapter-img, .reading-content .page-break img",
-          "attribute": "data-src"
+          "selector": ".mc-rpage__img",
+          "attribute": "src"
         },
         "nav": {
-          "next": ".next_page, .nav-links .next",
-          "prev": ".prev_page, .nav-links .prev"
+          "next": {
+            "selector": "a.mc-rbtn[aria-label='Next chapter']",
+            "attribute": "href",
+            "regex": "/porncomic/([^?#]+)"
+          },
+          "prev": {
+            "selector": "a.mc-rbtn[aria-label='Previous chapter']",
+            "attribute": "href",
+            "regex": "/porncomic/([^?#]+)"
+          }
         }
       }
     },
@@ -226,7 +244,7 @@
       }
     }
   },
-  "contentIdPattern": "/manga/([^/]+)",
+  "contentIdPattern": "/porncomic/([^/?#]+)",
   "features": {
     "search": true,
     "chapters": true,
@@ -251,5 +269,5 @@
       }
     }
   },
-  "notes": "2026-11-23: search enabled after live verify (#59 audit: search 200 + matching items for 'qiongming', config container/id selectors match; minimal searchForm added)."
+  "notes": "2026-12-21: site rebuilt (no longer 403; old Madara selectors matched 0). Live: home /porncomic/ 18 .mc-card, search /?s=&post_type=wp-manga 18 .mc-card + next /page/2/?s=..., detail h1.mc-hero__title + img.mc-hero__img, chapters .mc-chapter-list .mc-chapter (13, newest-first), reader .mc-rpage__img @src (98). Old /comics-genre/ route 404 -> genreSearch now /comics-tag/{tag}/ (live 18 cards). No synopsis paragraph on live detail (description selector kept, matches 0). 2026-12-21 Codex re-audit fixes: genreSearch restored to /comics-genre/{tag}/ (+page) AND tagSearch /comics-tag/{tag}/ (+page) added — live both 18 .mc-card (genre hentai-manga next -> /comics-genre/hentai-manga/page/2/, tag alien/page/2 next -> page/3/). contentIdPattern /manga/([^/]+) -> /porncomic/([^/?#]+) so chapter/share URLs (/porncomic/<series>/<chapter>/) resolve the series slug. Pagination Last .mc-pager__edge matched First (live home p20: first edge = First href /porncomic/, last edge = Last href /page/658/) -> a[aria-label^=\"Last page\"] quicklink (live aria-label=\"Last page (658)\" href /page/658/). Removed forced mode:paged (home/search/searchPage) — site supplies explicit .mc-pager__step--next link. Reader nav switched to object-form {selector, attribute:href, regex:/porncomic/([^?#]+)} (same capture as chapters.fields.id) per generic_scraper_adapter_reader.dart _extractNavChapterId object path (fieldDefToSelector honors regex); string form fell back to extractSlugFromUrl = series slug, never matching chapter ids."
 }
