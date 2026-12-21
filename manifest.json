@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-21T20:06:14.157920+07:00",
+    "lastUpdated": "2026-12-21T20:44:43.978806+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -920,6 +920,33 @@
             },
             "checksum": "3086cebbe9d2744ad6e69fdb58723f3cd90cdcae351dbbafb15340130ee6a7b0",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+        },
+        {
+            "id": "asiangirl",
+            "version": "1.0.1",
+            "url": "config/en/asiangirl-config.json",
+            "meta": {
+                "displayName": "AsianGirl",
+                "description": "AsianGirl adult tube streaming with direct HLS playback",
+                "iconUrl": "images/asiangirl.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 8,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0"
+            },
+            "checksum": "98eb6cfa33cc0969b00bfb735d0f662775bfbf45e9f037b329e40dbd15234aa4",
+            "updatedAt": "2026-12-21T20:44:43.978806+07:00"
         },
         {
             "id": "asmhentai",
@@ -3554,6 +3581,33 @@
             },
             "checksum": "8f211e5ad0c99dd8f46cf779a3575b28cd39546f240d2d469eaa103f4e0c4dc6",
             "updatedAt": "2026-12-18T23:07:13.245938+07:00"
+        },
+        {
+            "id": "xvideos",
+            "version": "1.0.1",
+            "url": "config/en/xvideos-config.json",
+            "meta": {
+                "displayName": "XVideos",
+                "description": "XVideos adult tube streaming with direct HLS playback",
+                "iconUrl": "images/xvideos.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 6,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0"
+            },
+            "checksum": "1785ec97c7050f2e8f9c8e95375871bf468b271f387baaae1debb3d675fecede",
+            "updatedAt": "2026-12-21T20:44:43.978806+07:00"
         },
         {
             "id": "yakshacomicscom",

@@ -1,0 +1,154 @@
+{
+  "source": "xvideos",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.1",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://www.xvideos.com",
+  "contentIdPattern": "/video\\.([^/?#]+(?:/[^/?#]+)*)",
+  "ui": {
+    "displayName": "XVideos",
+    "iconPath": "./images/xvideos.png",
+    "brandColor": "#DE0000",
+    "openInBrowserUrl": "https://www.xvideos.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://www.xvideos.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://www.xvideos.com/"
+    },
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": ".thumb-block",
+          "fields": {
+            "id": {
+              "selector": "p.title a[href^=\"/video.\"]",
+              "attribute": "href",
+              "regex": "/video\\.([^/?#]+(?:/[^/?#]+)*)"
+            },
+            "title": {
+              "selector": "p.title a[href^=\"/video.\"]",
+              "attribute": "title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".thumb img",
+              "attribute": "data-src"
+            }
+          },
+          "pagination": {
+            "next": ".pagination a.next-page[href]",
+            "links": ".pagination ul li a[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/new/{page}",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?k={query}",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/?k={query}&p={page}",
+        "inherits": "search"
+      },
+      "tagSearch": {
+        "url": "/tags/{tag}",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/tags/{tag}/{page}",
+        "inherits": "tagSearch"
+      },
+      "detail": "/video.{id}/",
+      "chapter": "/video.{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "meta[property=\"og:title\"]",
+            "attribute": "content",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "tags": {
+            "selector": ".video-tags-list a.is-keyword[href^=\"/tags/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "#video-player-bg",
+          "selector": "script",
+          "attribute": "",
+          "regex": "setVideoHLS\\(\\s*'(https://[^\\s'\\\"?#/]+/[^\\s'\\\"?#]*\\.m3u8(?:\\?[^\\s'\\\"#]*)?)'\\s*\\)",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://www.xvideos.com/"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "k",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": true,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "2026-12-21 (Codex re-audit fix, 1.0.1): Dart html 0.15.7 querySelector lacks the relational has pseudo-class, so container is plain .thumb-block; ad/outbound thumb-blocks discarded by empty-ID filter (id/title selector p.title a[href^=\"/video.\"]). ID capture now EID PLUS all canonical path segments: contentIdPattern+list regex /video\\.([^/?#]+(?:/[^/?#]+)*) - href /video.olvokft9c40/61159665/0/giving_step_sis... captures olvokft9c40/61159665/0/giving_step_sis...; reconstructed /video.{id}/ -> 302 -> canonical /video.<eid>/<slug> HTTP 200 (bare eid alone 404 verified live). Pagination total from numeric pager anchor TEXT (.pagination ul li a[href]; home /new/1 last text 5540, search ?k=asian last text 149 at p=148) instead of last-href parsing (/new/1000, ?p=148 and trailing-slash hrefs do not match adapter _pageNumFromUrl). Site page params are 0-indexed (p=1 = site page 2, /new/1 = page 2, /tags/{tag}/1 = page 2) while pager display numbers are 1-indexed. CURSOR-ONLY NOT ADOPTED (documented nhasixapp gap): _tryPrimeCursorPagination is disabled for *Page patterns (generic_scraper_adapter_browse.dart: patternKey.endsWith(Page) bails) and capped at _maxPrimePages=10 (generic_scraper_adapter.dart), so cold-cache deep paging via next-href chains alone cannot reach page >10; explicit {page} templates kept. Sequential paging works because the page-1 fetch caches the real a.next-page href (/new/1, ?k=..&p=1, /tags/{tag}/1) and the cursor cache takes precedence for page 2; cold-cache page>=2 uses the 1-indexed template and skips one site page (schema has no {page}-offset arithmetic). Live curl: / (48 thumb-blocks), /new/1 (27) + /new/2 (27, 0 overlap), /?k=asian (24) + &p=1 (24), /tags/asian (24) + /1 + /2. Detail: og:title, og:image, .video-tags-list a.is-keyword[href^=\"/tags/\"] (tags; no genreSearch: detail exposes no /c/ links, slugs carry numeric suffix ids). Reader: setVideoHLS HLS regex tightened to https://[^\\s'\"?]+\\.m3u8 with optional query separate (live URL path contains ==,token chars and ends /hls.m3u8) -> GET 200 #EXTM3U; fallbackToPage=true kept (Web Page fallback entry only, directExtract unaffected; MP4 fallback not used, 403 live). GET 200 verified live. Final tiny fix (1.0.1): HLS regex excludes # from host/path and requires at least one / before the *.m3u8 path (rejects https://cdn.example/v/a#foo.m3u8 and https://cdn.example.m3u8); honest pagination status in SUPPORT-CONFIG.md (cold-cache page&gt;=2 pending nhasixapp 0-indexed page-base fix)."
+}
