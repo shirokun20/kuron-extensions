@@ -3,7 +3,7 @@
   "idType": "slug",
   "displayName": "Hentaikun",
   "schemaVersion": "2.0",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "baseUrl": "https://hentaikun.com/manga",
   "enabled": true,
   "defaultLanguage": "english",
@@ -126,21 +126,19 @@
         }
       },
       "reader": {
+        "mode": "webviewDom",
         "cookies": {
           "{slug}/read": "2"
         },
         "images": {
-          "scriptJson": {
-            "id": "jsondata",
-            "items": ""
-          },
           "selector": ".image-show img, .r_thumb img",
           "attribute": "src"
         },
         "pagination": {
           "next": "div.next a",
           "maxPages": 100
-        }
+        },
+        "visibleOnly": true
       }
     }
   },
@@ -171,5 +169,5 @@
     "offlineMode": true,
     "related": false
   },
-  "notes": "Custom PHP (templates/anime2016), bukan Madara. Search canonical path ends with trailing slash: /search/title/{query}/ (live: no-slash /search/title/love returns HTTP 302 to .../love/; slash returns HTTP 200, 0 redirects; searchPage /search/title/{query}/{page}/ already canonical). Reader: cookies {\"{slug}/read\":\"2\"} set the all-pages read mode (verified live, issue #51 re-verify: 27/27 chapter images CDN 200); images primarily via scriptJson {id: jsondata, items: \"\"} (var jsondata holds the full image list for all pages in a single read response) with DOM fallback selector .image-show img, .r_thumb img @src; pagination.next div.next a (maxPages 100) retained for paged fallback. Base path /manga prefix applies to all routes (baseUrl https://hentaikun.com/manga)."
+  "notes": "Custom PHP (templates/anime2016), bukan Madara. Search canonical path ends with trailing slash: /search/title/{query}/ (live: no-slash /search/title/love returns HTTP 302 to .../love/; slash returns HTTP 200, 0 redirects; searchPage /search/title/{query}/{page}/ already canonical). Reader (1.0.11): switched to MangaGo-style WebView reader (mode webviewDom + visibleOnly, mirroring config/en/mangago-config.json) because the native reader stayed stuck on Loading content... on device; cookies {\"{slug}/read\":\"2\"} set the all-pages read mode (verified live, issue #51 re-verify: 27/27 chapter images CDN 200); images now via DOM selector .image-show img, .r_thumb img @src rendered in WebView (scriptJson jsondata path dropped with the native reader); pagination.next div.next a (maxPages 100) retained for paged fallback. Base path /manga prefix applies to all routes (baseUrl https://hentaikun.com/manga)."
 }
