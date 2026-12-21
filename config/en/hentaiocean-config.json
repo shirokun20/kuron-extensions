@@ -2,7 +2,7 @@
   "source": "hentaiocean",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaiocean.com",
@@ -30,6 +30,7 @@
     },
     "allowedHosts": [
       "hentaiocean.com",
+      "w1.hentaiocean.com",
       "w2.hentaiocean.com"
     ],
     "rateLimit": {
@@ -139,8 +140,10 @@
           "attribute": "src",
           "mode": "webviewSniff",
           "fallbackToPage": true,
+          "referer": "https://hentaiocean.com/",
           "allowedHosts": [
             "hentaiocean.com",
+            "w1.hentaiocean.com",
             "w2.hentaiocean.com"
           ]
         }
@@ -159,5 +162,6 @@
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "2026-12-21 fix 1.0.4: /api-docs exposes no listing, search, pagination or stream URLs, so the HTML scraper is kept as-is (home /view/recent-releases, genre/tag /genre/{tag} without pagination, detail /watch/{id} with addCurrentPageAsChapter + related; no episode-list endpoint exists). Search, pagination, author and artist stay honestly unsupported (features.search=false, no *Page routes, no author/artist routes). Playback chain verified live with curl: /watch/{slug} and /embed/{slug} embed inline jsondata mirrors [{mirrorurl: https://w2.hentaiocean.com/play?vid=<raw filename>}]; the play page sets video src = https://{w1|w2}.hentaiocean.com/video/ + encodeURIComponent(vid). Direct MP4 returns 403 without Referer; HEAD 200 and GET Range 206 video/mp4 with Referer https://hentaiocean.com/. reader.video therefore stays webviewSniff + fallbackToPage (final MP4 is built by play-page JS, never present in watch HTML), now with explicit referer and w1.hentaiocean.com added alongside w2 in network and reader.video allowedHosts (w1 play page serves 200; sampled mirrors are currently all w2, and the sampled file 404s on w1/video). Covers kept: home img src is already optcover webp (~25KB), detail og:image PNG verified 200; /thumbnail/{slug}.webp also verified live (200 image/webp 16-25KB on 3 slugs) but not adopted because no scraper precedent exists for deriving a cover URL from the slug via template (template precedents are API-mode coverBuilder only) — adopting it would risk breaking detail covers for a size-only gain."
 }

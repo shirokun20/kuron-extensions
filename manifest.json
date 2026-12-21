@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-21T21:01:54.350497+07:00",
+    "lastUpdated": "2026-12-21T21:37:42.913589+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1726,7 +1726,7 @@
         },
         {
             "id": "hentaiocean",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/en/hentaiocean-config.json",
             "meta": {
                 "displayName": "Hentai Ocean",
@@ -1736,7 +1736,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -1748,8 +1748,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "f71f76682f554d77d1b2d7785ef6cd2649ceda4ba73836eb18f0fce61ad2d8a9",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "5408395623190e64ed29d11e3fe56c4f6c528711f3b50477eb95d256831c4aed",
+            "updatedAt": "2026-12-21T21:37:42.913589+07:00"
         },
         {
             "id": "hentairead",
