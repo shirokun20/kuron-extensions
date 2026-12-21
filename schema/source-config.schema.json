@@ -565,7 +565,21 @@
           "type": "string"
         },
         "attribute": {
-          "type": "string"
+          "description": "Single attribute name, or an ordered fallback list (first non-empty value wins, e.g. [\"data-src\", \"src\"] for lazy-loaded covers).",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          ]
         },
         "regex": {
           "type": "string"

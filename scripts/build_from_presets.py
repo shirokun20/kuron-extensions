@@ -62,6 +62,44 @@ def load_json(path):
         return json.load(f)
 
 
+def mode_inapplicable_paths(dst, src):
+    """Preset paths dead once a config overrides the block's ``mode``.
+
+    A ``chapters`` block switched from the preset's DOM/ajax mode to e.g.
+    ``json`` no longer reads ``container`` or the DOM field keys
+    (``selector``/``attribute``/``regex``); a ``reader`` block switched
+    away from the preset mode no longer reads the preset ``nav``
+    selectors. Requiring/backfilling those would re-add dead config.
+    """
+    exempt = set()
+
+    def rec(d, s, prefix):
+        if not isinstance(d, dict) or not isinstance(s, dict):
+            return
+        key = prefix.rsplit("/", 1)[-1] if prefix else ""
+        mode_diff = ("mode" in s and "mode" in d
+                     and d["mode"] != s["mode"])
+        if mode_diff and key == "chapters":
+            if "container" in s:
+                exempt.add(prefix + "/container")
+            fields = s.get("fields") or {}
+            if isinstance(fields, dict):
+                for fname, fspec in fields.items():
+                    if isinstance(fspec, dict):
+                        for dk in ("selector", "attribute", "regex"):
+                            if dk in fspec:
+                                exempt.add("%s/fields/%s/%s"
+                                           % (prefix, fname, dk))
+        if mode_diff and key == "reader" and "nav" in s:
+            exempt.add(prefix + "/nav")
+        for k, sval in s.items():
+            if isinstance(sval, dict) and isinstance(d.get(k), dict):
+                rec(d[k], sval, "%s/%s" % (prefix, k))
+
+    rec(dst, src, "")
+    return exempt
+
+
 def backfill(dst, src):
     """Recursively add preset paths missing from dst (in place).
 
@@ -69,10 +107,13 @@ def backfill(dst, src):
     slash-separated paths (empty when the file already covers the preset).
     """
     added = []
+    exempt = mode_inapplicable_paths(dst, src)
 
     def rec(d, s, prefix):
         for key, sval in s.items():
             path = "%s/%s" % (prefix, key)
+            if path in exempt:
+                continue
             if key not in d:
                 d[key] = copy.deepcopy(sval)
                 added.append(path)
@@ -86,10 +127,13 @@ def backfill(dst, src):
 def missing_paths(dst, src):
     """Slash-separated preset paths absent from dst (pure check)."""
     missing = []
+    exempt = mode_inapplicable_paths(dst, src)
 
     def rec(d, s, prefix):
         for key, sval in s.items():
             path = "%s/%s" % (prefix, key)
+            if path in exempt:
+                continue
             if not isinstance(d, dict) or key not in d:
                 missing.append(path)
             elif isinstance(sval, dict) and isinstance(d[key], dict):

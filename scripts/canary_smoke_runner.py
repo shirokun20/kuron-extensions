@@ -410,10 +410,13 @@ def check_detail(cfg, fetcher, item_id):
             link_spec = chapter_fields.get("url") or chapter_fields.get("id") or {}
             raw = ""
             if link_spec:
-                link_nodes = lib.select(nodes[0], link_spec.get("selector") or "")
-                if link_nodes:
-                    raw = link_nodes[0].attrs.get(
-                        link_spec.get("attribute") or "href", "")
+                # Raw href only: never apply the id spec's regex/transform
+                # (they strip host/query from the chapter URL).
+                raw_spec = {
+                    "selector": link_spec.get("selector"),
+                    "attribute": link_spec.get("attribute") or "href",
+                }
+                raw = lib.field_value(nodes[0], raw_spec)
             if raw:
                 chapter_id = lib.absolute_url(cfg, raw) \
                     if raw.startswith("/") else raw
@@ -421,6 +424,79 @@ def check_detail(cfg, fetcher, item_id):
                 chapter_id = lib.field_value(
                     nodes[0], chapter_fields.get("id") or {}) or None
             result["chapter_sample"] = chapter_id
+    elif mode == "json":
+        chapters_url_tmpl = chapters.get("url")
+        if not chapters_url_tmpl:
+            if features.get("chapters"):
+                result["status"] = "fail"
+                result["chapter_count"] = 0
+                result["reasons"].append(
+                    "chapters mode=json has no url to fetch/count")
+                return result, None
+            result["reasons"].append(
+                "chapters mode=json not exercised (no url configured)")
+        else:
+            chapters_url = lib.absolute_url(cfg, lib.substitute(
+                chapters_url_tmpl, {"id": item_id}))
+            result["chapters_url"] = chapters_url
+            chapters_fetch = fetcher.get(
+                cfg["source"], "detail_chapters", chapters_url,
+                lib.headers_for(cfg), kind="api")
+            payload = parse_json(chapters_fetch) \
+                if chapters_fetch.ok() else None
+            items_path = chapters.get("itemsPath")
+            count = lib.json_item_count(payload, items_path) \
+                if payload is not None else 0
+            result["chapter_count"] = count
+            if payload is None or count < 1:
+                if features.get("chapters"):
+                    result["status"] = "fail"
+                    result["reasons"].append(
+                        "chapter list empty (%r at %s)" %
+                        (items_path, chapters_url))
+                    return result, None
+                result["reasons"].append(
+                    "chapters mode=json not counted at %r" % items_path)
+            else:
+                first = lib.jlist(payload, items_path)[0]
+                if isinstance(first, dict):
+                    chapter_fields = chapters.get("fields") or {}
+                    values = {"id": item_id}
+                    for key, val in first.items():
+                        if key == "id":
+                            continue  # outer detail id wins in templates
+                        if isinstance(val, (str, int, float)):
+                            values[key] = str(val)
+                    for field_name in ("url", "id"):
+                        fspec = chapter_fields.get(field_name) or {}
+                        fpath = fspec.get("path")
+                        if fpath:
+                            fval = lib.jget(first, fpath)
+                            if fval is not None:
+                                last = str(fpath).rsplit(".", 1)[-1]
+                                if last != "id":
+                                    values[last] = str(fval)
+                        if fspec.get("template"):
+                            chapter_id = lib.substitute(
+                                fspec["template"], values) or None
+                            break
+                        if fpath:
+                            fval = lib.jget(first, fpath)
+                            chapter_id = str(fval) if fval else None
+                            if chapter_id:
+                                break
+                if chapter_id and str(chapter_id).startswith("/"):
+                    chapter_id = lib.absolute_url(cfg, str(chapter_id))
+                result["chapter_sample"] = chapter_id
+                unresolved = lib.unresolved_placeholders(chapter_id) \
+                    if chapter_id else []
+                if unresolved:
+                    result["status"] = "fail"
+                    result["reasons"].append(
+                        "chapter sample URL has unresolved placeholder(s) "
+                        "%s (missing row field)" %
+                        ", ".join("{%s}" % name for name in unresolved))
+                    return result, None
     result["status"] = "pass"
     return result, chapter_id
 
@@ -443,8 +519,18 @@ def image_url(fetched, reader):
         if not nodes:
             continue
         node = nodes[0]
-        value = node.attrs.get(attr or "src") or node.attrs.get("src") \
-            or node.attrs.get("data-src") or ""
+        if isinstance(attr, list):  # ordered fallback list
+            value = ""
+            for name in attr:
+                value = str(node.attrs.get(name) or "").strip()
+                if value:
+                    break
+        else:
+            value = ""
+            for name in dict.fromkeys([attr or "src", "src", "data-src"]):
+                value = str(node.attrs.get(name) or "").strip()
+                if value:
+                    break
         if value:
             return value
     return ""

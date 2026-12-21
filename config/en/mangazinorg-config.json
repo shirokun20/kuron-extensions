@@ -3,7 +3,7 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://www.zinmanga.net",
@@ -51,7 +51,10 @@
             },
             "coverUrl": {
               "selector": ".item-thumb img",
-              "attribute": "src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -81,7 +84,10 @@
             },
             "coverUrl": {
               "selector": ".tab-thumb img",
-              "attribute": "data-src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -91,7 +97,7 @@
         }
       },
       "searchPage": {
-        "url": "/page/{page}/?s={query}&post_type=wp-manga",
+        "url": "/page/{page}?s={query}&post_type=wp-manga",
         "list": {
           "container": ".row.c-tabs-item__content",
           "fields": {
@@ -106,7 +112,10 @@
             },
             "coverUrl": {
               "selector": ".tab-thumb img",
-              "attribute": "data-src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -116,15 +125,15 @@
         }
       },
       "genreSearch": {
-        "url": "/manga-genre/{tag}/",
+        "url": "/manga-genre/{tag}",
         "inherits": "home"
       },
       "genreSearchPage": {
-        "url": "/manga-genre/{tag}/page/{page}/",
+        "url": "/manga-genre/{tag}/page/{page}",
         "inherits": "home"
       },
-      "detail": "/manga/{id}/",
-      "chapter": "/manga/{id}/"
+      "detail": "/manga/{id}",
+      "chapter": "/manga/{id}"
     },
     "selectors": {
       "detail": {
@@ -138,7 +147,7 @@
             "attribute": "src"
           },
           "description": {
-            "selector": ".summary__content, .description-summary .summary__content"
+            "selector": ".description-summary .summary__content h3 + p"
           },
           "author": {
             "selector": ".author-content a",
@@ -156,37 +165,37 @@
             "selector": ".genres-content a",
             "multi": true,
             "extractTagObjects": true,
-            "tagType": "tag"
+            "tagType": "genre"
           }
         },
         "chapters": {
-          "mode": "dom",
-          "container": "li.wp-manga-chapter",
+          "mode": "json",
+          "url": "/api/comics/{id}/chapters?per_page=-1&order=desc",
+          "itemsPath": "data.chapters",
           "fields": {
             "id": {
-              "selector": "a",
-              "attribute": "href",
-              "regex": "/manga/([^?#]+)"
+              "path": "chapter_slug",
+              "template": "{id}/{chapter_slug}"
             },
             "title": {
-              "transform": "cleanText",
-              "selector": "a"
+              "path": "chapter_name",
+              "transform": "cleanText"
+            },
+            "url": {
+              "path": "chapter_slug",
+              "template": "/manga/{id}/{chapter_slug}"
             },
             "date": {
-              "selector": ".chapter-release-date i, .chapter-release-date a"
+              "path": "updated_at"
             }
           }
         }
       },
       "reader": {
-        "mode": "chapterDataScript",
+        "mode": "html",
         "images": {
-          "selector": ".reading-content img.wp-manga-chapter-img, .reading-content .page-break img",
+          "selector": ".reading-content img.wp-manga-chapter-img",
           "attribute": "data-src"
-        },
-        "nav": {
-          "next": ".next_page, .nav-links .next",
-          "prev": ".prev_page, .nav-links .prev"
         }
       }
     },
@@ -200,7 +209,7 @@
           "placeholder": "Search manga..."
         },
         "sort": {
-          "queryParam": "m_orderby",
+          "queryParam": "orderby",
           "type": "select",
           "label": "Sort by",
           "options": [
@@ -209,12 +218,20 @@
               "value": ""
             },
             {
-              "name": "Popular",
-              "value": "popular"
+              "name": "Trending",
+              "value": "trending"
+            },
+            {
+              "name": "Views",
+              "value": "views"
             },
             {
               "name": "Latest",
               "value": "latest"
+            },
+            {
+              "name": "New Manga",
+              "value": "new-manga"
             },
             {
               "name": "A-Z",
@@ -229,7 +246,7 @@
       }
     }
   },
-  "contentIdPattern": "/manga/([^/]+)",
+  "contentIdPattern": "/manga/([^/?#]+)",
   "features": {
     "search": true,
     "chapters": true,
@@ -240,5 +257,5 @@
     "generatePdf": true,
     "offlineMode": true
   },
-  "notes": "2026-12-21: migrated mangazin.org (dead) -> https://www.zinmanga.net/ (HTTP 200, no challenge). Live: /manga 12 .page-item-detail covers @src (src==data-src), pagination a[aria-label=Next/Last] -> /manga/page/2; search /?s=reincarnation&post_type=wp-manga 12 .row.c-tabs-item__content (cover data-src only there) -> features.search enabled; detail cover .summary_image img @src (data-src absent live), genres .genres-content a verified live. CHAPTERS GAP: live detail renders chapters client-side from GET /api/comics/{slug}/chapters?per_page=-1&order=desc ($.data.chapters[] chapter_slug/chapter_num, 55 for hwansaeng-boss newest-first); static detail HTML has 0 li.wp-manga-chapter. Scraper chapters kept as mode=dom on the JS-rendered li.wp-manga-chapter DOM (cleanest schema-supported fields); fetching the JSON endpoint + composing /manga/{slug}/{chapter_slug} needs an nhasixapp generic-adapter extension (not config-expressible). Reader: .reading-content img.wp-manga-chapter-img (115 static) on img-r*.2xstorage.com — requires origin Referer (no-Referer 403), imageHeaders Referer set."
+  "notes": "2026-12-21 1.0.7 (curl live, no Playwright): Home stays /manga (12 .page-item-detail, aria Next/Last) — root / is 20-card Latest Updates with NO pagination links; all routes canonical no trailing slash (/manga/page/{page}, /page/{page}?s={query}&post_type=wp-manga, /manga-genre/{tag}[/page/{page}], /manga/{id}) so bare-numeric Next/Last hrefs (3, 8164 / 25?post_type=... / 1974) resolve correctly instead of /2/3. Listing covers attribute [data-src, src] (live /manga cards carry data-src; search cards data-src). Sort: m_orderby/popular replaced by live orderby (trending/views/latest/new-manga/alphabet/rating, verified distinct result sets live). Detail description selector .description-summary .summary__content h3 + p (verified against Dart package:html 0.15.7 query_selector.dart + live run: :first-of-type and :contains() throw there, unsupported; scalar fields use querySelector first match, whose first h3+p is the Main Plot paragraph, excluding the ZinManga SEO intro before it); .genres-content links typed genre (tagType genre). Status selector NOT added: live .post-status .post-content_item:first-child .summary-content is empty (hwansaeng-boss) or the Release year (solo-leveling 2022, tiefling-adelphia 2026) — not populated cleanly as status. Chapters now mode json: GET /api/comics/{id}/chapters?per_page=-1&order=desc itemsPath data.chapters (55 for hwansaeng-boss, newest-first), id template {id}/{chapter_slug}, url template /manga/{id}/{chapter_slug} — lockstep with nhasixapp JSON chapter mode. Reader switched from chapterDataScript to DOM mode html: .reading-content img.wp-manga-chapter-img @data-src (window.chapterData.image is the series cover, not chapter pages; removed). Reader prev/next selectors removed: every matched anchor is href=\"#\" live (ch 53/10), so reader nav derives adjacent chapter IDs from the ordered JSON chapter list instead. minAppVersion intentionally unset (no config in this repo sets it; manifest minimumAppVersion 0.9.0 is the global floor, and the released-app version number for the unreleased nhasixapp patch is not yet known): JSON chapters mode json + bare-numeric Next/Last href resolution require the pending nhasixapp commit/release (lockstep; do not read 1.0.7 as compatible with released builds)."
 }

@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-21T20:44:43.978806+07:00",
+    "lastUpdated": "2026-12-21T21:01:54.350497+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -2715,7 +2715,7 @@
         },
         {
             "id": "mangazinorg",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/en/mangazinorg-config.json",
             "meta": {
                 "displayName": "Zinmanga",
@@ -2725,7 +2725,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 7,
+                "sizeKb": 9,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "sfw",
@@ -2735,8 +2735,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "acdd11d22f2f3985b4c70b539be1774dd2e1bae618e1b26a8b577e7b56a2430b",
-            "updatedAt": "2026-12-21T19:37:55.472975+07:00"
+            "checksum": "7f9c1291bb298c00ef45fa441f584b61a1ec0790fdf11032a0c8accccf612b94",
+            "updatedAt": "2026-12-21T21:01:54.350497+07:00"
         },
         {
             "id": "manhuanext",

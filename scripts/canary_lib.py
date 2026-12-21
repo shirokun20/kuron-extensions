@@ -835,7 +835,15 @@ def field_value(node, spec):
             return ""
         scope = matches[0]
     if spec.get("attribute"):
-        value = scope.attrs.get(spec["attribute"], "")
+        attr = spec["attribute"]
+        if isinstance(attr, list):  # ordered fallback, first non-empty wins
+            value = ""
+            for name in attr:
+                value = str(scope.attrs.get(name) or "").strip()
+                if value:
+                    break
+        else:
+            value = scope.attrs.get(attr, "")
     else:
         value = scope.text()
     if spec.get("regex"):
@@ -913,8 +921,6 @@ def jlist(obj, path):
     value = jget(obj, path)
     if isinstance(value, list):
         return value
-    if isinstance(value, dict):
-        return list(value.values())
     return []
 
 
