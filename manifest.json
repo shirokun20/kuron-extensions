@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-23T00:12:47.087041+07:00",
+    "lastUpdated": "2026-12-23T00:53:59.134796+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1174,7 +1174,7 @@
         },
         {
             "id": "eporner",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/eporner-config.json",
             "meta": {
                 "displayName": "EPORNER",
@@ -1184,7 +1184,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 15,
+                "sizeKb": 16,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -1196,8 +1196,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "c3317fa8e313136384d841b995a9d788373119621188ce3d3e7b66241a33b48d",
-            "updatedAt": "2026-12-23T00:12:47.087041+07:00"
+            "checksum": "88c779c55833c2736cfb8b5d0cff97efb7421832d4f1a6f28346ddac171020cd",
+            "updatedAt": "2026-12-23T00:53:59.134796+07:00"
         },
         {
             "id": "erodrama",
@@ -3612,7 +3612,7 @@
         },
         {
             "id": "xhamster",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/en/xhamster-config.json",
             "meta": {
                 "displayName": "xHamster",
@@ -3622,7 +3622,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 14,
+                "sizeKb": 15,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -3634,8 +3634,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "2c81b14ff9ebc3719880604c215adc10edc09c8d1d3a77c43556f7e63728fad6",
-            "updatedAt": "2026-12-22T23:41:21.682079+07:00",
+            "checksum": "b7171a27857cbd998d25f1f170ed8b81b5d6dd10c0be24e01971d439ad07f719",
+            "updatedAt": "2026-12-23T00:53:59.134796+07:00",
             "minAppVersion": "0.11.0"
         },
         {
