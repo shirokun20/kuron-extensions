@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-22T23:53:33.063637+07:00",
+    "lastUpdated": "2026-12-23T00:12:47.087041+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1174,7 +1174,7 @@
         },
         {
             "id": "eporner",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/en/eporner-config.json",
             "meta": {
                 "displayName": "EPORNER",
@@ -1184,7 +1184,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 14,
+                "sizeKb": 15,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -1196,8 +1196,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "3e2f3c2829167ab9d600836bbab4af6fb9539e261652607f0cd226b322908d62",
-            "updatedAt": "2026-12-22T23:53:33.063637+07:00"
+            "checksum": "c3317fa8e313136384d841b995a9d788373119621188ce3d3e7b66241a33b48d",
+            "updatedAt": "2026-12-23T00:12:47.087041+07:00"
         },
         {
             "id": "erodrama",
