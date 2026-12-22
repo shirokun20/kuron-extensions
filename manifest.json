@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-22T19:41:59.960865+07:00",
+    "lastUpdated": "2026-12-22T19:56:36.337771+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -3356,7 +3356,7 @@
         },
         {
             "id": "schale-network",
-            "version": "2.0.2",
+            "version": "2.0.3",
             "url": "config/en/schale-network-config.json",
             "meta": {
                 "displayName": "Koakuma (Schale Network)",
@@ -3366,7 +3366,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 11,
+                "sizeKb": 12,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
                 "exposure": "adult",
@@ -3376,8 +3376,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "5688c464b3655045ede5a659644324b2e33487e4d1b0a7b7bfccdbfa0b134187",
-            "updatedAt": "2026-12-22T19:41:59.960865+07:00"
+            "checksum": "4437a396b518680117ae56e540ef89c17c1fb89b41728e81f32b4b3653814fc4",
+            "updatedAt": "2026-12-22T19:56:36.337771+07:00"
         },
         {
             "id": "scythescanscom",
