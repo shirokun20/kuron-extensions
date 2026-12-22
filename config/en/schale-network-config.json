@@ -1,15 +1,16 @@
 {
   "source": "schale-network",
   "idType": "real",
-  "version": "1.0.3",
+  "version": "2.0.0",
   "enabled": true,
   "defaultLanguage": "english",
-  "baseUrl": "https://api.schale.network",
+  "baseUrl": "https://koakuma.moe",
   "ui": {
-    "displayName": "Schale Network",
+    "displayName": "Koakuma (Schale Network)",
+    "description": "Koakuma (formerly Schale Network) doujinshi gallery via the Koakuma JSON:API",
     "iconPath": "./images/schale-network.png",
     "brandColor": "#7B68EE",
-    "openInBrowserUrl": "https://niyaniya.moe/",
+    "openInBrowserUrl": "https://koakuma.moe/",
     "exposure": "adult",
     "contentMode": "read",
     "languages": [
@@ -17,12 +18,19 @@
     ]
   },
   "network": {
-    "requiresBypass": false,
+    "requiresBypass": true,
     "headers": {
+      "Accept": "application/vnd.api+json",
       "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
-      "Referer": "https://niyaniya.moe/",
-      "Origin": "https://niyaniya.moe"
+      "Referer": "https://koakuma.moe",
+      "Origin": "https://koakuma.moe"
     },
+    "allowedHosts": [
+      "koakuma.moe",
+      "koakuma.si",
+      "s1.ibarakasen.org",
+      "s2.ibarakasen.org"
+    ],
     "rateLimit": {
       "enabled": true,
       "requestsPerSecond": 2,
@@ -31,64 +39,39 @@
   },
   "api": {
     "enabled": true,
-    "url": "https://api.schale.network",
+    "url": "https://koakuma.moe/api/v1",
     "endpoints": {
-      "allGalleries": {
-        "path": "/books",
-        "params": {
-          "page": "{page}"
-        }
-      },
-      "latest": {
-        "path": "/books",
-        "params": {
-          "page": "{page}"
-        }
-      },
-      "search": {
-        "path": "/books",
-        "params": {
-          "s": "{query}",
-          "page": "{page}"
-        }
-      },
-      "detail": {
-        "path": "/books/detail/{id}"
-      }
+      "allGalleries": "/galleries?page[number]={page}&page[size]=48",
+      "latest": "/galleries?page[number]={page}&page[size]=48",
+      "search": "/galleries?filter[q]={query}&page[number]={page}&page[size]=48",
+      "detail": "/galleries/{id}"
     },
     "list": {
-      "items": "$.entries[*]",
+      "items": "$.data[*]",
       "pagination": {
         "currentPage": {
-          "path": "$.page"
+          "path": "$.meta.page.number"
         },
         "limit": {
-          "path": "$.limit"
+          "path": "$.meta.page.size"
         },
         "total": {
-          "path": "$.total"
+          "path": "$.meta.page.total"
         }
       },
       "fields": {
         "id": {
-          "selector": "$.id",
-          "composeWith": {
-            "field": "key",
-            "joiner": "/"
-          }
-        },
-        "key": {
-          "selector": "$.key"
+          "selector": "$.id"
         },
         "title": {
           "transform": "cleanText",
-          "selector": "$.title"
+          "selector": "$.attributes.title"
         },
         "coverUrl": {
-          "selector": "$.thumbnail.path"
+          "selector": "$.attributes.cover.url"
         },
         "pageCount": {
-          "selector": "$.pages"
+          "selector": "$.attributes.pages"
         }
       }
     },
@@ -96,42 +79,32 @@
       "fields": {
         "title": {
           "transform": "cleanText",
-          "selector": "$.title"
-        },
-        "key": {
-          "selector": "$.key"
+          "selector": "$.data.attributes.title"
         },
         "uploadDate": {
-          "selector": "$.created_at",
+          "selector": "$.data.attributes.published_at",
           "optional": true
         },
         "coverUrl": {
-          "type": "coverBuilder",
-          "template": "{mangaId}{fileName}",
-          "mangaIdPath": "$.thumbnails.base",
-          "filenamePath": "$.thumbnails.main.path"
-        },
-        "tagObjects": {
-          "type": "tagObjects",
-          "selector": "$.tags[*]",
-          "fields": {
-            "name": {
-              "selector": "$.name"
-            },
-            "count": {
-              "selector": "$.count"
-            },
-            "namespace": {
-              "selector": "$.namespace"
-            }
-          }
+          "selector": "$.data.attributes.cover.url"
         }
       }
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "chapter": "/g/{id}/read/1"
     },
-    "images": {
-      "mode": "schaleData",
-      "quality": "0",
-      "dataSelector": "$.data.0"
+    "selectors": {
+      "reader": {
+        "mode": "webviewDom",
+        "visibleOnly": true,
+        "images": {
+          "selector": "img[src*='/data/optimized/']",
+          "attribute": "src"
+        }
+      }
     }
   },
   "features": {
@@ -139,24 +112,24 @@
     "contentByTag": true,
     "comments": false,
     "related": false,
-    "download": true,
-    "favorite": true,
+    "download": false,
+    "favorite": false,
     "chapters": false,
     "offlineMode": true,
     "generatePdf": true
   },
   "schemaVersion": "2.0",
-  "contentIdPattern": "/books/detail/(\\d+/[a-f0-9]+)",
+  "contentIdPattern": "(\\d+)$",
   "searchForm": {
     "urlPattern": "search",
     "params": {
       "query": {
-        "queryParam": "s",
+        "queryParam": "filter[q]",
         "type": "text",
         "placeholder": "Search by title, tag:name, artist:name..."
       },
       "page": {
-        "queryParam": "page",
+        "queryParam": "page[number]",
         "type": "page"
       }
     }
@@ -165,221 +138,222 @@
     "tagQueryMapping": {
       "tag": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "tag:\"^",
         "valueSuffix": "$\""
       },
       "artist": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "artist:\"^",
         "valueSuffix": "$\""
       },
       "author": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "artist:\"^",
         "valueSuffix": "$\""
       },
       "circle": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "circle:\"^",
         "valueSuffix": "$\""
       },
       "group": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "circle:\"^",
         "valueSuffix": "$\""
       },
       "parody": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "parody:\"^",
         "valueSuffix": "$\""
       },
       "magazine": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "magazine:\"^",
         "valueSuffix": "$\""
       },
       "character": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "character:\"^",
         "valueSuffix": "$\""
       },
       "cosplayer": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "cosplayer:\"^",
         "valueSuffix": "$\""
       },
       "uploader": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "uploader:\"^",
         "valueSuffix": "$\""
       },
       "male": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "male:\"^",
         "valueSuffix": "$\""
       },
       "female": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "female:\"^",
         "valueSuffix": "$\""
       },
       "mixed": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "mixed:\"^",
         "valueSuffix": "$\""
       },
       "language": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "language:\"^",
         "valueSuffix": "$\""
       },
       "other": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "other:\"^",
         "valueSuffix": "$\""
       },
       "reclass": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "reclass:\"^",
         "valueSuffix": "$\""
       },
       "0": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "tag:\"^",
         "valueSuffix": "$\""
       },
       "1": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "artist:\"^",
         "valueSuffix": "$\""
       },
       "2": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "circle:\"^",
         "valueSuffix": "$\""
       },
       "3": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "parody:\"^",
         "valueSuffix": "$\""
       },
       "4": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "magazine:\"^",
         "valueSuffix": "$\""
       },
       "5": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "character:\"^",
         "valueSuffix": "$\""
       },
       "6": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "cosplayer:\"^",
         "valueSuffix": "$\""
       },
       "7": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "uploader:\"^",
         "valueSuffix": "$\""
       },
       "8": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "male:\"^",
         "valueSuffix": "$\""
       },
       "9": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "female:\"^",
         "valueSuffix": "$\""
       },
       "10": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "mixed:\"^",
         "valueSuffix": "$\""
       },
       "11": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "language:\"^",
         "valueSuffix": "$\""
       },
       "12": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "other:\"^",
         "valueSuffix": "$\""
       },
       "13": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "reclass:\"^",
         "valueSuffix": "$\""
       },
       "default": {
         "mode": "rawParam",
-        "param": "s",
+        "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "tag:\"^",
         "valueSuffix": "$\""
       }
     }
-  }
+  },
+  "notes": "Koakuma rewrite v2.0.0 (Item 186): api.schale.network is DNS NXDOMAIN (dead) and niyaniya.moe now serves a pointer page to koakuma.moe/koakuma.si; the library is the former Schale Network content rebranded as Koakuma (official mirrors: koakuma.moe, koakuma.si, niyaniya.moe). Native no-cookie calls to /api/v1/* return 403 age-gate (only /api/v1/openapi.yaml is public); HTML is gated by Anubis PoW plus the age form (POST /age) and the reader additionally by a daily Cloudflare Turnstile quick-check, so this config requires the pending nhasixapp patch routing SchaleSourceFactory to GenericBypassSourceFactory with age-gate/Anubis/Turnstile detection (network.requiresBypass:true) - without that patch the source stays blocked. The Koakuma JSON:API omits gallery tags for requests without an API key (relationships.tags.data is empty), so genre/tag/author/artist browsing goes through search filter[q] exact anchors, not detail tagObjects. Page and thumbnail files on s1/s2.ibarakasen.org are open without Referer or cookies; the reader still uses visible WebView DOM (webviewDom) because page URLs exist only in the age/Anubis/Turnstile-gated reader HTML and no API page endpoint exists."
 }

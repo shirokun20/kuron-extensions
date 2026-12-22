@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-21T22:54:44.416812+07:00",
+    "lastUpdated": "2026-12-22T18:14:20.454589+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -3356,19 +3356,19 @@
         },
         {
             "id": "schale-network",
-            "version": "1.0.3",
+            "version": "2.0.0",
             "url": "config/en/schale-network-config.json",
             "meta": {
-                "displayName": "Schale Network",
-                "description": "Doujinshi reader via schale.network API",
+                "displayName": "Koakuma (Schale Network)",
+                "description": "Koakuma (formerly Schale Network) doujinshi gallery via the Koakuma JSON:API",
                 "iconUrl": "images/schale-network.png",
                 "contentType": "doujinshi",
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 9,
-                "bypassStatus": "none",
-                "requiresBypass": false,
+                "sizeKb": 10,
+                "bypassStatus": "lazy",
+                "requiresBypass": true,
                 "exposure": "adult",
                 "contentMode": "read",
                 "languages": [
@@ -3376,8 +3376,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "7f8a33863fc12085ab16194b50c11d40fd51a718064288bf2047bb6ca85bf737",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "84967482373cb5e300a892a7385708da1b769773f5d679527ccda9d9dc4ec7b3",
+            "updatedAt": "2026-12-22T18:14:20.454589+07:00"
         },
         {
             "id": "scythescanscom",
