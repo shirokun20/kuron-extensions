@@ -1,7 +1,8 @@
 {
   "source": "schale-network",
   "idType": "real",
-  "version": "2.0.3",
+  "version": "2.0.6",
+  "minAppVersion": "0.11.0",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://koakuma.moe",
@@ -122,7 +123,7 @@
     "generatePdf": true
   },
   "schemaVersion": "2.0",
-  "contentIdPattern": "(\\d+)$",
+  "contentIdPattern": "^(?:https?://[^/?#]+)?(?:(?:/[^/?#]{1,64})*?/(?:g|galleries|books/detail)/|/)?(\\d+)(?:/[a-f0-9]+)?(?:$|[/?#])",
   "searchForm": {
     "urlPattern": "search",
     "params": {
@@ -144,219 +145,250 @@
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "tag:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "artist": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "artist:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "author": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "artist:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "circle": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "group:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "group": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "group:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "parody": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "parody:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "magazine": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "magazine:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "character": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "character:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "cosplayer": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "cosplayer:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "uploader": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "uploader:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "male": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "male:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "female": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "female:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "mixed": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "mixed:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "language": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "language:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "other": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "other:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "reclass": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "reclass:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "0": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "tag:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "1": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "artist:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "2": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "group:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "3": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "parody:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "4": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "magazine:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "5": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "character:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "6": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "cosplayer:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "7": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "uploader:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "8": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "male:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "9": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "female:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "10": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "mixed:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "11": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "language:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "12": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "other:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "13": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "reclass:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       },
       "default": {
         "mode": "rawParam",
         "param": "filter[q]",
         "valueSource": "tagName",
         "valuePrefix": "tag:\"",
-        "valueSuffix": "$\""
+        "valueSuffix": "$\"",
+        "requiredPattern": "^[^&+%\"\\\\\\n\\r]+$"
       }
     }
   },
-  "notes": "Koakuma rewrite v2.0.0 (Item 186), reader fix v2.0.1 (Item 192): api.schale.network is DNS NXDOMAIN (dead) and niyaniya.moe now serves a pointer page to koakuma.moe/koakuma.si; the library is the former Schale Network content rebranded as Koakuma (official mirrors: koakuma.moe, koakuma.si, niyaniya.moe). Native no-cookie calls to /api/v1/* return 403 age-gate (only /api/v1/openapi.yaml is public); HTML is gated by Anubis PoW plus the age form (POST /age) and the reader additionally by a daily Cloudflare Turnstile quick-check, so this config requires the pending nhasixapp patch routing SchaleSourceFactory to GenericBypassSourceFactory with age-gate/Anubis/Turnstile detection (network.requiresBypass:true) - without that patch the source stays blocked. The Koakuma JSON:API omits gallery tags for requests without an API key (relationships.tags.data is empty), so genre/tag/author/artist browsing goes through search filter[q] exact anchors. Split layout v2.0.2: list/search stay on REST (/api/v1/galleries) while detail routes to the HTML scraper (/g/{id}, no scraper.urlPatterns.home key) so full detail tags are available without an API key (live /g/77809: single h1#gallery-title = gallery title; first img[src*=\"/data/thumbnails/\"] = cover, og:image is the generic site image; dl a[href^=\"/tags/\"] with groupSelector \"dt\" yields all 12 tags across language/artist/female/male/other/uploader). Depends on the pending nhasixapp patch (Item 193): generic groupSelector in extractTagObjects + HTTP 2xx Anubis PoW bypass triggering; without it detail tags stay ungrouped/blocked. Page and thumbnail files on s1/s2.ibarakasen.org are open without Referer or cookies; the reader uses visible WebView DOM (webviewDom, visibleOnly:true) because page URLs exist only in the age/Anubis/Turnstile-gated reader HTML and no API page endpoint exists. Reader images use a[data-reader-preview] @data-src: all page URLs exist upfront in the preview strip (.moe/77809: 311/311, .si/79089: 42/42), quality-agnostic (Optimized/Original), no Next link exists; the previous img[src*='/data/optimized/'] only saw the 4 preloaded <img> elements because the rest are data:image/svg+xml placeholders. Daily Turnstile /clearance auto-fills the token but still requires one manual click on \"Continue to the reader\" (hence visibleOnly). Tag-search fix v2.0.3 (live-verified 2026-12-22, Orca Browser): Koakuma exact syntax is a trailing $ inside the quotes (female:\"big breasts$\" = 26903 vs female:\"^big breasts$\" = 0; a $ after the closing quote is HTTP 400), so every tagQueryMapping entry drops the ^ anchor and keeps the $\" suffix; group now uses the canonical group: namespace (circle: is only its short alias, also 31) and author stays mapped to artist: (author: is not a namespace, 0 results)."
+  "notes": "Koakuma rewrite v2.0.0 (Item 186), reader fix v2.0.1 (Item 192): api.schale.network is DNS NXDOMAIN (dead) and niyaniya.moe now serves a pointer page to koakuma.moe/koakuma.si; the library is the former Schale Network content rebranded as Koakuma (official mirrors: koakuma.moe, koakuma.si, niyaniya.moe). Native no-cookie calls to /api/v1/* return 403 age-gate (only /api/v1/openapi.yaml is public); HTML is gated by Anubis PoW plus the age form (POST /age) and the reader additionally by a daily Cloudflare Turnstile quick-check, so this config requires the pending nhasixapp patch routing SchaleSourceFactory to GenericBypassSourceFactory with age-gate/Anubis/Turnstile detection (network.requiresBypass:true) - without that patch the source stays blocked. The Koakuma JSON:API omits gallery tags for requests without an API key (relationships.tags.data is empty), so genre/tag/author/artist browsing goes through search filter[q] exact anchors. Split layout v2.0.2: list/search stay on REST (/api/v1/galleries) while detail routes to the HTML scraper (/g/{id}, no scraper.urlPatterns.home key) so full detail tags are available without an API key (live /g/77809: single h1#gallery-title = gallery title; first img[src*=\"/data/thumbnails/\"] = cover, og:image is the generic site image; dl a[href^=\"/tags/\"] with groupSelector \"dt\" yields all 12 tags across language/artist/female/male/other/uploader). Depends on the pending nhasixapp patch (Item 193): generic groupSelector in extractTagObjects + HTTP 2xx Anubis PoW bypass triggering; without it detail tags stay ungrouped/blocked. Page and thumbnail files on s1/s2.ibarakasen.org are open without Referer or cookies; the reader uses visible WebView DOM (webviewDom, visibleOnly:true) because page URLs exist only in the age/Anubis/Turnstile-gated reader HTML and no API page endpoint exists. Reader images use a[data-reader-preview] @data-src: all page URLs exist upfront in the preview strip (.moe/77809: 311/311, .si/79089: 42/42), quality-agnostic (Optimized/Original), no Next link exists; the previous img[src*='/data/optimized/'] only saw the 4 preloaded <img> elements because the rest are data:image/svg+xml placeholders. Daily Turnstile /clearance auto-fills the token but still requires one manual click on \"Continue to the reader\" (hence visibleOnly). Tag-search fix v2.0.3 (live-verified 2026-12-22, Orca Browser): Koakuma exact syntax is a trailing $ inside the quotes (female:\"big breasts$\" = 26903 vs female:\"^big breasts$\" = 0; a $ after the closing quote is HTTP 400), so every tagQueryMapping entry drops the ^ anchor and keeps the $\" suffix; group now uses the canonical group: namespace (circle: is only its short alias, also 31) and author stays mapped to artist: (author: is not a namespace, 0 results). 2.0.4 (2026-12-22): legacy pre-2.0 Schale ids {numeric}/{hexkey} (old composeWith field 'key') now parse via contentIdPattern extracting the numeric part - bare numeric Koakuma ids unchanged (Dart probe: bare, legacy composite and /read/1 URLs all yield the numeric id). Live Orca Browser check: /g/{id}/{key} is a 404 route on koakuma.moe, so already-stored composite ids still need an app-side strip before /g/{id} substitution; newly parsed/shared legacy URLs normalize correctly. Every tagQueryMapping entry now carries requiredPattern rejecting tag names containing &, +, %, a double quote or backslash: the app tag resolver returns an empty query for such names instead of emitting a raw:filter[q] string that the REST adapter's raw parser would split on & or decode corruptly (its rebuild step already encodeQueryComponents the value; the pre-parse is the corruption point). minAppVersion 0.11.0 gates builds carrying the GenericBypassSourceFactory routing, generic groupSelector and HTTP 2xx Anubis/entity bypass fixes this source requires (nhasixapp pubspec 0.11.0+41 at the fix commits). Known gap: GenericBypassSourceFactory does not yet wire network.rateLimit (Wave 2 app-side fix), so the declared 2rps/2-concurrent limit is unenforced on the bypass path. Codex re-audit fix (2.0.5): contentIdPattern anchored to gallery paths only (g/, galleries/, books/detail/) or a bare numeric/composite id at string start - it can no longer capture the 1 from /api/v1/ ahead of the real gallery id (Dart probe: /api/v1/galleries/77809, /g/77809, bare 77809 and legacy 77809/abc123 all yield 77809; /tags/123 and /api/v1/openapi.yaml yield no match; isValidContentId still accepts bare and legacy composite ids). Codex re-audit fix (2.0.6): contentIdPattern now anchored at ^ with an optional http(s) origin, so query text such as ?next=/g/999 can never be captured as an id (Dart probe: ?next=/g/999 -> no match; https://koakuma.moe/api/v1/galleries/77809, https://koakuma.moe/g/77809, /g/77809, bare 77809 and legacy 77809/abc123 -> 77809; /tags/123 and openapi.yaml -> no match)."
 }

@@ -2,7 +2,7 @@
   "source": "asiangirl",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://asiangirl.porn",
@@ -29,6 +29,10 @@
     "imageHeaders": {
       "Referer": "https://asiangirl.porn/"
     },
+    "allowedHosts": [
+      "cdnlab.live",
+      "ppp.porn"
+    ],
     "rateLimit": {
       "enabled": true,
       "requestsPerSecond": 2,
@@ -158,10 +162,14 @@
           "container": "section.max-width-md.margin-x-auto.margin-bottom-lg",
           "selector": "script",
           "attribute": "",
-          "regex": "var\\s+stream\\s*=\\s*'(https://[^\\s'\\\"?#/]+/[^\\s'\\\"?#]*\\.m3u8(?:\\?[^\\s'\\\"#]*)?)'",
+          "regex": "var\\s+stream\\s*=\\s*'(https://(?:[a-z0-9]+\\.)+(?:cdnlab\\.live|ppp\\.porn)/stream/(?:(?:%[0-9A-Fa-f]{2}|[^\\s'\"?#%\\\\/.]){1,128}/)*(?:%[0-9A-Fa-f]{2}|[^\\s'\"?#%\\\\/.]){1,128}\\.m3u8(?:\\?(?:%[0-9A-Fa-f]{2}|[^\\s'\"#%\\\\]){0,1024})?)'",
           "mode": "directExtract",
           "fallbackToPage": true,
-          "referer": "https://asiangirl.porn/"
+          "referer": "https://asiangirl.porn/",
+          "allowedHosts": [
+            "cdnlab.live",
+            "ppp.porn"
+          ]
         }
       }
     },
@@ -190,5 +198,5 @@
     "supportsAuth": false,
     "contentByTag": true
   },
-  "notes": "2026-12-21 (Codex re-audit fix, 1.0.1): Dart html 0.15.7 querySelector lacks relational and nth-from-end pseudo-classes (throws UnimplementedError), so listing containers are plain .card-video and ad/outbound cards are discarded by the empty-ID filter (id/title selector .card-video__title a[href*=\"/v/\"] matches no anchor in ad cards). Live curl (browser UA): /new/ 24 cards, /new/1338/ last page (21 cards), /search/?q=asian 24 cards + async p2 fragment 5 cards (block_id=list_videos_videos_list_search_result&from_videos={page}), /categories/japan/ 24 + async p2 24 cards (block_id=list_videos_common_videos_list&from={page}). Pagination total now from numeric pager anchors (.pagination__list > li > a.pagination__item[href]; adapter parses link TEXT: home last text 1338, search texts 1/2 (hrefs are #search placeholders), category texts incl 502 (hrefs #videos)). Next signal (.pagination__list > li:last-child > a.pagination__item:not(.pagination__item--disabled)[href]:not([href=\"\"]); :last-child/:not ARE supported by html 0.15.7) added to home/search/genre so hasNext is true off the last page (on the last page the next anchor is disabled with empty/fragment href); page>=2 still via explicit async {page} templates. KNOWN nhasixapp gap: adapter cursor cache stores the fragment nextPageUrl (#search/#videos resolved) from page 1 and it takes precedence over the searchPage/genreSearchPage template on sequential page-2 requests in-session (cold-cache page>=2 uses the async template correctly; overlap guard stops duplicate-page looping) - needs adapter-side guard for fragment hrefs. Detail /v/{id}/: h2.content-details__title, og:image, .content-details__meta a[href*=\"/categories/\"] (genres). Reader: script var stream HLS regex tightened to https://[^\\s'\"?]+\\.m3u8 with optional query kept separate; live extracted URL GET 200 #EXTM3U; fallbackToPage=true kept (adds Web Page fallback entry only, directExtract HLS unaffected). GET 200 verified live. Final tiny fix (1.0.1): HLS regex excludes # from host/path and requires at least one / before the *.m3u8 path (rejects https://cdn.example/v/a#foo.m3u8 and https://cdn.example.m3u8); honest pagination status in SUPPORT-CONFIG.md (search/genre async page&gt;=2 sequential in-session pending nhasixapp fragment guard)."
+  "notes": "2026-12-21 (Codex re-audit fix, 1.0.1): Dart html 0.15.7 querySelector lacks relational and nth-from-end pseudo-classes (throws UnimplementedError), so listing containers are plain .card-video and ad/outbound cards are discarded by the empty-ID filter (id/title selector .card-video__title a[href*=\"/v/\"] matches no anchor in ad cards). Live curl (browser UA): /new/ 24 cards, /new/1338/ last page (21 cards), /search/?q=asian 24 cards + async p2 fragment 5 cards (block_id=list_videos_videos_list_search_result&from_videos={page}), /categories/japan/ 24 + async p2 24 cards (block_id=list_videos_common_videos_list&from={page}). Pagination total now from numeric pager anchors (.pagination__list > li > a.pagination__item[href]; adapter parses link TEXT: home last text 1338, search texts 1/2 (hrefs are #search placeholders), category texts incl 502 (hrefs #videos)). Next signal (.pagination__list > li:last-child > a.pagination__item:not(.pagination__item--disabled)[href]:not([href=\"\"]); :last-child/:not ARE supported by html 0.15.7) added to home/search/genre so hasNext is true off the last page (on the last page the next anchor is disabled with empty/fragment href); page>=2 still via explicit async {page} templates. KNOWN nhasixapp gap: adapter cursor cache stores the fragment nextPageUrl (#search/#videos resolved) from page 1 and it takes precedence over the searchPage/genreSearchPage template on sequential page-2 requests in-session (cold-cache page>=2 uses the async template correctly; overlap guard stops duplicate-page looping) - needs adapter-side guard for fragment hrefs. Detail /v/{id}/: h2.content-details__title, og:image, .content-details__meta a[href*=\"/categories/\"] (genres). Reader: script var stream HLS regex tightened to https://[^\\s'\"?]+\\.m3u8 with optional query kept separate; live extracted URL GET 200 #EXTM3U; fallbackToPage=true kept (adds Web Page fallback entry only, directExtract HLS unaffected). GET 200 verified live. Final tiny fix (1.0.1): HLS regex excludes # from host/path and requires at least one / before the *.m3u8 path (rejects https://cdn.example/v/a#foo.m3u8 and https://cdn.example.m3u8); honest pagination status in SUPPORT-CONFIG.md (search/genre async page&gt;=2 sequential in-session pending nhasixapp fragment guard). 2026-12-22 (1.0.2, Orca Browser live): HLS regex pinned to the observed CDN host families (*.cdnlab.live and *.ppp.porn - the subdomain label rotates per video; both suffixes verified on live detail pages) with the /stream/ path shape, bounded dot-free segments (<=128 chars) and well-formed %HH-only path/query token alphabets, so malformed %, JS escapes, raw backslashes and lookalike/suffix/userinfo hosts are rejected whole instead of truncated at an escape; network.allowedHosts and reader.video.allowedHosts now list cdnlab.live and ppp.porn (regex remains the strict gate). Dart RegExp probe: all live URLs accepted; malformed, lookalike and 200k-char hostile inputs rejected in <=5ms."
 }

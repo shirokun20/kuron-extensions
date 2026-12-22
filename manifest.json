@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-22T20:42:29.431023+07:00",
+    "lastUpdated": "2026-12-22T21:08:16.137135+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -923,7 +923,7 @@
         },
         {
             "id": "asiangirl",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/asiangirl-config.json",
             "meta": {
                 "displayName": "AsianGirl",
@@ -933,7 +933,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 8,
+                "sizeKb": 9,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -945,8 +945,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "98eb6cfa33cc0969b00bfb735d0f662775bfbf45e9f037b329e40dbd15234aa4",
-            "updatedAt": "2026-12-21T20:44:43.978806+07:00"
+            "checksum": "53749ac033a8ea3f1afa010e066e405ba4a273bbd50b14ac518a7f04665caf8f",
+            "updatedAt": "2026-12-22T20:57:08.917899+07:00"
         },
         {
             "id": "asmhentai",
@@ -1702,7 +1702,7 @@
         },
         {
             "id": "hentaimoon",
-            "version": "1.0.5",
+            "version": "1.0.9",
             "url": "config/en/hentaimoon-config.json",
             "meta": {
                 "displayName": "Hentai Moon",
@@ -1712,7 +1712,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 7,
+                "sizeKb": 11,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -1724,8 +1724,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "4d65c94c9344263c061e195d3d3e6ef0142ef779fbc79c88d7c91957751765b7",
-            "updatedAt": "2026-12-21T22:54:44.416812+07:00"
+            "checksum": "70e95c6da4f5fa4c1f7498c954fd078621f5bbd74646497986f7aa4244121a7c",
+            "updatedAt": "2026-12-22T21:08:16.137135+07:00"
         },
         {
             "id": "hentainexus",
@@ -3383,7 +3383,7 @@
         },
         {
             "id": "schale-network",
-            "version": "2.0.3",
+            "version": "2.0.6",
             "url": "config/en/schale-network-config.json",
             "meta": {
                 "displayName": "Koakuma (Schale Network)",
@@ -3393,7 +3393,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 12,
+                "sizeKb": 15,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
                 "exposure": "adult",
@@ -3403,8 +3403,9 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "4437a396b518680117ae56e540ef89c17c1fb89b41728e81f32b4b3653814fc4",
-            "updatedAt": "2026-12-22T19:56:36.337771+07:00"
+            "checksum": "9f1dc0a2f5bc6aa4c1ec0c559c20f3986affb596af9447d08260dbccf9214199",
+            "updatedAt": "2026-12-22T21:03:49.151773+07:00",
+            "minAppVersion": "0.11.0"
         },
         {
             "id": "scythescanscom",
@@ -3638,7 +3639,7 @@
         },
         {
             "id": "xvideos",
-            "version": "1.0.1",
+            "version": "1.0.3",
             "url": "config/en/xvideos-config.json",
             "meta": {
                 "displayName": "XVideos",
@@ -3648,7 +3649,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 8,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -3660,8 +3661,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "1785ec97c7050f2e8f9c8e95375871bf468b271f387baaae1debb3d675fecede",
-            "updatedAt": "2026-12-21T20:44:43.978806+07:00"
+            "checksum": "4454d67b46f6c602c6575445541f0a2beec8dfcf6b1aa7eff98776e312452202",
+            "updatedAt": "2026-12-22T21:00:31.096506+07:00"
         },
         {
             "id": "yakshacomicscom",
@@ -4185,7 +4186,7 @@
         },
         {
             "id": "hentaicosplay",
-            "version": "1.0.6",
+            "version": "1.0.10",
             "url": "config/global/hentaicosplay-config.json",
             "meta": {
                 "displayName": "Hentai Cosplay",
@@ -4195,7 +4196,7 @@
                 "language": "global",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 8,
+                "sizeKb": 11,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
                 "exposure": "adult",
@@ -4204,8 +4205,8 @@
                     "all"
                 ]
             },
-            "checksum": "baa1d68c3db4dd663c1dfbd04d9b5588cb5d3c73c1e0e11ba91cf51132fead9a",
-            "updatedAt": "2026-12-21T20:06:14.157920+07:00"
+            "checksum": "48a1bff69b744de4d989f70f6c84082db7dc87fa2d2e91a7c2b58f1a690e388c",
+            "updatedAt": "2026-12-22T21:08:16.137135+07:00"
         },
         {
             "id": "hitomi",

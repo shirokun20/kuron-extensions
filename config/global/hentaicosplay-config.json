@@ -1,7 +1,7 @@
 {
   "source": "hentaicosplay",
   "idType": "slug",
-  "version": "1.0.6",
+  "version": "1.0.10",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentai-cosplay-xxx.com",
@@ -112,6 +112,14 @@
         "url": "/search-video/page/{page}/",
         "inherits": "videoHome"
       },
+      "videoSearch": {
+        "url": "/search-video/keyword/{query}/",
+        "inherits": "videoHome"
+      },
+      "videoSearchPage": {
+        "url": "/search-video/keyword/{query}/page/{page}/",
+        "inherits": "videoSearch"
+      },
       "detail": "/{id}",
       "chapter": "/{id}"
     },
@@ -147,7 +155,7 @@
           "container": ".video-container",
           "selector": "video source, video",
           "attribute": "src",
-          "regex": "(https://(?:[a-z0-9-]+\\.)*videos-uploader\\.com/video/[^\"'\\s]+\\.m3u8)",
+          "regex": "^(https://(?:[a-z0-9-]{1,63}\\.){0,4}videos-uploader\\.com/video/(?:(?:%[0-9A-Fa-f]{2}|[^\\s\"'<>#%\\\\/?]){1,128}/)*(?:%[0-9A-Fa-f]{2}|[^\\s\"'<>#%\\\\/?]){1,128}\\.m3u8(?:\\?(?:%[0-9A-Fa-f]{2}|[^\\s\"'<>#%\\\\]){0,1024})?)$",
           "referer": "https://hentai-cosplay-xxx.com/",
           "allowedHosts": [
             "videos-uploader.com",
@@ -157,6 +165,7 @@
       }
     },
     "routing": {
+      "bareSlugFallbackPrefix": "image",
       "defaultCategory": "Images",
       "categoryPatterns": {
         "Images": {
@@ -165,7 +174,9 @@
         },
         "Videos": {
           "firstPage": "videoHome",
-          "paged": "videoHomePage"
+          "paged": "videoHomePage",
+          "search": "videoSearch",
+          "searchPage": "videoSearchPage"
         }
       }
     }
@@ -199,7 +210,7 @@
       }
     }
   },
-  "notes": "2026-12-19: home list container simplified to #image-list > li (32/32 live). 2026-12-21: video support added, image gallery mode preserved (home /search/ 40 cards, reader #display_image_detail unchanged). Video listing /search-video/ (+/page/2/ 24 links) reuses #image-list > li cards with /video/<slug>/ hrefs; routed via scraper.routing.categoryPatterns (doujindesuv2 precedent) to new videoHome/videoHomePage patterns. URL identity is now composite: contentIdPattern /((?:image|video)/[^/]+)/, list ids capture image/<slug> or video/<slug> via regex, detail/chapter = /{id} (hdoujin-style composite id). NOTE: stored plain-slug image ids from <=1.0.5 will not resolve under /{id} (migration gap, app-side). Video playback: reader.video scoped to .video-container video source @src -> https://video17.videos-uploader.com/.../video.m3u8 (HLS, HTTP 200 #EXTM3U verified); generic reader infers .m3u8 -> hls (kuron_generic issue #68 path). 2026-12-21 Codex re-audit fixes: legacy plain-slug gallery IDs CANNOT be preserved together with video routing in one config (detail template is a single literal /{id} substitution via patternUrl; categoryPatterns only routes home/search browse pages, never detail) — composite image/<slug> + video/<slug> IDs kept, owner decision pending on migration/hold. Added searchForm category select (queryParam category, Images/Videos) feeding scraper.routing.categoryPatterns; Videos browse /search-video/ + /search-video/page/2/ verified 20 video cards per page in #image-list (page also carries 12 image cards, dropped by the /video/ id selector since empty-id items are skipped and videoHome declares no idFallbackSelectors). Detail title now '#title h2, h1#post_title' (live: image pages have only #title h2, video pages only h1#post_title — old #title h2 matched 0 on video). Detail coverUrl union gallery anchor + og:image meta with attribute chain [href, content] (live: video pages have 0 gallery anchors; og:image = static03.videos-uploader.com cover jpg). List id fallbacks folded into primary href selectors so every branch applies the composite regex (idFallbackSelectors removed — they leaked plain slugs). reader.video.regex constrains static candidates to HTTPS *.videos-uploader.com/video/*.m3u8 (allowedHosts only governs sniffing).",
+  "notes": "2026-12-19: home list container simplified to #image-list > li (32/32 live). 2026-12-21: video support added, image gallery mode preserved (home /search/ 40 cards, reader #display_image_detail unchanged). Video listing /search-video/ (+/page/2/ 24 links) reuses #image-list > li cards with /video/<slug>/ hrefs; routed via scraper.routing.categoryPatterns (doujindesuv2 precedent) to new videoHome/videoHomePage patterns. URL identity is now composite: contentIdPattern /((?:image|video)/[^/]+)/, list ids capture image/<slug> or video/<slug> via regex, detail/chapter = /{id} (hdoujin-style composite id). NOTE: stored plain-slug image ids from <=1.0.5 will not resolve under /{id} (migration gap, app-side). Video playback: reader.video scoped to .video-container video source @src -> https://video17.videos-uploader.com/.../video.m3u8 (HLS, HTTP 200 #EXTM3U verified); generic reader infers .m3u8 -> hls (kuron_generic issue #68 path). 2026-12-21 Codex re-audit fixes: legacy plain-slug gallery IDs CANNOT be preserved together with video routing in one config (detail template is a single literal /{id} substitution via patternUrl; categoryPatterns only routes home/search browse pages, never detail) — composite image/<slug> + video/<slug> IDs kept, owner decision pending on migration/hold. Added searchForm category select (queryParam category, Images/Videos) feeding scraper.routing.categoryPatterns; Videos browse /search-video/ + /search-video/page/2/ verified 20 video cards per page in #image-list (page also carries 12 image cards, dropped by the /video/ id selector since empty-id items are skipped and videoHome declares no idFallbackSelectors). Detail title now '#title h2, h1#post_title' (live: image pages have only #title h2, video pages only h1#post_title — old #title h2 matched 0 on video). Detail coverUrl union gallery anchor + og:image meta with attribute chain [href, content] (live: video pages have 0 gallery anchors; og:image = static03.videos-uploader.com cover jpg). List id fallbacks folded into primary href selectors so every branch applies the composite regex (idFallbackSelectors removed — they leaked plain slugs). reader.video.regex constrains static candidates to HTTPS *.videos-uploader.com/video/*.m3u8 (allowedHosts only governs sniffing). 2026-12-22 (1.0.7): routing.bareSlugFallbackPrefix = \"image\" opted in (Wave 1 nhasixapp SearchQueryRouting.normalizeBareContentId) so pre-1.0.6 stored bare image slugs resolve to image/<slug> under the /{id} detail template; composite ids pass through unchanged. Per-category video keyword search added and live-verified in Orca Browser: /search-video/keyword/{query}/ and /search-video/keyword/{query}/page/{page}/ return video cards with a keyword-preserving pager (the site mixes keyword matches with latest fill - 30/40 overlap vs the plain listing - so ranking stays the site's; the routes are real), wired as Videos.search/searchPage in categoryPatterns (engine resolveSearchPatternKey honors per-category search routes). reader.video.regex now keeps the optional ?query token inside capture group 1 instead of truncating at .m3u8; host/path shape unchanged (Dart probe: live video.m3u8 accepted with and without a query, poster jpg rejected). Codex re-audit fix (1.0.8): reader.video.regex rebuilt with the same deterministic discipline as the HLS pins elsewhere - bounded dot-free segments (<=128 chars, <=4 host labels), well-formed %HH-only path/query alphabets, and a strict end boundary after .m3u8/query (quote, whitespace, angle bracket or end of input) so .m3u8.html, .m3u8foo and #fragment junk are rejected whole instead of partially matched, while legitimate ?query tokens stay inside group 1; Dart probe: tokenized and bare live HLS accepted, suffix/fragment/malformed-% cases and 200k-char hostiles rejected in <=1ms. Codex re-audit fix (1.0.9): path segments now also exclude ?, so .m3u8 is required at the very end of the path (before ? or end of URL) - a .m3u8 appearing only inside a query value (e.g. /video/foo.html?x=a.m3u8, /video/foo?x=a.m3u8) can no longer complete a match by being absorbed into a path segment; legitimate ?query tokens after a path-final .m3u8 stay in group 1 (Dart probe: tokenized/bare HLS accepted, query-embedded .m3u8, .m3u8.html, .m3u8foo, #fragment and malformed-% rejected, 200k hostile <=1ms). Codex re-audit fix (1.0.10): regex anchored ^...$ so it only matches a whole URL value (the reader applies it to the src attribute value; a URL merely embedded inside another attribute or surrounding markup no longer matches), replacing the trailing boundary lookahead; Dart RegExp probe: tokenized and bare HLS accepted whole, embedded/suffixed/fragment/malformed-% values rejected, 200k near-match hostiles (pure run, suffix junk, query junk) all rejected with median <=0.05ms (15-run medians: 0.009ms / 0.010ms / 0.045ms).",
   "contentIdPattern": "/((?:image|video)/[^/]+)/",
   "features": {
     "comments": false,

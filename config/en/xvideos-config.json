@@ -2,7 +2,7 @@
   "source": "xvideos",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://www.xvideos.com",
@@ -29,6 +29,9 @@
     "imageHeaders": {
       "Referer": "https://www.xvideos.com/"
     },
+    "allowedHosts": [
+      "xvideos-cdn.com"
+    ],
     "rateLimit": {
       "enabled": true,
       "requestsPerSecond": 2,
@@ -60,7 +63,9 @@
           },
           "pagination": {
             "next": ".pagination a.next-page[href]",
-            "links": ".pagination ul li a[href]"
+            "links": ".pagination ul li a[href]",
+            "pageBase": 0,
+            "startPage": 0
           }
         }
       },
@@ -70,7 +75,15 @@
       },
       "search": {
         "url": "/?k={query}",
-        "inherits": "home"
+        "inherits": "home",
+        "list": {
+          "pagination": {
+            "next": ".pagination a.next-page[href]",
+            "links": ".pagination ul li a[href]",
+            "pageBase": 0,
+            "startPage": 0
+          }
+        }
       },
       "searchPage": {
         "url": "/?k={query}&p={page}",
@@ -118,10 +131,13 @@
           "container": "#video-player-bg",
           "selector": "script",
           "attribute": "",
-          "regex": "setVideoHLS\\(\\s*'(https://[^\\s'\\\"?#/]+/[^\\s'\\\"?#]*\\.m3u8(?:\\?[^\\s'\\\"#]*)?)'\\s*\\)",
+          "regex": "setVideoHLS\\(\\s*'(https://hls-cdn[0-9]+\\.xvideos-cdn\\.com/(?:(?:%[0-9A-Fa-f]{2}|[^\\s'\"?#%\\\\/.]){1,128}/)*(?:%[0-9A-Fa-f]{2}|[^\\s'\"?#%\\\\/.]){1,128}\\.m3u8(?:\\?(?:%[0-9A-Fa-f]{2}|[^\\s'\"#%\\\\]){0,1024})?)'\\s*\\)",
           "mode": "directExtract",
           "fallbackToPage": true,
-          "referer": "https://www.xvideos.com/"
+          "referer": "https://www.xvideos.com/",
+          "allowedHosts": [
+            "xvideos-cdn.com"
+          ]
         }
       }
     },
@@ -150,5 +166,5 @@
     "supportsAuth": false,
     "contentByTag": true
   },
-  "notes": "2026-12-21 (Codex re-audit fix, 1.0.1): Dart html 0.15.7 querySelector lacks the relational has pseudo-class, so container is plain .thumb-block; ad/outbound thumb-blocks discarded by empty-ID filter (id/title selector p.title a[href^=\"/video.\"]). ID capture now EID PLUS all canonical path segments: contentIdPattern+list regex /video\\.([^/?#]+(?:/[^/?#]+)*) - href /video.olvokft9c40/61159665/0/giving_step_sis... captures olvokft9c40/61159665/0/giving_step_sis...; reconstructed /video.{id}/ -> 302 -> canonical /video.<eid>/<slug> HTTP 200 (bare eid alone 404 verified live). Pagination total from numeric pager anchor TEXT (.pagination ul li a[href]; home /new/1 last text 5540, search ?k=asian last text 149 at p=148) instead of last-href parsing (/new/1000, ?p=148 and trailing-slash hrefs do not match adapter _pageNumFromUrl). Site page params are 0-indexed (p=1 = site page 2, /new/1 = page 2, /tags/{tag}/1 = page 2) while pager display numbers are 1-indexed. CURSOR-ONLY NOT ADOPTED (documented nhasixapp gap): _tryPrimeCursorPagination is disabled for *Page patterns (generic_scraper_adapter_browse.dart: patternKey.endsWith(Page) bails) and capped at _maxPrimePages=10 (generic_scraper_adapter.dart), so cold-cache deep paging via next-href chains alone cannot reach page >10; explicit {page} templates kept. Sequential paging works because the page-1 fetch caches the real a.next-page href (/new/1, ?k=..&p=1, /tags/{tag}/1) and the cursor cache takes precedence for page 2; cold-cache page>=2 uses the 1-indexed template and skips one site page (schema has no {page}-offset arithmetic). Live curl: / (48 thumb-blocks), /new/1 (27) + /new/2 (27, 0 overlap), /?k=asian (24) + &p=1 (24), /tags/asian (24) + /1 + /2. Detail: og:title, og:image, .video-tags-list a.is-keyword[href^=\"/tags/\"] (tags; no genreSearch: detail exposes no /c/ links, slugs carry numeric suffix ids). Reader: setVideoHLS HLS regex tightened to https://[^\\s'\"?]+\\.m3u8 with optional query separate (live URL path contains ==,token chars and ends /hls.m3u8) -> GET 200 #EXTM3U; fallbackToPage=true kept (Web Page fallback entry only, directExtract unaffected; MP4 fallback not used, 403 live). GET 200 verified live. Final tiny fix (1.0.1): HLS regex excludes # from host/path and requires at least one / before the *.m3u8 path (rejects https://cdn.example/v/a#foo.m3u8 and https://cdn.example.m3u8); honest pagination status in SUPPORT-CONFIG.md (cold-cache page&gt;=2 pending nhasixapp 0-indexed page-base fix)."
+  "notes": "2026-12-21 (Codex re-audit fix, 1.0.1): Dart html 0.15.7 querySelector lacks the relational has pseudo-class, so container is plain .thumb-block; ad/outbound thumb-blocks discarded by empty-ID filter (id/title selector p.title a[href^=\"/video.\"]). ID capture now EID PLUS all canonical path segments: contentIdPattern+list regex /video\\.([^/?#]+(?:/[^/?#]+)*) - href /video.olvokft9c40/61159665/0/giving_step_sis... captures olvokft9c40/61159665/0/giving_step_sis...; reconstructed /video.{id}/ -> 302 -> canonical /video.<eid>/<slug> HTTP 200 (bare eid alone 404 verified live). Pagination total from numeric pager anchor TEXT (.pagination ul li a[href]; home /new/1 last text 5540, search ?k=asian last text 149 at p=148) instead of last-href parsing (/new/1000, ?p=148 and trailing-slash hrefs do not match adapter _pageNumFromUrl). Site page params are 0-indexed (p=1 = site page 2, /new/1 = page 2, /tags/{tag}/1 = page 2) while pager display numbers are 1-indexed. CURSOR-ONLY NOT ADOPTED (documented nhasixapp gap): _tryPrimeCursorPagination is disabled for *Page patterns (generic_scraper_adapter_browse.dart: patternKey.endsWith(Page) bails) and capped at _maxPrimePages=10 (generic_scraper_adapter.dart), so cold-cache deep paging via next-href chains alone cannot reach page >10; explicit {page} templates kept. Sequential paging works because the page-1 fetch caches the real a.next-page href (/new/1, ?k=..&p=1, /tags/{tag}/1) and the cursor cache takes precedence for page 2; cold-cache page>=2 uses the 1-indexed template and skips one site page (schema has no {page}-offset arithmetic). Live curl: / (48 thumb-blocks), /new/1 (27) + /new/2 (27, 0 overlap), /?k=asian (24) + &p=1 (24), /tags/asian (24) + /1 + /2. Detail: og:title, og:image, .video-tags-list a.is-keyword[href^=\"/tags/\"] (tags; no genreSearch: detail exposes no /c/ links, slugs carry numeric suffix ids). Reader: setVideoHLS HLS regex tightened to https://[^\\s'\"?]+\\.m3u8 with optional query separate (live URL path contains ==,token chars and ends /hls.m3u8) -> GET 200 #EXTM3U; fallbackToPage=true kept (Web Page fallback entry only, directExtract unaffected; MP4 fallback not used, 403 live). GET 200 verified live. Final tiny fix (1.0.1): HLS regex excludes # from host/path and requires at least one / before the *.m3u8 path (rejects https://cdn.example/v/a#foo.m3u8 and https://cdn.example.m3u8); honest pagination status in SUPPORT-CONFIG.md (cold-cache page&gt;=2 pending nhasixapp 0-indexed page-base fix). 2026-12-22 (1.0.2, Orca Browser live): HLS regex pinned to hls-cdn[0-9]+.xvideos-cdn.com (hls-cdn77.xvideos-cdn.com observed on 3/3 live details) with bounded dot-free segments (<=128 chars) and well-formed %HH-only path/query token alphabets - malformed %, JS escapes, raw backslashes, fragment tails and lookalike/userinfo hosts are rejected whole; network.allowedHosts and reader.video.allowedHosts set to the xvideos-cdn.com suffix family (the regex stays the strict gate). Search pagination now opts into the Wave 1 0-indexed base (pagination.pageBase/startPage = 0, resolved by SearchQueryRouting.pageBaseFromPagination) on the search pattern only, so a cold-cache page>=2 emits p=1/p=2 instead of skipping one page, while home (/new/{page}) and tag pages keep their 1-indexed path bases; requires a nhasixapp build with SearchQueryRouting page-base support. Dart RegExp probe: live URLs accepted; malformed, lookalike and 200k-char hostile inputs rejected in <=5ms. Codex re-audit fix (1.0.3): cold-cache home/tag pagination no longer skips a page - home.list.pagination now also declares pageBase/startPage 0 (keys verified against nhasixapp 5f513922 SearchQueryRouting.pageBaseFromPagination: pageBase wins within a map, nearest-in-chain wins across patterns), so homePage /new/{page} and tagSearchPage /tags/{tag}/{page} emit site page 1 for UI page 2 (/new/1 and /tags/{tag}/1 are the live 0-indexed second pages) instead of skipping to the third; search keeps its own 0 base."
 }
