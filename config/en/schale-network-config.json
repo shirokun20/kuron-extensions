@@ -1,7 +1,7 @@
 {
   "source": "schale-network",
   "idType": "real",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://koakuma.moe",
@@ -101,8 +101,8 @@
         "mode": "webviewDom",
         "visibleOnly": true,
         "images": {
-          "selector": "img[src*='/data/optimized/']",
-          "attribute": "src"
+          "selector": "a[data-reader-preview]",
+          "attribute": "data-src"
         }
       }
     }
@@ -355,5 +355,5 @@
       }
     }
   },
-  "notes": "Koakuma rewrite v2.0.0 (Item 186): api.schale.network is DNS NXDOMAIN (dead) and niyaniya.moe now serves a pointer page to koakuma.moe/koakuma.si; the library is the former Schale Network content rebranded as Koakuma (official mirrors: koakuma.moe, koakuma.si, niyaniya.moe). Native no-cookie calls to /api/v1/* return 403 age-gate (only /api/v1/openapi.yaml is public); HTML is gated by Anubis PoW plus the age form (POST /age) and the reader additionally by a daily Cloudflare Turnstile quick-check, so this config requires the pending nhasixapp patch routing SchaleSourceFactory to GenericBypassSourceFactory with age-gate/Anubis/Turnstile detection (network.requiresBypass:true) - without that patch the source stays blocked. The Koakuma JSON:API omits gallery tags for requests without an API key (relationships.tags.data is empty), so genre/tag/author/artist browsing goes through search filter[q] exact anchors, not detail tagObjects. Page and thumbnail files on s1/s2.ibarakasen.org are open without Referer or cookies; the reader still uses visible WebView DOM (webviewDom) because page URLs exist only in the age/Anubis/Turnstile-gated reader HTML and no API page endpoint exists."
+  "notes": "Koakuma rewrite v2.0.0 (Item 186), reader fix v2.0.1 (Item 192): api.schale.network is DNS NXDOMAIN (dead) and niyaniya.moe now serves a pointer page to koakuma.moe/koakuma.si; the library is the former Schale Network content rebranded as Koakuma (official mirrors: koakuma.moe, koakuma.si, niyaniya.moe). Native no-cookie calls to /api/v1/* return 403 age-gate (only /api/v1/openapi.yaml is public); HTML is gated by Anubis PoW plus the age form (POST /age) and the reader additionally by a daily Cloudflare Turnstile quick-check, so this config requires the pending nhasixapp patch routing SchaleSourceFactory to GenericBypassSourceFactory with age-gate/Anubis/Turnstile detection (network.requiresBypass:true) - without that patch the source stays blocked. The Koakuma JSON:API omits gallery tags for requests without an API key (relationships.tags.data is empty), so genre/tag/author/artist browsing goes through search filter[q] exact anchors, not detail tagObjects. Page and thumbnail files on s1/s2.ibarakasen.org are open without Referer or cookies; the reader uses visible WebView DOM (webviewDom, visibleOnly:true) because page URLs exist only in the age/Anubis/Turnstile-gated reader HTML and no API page endpoint exists. Reader images use a[data-reader-preview] @data-src: all page URLs exist upfront in the preview strip (.moe/77809: 311/311, .si/79089: 42/42), quality-agnostic (Optimized/Original), no Next link exists; the previous img[src*='/data/optimized/'] only saw the 4 preloaded <img> elements because the rest are data:image/svg+xml placeholders. Daily Turnstile /clearance auto-fills the token but still requires one manual click on \"Continue to the reader\" (hence visibleOnly)."
 }
