@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-22T19:56:36.337771+07:00",
+    "lastUpdated": "2026-12-22T20:42:29.431023+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1171,6 +1171,33 @@
             },
             "checksum": "a4c35a785d9f3928981459e38ced7a0fa9c2584f9a67c45d31d832f86262835b",
             "updatedAt": "2026-12-19T09:13:14.137701+07:00"
+        },
+        {
+            "id": "eporner",
+            "version": "1.0.1",
+            "url": "config/en/eporner-config.json",
+            "meta": {
+                "displayName": "EPORNER",
+                "description": "EPORNER adult tube streaming via WebView-sniffed HLS (expiring, IP-bound URLs)",
+                "iconUrl": "images/eporner.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 10,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0"
+            },
+            "checksum": "a9f24371f36129bc80092e78d27d07ab8427e1924dce2f0082f8e653363b6c98",
+            "updatedAt": "2026-12-22T20:42:29.431023+07:00"
         },
         {
             "id": "erodrama",
@@ -3581,6 +3608,33 @@
             },
             "checksum": "8f211e5ad0c99dd8f46cf779a3575b28cd39546f240d2d469eaa103f4e0c4dc6",
             "updatedAt": "2026-12-18T23:07:13.245938+07:00"
+        },
+        {
+            "id": "xhamster",
+            "version": "1.0.1",
+            "url": "config/en/xhamster-config.json",
+            "meta": {
+                "displayName": "xHamster",
+                "description": "xHamster adult tube streaming with direct AV1 HLS playback",
+                "iconUrl": "images/xhamster.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 8,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0"
+            },
+            "checksum": "1a45d81c9ad5771cd890de5685afbc4ff5656fecc54c43e6cd9542e7a148018f",
+            "updatedAt": "2026-12-22T20:42:29.431023+07:00"
         },
         {
             "id": "xvideos",

@@ -1,0 +1,167 @@
+{
+  "source": "eporner",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.1",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://www.eporner.com",
+  "contentIdPattern": "/video-([^/]+)/",
+  "ui": {
+    "displayName": "EPORNER",
+    "iconPath": "./images/eporner.png",
+    "brandColor": "#E2231A",
+    "openInBrowserUrl": "https://www.eporner.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://www.eporner.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://www.eporner.com/"
+    },
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": ".mb",
+          "fields": {
+            "id": {
+              "selector": ".mbtit a[href*=\"/video-\"]",
+              "attribute": "href",
+              "regex": "/video-([^/]+)/"
+            },
+            "title": {
+              "selector": ".mbtit a[href*=\"/video-\"]",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".mbcontent img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": "a.nmnext[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search/{query}/",
+        "inherits": "home"
+      },
+      "genreSearch": {
+        "url": "/cat/{tag}/",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/cat/{tag}/{page}/",
+        "inherits": "genreSearch"
+      },
+      "tagSearch": {
+        "url": "/tag/{tag}/",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/tag/{tag}/{page}/",
+        "inherits": "tagSearch"
+      },
+      "detail": "/video-{id}/",
+      "chapter": "/video-{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "meta[property=\"og:title\"]",
+            "attribute": "content",
+            "transform": "cleanText",
+            "regex": "^(.+?)(?: - EPORNER)?$"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "genres": {
+            "selector": ".vit-category a[href*=\"/cat/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          },
+          "tags": {
+            "selector": ".vit-tag a[href*=\"/tag/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "#EPvideo",
+          "selector": "video",
+          "attribute": "src",
+          "regex": "^(https://(?:[a-z0-9-]+\\.)*eporner\\.com/[^\\s'\"?#]+\\.(?:m3u8|mp4|mpd|webm)(?:\\?[^\\s'\"#]*)?)$",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "referer": "https://www.eporner.com/",
+          "allowedHosts": [
+            "eporner.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "search",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": true,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New adult tube source (schemaVersion 2.0, videoLayout tube; sibling conventions asiangirl/xvideos, reader webviewSniff like hentaiocean). Live-verified 2026-12-22 in Orca Browser + curl: home / + /2/ and category /cat/cosplay/ + /2/ (59 .mb cards/page in SSR HTML and browser; next-only pagination a.nmnext - paginator shows a window of numbered links with no last-page/total link, so no links selector is declared to avoid a false total), tag /tag/{slug}/ + /2/. Listing container .mb, id/title .mbtit a[href*=/video-] (id = code only, slug dropped; bare /video-{id}/ 302 -> canonical slug URL verified), cover .mbcontent img @src. Search: site form POSTs /search/ and GET /search/{query}/ 302-redirects to /tag/{slug}/ (verified incl. exact-tag and nonsense queries), so search inherits home and sequential paging follows the tag page next cursor; NO searchPage template is declared because /search/{query}/{page}/ drops the page and lands on tag page 1 (verified live) - cold-cache search page>=2 is therefore unsupported, documented honestly. Detail /video-{id}/{slug}/: og:title + regex strip (see 1.0.1 fix below; h1 was avoided because it appends .vid-length/.vid-quality spans, e.g. '13min360p'), og:image, genres .vit-category a[href*=/cat/] (live Homemade/Masturbation/Cosplay), tags .vit-tag a[href*=/tag/] (live 6 video tags; nav .listcatsmall tag links excluded). Reader is webviewSniff ONLY (no directExtract): the player JS in the WebView calls /xhr/video/{id}?hash=<browser-session hash>&supportedFormats=hls,dash,h265,vp9,av1,mp4 and then plays the returned HLS; plain curl of that XHR with the SSR EP.video.player.hash returns available:false code 3 'Authorization failed' (hash is browser-session bound, verified), so a static regex cannot obtain the stream URL. Sniffed URL WARNING - NEVER CACHE: the captured master is https://dash-<server>-cdn.eporner.com/hls/v3/<fid>-,240p-av1,360p-av1,.mp4.urlset/master.m3u8?hash=...&expires=<unix>&ip=<client public IP> (live expires ~24h out; wrong ip= -> 'Secure link invalid', verified; no Referer needed, GET 200 #EXTM3U +-Referer; variant CODECS av01.0.00M.08 AV1, fMP4 init/segments 200/206). The app must use a sniffed URL only within the session/IP that sniffed it and re-sniff on expiry/network change - this config deliberately stores no stream URL. allowedHosts is suffix-strict to eporner.com (www plus bare domain covering region-assigned dash-/vid-*-cdn.eporner.com subhosts; observed dash-s1-n50-fr-cdn and vid-s1-n50-fr-cdn, googlevideo.com-style suffix precedent in other configs). CODEC WARNING: primary HLS is AV1 (payload also carries a non-AV1 srcFallback and MP4 renditions, but the sniffed master is the AV1 urlset); target device 192.168.0.6:5555 has verified hardware AV1 decode (c2.mtk.av1.decoder). Icon images/eporner.png from official favicon.ico resized 96x96. Codex re-review fix (1.0.1): detail title switched to meta og:title @content with anchored regex ^(.*?)\\s*-\\s*EPORNER$ (mangapill precedent; live og:title 'Cosplay Miku - EPORNER'); reader.video.allowedHosts simplified to the single suffix root eporner.com (covers www and region dash-/vid-*-cdn subhosts under the runtime suffix match host==domain || host.endsWith(.domain)); reader.video.regex added as an anchored whole-URL pattern restricted to (sub).eporner.com + .m3u8/.mp4/.mpd/.webm (+ optional query) - probed against lookalike hosts, wrong extensions, blob: and scheme-relative inputs (all rejected, live dash master + vid MP4 accepted). SCOPE OF THAT REGEX, verified in nhasixapp reader_image_resolver.dart: regex gates only the static DOM extraction arm (extractVideoUrls on the container/selector/attribute), NOT webviewSniff-collected network URLs. EXACT RUNTIME GAP for nhasixapp Wave 2 (verified in ProxyWebViewHandler.kt sniffVideoStreams/shouldInterceptRequest, AdBlocker.isStreamAd, VideoPlayerActivity.isHostAllowed, generic_scraper_adapter_reader.dart _sniffVideoStreams): ProxyWebViewHandler collects EVERY request whose URL matches STREAM_URL_REGEX (\\.(m3u8|mpd|mp4|webm)/?(?:\\?|$)) and is not classified as an ad by AdBlocker.isStreamAd, with NO check of reader.video.allowedHosts or any URL pattern on the collected media URL; allowedHosts is enforced only as (a) an ad-block exemption suffix match inside isStreamAd and (b) a main-frame navigation gate in shouldOverrideUrlLoading, and the Dart adapter post-sniff only runs sanitizeImageUrl with no host/pattern filtering. There is no streamUrlPattern key in source-config.schema.json or nhasixapp runtime (searched), and excludeEmbedPatterns is consulted only by server_tab_extractor.dart for embed/server tabs, never for sniff collection - so captured-media restriction CANNOT be expressed from config alone today; Wave 2 must filter sniffed entries by reader.video.allowedHosts suffix-match (and ideally a new streamUrlPattern) in Kotlin collection and/or Dart post-sniff before any sniffed URL is treated as a stream source for this source. Until then a non-ad .m3u8/.mp4 from ANY host loaded in the sniff WebView could be collected despite this config. Deep re-review fix (still 1.0.1 draft): title regex replaced with an anchored lazy capture plus OPTIONAL literal-space suffix (space-hyphen-space EPORNER, the exact live og:title separator), so unbranded titles are no longer dropped (the previous pattern required the brand suffix) and the adjacent lazy-plus-whitespace-star pair that rescanned long whitespace runs quadratically is gone - Dart RegExp probe: branded stripped, unbranded/EPORNER-only/internal-hyphen titles intact, empty string no-match, 200k-char whitespace-padded inputs matched in <=8ms (trailing spaces fall through to cleanText trimming)."
+}
