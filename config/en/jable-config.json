@@ -1,0 +1,176 @@
+{
+  "source": "jable",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.1",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://jable.tv",
+  "contentIdPattern": "/videos/([^/?#]+)",
+  "ui": {
+    "displayName": "Jable.tv",
+    "iconPath": "./images/jable.png",
+    "brandColor": "#FE628E",
+    "openInBrowserUrl": "https://jable.tv/latest-updates/",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": true,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://jable.tv/"
+    },
+    "imageHeaders": {
+      "Referer": "https://jable.tv/"
+    },
+    "allowedHosts": [
+      "jable.tv",
+      "mushroomtrack.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/latest-updates/",
+        "list": {
+          "container": ".video-img-box",
+          "fields": {
+            "id": {
+              "selector": ".detail h6 a[href*=\"/videos/\"]",
+              "attribute": "href",
+              "regex": "/videos/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".detail h6 a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".img-box img[data-src]",
+              "attribute": "data-src"
+            }
+          },
+          "pagination": {
+            "mode": "paged",
+            "links": ".pagination a.page-link[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/latest-updates/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search/?q={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/search/{query}/{page}/",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "detail": "/videos/{id}/",
+      "chapter": "/videos/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": ".header-left h4",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "tags": {
+            "selector": ".tags a[href*=\"/tags/\"]",
+            "multi": true,
+            "transform": "cleanText"
+          },
+          "artists": {
+            "selector": ".models a.model [title]",
+            "attribute": "title",
+            "multi": true,
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": "section.pb-3.pb-e-lg-40 .video-img-box",
+        "fields": {
+          "id": {
+            "selector": ".detail h6 a[href*=\"/videos/\"]",
+            "attribute": "href",
+            "regex": "/videos/([^/?#]+)"
+          },
+          "title": {
+            "selector": ".detail h6 a",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".img-box img[data-src]",
+            "attribute": "data-src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "body",
+          "selector": "script",
+          "attribute": "",
+          "regex": "(?<!//[ \\t]{0,8})(?<!/\\*[ \\t]{0,8})(?<![\\w$])var\\s+hlsUrl\\s*=\\s*\"(https://(?:[a-z0-9-]+\\.)+mushroomtrack\\.com/(?:(?:%[0-9A-Fa-f]{2}|[^\\s'\"?#%\\\\/.]){1,128}/)*(?:%[0-9A-Fa-f]{2}|[^\\s'\"?#%\\\\/.]){1,128}\\.m3u8(?:\\?(?:%[0-9A-Fa-f]{2}|[^\\s'\"#%\\\\]){0,1024})?)\"",
+          "inlineEmbedPattern": "(?<!//[ \\t]{0,8})(?<!/\\*[ \\t]{0,8})(?<![\\w$])var\\s+hlsUrl\\s*=\\s*'(https://(?:[a-z0-9-]+\\.)+mushroomtrack\\.com/(?:(?:%[0-9A-Fa-f]{2}|[^\\s'\"?#%\\\\/.]){1,128}/)*(?:%[0-9A-Fa-f]{2}|[^\\s'\"?#%\\\\/.]){1,128}\\.m3u8(?:\\?(?:%[0-9A-Fa-f]{2}|[^\\s'\"#%\\\\]){0,1024})?)'",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "referer": "https://jable.tv/",
+          "allowedHosts": [
+            "jable.tv",
+            "mushroomtrack.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        },
+        "page": {
+          "queryParam": "page",
+          "type": "page"
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": true,
+    "favorite": true,
+    "related": true,
+    "contentByTag": false
+  },
+  "notes": "New adult tube source (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; sibling conventions javguru/javtiful/missav, reader static script regex + webviewSniff like asiangirl/eporner). Live-verified 2026-12-24 in desktop Orca Browser (Codex report): plain curl returns Cloudflare 403 challenge (cf-mitigated: challenge) so network.requiresBypass=true is required for HTML fetching via the WebView/bypass session; desktop browser loads HTML. Home feed is NOT / (root repeats cards in a carousel, no pager): /latest-updates/ and /latest-updates/{page}/ (24 cards/page, distinct first IDs). Search /search/?q={query} then /search/{query}/{page}/ (24 cards/page); pagination .pagination a.page-link with mode paged (no distinct next anchor exists - li.page-item > a.page-link window 02..05 plus a Last anchor href /latest-updates/1691/ text nonnumeric; mode paged gives hasNextByLink in the adapter, but total-page parsing cannot read the bare /latest-updates/{N}/ or /search/{q}/{N}/ Last href (_pageNumFromUrl supports /page/N, query page, or bare numeric href only), so totals stay unread until sequential paged fetching ends on an empty page - verify next/total through the normal adapter, not just direct page-2 URLs). Cards: container .video-img-box, id/title .detail h6 a (id from /videos/{slug}), cover .img-box img[data-src]@data-src. Detail /videos/{slug}/: title .header-left h4, cover meta og:image@content, tags .tags a[href*=/tags/] and actresses .models a.model (full name in descendant span title attribute in raw SSR HTML - Bootstrap tooltip JS mutates it to data-original-title in rendered DOM, so the HTTP scraper reads title, Codex HTTP-200 evidence; visible text can be a single character) extracted as plain detail fields only - no tagSearch/genre/author/artist routes were live-verified, so features.contentByTag=false and no taxonomy routes are declared (honest unsupported, not a false claim). Related: container scoped to section.pb-3.pb-e-lg-40 (live re-check 2026-12-24 on ROE-587: 12 .video-img-box cards in that section vs 12 in .right-sidebar, 11 sidebar cards matching the card selectors would leak if unscoped). Reader: inline script assigns var hlsUrl = \"...\" (quote style varies) and feeds hls.loadSource/video.src; two matching-delimiter arms anchor that exact assignment - reader.video.regex double-quote arm and inlineEmbedPattern single-quote arm, each keeping the URL as capture group 1 and rejecting mismatched quotes (Codex review fix) - to https://<sub>.mushroomtrack.com/.../*.m3u8 (single sampled host astin-cowing.mushroomtrack.com, suffix-root allowedHosts mushroomtrack.com covers rotating subhosts via host==domain || endsWith(.domain) Wave-2 gate; a different CDN root would fail native collection until separately verified, page fallback still opens), mode webviewSniff collects the same HLS request in WebView, fallbackToPage=true keeps manual page playback if either arm misses. Sampled manifest and TS segments returned GET 200 (#EXTM3U) in browser and plain GET 200 with no Referer/Origin/Cookie (same sampled URL lifetime). Pending Android WebView device verification before shipping: bypass-session HTML fetch plus sniffed-media suffix gate on device are not yet proven. Icon images/jable.png from official favicon resized 128x128."
+}

@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-23T19:10:11.095225+07:00",
+    "lastUpdated": "2026-12-24T01:23:58.595020+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -2092,6 +2092,33 @@
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
         },
         {
+            "id": "jable",
+            "version": "1.0.1",
+            "url": "config/en/jable-config.json",
+            "meta": {
+                "displayName": "Jable.tv",
+                "description": "Jable.tv JAV streaming with search, detail, related, and HLS video support",
+                "iconUrl": "images/jable.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 8,
+                "bypassStatus": "lazy",
+                "requiresBypass": true,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0"
+            },
+            "checksum": "f2a4110bc17343e211d4e33f0209d2d9e48cc5445afd315a29d8cfae027b616c",
+            "updatedAt": "2026-12-24T01:21:46.575975+07:00"
+        },
+        {
             "id": "kingofshojo",
             "version": "1.0.8",
             "url": "config/en/kingofshojo-config.json",
@@ -3482,6 +3509,33 @@
             },
             "checksum": "ecc60d98c31a08f6250d0ba32ed399c85b3efb55a4c455d6abe4fe73a31e8a35",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+        },
+        {
+            "id": "supjav",
+            "version": "1.0.1",
+            "url": "config/en/supjav-config.json",
+            "meta": {
+                "displayName": "SupJav",
+                "description": "SupJav JAV streaming with search, detail, and page-fallback video (native sniff/download pending #vserver trigger hook)",
+                "iconUrl": "images/supjav.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 7,
+                "bypassStatus": "lazy",
+                "requiresBypass": true,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0"
+            },
+            "checksum": "e4c2b04ecaf801ef3e5f7c5fd02fb995cd59446297c30624cd0090427a25ab22",
+            "updatedAt": "2026-12-24T01:23:58.595020+07:00"
         },
         {
             "id": "toonizycom",

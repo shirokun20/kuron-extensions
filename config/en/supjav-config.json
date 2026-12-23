@@ -1,0 +1,165 @@
+{
+  "source": "supjav",
+  "idType": "real",
+  "schemaVersion": "2.0",
+  "version": "1.0.1",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://supjav.com",
+  "contentIdPattern": "/(\\d+)\\.html",
+  "ui": {
+    "displayName": "SupJav",
+    "iconPath": "./images/supjav.png",
+    "brandColor": "#D81D1D",
+    "openInBrowserUrl": "https://supjav.com/category/censored-jav",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": true,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://supjav.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://supjav.com/"
+    },
+    "allowedHosts": [
+      "supjav.com",
+      "lk1.supremejav.com",
+      "evsishere.xyz",
+      "vvaassjjav.xyz",
+      "acek-cdn.com",
+      "u9gbsaiobg.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/category/censored-jav",
+        "list": {
+          "container": ".posts .post",
+          "fields": {
+            "id": {
+              "selector": "h3 a[href]",
+              "attribute": "href",
+              "regex": "/(\\d+)\\.html"
+            },
+            "title": {
+              "selector": "h3 a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "a.img img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".pagination li.next-page a[href]",
+            "links": ".pagination li a[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/category/censored-jav/page/{page}",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/page/{page}?s={query}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "detail": "/{id}.html",
+      "chapter": "/{id}.html"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": ".archive-title h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".post-meta img.img",
+            "attribute": "src"
+          },
+          "description": {
+            "selector": ".post-content"
+          },
+          "tags": {
+            "selector": ".tags a[rel=\"tag\"]",
+            "multi": true,
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "body",
+          "selector": "iframe#video, iframe[src*=\"supjav.php\"], video",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "embedHosts": [
+            "supjav.com",
+            "lk1.supremejav.com",
+            "evsishere.xyz",
+            "vvaassjjav.xyz",
+            "luminscdn.xyz"
+          ],
+          "referer": "https://supjav.com/",
+          "allowedHosts": [
+            "supjav.com",
+            "acek-cdn.com",
+            "u9gbsaiobg.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        },
+        "page": {
+          "queryParam": "page",
+          "type": "page"
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "related": false,
+    "contentByTag": false
+  },
+  "notes": "New adult tube source (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; sibling conventions javguru/javtiful/missav, reader webviewSniff + fallbackToPage like hentaiocean). Live-verified 2026-12-24 in desktop Orca Browser (Codex report): independent exact-host curl probe of https://supjav.com/ returned HTTP/2 403 cf-mitigated: challenge (cf-ray: a6e9653e9acfd4de-SIN), so network.requiresBypass=true for HTML fetching (Android WebView bypass/reader validation still pending on device). Home feed is NOT / or /page/2 (root is 48 cards across four shelves and /page/2 repeats all 48 homepage IDs): paginated feed /category/censored-jav and /category/censored-jav/page/{page} (24 cards/page, page 2 distinct first ID). Search /?s={query} then /page/{page}?s={query} with .posts .post (24 cards/page, pager linked to 49). Cards: container .posts .post, id/title h3 a (numeric id from /{id}.html), cover a.img img@src. Pagination selectors live-verified by Codex review (censored archive and search): next .pagination li.next-page a[href], links .pagination li a[href] (observed last pages 6625 archive / 49 search). Detail /{numericId}.html: title .archive-title h1, cover .post-meta img.img@src, tags .tags a[rel=tag] and description .post-content as plain detail fields only - no tag/genre/author/artist listing routes were live-verified, so features.contentByTag=false and no taxonomy routes are declared. Related deliberately NOT declared (features.related=false): the live report confirms a You May Also Like section of 8 .posts .post cards immediately followed by a separate 8-card popular section, but recorded no distinct wrapper class for the You May Also Like section, and an unscoped .posts .post related container would mix in the popular cards; declare it only after the section wrapper is verified live. Reader: site JS starts playback from #vserver.play-button or .btnst a.btn-server[data-link], resolves the opaque link and creates iframe#video via lk1.supremejav.com/supjav.php; the generic sniff trigger in ProxyWebViewHandler omits #vserver.play-button and cannot act inside cross-origin nested frames, so automatic native playback still needs that trigger hook (pending app-side in ProxyWebViewHandler.kt) - this config therefore operates as page-fallback today: native auto-play/sniff and download are pending that trigger hook (features.download=false until it works in Android; do not claim working native sniff yet), while mode webviewSniff + fallbackToPage=true keeps manual server selection usable in the page WebView meanwhile and will collect EVS/VAS streams natively once the trigger exists. Once triggered, EVS (evsishere.xyz -> *.acek-cdn.com/.../master.m3u8) and VAS (vvaassjjav.xyz -> *.u9gbsaiobg.com/.../master.m3u8) returned GET 200 (#EXTM3U) in browser and plain curl 200 with no Referer/Origin/Cookie; those two suffix roots are the reader.video.allowedHosts media gate (Wave-2 suffix match host==domain || endsWith(.domain)), embedHosts lists the supjav/lk1.supremejav/EVS/VAS/LUC landing hosts. LUC (luminscdn.xyz -> *.tnmr.org master.m3u8) is embed-listed only: its manifest returned 200 in browser but curl 403 bare and with embed Origin/Referer, so its media host is deliberately NOT an allowedHost until the session requirement is determined. Streamtape (reCAPTCHA embed) is excluded everywhere. Icon images/supjav.png from official favicon resized 128x128."
+}
