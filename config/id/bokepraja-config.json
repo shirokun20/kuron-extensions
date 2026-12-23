@@ -1,0 +1,190 @@
+{
+  "source": "bokepraja",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://bokepraja.org",
+  "contentIdPattern": "^(?:https://bokepraja\\.org)?/([^/?#\\s\\\\]+)/?(?:[?#].*)?$",
+  "ui": {
+    "displayName": "BokepRaja",
+    "iconPath": "./images/bokepraja.png",
+    "brandColor": "#701EE4",
+    "openInBrowserUrl": "https://bokepraja.org",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "id"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://bokepraja.org/"
+    },
+    "imageHeaders": {
+      "Referer": "https://bokepraja.org/"
+    },
+    "allowedHosts": [
+      "bokepraja.org",
+      "vdn.bokepking.cam"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/?filter=latest",
+        "list": {
+          "container": "article.thumb-block.video-preview-item",
+          "fields": {
+            "id": {
+              "selector": "a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://bokepraja\\.org)?/([^/?#\\s\\\\]+)/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": "header.entry-header",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged",
+            "links": ".pagination a[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/page/{page}/?filter=latest",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/category/{tag}/",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/category/{tag}/page/{page}/",
+        "inherits": "genreSearch"
+      },
+      "tagSearch": {
+        "url": "/tag/{tag}/",
+        "inherits": "home"
+      },
+      "detail": "/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "genres": {
+            "selector": ".tags-list a[href*=\"/category/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          },
+          "tags": {
+            "selector": ".tags-list a[href*=\"/tag/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": ".under-video-block article.thumb-block.video-preview-item",
+        "fields": {
+          "id": {
+            "selector": "a[href]",
+            "attribute": "href",
+            "regex": "^(?:https://bokepraja\\.org)?/([^/?#\\s\\\\]+)/?(?:[?#].*)?$"
+          },
+          "title": {
+            "selector": "header.entry-header",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "video#wpst-video",
+          "selector": "source[src]",
+          "attribute": "src",
+          "regex": "^(https://(?:bokepraja\\.org|vdn\\.bokepking\\.cam)/[^\\s'\"?#]+\\.mp4(?:\\?[^\\s'\"#]*)?)$",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://bokepraja.org/",
+          "allowedHosts": [
+            "bokepraja.org",
+            "vdn.bokepking.cam"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Cari video..."
+        },
+        "page": {
+          "queryParam": "page",
+          "type": "page"
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": true,
+    "favorite": true,
+    "related": true,
+    "contentByTag": true
+  },
+  "notes": "New single-entry adult tube source (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; sibling conventions eporner/pornone/nekopoirn). Live-verified 2026-12-24 (Codex Orca Browser probe + author curl SSR re-check): no Cloudflare - direct nginx HTTP/2 200 anonymous. Home /?filter=latest (30 cards, last page 15, /page/{page}/?filter=latest), search /?s={query} + /page/{page}/?s={query}, category /category/{slug}/ (+/page/2/ verified), tag /tag/{slug}/ (200; tagSearchPage deliberately UNDECLARED - the only tag re-checked live, cinta, holds a single page and /tag/cinta/page/2/ 404s, so no multi-page tag route is proven yet). Cards: article.thumb-block.video-preview-item, a[href] slug id (whole-href anchored regex also excluding whitespace/backslash, pornone 1.0.2 lesson), title header.entry-header, cover img@src. Detail /{id}/: h1 title, meta og:image cover, genres/tags scoped to .tags-list (avoids breadcrumb/nav category duplicates), related scoped to .under-video-block (15 cards, distinct from the main article). Reader: directExtract on video#wpst-video > source[src] (SSR <video id=\"wpst-video\">; the html5_api id is the video.js runtime clone) - observed anonymous media range GET HTTP/2 206 video/mp4 on vdn.bokepking.cam with and without Referer/Origin (detail SSR fetch itself HTTP 200), so no proxy/WebView sniff needed; regex anchored to the two observed HTTPS hosts + .mp4. Pending Android device verification (native MP4 playback/download) before shipping. Icon images/bokepraja.png from official 192x192 favicon resized 128x128."
+}

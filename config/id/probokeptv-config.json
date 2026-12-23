@@ -1,0 +1,198 @@
+{
+  "source": "probokeptv",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://probokeptv.com",
+  "contentIdPattern": "^(?:https://probokeptv\\.com)?/([^/?#\\s\\\\]+)/?(?:[?#].*)?$",
+  "ui": {
+    "displayName": "ProBokepTV",
+    "iconPath": "./images/probokeptv.png",
+    "brandColor": "#FF3030",
+    "openInBrowserUrl": "https://probokeptv.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "id"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://probokeptv.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://probokeptv.com/"
+    },
+    "allowedHosts": [
+      "probokeptv.com",
+      "cloudvid.online",
+      "videos.cloudvid.online"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": "article.loop-video.thumb-block",
+          "fields": {
+            "id": {
+              "selector": "a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://probokeptv\\.com)?/([^/?#\\s\\\\]+)/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": "header.entry-header",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged",
+            "links": ".pagination a[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/category/{tag}/",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/category/{tag}/page/{page}/",
+        "inherits": "genreSearch"
+      },
+      "tagSearch": {
+        "url": "/tag/{tag}/",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/tag/{tag}/page/{page}/",
+        "inherits": "tagSearch"
+      },
+      "detail": "/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1.entry-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "genres": {
+            "selector": ".tags-list a[href*=\"/category/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          },
+          "tags": {
+            "selector": ".tags-list a[href*=\"/tag/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": ".under-video-block article.loop-video.thumb-block",
+        "fields": {
+          "id": {
+            "selector": "a[href]",
+            "attribute": "href",
+            "regex": "^(?:https://probokeptv\\.com)?/([^/?#\\s\\\\]+)/?(?:[?#].*)?$"
+          },
+          "title": {
+            "selector": "header.entry-header",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "body",
+          "selector": "iframe[src*=\"cloudvid.online/embed/\"]",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "embedHosts": [
+            "cloudvid.online"
+          ],
+          "referer": "https://probokeptv.com/",
+          "allowedHosts": [
+            "probokeptv.com",
+            "cloudvid.online",
+            "videos.cloudvid.online"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Cari video..."
+        },
+        "page": {
+          "queryParam": "page",
+          "type": "page"
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "related": true,
+    "contentByTag": true
+  },
+  "notes": "New single-entry adult tube source (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; sibling conventions eporner/supjav). Live-verified 2026-12-24 (Codex Orca Browser probe + author curl SSR re-check): Cloudflare-fronted but no JS challenge - anonymous HTTP/2 200 SSR, so requiresBypass=false. Home / (20 cards in .videos-list, last page 79), /page/{page}/; search /?s={query} + /page/{page}/?s={query}; category /category/{slug}/ and tag /tag/{slug}/, both with verified /page/2/ (note some tag slugs 404, e.g. /tag/tante/). Cards: article.loop-video.thumb-block, a[href] slug id (whole-href anchored regex also excluding whitespace/backslash), title header.entry-header, cover img@src. Detail /{id}/: h1.entry-title, meta og:image cover, genres/tags scoped to .tags-list (avoids breadcrumb category duplicates), related scoped to .under-video-block (20 cards). Reader: webviewSniff + fallbackToPage from iframe[src*=\"cloudvid.online/embed/\"] (embedHosts cloudvid.online); observed anonymous playlist GET 200 (#EXTM3U) on videos.cloudvid.online + segment range GET 206 video/mp2t, with and without Referer/Origin (some upload paths carry %20 escapes). Caveat: the embed iframe is JS-injected (absent from raw SSR detail HTML, present in a JS-rendered browser), so sniffing depends on the WebView rendering the player - the fallbackToPage path covers sniff failure. Pending Android device verification (native HLS sniff/playback) before shipping. Icon images/probokeptv.png from official 40x40 favicon upscaled 128x128."
+}

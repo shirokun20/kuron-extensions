@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-24T01:50:04.898589+07:00",
+    "lastUpdated": "2026-12-24T01:53:36.879325+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -171,6 +171,60 @@
             },
             "checksum": "55bcd9e709c89fb69dbd9d90821a441f405d623414d38cfdefed01bf36411e78",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+        },
+        {
+            "id": "bokepbox",
+            "version": "1.0.0",
+            "url": "config/id/bokepbox-config.json",
+            "meta": {
+                "displayName": "BokepBox",
+                "description": "BokepBox Indonesian adult tube streaming with HLS playback via WebView sniff",
+                "iconUrl": "images/bokepbox.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 7,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "id"
+                ],
+                "schemaVersion": "2.0"
+            },
+            "checksum": "02f0372672b8d9e4f080568593b09b965fcc1952713fc25feb1bc78f39eb886b",
+            "updatedAt": "2026-12-24T01:53:36.879325+07:00"
+        },
+        {
+            "id": "bokepraja",
+            "version": "1.0.0",
+            "url": "config/id/bokepraja-config.json",
+            "meta": {
+                "displayName": "BokepRaja",
+                "description": "BokepRaja Indonesian adult tube streaming with direct MP4 playback",
+                "iconUrl": "images/bokepraja.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 6,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "id"
+                ],
+                "schemaVersion": "2.0"
+            },
+            "checksum": "8ae57966d1a3341c1f2594c91caaba87c1c101d8070f60cf74138a6a04f2108a",
+            "updatedAt": "2026-12-24T01:53:36.879325+07:00"
         },
         {
             "id": "crotpedia",
@@ -634,6 +688,33 @@
             },
             "checksum": "5fedc1b87aa34eb2090fbb9c1f8a6540f55bbc9810d74d83decc13b89232b3b2",
             "updatedAt": "2026-12-20T09:38:34.516349+07:00"
+        },
+        {
+            "id": "probokeptv",
+            "version": "1.0.0",
+            "url": "config/id/probokeptv-config.json",
+            "meta": {
+                "displayName": "ProBokepTV",
+                "description": "ProBokepTV Indonesian adult tube streaming with HLS playback via WebView sniff",
+                "iconUrl": "images/probokeptv.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 7,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "id"
+                ],
+                "schemaVersion": "2.0"
+            },
+            "checksum": "39165bbb99a6bd4cd0dac32e38faf3191eacb2dbc8ad166158f5b07673f76e67",
+            "updatedAt": "2026-12-24T01:53:36.879325+07:00"
         },
         {
             "id": "pusatfilm21",
