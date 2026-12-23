@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-23T00:53:59.134796+07:00",
+    "lastUpdated": "2026-12-23T19:10:11.095225+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -637,7 +637,7 @@
         },
         {
             "id": "sektedoujin",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/id/sektedoujin-config.json",
             "meta": {
                 "displayName": "SekteDoujin",
@@ -657,8 +657,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "9ceb0c7e997d47274a6ca1d3d2485355eb7d5f344a60484fa82fbe55cf982598",
-            "updatedAt": "2026-12-19T07:59:23.585768+07:00"
+            "checksum": "ef2f6f9da4856029b84811a1e87179479b8b604c4ae918459f0ffea0c9c2e0e1",
+            "updatedAt": "2026-12-23T19:10:11.095225+07:00"
         },
         {
             "id": "shirodoujin",
@@ -1025,7 +1025,7 @@
         },
         {
             "id": "cocomicco",
-            "version": "1.0.10",
+            "version": "1.0.11",
             "url": "config/en/cocomicco-config.json",
             "meta": {
                 "displayName": "Cocomic",
@@ -1045,8 +1045,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "e5ac3e643e9c87f448024bd1df1cfca9187c02b7627d604b7aa6cb43b0178546",
-            "updatedAt": "2026-12-19T07:53:24.782280+07:00"
+            "checksum": "d50ddb407a9788fd528ce659fe225757ed7996f8cf47a1997347816aa83ef9f7",
+            "updatedAt": "2026-12-23T19:10:11.095225+07:00"
         },
         {
             "id": "comicasuranet",

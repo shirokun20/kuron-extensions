@@ -62,6 +62,15 @@ def load_json(path):
         return json.load(f)
 
 
+def _has_valid_next(value):
+    """True when a pagination ``next`` is a non-empty selector string.
+
+    Schema and the browse adapter both require ``next`` to be a string;
+    an object/list ``next`` is not a usable cursor.
+    """
+    return isinstance(value, str) and bool(value.strip())
+
+
 def mode_inapplicable_paths(dst, src):
     """Preset paths dead once a config overrides the block's ``mode``.
 
@@ -70,6 +79,25 @@ def mode_inapplicable_paths(dst, src):
     (``selector``/``attribute``/``regex``); a ``reader`` block switched
     away from the preset mode no longer reads the preset ``nav``
     selectors. Requiring/backfilling those would re-add dead config.
+
+    A ``dom`` or ``ajaxHtml`` chapters block still reads the preset
+    ``container`` and DOM field keys, so only the ``json`` extraction
+    mode (which parses a JSON payload instead of chapter DOM) exempts
+    them.
+
+    A preset pagination ``mode: paged`` (or ``loadMore``) is inapplicable
+    when the config omits ``mode`` but declares a non-empty ``next``
+    selector: ``paged`` synthesizes pages from the ``{page}`` template
+    (for sites with no usable next arrow), while these configs follow
+    the next link itself — including its disabled/empty-href end state
+    — so backfilling ``paged`` would override the cursor stop condition.
+
+    One field rename stays exempt: the preset detail ``tags`` field
+    shipped locally as ``genres`` with ``tagType: genre``, carrying the
+    identical extraction triple (``selector``/``attribute``/
+    ``transform``) — same nodes, new key/classification (themesia).
+    Backfilling the preset name would extract the same nodes twice.
+    No other field (``title``, list fields, …) is ever waived this way.
     """
     exempt = set()
 
@@ -79,7 +107,7 @@ def mode_inapplicable_paths(dst, src):
         key = prefix.rsplit("/", 1)[-1] if prefix else ""
         mode_diff = ("mode" in s and "mode" in d
                      and d["mode"] != s["mode"])
-        if mode_diff and key == "chapters":
+        if mode_diff and key == "chapters" and d.get("mode") == "json":
             if "container" in s:
                 exempt.add(prefix + "/container")
             fields = s.get("fields") or {}
@@ -92,6 +120,20 @@ def mode_inapplicable_paths(dst, src):
                                            % (prefix, fname, dk))
         if mode_diff and key == "reader" and "nav" in s:
             exempt.add(prefix + "/nav")
+        if key == "pagination" and s.get("mode") in ("paged", "loadMore") \
+                and "mode" not in d and _has_valid_next(d.get("next")):
+            exempt.add(prefix + "/mode")
+        if prefix == "/scraper/selectors/detail/fields" \
+                and "tags" in s and "tags" not in d and "genres" in d \
+                and "genres" not in s:
+            t, g = s["tags"], d["genres"]
+            if isinstance(t, dict) and isinstance(g, dict) \
+                    and t.get("selector") \
+                    and g.get("tagType") == "genre" \
+                    and g.get("selector") == t.get("selector") \
+                    and g.get("attribute") == t.get("attribute") \
+                    and g.get("transform") == t.get("transform"):
+                exempt.add(prefix + "/tags")
         for k, sval in s.items():
             if isinstance(sval, dict) and isinstance(d.get(k), dict):
                 rec(d[k], sval, "%s/%s" % (prefix, k))
