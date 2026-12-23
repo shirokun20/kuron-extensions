@@ -1,0 +1,150 @@
+{
+  "source": "nontonhentaiorg",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://nontonhentai.org",
+  "contentIdPattern": "/series/([^/?#]+)",
+  "ui": {
+    "displayName": "NontonHentai.org",
+    "iconPath": "./images/nontonhentaiorg.png",
+    "brandColor": "#FC699D",
+    "openInBrowserUrl": "https://nontonhentai.org/series/",
+    "videoLayout": "poster",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "id"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://nontonhentai.org/"
+    },
+    "imageHeaders": {
+      "Referer": "https://nontonhentai.org/"
+    },
+    "allowedHosts": [
+      "nontonhentai.org",
+      "nh.abhihi.xyz",
+      "jv.abplay.store"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/series/",
+        "list": {
+          "container": "article.bs .bsx a.tip[href*=\"/series/\"]",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/series/([^/?#]+)"
+            },
+            "title": {
+              "selector": ".tt h2",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".limit img",
+              "attribute": [
+                "data-src",
+                "src"
+              ]
+            }
+          }
+        }
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home"
+      },
+      "detail": "/series/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1.entry-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          }
+        },
+        "chapters": {
+          "container": ".eplister li a",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/([^/?#]+)/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": ".epl-title",
+              "transform": "cleanText"
+            },
+            "url": {
+              "selector": "self",
+              "attribute": "href"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "#pembed",
+          "selector": "iframe[src]",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "embedHosts": [
+            "nh.abhihi.xyz"
+          ],
+          "referer": "https://nontonhentai.org/",
+          "allowedHosts": [
+            "jv.abplay.store"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Cari series..."
+        },
+        "page": {
+          "queryParam": "page",
+          "type": "page"
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "related": false,
+    "contentByTag": false
+  },
+  "notes": "New adult video series source with episodes (schemaVersion 2.0, videoLayout poster, watchRole/exposure adult, contentMode stream; sibling conventions animexin/yeshex series layout). Live-verified 2026-12-24 (Codex Orca Browser probe + author curl SSR re-check): home uses the /series/ archive (20 series cards) for a consistent series-based home instead of the episode-card front page; search /?s={query} returns the same series cards. Card selectors: article.bs .bsx a.tip[href*=\"/series/\"] (container is the anchor itself), title .tt h2, cover .limit img with attribute chain [data-src, src]. Detail /series/{slug}/: h1.entry-title title, meta og:image cover (curl-verified series image), episodes from .eplister li a (episode slug id from the root-level episode URL, chapter route /{id}/). Reader: webviewSniff from the #pembed iframe[src] with fallbackToPage=true, embedHosts=[nh.abhihi.xyz] (observed GDPlayer embed host) and allowedHosts=[jv.abplay.store] (observed HLS host). HONEST WARNING: the observed HLS media playlist (anonymous GET 200, starts with #EXTM3U) references segment URLs that end in .html and serve with text/html MIME; the browser player accepted them, but native ExoPlayer/Media3 playback and download behavior with that suffix/MIME combination are NOT yet verified on an Android device, so features.download=false until device verification passes. Pagination routes were not verified and are deliberately undeclared. Related and genre/tag routes were not verified (features.related=false, features.contentByTag=false). Icon images/nontonhentaiorg.png from the official nh-icon upload, padded square and resized 128x128."
+}

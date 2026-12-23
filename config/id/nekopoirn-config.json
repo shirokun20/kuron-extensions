@@ -1,0 +1,157 @@
+{
+  "source": "nekopoirn",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.1",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://nekopoirn.com",
+  "contentIdPattern": "/nonton/([^/?#]+)",
+  "ui": {
+    "displayName": "NekoPoiRN",
+    "iconPath": "./images/nekopoirn.png",
+    "brandColor": "#D8729B",
+    "openInBrowserUrl": "https://nekopoirn.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "id"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://nekopoirn.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://nekopoirn.com/"
+    },
+    "allowedHosts": [
+      "nekopoirn.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": ".nk-post-row",
+          "fields": {
+            "id": {
+              "selector": "a.nk-row-thumb[href]",
+              "attribute": "href",
+              "regex": "/nonton/([^/?#]+)"
+            },
+            "title": {
+              "selector": "h2 a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".nk-thumb-crop[style]",
+              "attribute": "style",
+              "regex": "background-image:\\s*url\\(\\s*['\"]?([^'\")]+)['\"]?\\s*\\)"
+            }
+          },
+          "pagination": {
+            "next": ".navigation.pagination a.next.page-numbers[href]",
+            "links": ".navigation.pagination a.page-numbers[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/?page={page}",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/cari?s={query}",
+        "list": {
+          "container": ".nk-grid-card",
+          "fields": {
+            "id": {
+              "selector": "a.nk-grid-thumb[href]",
+              "attribute": "href",
+              "regex": "/nonton/([^/?#]+)"
+            },
+            "title": {
+              "selector": "h2 a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".nk-thumb-crop[style]",
+              "attribute": "style",
+              "regex": "background-image:\\s*url\\(\\s*['\"]?([^'\")]+)['\"]?\\s*\\)"
+            }
+          }
+        }
+      },
+      "detail": "/nonton/{id}/",
+      "chapter": "/nonton/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "body",
+          "selector": "button.nk-tab[data-nk-server]",
+          "attribute": "data-nk-server",
+          "regex": "^(https://nekopoirn\\.com/[^\\s'\"?#]+\\.mp4(?:\\?[^\\s'\"#]*)?)$",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://nekopoirn.com/",
+          "allowedHosts": [
+            "nekopoirn.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Cari video..."
+        },
+        "page": {
+          "queryParam": "page",
+          "type": "page"
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": true,
+    "favorite": true,
+    "related": false,
+    "contentByTag": false
+  },
+  "notes": "1.0.1: split home (.nk-post-row paginated feed, 24/page distinct) from search (.nk-grid-card on /cari) - Codex review found .nk-grid-card repeats all 8 showcase cards on pages 1 and 2; id/title/cover selectors for .nk-post-row verified live in Orca Browser (a.nk-row-thumb[href], h2 a, .nk-thumb-crop[style]) with page1/page2 overlap 0, tab closed. New single-entry adult video source (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; sibling conventions hentaiocean/eporner). Live-verified 2026-12-24 (Codex Orca Browser probe + author curl SSR re-check): 1.0.1 fix (Codex review): home and search selectors are now split - the .nk-grid-card showcase repeats all 8 cards on BOTH page 1 and page 2 (verified in Orca Browser: identical first card), so home uses the actual paginated feed .nk-post-row (a.nk-row-thumb[href] -> /nonton/{slug}/, title h2 a, cover .nk-thumb-crop[style] background-image url(...); 24 items/page, page 1 vs page 2 overlap 0 in Orca Browser + curl), while search /cari?s={query} keeps .nk-grid-card (a.nk-grid-thumb[href], h2 a, same cover regex). The extracted cover path is same-origin relative, resolution against baseUrl is engine-side. Pre-1.0.1 both routes shared .nk-grid-card (wrong for home pagination). Detail /nonton/{slug}/: h1 title, meta og:image cover (same-origin image, curl-verified). Reader: directExtract from button.nk-tab[data-nk-server] restricted by anchored regex + allowedHosts to same-host HTTPS MP4 only (observed Teldrive-labeled same-origin MP4s returned HTTP 200/206 video/mp4 anonymously and decoded in an isolated tab). Home pagination declared: /?page=2 was curl-verified to return distinct cards, and the SSR nav (.navigation.pagination a.page-numbers with an a.next.page-numbers rel=next link) matches the declared next/links selectors; search pagination is deliberately UNDECLARED (no searchPage route proven; /cari page parameters were not verified to advance results). Honest caveats: domain ownership/affiliation with NekoPoi is unverified, and short showcase links on the home page can return 404, so some home entries may 404 on detail. Related and tag/genre routes were not verified (features.related=false, features.contentByTag=false). Pending Android device verification (native MP4 playback/download, relative cover resolution) before shipping. Icon images/nekopoirn.png from official theme/img/favicon-180.png resized 128x128."
+}

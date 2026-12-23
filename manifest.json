@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-24T01:38:14.963526+07:00",
+    "lastUpdated": "2026-12-24T01:50:04.898589+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -449,6 +449,33 @@
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
         },
         {
+            "id": "nekopoirn",
+            "version": "1.0.1",
+            "url": "config/id/nekopoirn-config.json",
+            "meta": {
+                "displayName": "NekoPoiRN",
+                "description": "NekoPoiRN Indonesian adult video streaming with direct MP4 playback",
+                "iconUrl": "images/nekopoirn.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 6,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "schemaVersion": "2.0",
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "id"
+                ]
+            },
+            "checksum": "5996f6eb659ce44dfa92a470dccd9b5cb52c9db766d39ea9ae2b3af209329fd3",
+            "updatedAt": "2026-12-24T01:48:17.530200+07:00"
+        },
+        {
             "id": "ngefilm",
             "version": "1.0.6",
             "url": "config/id/ngefilm-config.json",
@@ -526,6 +553,33 @@
             },
             "checksum": "4740fc6280bab3000441d3988e5be0ce3ccb3fb17d0dfbec852f91be09429c58",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+        },
+        {
+            "id": "nontonhentaiorg",
+            "version": "1.0.0",
+            "url": "config/id/nontonhentaiorg-config.json",
+            "meta": {
+                "displayName": "NontonHentai.org",
+                "description": "NontonHentai.org Indonesian adult video series with episodes and HLS streaming",
+                "iconUrl": "images/nontonhentaiorg.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 5,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "schemaVersion": "2.0",
+                "videoLayout": "poster",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "id"
+                ]
+            },
+            "checksum": "abe1ee1729dd76cdaef4cd306fdfb10732bc391cfcc0d97cb87c0ebb74227694",
+            "updatedAt": "2026-12-24T01:44:38.368863+07:00"
         },
         {
             "id": "oploverz",
@@ -3226,6 +3280,33 @@
             },
             "checksum": "02b13b83afaee447f20b5d90344571e5336b5036430d23352bf8d0fdd7b40566",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+        },
+        {
+            "id": "pornone",
+            "version": "1.0.2",
+            "url": "config/en/pornone-config.json",
+            "meta": {
+                "displayName": "PornOne",
+                "description": "PornOne adult tube streaming with search and direct MP4 video",
+                "iconUrl": "images/pornone.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 5,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "schemaVersion": "2.0",
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ]
+            },
+            "checksum": "944b92385b788416a40b92fc6e05b240cb6e141c9799b326891f5b279a33781d",
+            "updatedAt": "2026-12-24T01:50:04.898589+07:00"
         },
         {
             "id": "porntasia",

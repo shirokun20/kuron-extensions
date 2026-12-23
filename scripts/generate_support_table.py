@@ -483,12 +483,15 @@ def _reader_cell(cfg, sel, api):
             return base + video
         if mode:
             return "⚠️ image (mode %s belum lengkap)" % mode + video
-        # Video-only reader with live HLS evidence recorded in notes
-        # (GET 200 + #EXTM3U) counts as supported video, not missing images.
+        # Video-only reader with live stream evidence recorded in notes
+        # counts as supported video, not missing images: HLS needs
+        # GET 200 + #EXTM3U, direct MP4 needs video/mp4 + HTTP/GET 200.
         if rdr.get("video"):
             notes = cfg.get("notes") or ""
             if "EXTM3U" in notes and "GET 200" in notes:
                 return "✅ 🎥 video (HLS)"
+            if "video/mp4" in notes and ("GET 200" in notes or "HTTP 200" in notes):
+                return "✅ 🎥 video (MP4)"
     if (sel.get("detail") or {}).get("imageUrls"):
         return "✅ image (detail.imageUrls)" + video
     if cfg.get("decryption"):

@@ -1,0 +1,130 @@
+{
+  "source": "pornone",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.2",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://pornone.com",
+  "contentIdPattern": "^(?:https://pornone\\.com)?/([^/?#\\s\\\\]+/[^/?#\\s\\\\]+/\\d+)/?(?:[?#].*)?$",
+  "ui": {
+    "displayName": "PornOne",
+    "iconPath": "./images/pornone.png",
+    "brandColor": "#FD3F45",
+    "openInBrowserUrl": "https://pornone.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://pornone.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://pornone.com/"
+    },
+    "allowedHosts": [
+      "pornone.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": "a.videocard",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "^(?:https://pornone\\.com)?/([^/?#\\s\\\\]+/[^/?#\\s\\\\]+/\\d+)/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": ".videotitle",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.thumbimg",
+              "attribute": "src"
+            }
+          }
+        }
+      },
+      "search": {
+        "url": "/search?q={query}",
+        "inherits": "home"
+      },
+      "detail": "/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "video",
+          "selector": "source[src], video[src]",
+          "attribute": "src",
+          "regex": "^(https://(?:[a-z0-9-]+\\.)*pornone\\.com/[^\\s'\"?#]+\\.mp4(?:\\?[^\\s'\"#]*)?)$",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://pornone.com/",
+          "allowedHosts": [
+            "pornone.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        },
+        "page": {
+          "queryParam": "page",
+          "type": "page"
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": true,
+    "favorite": true,
+    "related": false,
+    "contentByTag": false
+  },
+  "notes": "1.0.2 fix (Codex review round 2): category/slug classes in list id regex + contentIdPattern now also exclude backslash and whitespace ([^/?#\\s\\\\]) so backslash-smuggled hrefs like /\\evil.com/slug/12345/ are rejected whole-href (anchored); verified against canonical relative/same-host accept cases. 1.0.1 fix (Codex review): list id regex + contentIdPattern are now whole-href anchored to ^(?:https://pornone\\.com)?/{category}/{slug}/{numericId}/?$ - off-host absolute hrefs, protocol-relative URLs, and partly-numeric final segments (e.g. .../123abc/) are rejected instead of being partially matched inside an ad/promo href; complete numeric path only. New adult tube source (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; sibling conventions eporner/jable/supjav). Live-verified 2026-12-24 (Codex Orca Browser probe + author curl SSR re-check): home / serves 54 a.videocard and /search?q={query} serves 36, including ads - ad cards are dropped by keeping only same-host canonical /{category}/{slug}/{numericId}/ hrefs (id regex requires a numeric final segment, full canonical path kept as the item id so detail /{id}/ resolves with zero redirect). Card fields: title .videotitle, cover img.thumbimg[src]. Detail: h1 title, meta og:image cover. Reader: directExtract on video source[src] - the detail SSR carries two MP4 sources (e.g. s3101.pornone.com and s3105.pornone.com CDN hosts, covered by the pornone.com suffix-root allowedHosts gate); the signed media URL is time-limited, so it must be resolved from a fresh detail request, never cached. Probe evidence: anonymous GET of a CDN MP4 returned HTTP 200 video/mp4 and decoded playback in an isolated tab. Pagination deliberately UNDECLARED: author curl check 2026-12-24 showed /page/2/ returns 404 and /?page=2 repeats page 1 card IDs, so no verified page route exists yet - declare homePage/searchPage only after a distinct page-2 route is proven live. Related and tag/genre routes were not verified, so features.related=false and features.contentByTag=false. Pending Android device verification (native MP4 playback/download) before shipping. Icon images/pornone.png from official apple-touch-icon.png resized 128x128."
+}
