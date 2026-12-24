@@ -2,7 +2,7 @@
   "source": "pornone",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://pornone.com",
@@ -44,7 +44,7 @@
       "home": {
         "url": "/",
         "list": {
-          "container": "a.videocard",
+          "container": "a.videocard:not(.customnative)",
           "fields": {
             "id": {
               "selector": "self",
@@ -57,7 +57,10 @@
             },
             "coverUrl": {
               "selector": "img.thumbimg",
-              "attribute": "src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           }
         }
@@ -126,5 +129,5 @@
     "related": false,
     "contentByTag": false
   },
-  "notes": "1.0.2 fix (Codex review round 2): category/slug classes in list id regex + contentIdPattern now also exclude backslash and whitespace ([^/?#\\s\\\\]) so backslash-smuggled hrefs like /\\evil.com/slug/12345/ are rejected whole-href (anchored); verified against canonical relative/same-host accept cases. 1.0.1 fix (Codex review): list id regex + contentIdPattern are now whole-href anchored to ^(?:https://pornone\\.com)?/{category}/{slug}/{numericId}/?$ - off-host absolute hrefs, protocol-relative URLs, and partly-numeric final segments (e.g. .../123abc/) are rejected instead of being partially matched inside an ad/promo href; complete numeric path only. New adult tube source (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; sibling conventions eporner/jable/supjav). Live-verified 2026-12-24 (Codex Orca Browser probe + author curl SSR re-check): home / serves 54 a.videocard and /search?q={query} serves 36, including ads - ad cards are dropped by keeping only same-host canonical /{category}/{slug}/{numericId}/ hrefs (id regex requires a numeric final segment, full canonical path kept as the item id so detail /{id}/ resolves with zero redirect). Card fields: title .videotitle, cover img.thumbimg[src]. Detail: h1 title, meta og:image cover. Reader: directExtract on video source[src] - the detail SSR carries two MP4 sources (e.g. s3101.pornone.com and s3105.pornone.com CDN hosts, covered by the pornone.com suffix-root allowedHosts gate); the signed media URL is time-limited, so it must be resolved from a fresh detail request, never cached. Probe evidence: anonymous GET of a CDN MP4 returned HTTP 200 video/mp4 and decoded playback in an isolated tab. Pagination deliberately UNDECLARED: author curl check 2026-12-24 showed /page/2/ returns 404 and /?page=2 repeats page 1 card IDs, so no verified page route exists yet - declare homePage/searchPage only after a distinct page-2 route is proven live. Related and tag/genre routes were not verified, so features.related=false and features.contentByTag=false. Pending Android device verification (native MP4 playback/download) before shipping. Icon images/pornone.png from official apple-touch-icon.png resized 128x128."
+  "notes": "1.0.3 fix: home list container is now a.videocard:not(.customnative) (search inherits home) so the javascript:void(0); ad card is dropped instead of leaking as an id; coverUrl attribute is now [data-src, src] (52/54 home and 33/36 search cards carry the real thumbnail in data-src with empty src). directExtract MP4 regex and allowedHosts [pornone.com] unchanged. 1.0.2 fix (Codex review round 2): category/slug classes in list id regex + contentIdPattern now also exclude backslash and whitespace ([^/?#\\s\\\\]) so backslash-smuggled hrefs like /\\evil.com/slug/12345/ are rejected whole-href (anchored); verified against canonical relative/same-host accept cases. 1.0.1 fix (Codex review): list id regex + contentIdPattern are now whole-href anchored to ^(?:https://pornone\\.com)?/{category}/{slug}/{numericId}/?$ - off-host absolute hrefs, protocol-relative URLs, and partly-numeric final segments (e.g. .../123abc/) are rejected instead of being partially matched inside an ad/promo href; complete numeric path only. New adult tube source (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; sibling conventions eporner/jable/supjav). Live-verified 2026-12-24 (Codex Orca Browser probe + author curl SSR re-check): home / serves 54 a.videocard and /search?q={query} serves 36, including ads - ad cards are dropped by keeping only same-host canonical /{category}/{slug}/{numericId}/ hrefs (id regex requires a numeric final segment, full canonical path kept as the item id so detail /{id}/ resolves with zero redirect). Card fields: title .videotitle, cover img.thumbimg[src]. Detail: h1 title, meta og:image cover. Reader: directExtract on video source[src] - the detail SSR carries two MP4 sources (e.g. s3101.pornone.com and s3105.pornone.com CDN hosts, covered by the pornone.com suffix-root allowedHosts gate); the signed media URL is time-limited, so it must be resolved from a fresh detail request, never cached. Probe evidence: anonymous GET of a CDN MP4 returned HTTP 200 video/mp4 and decoded playback in an isolated tab. Pagination deliberately UNDECLARED: author curl check 2026-12-24 showed /page/2/ returns 404 and /?page=2 repeats page 1 card IDs, so no verified page route exists yet - declare homePage/searchPage only after a distinct page-2 route is proven live. Related and tag/genre routes were not verified, so features.related=false and features.contentByTag=false. Pending Android device verification (native MP4 playback/download) before shipping. Icon images/pornone.png from official apple-touch-icon.png resized 128x128."
 }

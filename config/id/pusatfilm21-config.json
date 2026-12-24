@@ -2,7 +2,7 @@
   "source": "pusatfilm21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new3.pusatfilm21info.com",
@@ -68,7 +68,10 @@
       "streamtape.com",
       "vikingfile.com",
       "vik1ngf1le.online",
-      "playhydrax.com"
+      "playhydrax.com",
+      "superplayer.my.id",
+      "iamcdn.net",
+      "storage.googleapis.com"
     ],
     "rateLimit": {
       "enabled": true,
@@ -222,7 +225,8 @@
             "streamtape.com",
             "vikingfile.com",
             "vik1ngf1le.online",
-            "playhydrax.com"
+            "playhydrax.com",
+            "superplayer.my.id"
           ]
         }
       }
@@ -251,5 +255,6 @@
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "1.0.15 fix (diagnosis 2026-12-24): added superplayer.my.id (rotated Hydrax host behind kotakajaib.me mirrors) to reader.video.embedHosts and network.allowedHosts, and iamcdn.net plus storage.googleapis.com to network.allowedHosts. kotakajaib.me requires Referer https://new3.pusatfilm21info.com/ (already set as reader.video.referer); without it the embed redirects to pusatfilm21.asia."
 }

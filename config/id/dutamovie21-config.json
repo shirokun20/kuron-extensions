@@ -2,13 +2,13 @@
   "source": "dutamovie21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "enabled": true,
   "defaultLanguage": "indonesian",
-  "baseUrl": "https://arringtonaccuracy.com",
+  "baseUrl": "https://dutamovie21.stream",
   "ui": {
     "displayName": "DutaMovie21",
-    "openInBrowserUrl": "https://arringtonaccuracy.com/",
+    "openInBrowserUrl": "https://dutamovie21.stream/",
     "iconPath": "./images/dutamovie21.png",
     "brandColor": "#10B981",
     "videoLayout": "poster",
@@ -48,10 +48,13 @@
   "network": {
     "requiresBypass": false,
     "headers": {
-      "Referer": "https://arringtonaccuracy.com/"
+      "Referer": "https://dutamovie21.stream/"
     },
     "allowedHosts": [
-      "arringtonaccuracy.com"
+      "dutamovie21.stream",
+      "storage.googleapis.com",
+      "iamcdn.net",
+      "filesunny-play.com"
     ],
     "rateLimit": {
       "enabled": true,
@@ -217,7 +220,8 @@
             "dm21.upns.live",
             "dm21.embed4me.vip",
             "voe.sx",
-            "veev.to"
+            "veev.to",
+            "filesunny-play.com"
           ],
           "serverTabs": {
             "mode": "formGet",
@@ -228,12 +232,15 @@
             "maxTabs": 12
           },
           "allowedHosts": [
-            "arringtonaccuracy.com",
+            "dutamovie21.stream",
             "morencius.com",
             "minochinos.com",
             "play.abyssplayer.com",
             "player.abyssplayer.com",
-            "voe.sx"
+            "voe.sx",
+            "storage.googleapis.com",
+            "iamcdn.net",
+            "filesunny-play.com"
           ]
         }
       },
@@ -277,5 +284,6 @@
     "favorite": true,
     "related": true,
     "contentByTag": true
-  }
+  },
+  "notes": "1.0.8 fix (diagnosis 2026-12-24): domain rotated - arringtonaccuracy.com now redirects to dutamovie21.stream, so baseUrl, Referer, openInBrowserUrl and allowedHosts point at dutamovie21.stream. Added dutamovie21.stream, storage.googleapis.com, iamcdn.net and filesunny-play.com to network.allowedHosts and reader.video.allowedHosts (AbyssPlayer streams storage.googleapis.com MP4s via iamcdn.net; filesunny-play.com is Server 3) and filesunny-play.com to reader.video.embedHosts. Without storage.googleapis.com the strict reader.video.allowedHosts gate dropped the sniffed MP4 and the app silently fell back to the web page."
 }

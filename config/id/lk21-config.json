@@ -2,7 +2,7 @@
   "source": "lk21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://lk21layarkaca21.cam",
@@ -89,7 +89,9 @@
       "streamrevlino.xyz",
       "latencywriter-uplink.com",
       "youtube.com",
-      "www.youtube.com"
+      "www.youtube.com",
+      "hanerix.com",
+      "organizationaldesign.sbs"
     ],
     "rateLimit": {
       "enabled": true,
@@ -282,7 +284,9 @@
             "streamrevlino.xyz",
             "latencywriter-uplink.com",
             "youtube.com",
-            "www.youtube.com"
+            "www.youtube.com",
+            "hanerix.com",
+            "organizationaldesign.sbs"
           ],
           "embedHosts": [
             "audinifer.com",
@@ -311,7 +315,8 @@
             "streamrevlino.xyz",
             "latencywriter-uplink.com",
             "youtube.com",
-            "www.youtube.com"
+            "www.youtube.com",
+            "hanerix.com"
           ],
           "serverTabs": {
             "mode": "formAjax",
@@ -352,5 +357,6 @@
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "1.0.14 fix (diagnosis 2026-12-24): added hanerix.com to reader.video.embedHosts and to network.allowedHosts/reader.video.allowedHosts, and organizationaldesign.sbs to network/reader.video allowedHosts. Server 1 (hgcloud.to redirects to hanerix.com) serves obfuscated HLS (master.txt playlist with .woff2 segments), which the engine extension-based sniffing cannot play natively; Server 2 (morencius.com) serves a standard master.m3u8 playlist (HTTP 200) and plays normally."
 }
