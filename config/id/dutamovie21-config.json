@@ -2,7 +2,7 @@
   "source": "dutamovie21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://dutamovie21.stream",
@@ -54,7 +54,12 @@
       "dutamovie21.stream",
       "storage.googleapis.com",
       "iamcdn.net",
-      "filesunny-play.com"
+      "filesunny-play.com",
+      "audinifer.com",
+      "huntrexus.com",
+      "hgcloud.to",
+      "abyss.to",
+      "brittanytotalunder.com"
     ],
     "rateLimit": {
       "enabled": true,
@@ -221,7 +226,10 @@
             "dm21.embed4me.vip",
             "voe.sx",
             "veev.to",
-            "filesunny-play.com"
+            "filesunny-play.com",
+            "audinifer.com",
+            "abyss.to",
+            "brittanytotalunder.com"
           ],
           "serverTabs": {
             "mode": "formGet",
@@ -240,7 +248,12 @@
             "voe.sx",
             "storage.googleapis.com",
             "iamcdn.net",
-            "filesunny-play.com"
+            "filesunny-play.com",
+            "audinifer.com",
+            "huntrexus.com",
+            "hgcloud.to",
+            "abyss.to",
+            "brittanytotalunder.com"
           ]
         }
       },
@@ -285,5 +298,5 @@
     "related": true,
     "contentByTag": true
   },
-  "notes": "1.0.8 fix (diagnosis 2026-12-24): domain rotated - arringtonaccuracy.com now redirects to dutamovie21.stream, so baseUrl, Referer, openInBrowserUrl and allowedHosts point at dutamovie21.stream. Added dutamovie21.stream, storage.googleapis.com, iamcdn.net and filesunny-play.com to network.allowedHosts and reader.video.allowedHosts (AbyssPlayer streams storage.googleapis.com MP4s via iamcdn.net; filesunny-play.com is Server 3) and filesunny-play.com to reader.video.embedHosts. Without storage.googleapis.com the strict reader.video.allowedHosts gate dropped the sniffed MP4 and the app silently fell back to the web page."
+  "notes": "1.0.9 fix (Item #226 diagnosis, Warak (2026), 2026-12-24): Web Page redirect diagnosis found Server 4 (hgcloud.to/e/dtbwk4c3n1qr) JS-redirects to audinifer.com/e/dtbwk4c3n1qr (streaming m3u8 + huntrexus.com thumbs), Server 2 (voe.sx/e/vmzquowgd3py) JS-redirects to brittanytotalunder.com/e/vmzquowgd3py (rotating voe.sx mirror), and Server 1 (player.abyssplayer.com/-h_LL2RXJ) frame-busts to abyss.to. Added audinifer.com, huntrexus.com, hgcloud.to, abyss.to and brittanytotalunder.com to network.allowedHosts and reader.video.allowedHosts; added audinifer.com, abyss.to and brittanytotalunder.com to reader.video.embedHosts (hgcloud.to already present; huntrexus.com serves thumbnails, not embeds). 1.0.8 fix (diagnosis 2026-12-24): domain rotated - arringtonaccuracy.com now redirects to dutamovie21.stream, so baseUrl, Referer, openInBrowserUrl and allowedHosts point at dutamovie21.stream. Added dutamovie21.stream, storage.googleapis.com, iamcdn.net and filesunny-play.com to network.allowedHosts and reader.video.allowedHosts (AbyssPlayer streams storage.googleapis.com MP4s via iamcdn.net; filesunny-play.com is Server 3) and filesunny-play.com to reader.video.embedHosts. Without storage.googleapis.com the strict reader.video.allowedHosts gate dropped the sniffed MP4 and the app silently fell back to the web page."
 }
