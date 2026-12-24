@@ -2,7 +2,7 @@
   "source": "pusatfilm21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.15",
+  "version": "1.0.16",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new3.pusatfilm21info.com",
@@ -71,7 +71,11 @@
       "playhydrax.com",
       "superplayer.my.id",
       "iamcdn.net",
-      "storage.googleapis.com"
+      "storage.googleapis.com",
+      "tapecontent.net",
+      "io.cloud.ovh.net",
+      "gdriveplayer.to",
+      "gdrivecdn.work"
     ],
     "rateLimit": {
       "enabled": true,
@@ -226,7 +230,8 @@
             "vikingfile.com",
             "vik1ngf1le.online",
             "playhydrax.com",
-            "superplayer.my.id"
+            "superplayer.my.id",
+            "gdriveplayer.to"
           ]
         }
       }
@@ -256,5 +261,5 @@
     "supportsAuth": false,
     "contentByTag": true
   },
-  "notes": "1.0.15 fix (diagnosis 2026-12-24): added superplayer.my.id (rotated Hydrax host behind kotakajaib.me mirrors) to reader.video.embedHosts and network.allowedHosts, and iamcdn.net plus storage.googleapis.com to network.allowedHosts. kotakajaib.me requires Referer https://new3.pusatfilm21info.com/ (already set as reader.video.referer); without it the embed redirects to pusatfilm21.asia."
+  "notes": "1.0.16 fix (diagnosis 2026-12-24): added tapecontent.net (Streamtape resolved CDN, HTTP 200) to network.allowedHosts; io.cloud.ovh.net (VikingFile resolved CDN, HTTP 206 after Turnstile) and gdrivecdn.work to network.allowedHosts; gdriveplayer.to to reader.video.embedHosts and network.allowedHosts. Streamtape caveat: resolved media URL appears only after a second click/play interaction, so sniff may need a retry. Prior 1.0.15: added superplayer.my.id (rotated Hydrax host behind kotakajaib.me mirrors) to reader.video.embedHosts and network.allowedHosts, and iamcdn.net plus storage.googleapis.com to network.allowedHosts; kotakajaib.me requires Referer https://new3.pusatfilm21info.com/ (already set as reader.video.referer), without it the embed redirects to pusatfilm21.asia."
 }
