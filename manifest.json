@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-25T19:04:33.338772+07:00",
+    "lastUpdated": "2026-12-25T20:04:09.899512+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -583,7 +583,7 @@
         },
         {
             "id": "nimegami",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/id/nimegami-config.json",
             "meta": {
                 "displayName": "Nimegami",
@@ -593,7 +593,7 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 12,
+                "sizeKb": 14,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "poster",
@@ -605,8 +605,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "3d82955312f8ff1614323291d4f65c5c4f60df5faf6759365264a2acf1e86e0f",
-            "updatedAt": "2026-12-25T19:04:33.338772+07:00"
+            "checksum": "f2e501422d504521a4151aec0a9860ed03fc4241ff467ed44d14647e6d61e4f5",
+            "updatedAt": "2026-12-25T20:04:09.899512+07:00"
         },
         {
             "id": "nontonanimeid",
