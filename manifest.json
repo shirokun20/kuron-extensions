@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-25T15:46:25.228785+07:00",
+    "lastUpdated": "2026-12-25T17:00:36.202816+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -580,6 +580,33 @@
             },
             "checksum": "f95f25cfe306ade5914a5de1dbcebba1e6f3854b6f281ed5de26cdf2a14afe7e",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+        },
+        {
+            "id": "nimegami",
+            "version": "1.0.2",
+            "url": "config/id/nimegami-config.json",
+            "meta": {
+                "displayName": "Nimegami",
+                "description": "Nimegami anime streaming (Indonesian subtitles) with catalog, search, genres, episode player, and related titles",
+                "iconUrl": "images/nimegami.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 10,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "anime",
+                "exposure": "sfw",
+                "contentMode": "stream",
+                "languages": [
+                    "id"
+                ],
+                "schemaVersion": "2.0"
+            },
+            "checksum": "010a4cc3c278ef2ae65c4b3a125ce0d5b0df2d77c3494f6ce29be176120c0533",
+            "updatedAt": "2026-12-25T17:00:36.202816+07:00"
         },
         {
             "id": "nontonanimeid",
