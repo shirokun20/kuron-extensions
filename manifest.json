@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-24T20:21:34.136894+07:00",
+    "lastUpdated": "2026-12-25T11:21:41.426515+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -3828,7 +3828,7 @@
         },
         {
             "id": "xhamster",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/xhamster-config.json",
             "meta": {
                 "displayName": "xHamster",
@@ -3838,7 +3838,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 15,
+                "sizeKb": 17,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -3850,8 +3850,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "b7171a27857cbd998d25f1f170ed8b81b5d6dd10c0be24e01971d439ad07f719",
-            "updatedAt": "2026-12-23T00:53:59.134796+07:00",
+            "checksum": "91ca1447d0497a5ed8c813873634510cdecddfc74b83481499114646baffa343",
+            "updatedAt": "2026-12-25T11:21:41.426515+07:00",
             "minAppVersion": "0.11.0"
         },
         {
