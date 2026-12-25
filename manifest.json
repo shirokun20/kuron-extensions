@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-25T13:05:58.264480+07:00",
+    "lastUpdated": "2026-12-25T15:46:25.228785+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -3674,7 +3674,7 @@
         },
         {
             "id": "supjav",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/supjav-config.json",
             "meta": {
                 "displayName": "SupJav",
@@ -3684,7 +3684,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 16,
+                "sizeKb": 17,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
                 "videoLayout": "tube",
@@ -3696,8 +3696,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "74388dbb5c03b47806204a96c85e761f4a3bbba8b0124bc383ffd98bb7f48823",
-            "updatedAt": "2026-12-25T13:05:58.264480+07:00"
+            "checksum": "6c790b470e2804546f1856204d9f7c606632a872d10b35da8105689a7b2e743b",
+            "updatedAt": "2026-12-25T15:46:25.228785+07:00"
         },
         {
             "id": "toonizycom",
