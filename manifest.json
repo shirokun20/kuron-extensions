@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-25T11:59:20.938925+07:00",
+    "lastUpdated": "2026-12-25T13:05:58.264480+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -3674,7 +3674,7 @@
         },
         {
             "id": "supjav",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/en/supjav-config.json",
             "meta": {
                 "displayName": "SupJav",
@@ -3684,7 +3684,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 12,
+                "sizeKb": 16,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
                 "videoLayout": "tube",
@@ -3696,8 +3696,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "914341b8a44b2050be322ba9c77672e09d816c815987b3e459a434e513052873",
-            "updatedAt": "2026-12-25T11:59:20.938925+07:00"
+            "checksum": "74388dbb5c03b47806204a96c85e761f4a3bbba8b0124bc383ffd98bb7f48823",
+            "updatedAt": "2026-12-25T13:05:58.264480+07:00"
         },
         {
             "id": "toonizycom",
@@ -3828,7 +3828,7 @@
         },
         {
             "id": "xhamster",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/xhamster-config.json",
             "meta": {
                 "displayName": "xHamster",
@@ -3838,7 +3838,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 17,
+                "sizeKb": 18,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -3850,8 +3850,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "91ca1447d0497a5ed8c813873634510cdecddfc74b83481499114646baffa343",
-            "updatedAt": "2026-12-25T11:21:41.426515+07:00",
+            "checksum": "e642ea0f4710b9a70fdd8c488ef5ba320d16d7163004c79bfbcb6795477347c0",
+            "updatedAt": "2026-12-25T13:02:55.162142+07:00",
             "minAppVersion": "0.11.0"
         },
         {
