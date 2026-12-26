@@ -1,8 +1,8 @@
 {
   "source": "doujindesuxxx",
   "idType": "slug",
-  "version": "1.1.3",
-  "enabled": false,
+  "version": "1.1.4",
+  "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://doujin.desu.xxx",
   "ui": {
@@ -109,7 +109,7 @@
     "favorite": true,
     "generatePdf": true
   },
-  "notes": "Standalone source for the doujin.desu.xxx React SPA API. Encrypted _enc_resp_ payloads are decoded by the DoujinDesuXxxSourceFactory adapter (time-windowed hourly key, retry slot ±1) using only the static x-app-secret header — no WebView, no cookie warmup. THIS source uses a custom Dart adapter (adapterOverride); the api block is documentation only. Pagination = offset (0-based, 30/page), NOT page. Genre filter = genre=<slug> (ids resolved via /api/genres). Tag browsing (content by tag) = /api/taxonomy/{genres,authors,groups}/<slug>?page&sort&limit → {term, mangaList, pagination{total,page,limit,totalPages}}; only latest|popular are honored by sort, everything else falls back to latest. Tags come from manga_genres (list/search) plus term_list (detail, carries author/character/group/series slugs); list/search only expose genre-only `terms`. Reader pages come from chapter content_urls (WebP on amz-ch.desu.pics, requires Referer; signed URLs expire after 24h). Kept separate from the legacy doujindesuv2 HTML-scraper source.",
+  "notes": "Standalone source for the doujin.desu.xxx React SPA API. Encrypted _enc_resp_ payloads are decoded by the DoujinDesuXxxSourceFactory adapter (time-windowed hourly key, retry slot ±1) using only the static x-app-secret header — no WebView, no cookie warmup. THIS source uses a custom Dart adapter (adapterOverride); the api block is documentation only. Pagination = offset (0-based, 30/page), NOT page. Genre filter = genre=<slug> (ids resolved via /api/genres). Tag browsing (content by tag) = /api/taxonomy/{genres,authors,groups}/<slug>?page&sort&limit → {term, mangaList, pagination{total,page,limit,totalPages}}; only latest|popular are honored by sort, everything else falls back to latest. Tags come from manga_genres (list/search) plus term_list (detail, carries author/character/group/series slugs); list/search only expose genre-only `terms`. Reader pages come from chapter content_urls (WebP on amz-ch.desu.pics, requires Referer; signed URLs expire after 24h). Kept separate from the legacy doujindesuv2 HTML-scraper source. 2026-12-26: re-enabled (enabled: true) after live HTTP 200 verification on home, API, genres, detail, and reader; historical enabled: false from initial commit 7fe3745 had no outage reason.",
   "schemaVersion": "2.0",
   "navigation": {
     "tagQueryMapping": {
