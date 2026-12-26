@@ -1,7 +1,7 @@
 {
   "source": "mangafire",
   "idType": "slug",
-  "version": "1.1.10",
+  "version": "1.1.11",
   "enabled": true,
   "requiresSpecialAdapter": true,
   "defaultLanguage": "en",
@@ -171,7 +171,7 @@
         }
       },
       "volumes": {
-        "endpoint": "/api/v2/titles/{id}/volumes?order=desc&page=1&limit=200&with_total=1",
+        "endpoint": "/api/v2/titles/{id}/volumes?language={language}&order=desc&page=1&limit=200&with_total=1",
         "autoPaginate": true,
         "items": "$.data[*]",
         "fields": {
@@ -350,5 +350,5 @@
     "generatePdf": true
   },
   "maintenance": false,
-  "notes": "2026-12-27 (1.1.10): Phase C alignment - fixed navigation.tagQueryMapping.artist.param from authors[] to artists[], raised chapter/volume endpoints to limit=200 with autoPaginate=true, enabled features.related, and added api.endpoints.recommendations and filterOptions. Deferred navigation.tagQueryMapping.author (authors[]) until api.detail.tagRelations and nhasixapp comix_adapter.dart expose author tags separately from artists. Push with or after updated nhasixapp build."
+  "notes": "2026-12-27 (1.1.11): Item 291 parity fix - added language={language} query param to api.detail.volumes.endpoint to match api.detail.chapters.endpoint and the live MangaFire volumes API. 2026-12-27 (1.1.10): Phase C alignment - fixed navigation.tagQueryMapping.artist.param from authors[] to artists[], raised chapter/volume endpoints to limit=200 with autoPaginate=true, enabled features.related, and added api.endpoints.recommendations and filterOptions. Deferred navigation.tagQueryMapping.author (authors[]) until api.detail.tagRelations and nhasixapp comix_adapter.dart expose author tags separately from artists. Push with or after updated nhasixapp build."
 }
