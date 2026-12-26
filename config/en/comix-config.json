@@ -1,15 +1,15 @@
 {
   "source": "comix",
   "idType": "slug",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "enabled": true,
   "defaultLanguage": "english",
-  "baseUrl": "https://comix.to",
+  "baseUrl": "https://comix.li",
   "ui": {
     "displayName": "Comix",
     "iconPath": "./images/comix.png",
     "brandColor": "#7C4DFF",
-    "openInBrowserUrl": "https://comix.to",
+    "openInBrowserUrl": "https://comix.li",
     "exposure": "mixedAdult",
     "contentMode": "read",
     "languages": [
@@ -32,7 +32,7 @@
     ],
     "headers": {
       "Accept": "*/*",
-      "Referer": "https://comix.to/",
+      "Referer": "https://comix.li/",
       "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
     },
     "rateLimit": {
@@ -139,5 +139,5 @@
       }
     }
   },
-  "notes": "2026-12-26: Checked https://comix.to/user/domain-move live in Orca Browser (no CF challenge). Official notice states Comix is preparing to leave comix.to; directory is comix.name; official domains are comix.li, comix.st, and comix.ws (all share the same account/library/history). Both comix.li and comix.ws load live without CF challenge; comix.li/api/v1/manga?page=1 returns 403 missing_token (expected WebView token flow). Added comix.li and comix.st to allowedHosts while keeping baseUrl on comix.to pending owner decision on primary domain switch."
+  "notes": "2026-12-26: Checked https://comix.to/user/domain-move live in Orca Browser (no CF challenge). Official notice states Comix is preparing to leave comix.to; directory is comix.name; official domains are comix.li, comix.st, and comix.ws (all share the same account/library/history). Both comix.li and comix.ws load live without CF challenge; comix.li/api/v1/manga?page=1 returns 403 missing_token (expected WebView token flow). 2026-12-26 (1.0.10): Switched baseUrl, ui.openInBrowserUrl, and network.headers.Referer from https://comix.to to https://comix.li while keeping comix.to/.comix.to, comix.li/.comix.li, comix.st/.comix.st, and comix.ws/.comix.ws in network.allowedHosts. Note: nhasixapp host allowlist for comix.li/comix.st is being added simultaneously in Item #280 Part 1, so comix 1.0.10 should be pushed together with (or after) the updated nhasixapp build."
 }

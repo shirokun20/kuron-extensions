@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-26T23:04:54.743382+07:00",
+    "lastUpdated": "2026-12-26T23:23:09.102261+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1314,7 +1314,7 @@
         },
         {
             "id": "comix",
-            "version": "1.0.9",
+            "version": "1.0.10",
             "url": "config/en/comix-config.json",
             "meta": {
                 "displayName": "Comix",
@@ -1334,8 +1334,8 @@
                 ],
                 "supportsSearch": true
             },
-            "checksum": "a3eee2d3f2e5b0a53fa7b1f4b43774acd2183fbcb1c16cd5041f8bd986c1454b",
-            "updatedAt": "2026-12-26T20:03:37.605100+07:00"
+            "checksum": "ab743fe0ce682a8398a960b41d615fd81fe9c4c4fcd924e8dc0f1fc1b24ea532",
+            "updatedAt": "2026-12-26T23:23:09.102261+07:00"
         },
         {
             "id": "culturedworkscom",
