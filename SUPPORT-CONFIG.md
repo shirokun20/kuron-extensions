@@ -26,12 +26,12 @@ Sumber data: `config/*/*-config.json` (kecuali `config/new/`) - regenerate: `pyt
 |---|---:|---:|---:|---:|
 | Home | 184 | 0 | 1 | 0 |
 | Home + Pag + Total | 77 | 104 | 4 | 0 |
-| Search | 180 | 1 | 3 | 1 |
+| Search | 181 | 0 | 3 | 1 |
 | Search + Pag + Total | 64 | 104 | 16 | 1 |
 | Detail + Chapters | 181 | 0 | 1 | 3 |
 | Reader (image/video) | 138 | 0 | 47 | 0 |
-| Genre + Pag | 155 | 14 | 14 | 2 |
-| Tag + Pag | 67 | 102 | 14 | 2 |
+| Genre + Pag | 155 | 15 | 13 | 2 |
+| Tag + Pag | 67 | 103 | 13 | 2 |
 | Author + Pag | 19 | 7 | 159 | 0 |
 | Artist + Pag | 21 | 4 | 160 | 0 |
 
@@ -252,18 +252,11 @@ Perbaikan berurutan: 🚫 klaim palsu → ✖️ kritis → ✖️ genre/tag →
   - search+total: pagination hanya punya `next` - total halaman tidak terbaca
   - reader: selectors.reader.images hilang
 
-### 3. ✖️ Genre/Tag tidak ada route (9 config)
+### 3. ✖️ Genre/Tag tidak ada route (8 config)
 
 - **sektedoujin** (`config/id/sektedoujin-config.json`) - genre, tag
   - genre: tidak ada genreSearch / tagQueryMapping / endpoint API
   - tag: tidak ada tagSearch / tagQueryMapping / endpoint API
-- **comix** (`config/en/comix-config.json`) - genre, tag
-  - home+pagination: endpoint API tanpa param page/offset
-  - search: endpoint `search` tidak ada - dialihkan ke browse
-  - search+pagination: endpoint API tanpa param page/offset
-  - detail: API tanpa endpoint detail - di-resolve adapter via contentIdPattern
-  - genre: features.contentByTag=false - fitur tag/genre dimatikan
-  - tag: features.contentByTag=false - fitur tag/genre dimatikan
 - **hunlightcomics** (`config/en/hunlightcomics-config.json`) - genre, tag
   - home+total: pagination hanya punya `next` - total halaman tidak terbaca
   - search+total: pagination hanya punya `next` - total halaman tidak terbaca
@@ -292,7 +285,7 @@ Perbaikan berurutan: 🚫 klaim palsu → ✖️ kritis → ✖️ genre/tag →
   - genre: tidak ada genreSearch / tagQueryMapping / endpoint API
   - tag: tidak ada tagSearch / tagQueryMapping / endpoint API
 
-### 4. ⚠️ Partial - jalan tapi rusak sebagian (102 config)
+### 4. ⚠️ Partial - jalan tapi rusak sebagian (103 config)
 
 - **tag: config tanpa tagSearch - kemungkinan memakai route genre** — 81 config: `areakomik`, `crotpedia`, `doujindesuv2`, `komikdewasa`, `komikindo`, `mangaread`, `ngomik`, `shirodoujin`, `akazascans`, `allporncomicio`, `anisascansin`, `apcomicsorg`, … +69 lagi
 - **home+total: pagination hanya punya `next` - total halaman tidak terbaca** — 77 config: `komikdewasa`, `mangaread`, `ngomik`, `akazascans`, `allporncomicio`, `anisascansin`, `apcomicsorg`, `arenascancom`, `asmhentai`, `athreascanscom`, `bunmangacom`, `cocomicco`, … +65 lagi
@@ -302,8 +295,11 @@ Perbaikan berurutan: 🚫 klaim palsu → ✖️ kritis → ✖️ genre/tag →
 - **search+total: pagination ada tapi route `searchPage` hilang** — 4 config: `tooncubus`, `eporner`, `mangakatana`, `hitomi`
 - **genre: route genreSearch ada tapi genreSearchPage hilang** — 3 config: `tooncubus`, `grabberzone`, `hentai3`
 - **home+total: pagination ada tapi route `homePage` hilang** — 3 config: `tooncubus`, `mangapill`, `hitomi`
-- **genre: endpoint API genre tanpa param page** — 1 config: `doujindesuxxx`
+- **genre: endpoint API genre tanpa param page** — 2 config: `doujindesuxxx`, `comix`
+- **home+pagination: endpoint API tanpa param page/offset** — 1 config: `comix`
 - **maintenance: source lagi dalam perbaikan** — 1 config: `doujindesuv2`
+- **search+pagination: endpoint API tanpa param page/offset** — 1 config: `comix`
+- **tag: via search - pagination mengikuti kolom Search+Pag yang ⚠** — 1 config: `comix`
 
 ### 5. Gap Author / Artist (172 config)
 
@@ -364,7 +360,7 @@ Author/artist route jarang dideklarasikan - ini statistik, **bukan** daftar issu
 | 46 | `config/en/bunmangacom-config.json`<br>https://bunmanga.com | ✅ `/manga/` | ⚠️ `/manga/page/{page}/` (next-only) | ✅ `/?s={query}&post_type=wp-manga` | ⚠️ `/page/{page}/?s={query}&post_type=wp-manga` (next-only) | ✅ listed `/manga/{id}/` | ✅ image (chapterDataScript) | ✅ `/manga-genre/{tag}/` +pag | ⚠️ via genre route | ✖️ | ✖️ | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search+total: pagination hanya punya `next` - total halaman tidak terbaca<br>tag: config tanpa tagSearch - kemungkinan memakai route genre<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |
 | 47 | `config/en/cocomicco-config.json`<br>https://cocomic.co | ✅ `/manga/` | ⚠️ `/manga/page/{page}/` (next-only) | ✅ `/?s={query}&post_type=wp-manga` | ⚠️ `/page/{page}/?s={query}&post_type=wp-manga` (next-only) | ✅ listed `/manga/{id}/` | ✅ image (chapterDataScript) | ✅ `/manga-genre/{tag}/` +pag | ✅ `/manga-tag/{tag}/` +pag | ✖️ | ✖️ | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search+total: pagination hanya punya `next` - total halaman tidak terbaca<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |
 | 48 | `config/en/comicasuranet-config.json`<br>https://comicasura.net | ✅ `/advanced-search` | ⚠️ `/advanced-search?page={page}` (next-only) | ✅ `/advanced-search?name={query}` | ⚠️ `/advanced-search?name={query}&page={page}` (next-only) | ✅ listed `/manga/{id}` | ✅ image | ✅ `/manga-list/{tag}` +pag | ⚠️ via genre route | ✖️ | ✖️ | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search+total: pagination hanya punya `next` - total halaman tidak terbaca<br>tag: config tanpa tagSearch - kemungkinan memakai route genre<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |
-| 49 | `config/en/comix-config.json`<br>https://comix.li | ✅ `/api/v1/manga` (API) | ⚠️ `/api/v1/manga` (API tanpa pag) | ⚠️ search via browse | ⚠️ `/api/v1/manga` (API tanpa pag) | ✅ listed (API, detail via adapter contentIdPattern) | ✅ image (API) | ✖️ nonaktif | ✖️ nonaktif | ✖️ | ✖️ | home+pagination: endpoint API tanpa param page/offset<br>search: endpoint `search` tidak ada - dialihkan ke browse<br>search+pagination: endpoint API tanpa param page/offset<br>detail: API tanpa endpoint detail - di-resolve adapter via contentIdPattern<br>genre: features.contentByTag=false - fitur tag/genre dimatikan<br>tag: features.contentByTag=false - fitur tag/genre dimatikan<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist<br>live: Orca Browser 2026-12-26 https://comix.to/user/domain-move (no CF): preparing to leave comix.to; directory comix.name; official domains comix.li, comix.st, comix.ws. comix.li and comix.ws load live without CF; /api/v1/manga returns 403 missing_token (expected WebView token flow). Added comix.li/comix.st to allowedHosts; baseUrl stays comix.to pending owner decision.<br>2026-12-26 live: baseUrl switch to comix.li deferred (kept comix.to v1.0.9) — nhasixapp ComixAdapter fallback calls and webview_proxy_engine.dart:83 defaults exclude comix.li<br>2026-12-26 live (1.0.10): switched baseUrl, ui.openInBrowserUrl, and Referer to https://comix.li (kept comix.to/comix.li/comix.st/comix.ws in allowedHosts); nhasixapp host allowlist for comix.li/comix.st is being added in Item #280 Part 1, so push together with or after the updated nhasixapp build. |
+| 49 | `config/en/comix-config.json`<br>https://comix.li | ✅ `/api/v1/manga` (API) | ⚠️ `/api/v1/manga` (API tanpa pag) | ✅ `/api/v1/manga` (API) | ⚠️ `/api/v1/manga` (API tanpa pag) | ✅ listed `/api/v1/manga/{id}` | ✅ image (API) | ⚠️ `/api/v1/tags/search?type={type}&q={quer…` API tanpa pag | ⚠️ via-search | ✖️ | ✖️ | home+pagination: endpoint API tanpa param page/offset<br>search+pagination: endpoint API tanpa param page/offset<br>genre: endpoint API genre tanpa param page<br>tag: via search - pagination mengikuti kolom Search+Pag yang ⚠<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist<br>live: Orca Browser 2026-12-26 https://comix.to/user/domain-move (no CF): preparing to leave comix.to; directory comix.name; official domains comix.li, comix.st, comix.ws. comix.li and comix.ws load live without CF; /api/v1/manga returns 403 missing_token (expected WebView token flow). Added comix.li/comix.st to allowedHosts; baseUrl stays comix.to pending owner decision.<br>2026-12-26 live: baseUrl switch to comix.li deferred (kept comix.to v1.0.9) — nhasixapp ComixAdapter fallback calls and webview_proxy_engine.dart:83 defaults exclude comix.li<br>2026-12-26 live (1.0.10): switched baseUrl, ui.openInBrowserUrl, and Referer to https://comix.li (kept comix.to/comix.li/comix.st/comix.ws in allowedHosts); nhasixapp host allowlist for comix.li/comix.st is being added in Item #280 Part 1, so push together with or after the updated nhasixapp build.<br>2026-12-27 (1.0.11): Phase C alignment - enabled features.contentByTag, added explicit api.endpoints (search, detail, related /api/v1/manga/{id}/recommended), and noted comix.name mirror hub discovery in app adapter. |
 | 50 | `config/en/culturedworkscom-config.json`<br>https://culturedworks.com | ✖️ disabled | ✖️ disabled | ✖️ disabled | ✖️ disabled | ✖️ disabled | ✖️ disabled | ✖️ disabled | ✖️ disabled | ✖️ disabled | ✖️ disabled | 2026-12-26 live: DISABLED (v1.0.4) Cloudflare HTTP 526 invalid origin SSL |
 | 51 | `config/en/elftooncom-config.json`<br>https://elftoon.net | ✅ `/series` | ⚠️ `/series?page={page}` (next-only) | ✖️ route `search` tidak ada | ✖️ (ikut search ✖️) | ✅ listed `/series/comic/{id}` | ✖️ reader: selectors.reader.images hilang | ✅ `/series?genre={tag}` +pag | ⚠️ via genre route | ✖️ | ✖️ | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search: urlPatterns.search tidak didefinisikan<br>reader: selectors.reader.images hilang<br>tag: config tanpa tagSearch - kemungkinan memakai route genre<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |
 | 52 | `config/en/enthunderscanscom-config.json`<br>https://en-thunderscans.com | ✅ `/` | ⚠️ `/comics/?order=update&page={page}` (next-only) | ✅ `/?s={query}` | ⚠️ `/page/{page}/?s={query}` (next-only) | ✅ listed `/comics/{id}/` | ✅ image | ✅ `/genres/{tag}/` +pag | ⚠️ via genre route | ✖️ | ✖️ | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search+total: pagination hanya punya `next` - total halaman tidak terbaca<br>tag: config tanpa tagSearch - kemungkinan memakai route genre<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |

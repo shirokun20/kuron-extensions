@@ -1,7 +1,7 @@
 {
   "source": "comix",
   "idType": "slug",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://comix.li",
@@ -45,6 +45,9 @@
     "enabled": true,
     "endpoints": {
       "browse": "/api/v1/manga",
+      "search": "/api/v1/manga",
+      "detail": "/api/v1/manga/{id}",
+      "related": "/api/v1/manga/{id}/recommended",
       "chapters": "/api/v1/manga/{id}/chapters",
       "pages": "/api/v1/chapters/{id}",
       "tagsSearch": "/api/v1/tags/search?type={type}&q={query}"
@@ -60,7 +63,7 @@
     "download": true,
     "related": true,
     "dynamicForm": false,
-    "contentByTag": false,
+    "contentByTag": true,
     "comments": false,
     "favorite": true,
     "offlineMode": true,
@@ -139,5 +142,5 @@
       }
     }
   },
-  "notes": "2026-12-26: Checked https://comix.to/user/domain-move live in Orca Browser (no CF challenge). Official notice states Comix is preparing to leave comix.to; directory is comix.name; official domains are comix.li, comix.st, and comix.ws (all share the same account/library/history). Both comix.li and comix.ws load live without CF challenge; comix.li/api/v1/manga?page=1 returns 403 missing_token (expected WebView token flow). 2026-12-26 (1.0.10): Switched baseUrl, ui.openInBrowserUrl, and network.headers.Referer from https://comix.to to https://comix.li while keeping comix.to/.comix.to, comix.li/.comix.li, comix.st/.comix.st, and comix.ws/.comix.ws in network.allowedHosts. Note: nhasixapp host allowlist for comix.li/comix.st is being added simultaneously in Item #280 Part 1, so comix 1.0.10 should be pushed together with (or after) the updated nhasixapp build."
+  "notes": "2026-12-26: Checked https://comix.to/user/domain-move live in Orca Browser (no CF challenge). Official notice states Comix is preparing to leave comix.to; directory is comix.name; official domains are comix.li, comix.st, and comix.ws (all share the same account/library/history). Both comix.li and comix.ws load live without CF challenge; comix.li/api/v1/manga?page=1 returns 403 missing_token (expected WebView token flow). 2026-12-26 (1.0.10): Switched baseUrl, ui.openInBrowserUrl, and network.headers.Referer from https://comix.to to https://comix.li while keeping comix.to/.comix.to, comix.li/.comix.li, comix.st/.comix.st, and comix.ws/.comix.ws in network.allowedHosts. Note: nhasixapp host allowlist for comix.li/comix.st is being added simultaneously in Item #280 Part 1, so comix 1.0.10 should be pushed together with (or after) the updated nhasixapp build. 2026-12-27 (1.0.11): Phase C alignment - enabled features.contentByTag, added explicit api.endpoints (search, detail, related /api/v1/manga/{id}/recommended), and noted comix.name mirror hub discovery in app adapter without adding unrelated hosts to allowedHosts. Push with or after updated nhasixapp build."
 }

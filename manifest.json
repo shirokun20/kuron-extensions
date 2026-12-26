@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-26T23:23:09.102261+07:00",
+    "lastUpdated": "2026-12-27T00:25:15.610678+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1314,7 +1314,7 @@
         },
         {
             "id": "comix",
-            "version": "1.0.10",
+            "version": "1.0.11",
             "url": "config/en/comix-config.json",
             "meta": {
                 "displayName": "Comix",
@@ -1324,7 +1324,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": true,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
                 "exposure": "mixedAdult",
@@ -1334,8 +1334,8 @@
                 ],
                 "supportsSearch": true
             },
-            "checksum": "ab743fe0ce682a8398a960b41d615fd81fe9c4c4fcd924e8dc0f1fc1b24ea532",
-            "updatedAt": "2026-12-26T23:23:09.102261+07:00"
+            "checksum": "3b5229e10b882eb4b9ca1385c565c59e29012408ecb2ae790e0773ff4dc275f5",
+            "updatedAt": "2026-12-27T00:22:54.165911+07:00"
         },
         {
             "id": "culturedworkscom",
@@ -2767,7 +2767,7 @@
         },
         {
             "id": "mangafire",
-            "version": "1.1.9",
+            "version": "1.1.10",
             "url": "config/en/mangafire-config.json",
             "meta": {
                 "displayName": "MangaFire",
@@ -2787,8 +2787,8 @@
                 ],
                 "supportsSearch": true
             },
-            "checksum": "aeb808a0ff724bbf3cd84b409992a965c178c64e1f89ffe23c1f82f8213b2c8f",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "fab45f71ac83d992ec1a43ee5a353bcc9f31ca3cbcddabd1a908188a3fd340d1",
+            "updatedAt": "2026-12-27T00:25:15.610678+07:00"
         },
         {
             "id": "mangaforfree",

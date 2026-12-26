@@ -1,7 +1,7 @@
 {
   "source": "mangafire",
   "idType": "slug",
-  "version": "1.1.9",
+  "version": "1.1.10",
   "enabled": true,
   "requiresSpecialAdapter": true,
   "defaultLanguage": "en",
@@ -58,7 +58,9 @@
       "search": "/api/v2/titles?page={page}&keyword={query}&{sort}&with_total=1",
       "detail": "/api/v2/titles/{id}",
       "contentUrl": "https://mangafire.to/title/{id}",
-      "images": "/api/v2/chapters/{chapterId}"
+      "images": "/api/v2/chapters/{chapterId}",
+      "recommendations": "/api/v2/titles/{id}/recommendations?languages[]={language}&page=1&limit=30",
+      "filterOptions": "/api/v2/filter-options"
     },
     "list": {
       "items": "$.data[*]",
@@ -139,8 +141,8 @@
         }
       },
       "chapters": {
-        "endpoint": "/api/v2/titles/{id}/chapters?language={language}&order=desc&page=1&limit=20&with_total=1",
-        "autoPaginate": false,
+        "endpoint": "/api/v2/titles/{id}/chapters?language={language}&order=desc&page=1&limit=200&with_total=1",
+        "autoPaginate": true,
         "items": "$.data[*]",
         "fields": {
           "id": {
@@ -169,8 +171,8 @@
         }
       },
       "volumes": {
-        "endpoint": "/api/v2/titles/{id}/volumes?order=desc&page=1&limit=30&with_total=1",
-        "autoPaginate": false,
+        "endpoint": "/api/v2/titles/{id}/volumes?order=desc&page=1&limit=200&with_total=1",
+        "autoPaginate": true,
         "items": "$.data[*]",
         "fields": {
           "id": {
@@ -208,7 +210,7 @@
     "tagQueryMapping": {
       "artist": {
         "mode": "rawParam",
-        "param": "authors[]",
+        "param": "artists[]",
         "valueSource": "tagId"
       },
       "tag": {
@@ -341,11 +343,12 @@
     "chapters": true,
     "reader": true,
     "download": true,
-    "related": false,
+    "related": true,
     "comments": false,
     "favorite": true,
     "offlineMode": true,
     "generatePdf": true
   },
-  "maintenance": false
+  "maintenance": false,
+  "notes": "2026-12-27 (1.1.10): Phase C alignment - fixed navigation.tagQueryMapping.artist.param from authors[] to artists[], raised chapter/volume endpoints to limit=200 with autoPaginate=true, enabled features.related, and added api.endpoints.recommendations and filterOptions. Deferred navigation.tagQueryMapping.author (authors[]) until api.detail.tagRelations and nhasixapp comix_adapter.dart expose author tags separately from artists. Push with or after updated nhasixapp build."
 }
