@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-26T20:44:32.505727+07:00",
+    "lastUpdated": "2026-12-26T21:05:19.373390+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -274,7 +274,8 @@
                 ]
             },
             "checksum": "c6289567c32dd5981ce6b9a8bf97623ed72bf25b080bb23892f182426ae2c26e",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "updatedAt": "2026-12-15T22:03:42.723868+07:00",
+            "enabled": false
         },
         {
             "id": "doujindesuxxx",
@@ -299,7 +300,8 @@
                 "schemaVersion": "2.0"
             },
             "checksum": "0d35b0abae5e0c871d7212a0a6fd82f8ab0669ae3bee1519341c13871cecc9dd",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "updatedAt": "2026-12-15T22:03:42.723868+07:00",
+            "enabled": false
         },
         {
             "id": "dutamovie21",
@@ -1031,7 +1033,8 @@
                 "schemaVersion": "2.0"
             },
             "checksum": "26efe23d6e7b11322c5a4cbe5ad0b5633a3ee3f3988959ee4399b557fe6f9d85",
-            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00",
+            "enabled": false
         },
         {
             "id": "apcomicsorg",
@@ -1282,7 +1285,8 @@
                 "schemaVersion": "2.0"
             },
             "checksum": "3ac4615d62076498cc40bc85741f76c73b93472dbfa0315687e3474fb7eb2064",
-            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00",
+            "enabled": false
         },
         {
             "id": "elftooncom",
@@ -1461,7 +1465,8 @@
                 "schemaVersion": "2.0"
             },
             "checksum": "c25f88260f0129be6e08e01a828a9a4e1eacad4bb517aa7d9f36135765bde46d",
-            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00",
+            "enabled": false
         },
         {
             "id": "gdscanscom",
@@ -2428,7 +2433,8 @@
                 "schemaVersion": "2.0"
             },
             "checksum": "d81d0ba2b886862235092a4625335a844ef2d2bb37b84552cf9c3c44deb07346",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "updatedAt": "2026-12-15T22:03:42.723868+07:00",
+            "enabled": false
         },
         {
             "id": "lilymanga",
@@ -2503,7 +2509,8 @@
                 "schemaVersion": "2.0"
             },
             "checksum": "2901d6e843179f9e0cdfab3e65a040aadf2480b2a9d0ec23ce2c95fdb481670c",
-            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00",
+            "enabled": false
         },
         {
             "id": "manga18fx",
@@ -3102,7 +3109,8 @@
                 "schemaVersion": "2.0"
             },
             "checksum": "fb742e8e6511cfc810006f4fa1887721b666bb42dcf142e9f0d25117be1e1b7b",
-            "updatedAt": "2026-12-26T18:02:20.693703+07:00"
+            "updatedAt": "2026-12-26T18:02:20.693703+07:00",
+            "enabled": false
         },
         {
             "id": "manhwaread",
@@ -3595,7 +3603,8 @@
                 "schemaVersion": "2.0"
             },
             "checksum": "b14da1cdd493b8085b8eed9ea7f7f9d43d563bf788a8001e03421660856d308c",
-            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00",
+            "enabled": false
         },
         {
             "id": "schale-network",
@@ -4426,7 +4435,8 @@
                 "schemaVersion": "2.0"
             },
             "checksum": "9eb2e5f97847d51b41b4e208b7e6ef2b3dc314d713f6b45897ed3c702c7f6046",
-            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00",
+            "enabled": false
         },
         {
             "id": "hentaicosplay",

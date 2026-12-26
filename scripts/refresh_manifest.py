@@ -13,6 +13,7 @@ Rules enforced (see .agents/skills/kuron-source-config/SKILL.md):
   - checksum/sizeKb/lastUpdated are generated, never hand-edited
   - meta.maintenance/meta.maintenanceMessage mirror the config file
     (Refs #60: a stale manual override in manifest.json is drift, not truth)
+  - entry.enabled is set to false when config has enabled=false (omitted otherwise)
   - meta.bypassStatus/meta.requiresBypass are derived from
     network.requiresBypass/network.cloudflare (Refs #63); meta keys are
     additive so the minimumAppVersion contract with kuron-mobile is kept
@@ -266,6 +267,7 @@ def main():
         digest = hashlib.sha256(raw).hexdigest()
         size_kb = round(len(raw) / 1024)
         want_maint, want_msg = desired_maintenance(cfg, source)
+        want_disabled = cfg.get("enabled") is False
         want_bypass, want_requires = desired_bypass(cfg)
         want_layout = desired_video_layout(cfg)
         want_role = desired_watch_role(cfg)
@@ -288,6 +290,11 @@ def main():
              meta.get("maintenanceMessage") == want_msg)
             if want_maint else
             ("maintenance" not in meta and "maintenanceMessage" not in meta)
+        )
+        enabled_ok = (
+            (entry.get("enabled") is False)
+            if want_disabled else
+            ("enabled" not in entry)
         )
         bypass_ok = (
             meta.get("bypassStatus") == want_bypass
@@ -355,6 +362,7 @@ def main():
                 version_or_checksum_changed
                 or meta.get("sizeKb") != size_kb
                 or not maint_ok
+                or not enabled_ok
                 or not bypass_ok
                 or not layout_ok
                 or not role_ok
@@ -371,6 +379,10 @@ def main():
                     entry["updatedAt"] = now_iso
                 entry["version"] = version
                 entry["checksum"] = digest
+                if want_disabled:
+                    entry["enabled"] = False
+                else:
+                    entry.pop("enabled", None)
                 if want_min_app is not None:
                     entry["minAppVersion"] = want_min_app
                 else:
@@ -441,6 +453,12 @@ def main():
                     f"{source}: maintenance drift "
                     f"(manifest {meta.get('maintenance')} != file "
                     f"{cfg.get('maintenance', False)})"
+                )
+            if not enabled_ok:
+                errors.append(
+                    f"{source}: enabled drift "
+                    f"(manifest {entry.get('enabled', True)!r} != file "
+                    f"{cfg.get('enabled', True)!r})"
                 )
             if not bypass_ok:
                 errors.append(
