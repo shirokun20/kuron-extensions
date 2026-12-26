@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-26T21:50:27.042290+07:00",
+    "lastUpdated": "2026-12-26T21:58:58.855195+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -532,7 +532,7 @@
         },
         {
             "id": "nekopoirn",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/id/nekopoirn-config.json",
             "meta": {
                 "displayName": "NekoPoiRN",
@@ -542,7 +542,7 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 7,
+                "sizeKb": 8,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "schemaVersion": "2.0",
@@ -554,8 +554,8 @@
                     "id"
                 ]
             },
-            "checksum": "dfad8cc1b9c330d5ed86640fb101abd2a10885fb9ace0b42f71d59b959736671",
-            "updatedAt": "2026-12-26T21:48:13.373267+07:00"
+            "checksum": "46a2cea0e55923a08684df5b7208f522d5a4c76960fd3ed33f9f6a8232892157",
+            "updatedAt": "2026-12-26T21:58:58.855195+07:00"
         },
         {
             "id": "ngefilm",
