@@ -51,6 +51,7 @@ def _write_fixture(tmp, cfg, meta_extra=None):
         "language": "id",
         "bypassStatus": "none",
         "requiresBypass": False,
+        "supportsSearch": False,
         "exposure": "sfw",
         "sizeKb": round(len(raw) / 1024),
     }

@@ -14,6 +14,7 @@ Rules enforced (see .agents/skills/kuron-source-config/SKILL.md):
   - meta.maintenance/meta.maintenanceMessage mirror the config file
     (Refs #60: a stale manual override in manifest.json is drift, not truth)
   - entry.enabled is set to false when config has enabled=false (omitted otherwise)
+  - meta.supportsSearch mirrors features.search strictly as a boolean (false if omitted/non-bool)
   - meta.bypassStatus/meta.requiresBypass are derived from
     network.requiresBypass/network.cloudflare (Refs #63); meta keys are
     additive so the minimumAppVersion contract with kuron-mobile is kept
@@ -66,6 +67,14 @@ def desired_bypass(cfg):
     if net.get("requiresBypass") is True or cf.get("bypassEnabled") is True:
         return BYPASS_LAZY, True
     return BYPASS_NONE, False
+
+
+def desired_supports_search(cfg):
+    """Return strict bool reflecting config.features.search (defaults to False)."""
+    features = cfg.get("features")
+    if not isinstance(features, dict):
+        return False
+    return features.get("search") is True
 STAGING = os.path.join("config", "new")
 BUCKET_ORDER = {b: i for i, b in enumerate(BUCKETS)}
 
@@ -268,6 +277,7 @@ def main():
         size_kb = round(len(raw) / 1024)
         want_maint, want_msg = desired_maintenance(cfg, source)
         want_disabled = cfg.get("enabled") is False
+        want_supports_search = desired_supports_search(cfg)
         want_bypass, want_requires = desired_bypass(cfg)
         want_layout = desired_video_layout(cfg)
         want_role = desired_watch_role(cfg)
@@ -283,7 +293,8 @@ def main():
         want_description = meta.get("description") or ui.get("description")
         want_icon_url = desired_icon_url(cfg, meta.get("iconUrl"), source)
         want_content_type = cfg.get("contentType") or meta.get("contentType")
-        want_requires_auth = meta["requiresAuth"] if "requiresAuth" in meta else bool((cfg.get("features") or {}).get("supportsAuth", False))
+        features = cfg.get("features") if isinstance(cfg.get("features"), dict) else {}
+        want_requires_auth = meta["requiresAuth"] if "requiresAuth" in meta else bool(features.get("supportsAuth", False))
         want_requires_special = meta["requiresSpecialAdapter"] if "requiresSpecialAdapter" in meta else bool(cfg.get("requiresSpecialAdapter", False))
         maint_ok = (
             (meta.get("maintenance") is True and
@@ -296,6 +307,7 @@ def main():
             if want_disabled else
             ("enabled" not in entry)
         )
+        supports_search_ok = meta.get("supportsSearch") is want_supports_search
         bypass_ok = (
             meta.get("bypassStatus") == want_bypass
             and meta.get("requiresBypass") is want_requires
@@ -363,6 +375,7 @@ def main():
                 or meta.get("sizeKb") != size_kb
                 or not maint_ok
                 or not enabled_ok
+                or not supports_search_ok
                 or not bypass_ok
                 or not layout_ok
                 or not role_ok
@@ -406,6 +419,7 @@ def main():
                     meta.pop("maintenanceMessage", None)
                 meta["bypassStatus"] = want_bypass
                 meta["requiresBypass"] = want_requires
+                meta["supportsSearch"] = want_supports_search
                 if want_layout is not None:
                     meta["videoLayout"] = want_layout
                 else:
@@ -459,6 +473,12 @@ def main():
                     f"{source}: enabled drift "
                     f"(manifest {entry.get('enabled', True)!r} != file "
                     f"{cfg.get('enabled', True)!r})"
+                )
+            if not supports_search_ok:
+                errors.append(
+                    f"{source}: supportsSearch drift "
+                    f"(manifest {meta.get('supportsSearch')!r} != file "
+                    f"{want_supports_search!r})"
                 )
             if not bypass_ok:
                 errors.append(

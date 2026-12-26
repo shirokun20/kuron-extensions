@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-26T21:58:58.855195+07:00",
+    "lastUpdated": "2026-12-26T23:04:54.743382+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -27,7 +27,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "b1f0f690269962c76f9a20a5a84cf6d6bfcc1f2b33b66b6c5375298b301c6ba8",
             "updatedAt": "2026-12-20T09:38:34.516349+07:00"
@@ -54,7 +55,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "6e09c047b5ef04b9b8ed9f1f122e20bca8c441d1cfec42200b0be633bf2db7c3",
             "updatedAt": "2026-12-17T22:41:52.243661+07:00"
@@ -82,7 +84,8 @@
                     "id",
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "94bafd58461964452badc69a80d746b81cda5f147a7469ebab928823b0643931",
             "updatedAt": "2026-12-20T10:22:28.358313+07:00"
@@ -109,7 +112,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "0e3051ddda7aa49ce14c8a80236d4da6730bdb78eb8f16d8d5b5a47f8dada427",
             "updatedAt": "2026-12-19T10:08:12.591846+07:00"
@@ -136,7 +140,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "eec958cd6a14fa0c8a608bcac3496a481a90adbab3238fe494b5db2f16d085cf",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -167,7 +172,8 @@
                     "auth.none",
                     "headers.static"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "55bcd9e709c89fb69dbd9d90821a441f405d623414d38cfdefed01bf36411e78",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -194,7 +200,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "02f0372672b8d9e4f080568593b09b965fcc1952713fc25feb1bc78f39eb886b",
             "updatedAt": "2026-12-24T01:53:36.879325+07:00"
@@ -221,7 +228,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "8ae57966d1a3341c1f2594c91caaba87c1c101d8070f60cf74138a6a04f2108a",
             "updatedAt": "2026-12-24T01:53:36.879325+07:00"
@@ -245,7 +253,8 @@
                 "contentMode": "read",
                 "languages": [
                     "id"
-                ]
+                ],
+                "supportsSearch": false
             },
             "checksum": "e45bdc5988d55621d17a0ad64cb029d36dda6cd8665d2e2b74881932dc27fa80",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -271,7 +280,8 @@
                 "contentMode": "read",
                 "languages": [
                     "id"
-                ]
+                ],
+                "supportsSearch": true
             },
             "checksum": "c6289567c32dd5981ce6b9a8bf97623ed72bf25b080bb23892f182426ae2c26e",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00",
@@ -297,7 +307,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "4f00db74bba96da4dae2955cbf3436dd7d6f8b3c01292c229214cad3abac91a2",
             "updatedAt": "2026-12-26T21:36:34.965826+07:00"
@@ -324,7 +335,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "bc1609e1b7ddaf75cd8bdc0531afd47b95b9530666dee34152b8f3e1886985b1",
             "updatedAt": "2026-12-24T20:21:34.136894+07:00"
@@ -348,7 +360,8 @@
                 "contentMode": "read",
                 "languages": [
                     "id"
-                ]
+                ],
+                "supportsSearch": true
             },
             "checksum": "f60cbbad38a21b4ea3aac56140678f98c5e13e21cb20b73e04d6b346596d4c01",
             "updatedAt": "2026-12-18T23:53:43.107875+07:00"
@@ -373,7 +386,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "fbf9a45e2c729cb9727b0eae17348fe54a3feb91c07839b755c22a0d4fd9d560",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -398,7 +412,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "fc0ed41697db2b06d4b2f56b44f715ef232996a7a9fdc09401120b97cfe071cc",
             "updatedAt": "2026-12-26T20:44:32.505727+07:00"
@@ -422,7 +437,8 @@
                 "contentMode": "read",
                 "languages": [
                     "id"
-                ]
+                ],
+                "supportsSearch": false
             },
             "checksum": "ef0ae98a449776d7c63cbb908a2392a604e643479aa51566b87eb279cc3fb7a8",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -446,7 +462,8 @@
                 "contentMode": "read",
                 "languages": [
                     "id"
-                ]
+                ],
+                "supportsSearch": false
             },
             "checksum": "227850e43e2a6d353a7098c156752494272d404a791ddf30b900602d13a3eaa8",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -473,7 +490,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "7fb74097c49a540893112fcaa06097b26bdd62750470db985a79f6108557f775",
             "updatedAt": "2026-12-24T19:04:42.293460+07:00"
@@ -498,7 +516,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "7760ac46d4a8cb6f1c91945e0594761045690ca232b0c54585ae1320b5b50188",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -525,7 +544,8 @@
                 "contentMode": "stream",
                 "languages": [
                     "id"
-                ]
+                ],
+                "supportsSearch": true
             },
             "checksum": "e7e2ec1983fe4ce746309e4d42aa0ae5f9753bf00b690d53ca2c39d137f06632",
             "updatedAt": "2026-12-26T21:50:27.042290+07:00"
@@ -552,7 +572,8 @@
                 "contentMode": "stream",
                 "languages": [
                     "id"
-                ]
+                ],
+                "supportsSearch": true
             },
             "checksum": "46a2cea0e55923a08684df5b7208f522d5a4c76960fd3ed33f9f6a8232892157",
             "updatedAt": "2026-12-26T21:58:58.855195+07:00"
@@ -579,7 +600,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "695829f93cd60c7e54a3e8255081e6af2f8393725a8dc43e66bd2bb9a7061af4",
             "updatedAt": "2026-12-24T19:04:42.293460+07:00"
@@ -604,7 +626,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "f95f25cfe306ade5914a5de1dbcebba1e6f3854b6f281ed5de26cdf2a14afe7e",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -631,7 +654,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "f2e501422d504521a4151aec0a9860ed03fc4241ff467ed44d14647e6d61e4f5",
             "updatedAt": "2026-12-25T20:04:09.899512+07:00"
@@ -658,7 +682,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "4740fc6280bab3000441d3988e5be0ce3ccb3fb17d0dfbec852f91be09429c58",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -685,7 +710,8 @@
                 "contentMode": "stream",
                 "languages": [
                     "id"
-                ]
+                ],
+                "supportsSearch": true
             },
             "checksum": "abe1ee1729dd76cdaef4cd306fdfb10732bc391cfcc0d97cb87c0ebb74227694",
             "updatedAt": "2026-12-24T01:44:38.368863+07:00"
@@ -712,7 +738,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "636e12fbb4342a0bd94877fc00ad202cabb5f09932b96af3324373505d26a513",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -739,7 +766,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "5fedc1b87aa34eb2090fbb9c1f8a6540f55bbc9810d74d83decc13b89232b3b2",
             "updatedAt": "2026-12-20T09:38:34.516349+07:00"
@@ -766,7 +794,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "39165bbb99a6bd4cd0dac32e38faf3191eacb2dbc8ad166158f5b07673f76e67",
             "updatedAt": "2026-12-24T01:53:36.879325+07:00"
@@ -793,7 +822,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "eb73ebaa9d121f475881af57ba632c8d055a154dd6a1593b6230dc897924382e",
             "updatedAt": "2026-12-24T19:19:02.548058+07:00"
@@ -820,7 +850,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "8621dea21d9a6b044d97f951c2ba9fbe80c0008e82c94880f45e80d11e7842e4",
             "updatedAt": "2026-12-17T22:41:52.243661+07:00"
@@ -845,7 +876,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "ef2f6f9da4856029b84811a1e87179479b8b604c4ae918459f0ffea0c9c2e0e1",
             "updatedAt": "2026-12-23T19:10:11.095225+07:00"
@@ -875,7 +907,8 @@
                     "auth.none",
                     "imageMode.directUrl"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "7e01e848710963859de0224bdea1c1eacc769c40801b9e923858c8ab62f72fdf",
             "updatedAt": "2026-12-26T19:58:29.014052+07:00"
@@ -900,7 +933,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "d147a277c1fabbae5927f94c864e37d35c6776820bbf6dda93d97bd9a00cb900",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -927,7 +961,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "f962b7a36bdf90b4f9884249007fca515bafd74416debcbb7abc4909055308a4",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
@@ -952,7 +987,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "d48d253b6a8a9324c69c0ab5bd84314e5022884ccaa21ad2da4bf5b5270fdf5c",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -977,7 +1013,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "fe8bf1c5a079cbfc1c70d9da14ba247eaa60b70dd94c94f18ea136235de4c517",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
@@ -1004,7 +1041,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "83e40feeeb627c4ef805d98f4c61ec609526598b908f1c2355cc183aef4f3bdc",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -1031,7 +1069,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "6bb606244555d5e313688eaae64639436db954ee3bb475f04c2f721c2b4ea3f8",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -1056,7 +1095,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "26efe23d6e7b11322c5a4cbe5ad0b5633a3ee3f3988959ee4399b557fe6f9d85",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00",
@@ -1082,7 +1122,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "dadb4ac6dd5ef30f5790a03063869cf98331c054ccaa96923f2bab4ec5f1e2a9",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
@@ -1107,7 +1148,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "24a8849aaaa39ca9686ccc3106aff85548082ccfe2c637a34d6a3ca5f3b63591",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
@@ -1134,7 +1176,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "53749ac033a8ea3f1afa010e066e405ba4a273bbd50b14ac518a7f04665caf8f",
             "updatedAt": "2026-12-22T20:57:08.917899+07:00"
@@ -1159,7 +1202,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "ac55b10a88b31bd2533ca74dccafa978a9afbb7b691cfb9cfc6026f276a2574d",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -1184,7 +1228,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "08be4949df23d9fea4b0948743a09efb69eeb371171dd0c70adf699bb4098cd4",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -1209,7 +1254,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "0296542aa3830f73fd488cb21ec214f25b4d6dd850137c9def213d05006932fb",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
@@ -1234,7 +1280,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "d50ddb407a9788fd528ce659fe225757ed7996f8cf47a1997347816aa83ef9f7",
             "updatedAt": "2026-12-23T19:10:11.095225+07:00"
@@ -1259,7 +1306,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "92ffd58ab31d79bcaf4e47e408bbf3276a038440e592f95dbe715d3e2d4be8ae",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -1283,7 +1331,8 @@
                 "contentMode": "read",
                 "languages": [
                     "en"
-                ]
+                ],
+                "supportsSearch": true
             },
             "checksum": "a3eee2d3f2e5b0a53fa7b1f4b43774acd2183fbcb1c16cd5041f8bd986c1454b",
             "updatedAt": "2026-12-26T20:03:37.605100+07:00"
@@ -1308,7 +1357,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "3ac4615d62076498cc40bc85741f76c73b93472dbfa0315687e3474fb7eb2064",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00",
@@ -1334,7 +1384,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "38c9368a4e6707efcc523289e47c81a7373a347b92adb8f5051d150ac9f16dec",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -1359,7 +1410,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "a4c35a785d9f3928981459e38ced7a0fa9c2584f9a67c45d31d832f86262835b",
             "updatedAt": "2026-12-19T09:13:14.137701+07:00"
@@ -1386,7 +1438,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "88c779c55833c2736cfb8b5d0cff97efb7421832d4f1a6f28346ddac171020cd",
             "updatedAt": "2026-12-23T00:53:59.134796+07:00"
@@ -1413,7 +1466,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "00ab2c253e54b973ab74b2b06ee22d755c87ed61678c88e55873d940958093ff",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
@@ -1438,7 +1492,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "510e10437d7bd09ee62a078d9bdd80c6bf19afb8d7207d90f1a82cb4fc6b395f",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -1463,7 +1518,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "4b7c30a140087068c4dd7fbd107d940acc42e82a79bc968c5a73015db74e714a",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
@@ -1488,7 +1544,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "c25f88260f0129be6e08e01a828a9a4e1eacad4bb517aa7d9f36135765bde46d",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00",
@@ -1514,7 +1571,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "15a6bc836ef9aeaf81dc75770c3760fab89e36938e1ec5f97e02271d9ccca146",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -1539,7 +1597,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "935d086979c364dc0f7dfadf28f908adfdea2231a7a6c651da672de4400ecea2",
             "updatedAt": "2026-12-21T19:56:15.538720+07:00"
@@ -1564,7 +1623,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "e45f6a097427ae3a970d09c92ab7fb9edac99ee26b07e28778f24200b85274ad",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -1591,7 +1651,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "15c87285776cfe5df06247135a5f5a3d89543271e819e9b9e9044920c6aaf904",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -1621,7 +1682,8 @@
                     "pagination.page",
                     "auth.none"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "7a582c1ebca15c65374d7f0b69ee03c71f1ffd0c189c723a7c7edc52c4b7034c",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -1646,7 +1708,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "262145cbcde5c5cf2c38dc2cb4806a3694370d3e125e907a1aa405b8ebcba507",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -1673,7 +1736,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "e7f7bc951169f0ba102ae257e0afdfc7fdd5951263570894330de84324e3398e",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -1698,7 +1762,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "81f3909dc346440336492250e53369886deded0ce352e140c9daefbad4119359",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
@@ -1723,7 +1788,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "c280481bbdee21f7bc0bfed54b85c8459f38b2767f53d139f95332c81c8d4c5d",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -1747,7 +1813,8 @@
                 "contentMode": "read",
                 "languages": [
                     "en"
-                ]
+                ],
+                "supportsSearch": false
             },
             "checksum": "aa3ee42c70494d0a53b47a1ce7cafd0825fe5d5feb277619e656c0d6fbe137bc",
             "updatedAt": "2026-12-26T20:44:32.505727+07:00"
@@ -1774,7 +1841,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "264c8cd283cbd8b181dbdd2f4b6a8a883adcde8e53b2efb5c44f51ca93cde330",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -1801,7 +1869,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "7cfb900729b7f0b8bd6c1ad9b6908cc154c6aca7d9d2f2fe7bf8eb8ef29e1c93",
             "updatedAt": "2026-12-20T09:38:34.516349+07:00"
@@ -1831,7 +1900,8 @@
                     "pagination.page",
                     "auth.none"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "7d58f351949ce84d83bc4709671235592e878624d0481669037a6820eb93bfb3",
             "updatedAt": "2026-12-21T22:20:35.363167+07:00"
@@ -1861,7 +1931,8 @@
                     "pagination.page",
                     "auth.none"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "925277d315988d70caad0eefb749ca534ded2b63274e7194d42113a04b05cdc2",
             "updatedAt": "2026-12-26T20:03:37.605100+07:00"
@@ -1888,7 +1959,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "09d99c3d64c7de93be20974f83f3a6608335fb1a4afc8a5ffcb440b71078a273",
             "updatedAt": "2026-12-17T22:41:52.243661+07:00"
@@ -1915,7 +1987,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "70e95c6da4f5fa4c1f7498c954fd078621f5bbd74646497986f7aa4244121a7c",
             "updatedAt": "2026-12-22T21:08:16.137135+07:00"
@@ -1939,7 +2012,8 @@
                 "contentMode": "read",
                 "languages": [
                     "en"
-                ]
+                ],
+                "supportsSearch": false
             },
             "checksum": "47437c651237598b89d4cf055c45c5e94b1f5a7e794094f213c6fa29f2210bea",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -1966,7 +2040,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "5408395623190e64ed29d11e3fe56c4f6c528711f3b50477eb95d256831c4aed",
             "updatedAt": "2026-12-21T21:37:42.913589+07:00"
@@ -1996,7 +2071,8 @@
                     "pagination.page",
                     "auth.none"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "8abd6ee6320f35aa8368680d0b4705c87279d4d73658c2497a3d58fa1f4f13dc",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2021,7 +2097,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "ccac985184ccafd1f80a79b7f29aefc43371cd81271dfb462f6b9e6f7e6d3517",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2048,7 +2125,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "3ccf49ec3d876ec0df84efe5d5d438b87d7a49a610874b6e7f5fc5c4ccc138c5",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2075,7 +2153,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "9010c7c8a0f5e2815ab9ecaa188565f65ec497a89804276d62c0e8e239fdcdf7",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2102,7 +2181,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "126813f3e8726ed1d7ec85d4e6bd2ffb1f14c113a056cfa7ae4e348cbe676a8f",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2127,7 +2207,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "49fa546ea319e357d15b434af91244fec95dde9701633621720dc62e0dbd73e3",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2152,7 +2233,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "fdcb0d1cbc3db90fbcf606a14b992442d47f563200c9c29886bd0e4ec3ca2963",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2177,7 +2259,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "581598c483937e198d42223849cb1c475c83b780d56ff136a5fe38e330c6d98f",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2202,7 +2285,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "196eeeacadea9869c35b7f11cf0df3a6eeced15fbdd579ee54114128c06d4584",
             "updatedAt": "2026-12-18T23:53:43.107875+07:00"
@@ -2227,7 +2311,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "ca0ef3007cbb1a26548521966a5d23460bc36d9cfd079934266944d8a8057c52",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2254,7 +2339,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "a4c44056f4e0c81b7b70074dc34b801c975d5953ac9ee9fc8a49a8313946836f",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2279,7 +2365,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "4de5681def7e2e5c27b6ccf97dc135b8be9b5a6bb9d2dbf394e9c87906ab7330",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2306,7 +2393,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "f2a4110bc17343e211d4e33f0209d2d9e48cc5445afd315a29d8cfae027b616c",
             "updatedAt": "2026-12-24T01:21:46.575975+07:00"
@@ -2331,7 +2419,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "fe0d8551f657b5cefee15c5b1bf6c8a6ee22ba379bf4b225adcccf199114eca8",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2356,7 +2445,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "46894462335ad223a3e9bb88d7496c70c901de52ff40d2dabf7c6cca3e1ac1f1",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2381,7 +2471,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "3a1ae225cadb6badab2e4480a33a3ac38964feb150254221fd82c0c915d1e9e6",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2406,7 +2497,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "be21de64a99decfcf8ac8f095897410b416e57796f239198700db05eb053723e",
             "updatedAt": "2026-12-18T23:21:43.087708+07:00"
@@ -2431,7 +2523,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "7b9eab980ad7770323310d6c6f82c83bedab07d92fea5961dd2afaf288f98471",
             "updatedAt": "2026-12-18T23:40:19.722903+07:00"
@@ -2456,7 +2549,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "d81d0ba2b886862235092a4625335a844ef2d2bb37b84552cf9c3c44deb07346",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00",
@@ -2482,7 +2576,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "0fa66f2785a3bd7fb857640b25fae7c14f1a55564b7a31cd7c9596d9ff1b2e28",
             "updatedAt": "2026-12-26T20:05:43.760786+07:00"
@@ -2507,7 +2602,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "b2bd0b0c7202bb3c12928f3f40e40b6988476215bd1f03c9416929dce964f04e",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2532,7 +2628,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "2901d6e843179f9e0cdfab3e65a040aadf2480b2a9d0ec23ce2c95fdb481670c",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00",
@@ -2558,7 +2655,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "9a36372695115010fcee6db874bf456c5853b5c46be0f84b46e0e6d162c69a98",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2583,7 +2681,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "373fddd034c79254c305d2dbabf3321908e5d2324593942a500f8dc47d2d7673",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2608,7 +2707,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "459069ed183f342ff97c8ba2e5448d0a93b4f5045d48cf9a50b70f11f05e58ea",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2633,7 +2733,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "7b0c2c7db8b4d41ba301ba554b1530d6dc6f1e30d2407433467635514895a118",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2658,7 +2759,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "88e05938c4120504a3ec19a272ae341c8d03813ae99133b11f9efabc8397fb56",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2682,7 +2784,8 @@
                 "contentMode": "read",
                 "languages": [
                     "all"
-                ]
+                ],
+                "supportsSearch": true
             },
             "checksum": "aeb808a0ff724bbf3cd84b409992a965c178c64e1f89ffe23c1f82f8213b2c8f",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2707,7 +2810,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "edb4ba8e00f896b3b946e7366515bd7edbdb184b22a3f59c762d4bd5bb8bf62c",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
@@ -2732,7 +2836,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "de13f9721a1ad3b4dbe8f51f066f123a519466371105a4bbf956e7f61b665d03",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2757,7 +2862,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "29785c1d92c1010adfaa10930ede156d53280a959d22d7fa00cfc877d2ac017a",
             "updatedAt": "2026-12-26T18:02:20.693703+07:00"
@@ -2782,7 +2888,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "310a2845d92486ce45f3b1b9c2429355572eff00eef78c772a9a983ef960265a",
             "updatedAt": "2026-12-19T08:07:24.129100+07:00"
@@ -2807,7 +2914,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "28c65f29733f36b632725de553e9afaee67a6429a10337b56a3dd80aeceeb6cd",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2832,7 +2940,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "d8b62a1a944a0948dd75e02a488fbe8d72aae80bd79960daa061be0ac1221f57",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2857,7 +2966,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "5ec16e08121fb3e22169b5e238d92bd314671963f6c3d6db2487efa2a39b6d63",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2882,7 +2992,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "1b00e1c0296497d34dea76c7f2969238d7d898076e33dab67400942e841899d1",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
@@ -2907,7 +3018,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "b92fc04b9c7b74155619050767c9e31ed30885cfd5ac9a18c8efeddbf4765631",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2932,7 +3044,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "c1fd065b792f56e82a0ed2971a263ee474d6fed6c66a6904a61b16823b65f351",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2957,7 +3070,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "3696dcd394ead8135988f008ecc9b2bed83326b10a6a9a2469f9c5238114e1e2",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -2982,7 +3096,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "7f9c1291bb298c00ef45fa441f584b61a1ec0790fdf11032a0c8accccf612b94",
             "updatedAt": "2026-12-21T21:01:54.350497+07:00"
@@ -3007,7 +3122,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "3647fbc4fb3044a8dbc2daf0e4f6673284f9dc60a9e98e7e0196a0b80b20daaf",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3032,7 +3148,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "d10dd28a962795cedce446b5cd9c3c0f63462557915a92abf8cb0eb1a6ef92bd",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3057,7 +3174,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "41d530a5460f7e342e17a7ad8c33c72bb8e8387576f30baf02050c117bd498d3",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
@@ -3082,7 +3200,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "ae956b691bb949db3df5ee7000a48b9aa101564d9efb1fcd50c618123647cfff",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3107,7 +3226,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "f0bf369272fc0faa3b8d7ddf72db14bd6683ac26c5d1ab564f94ea986f066319",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3132,7 +3252,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "fb742e8e6511cfc810006f4fa1887721b666bb42dcf142e9f0d25117be1e1b7b",
             "updatedAt": "2026-12-26T18:02:20.693703+07:00",
@@ -3164,7 +3285,8 @@
                     "auth.none",
                     "headers.static"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "6b1fe23d6bbfbd14e76b74a4fb71b97540052d5bf409d65880bd932738587fe9",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3189,7 +3311,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "4105c61d5b3f1371d26f1d9ab108062b8afe36a45db552989872ed4c71c7f7ba",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3214,7 +3337,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "1b67e05d00870d6e17e5cc0612b14d81a010a284123f2d87367314865d0b2b80",
             "updatedAt": "2026-12-18T23:36:13.752471+07:00"
@@ -3239,7 +3363,8 @@
                 "languages": [
                     "es"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "4a888ed6246bee4d59a620a66bc7d4fd415b55a21e597cb65e4ab7293cb46f67",
             "updatedAt": "2026-12-26T18:02:20.693703+07:00"
@@ -3264,7 +3389,8 @@
                 "languages": [
                     "id"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "6de79e6dc11447c593085083adf06cebd100115081d8916b0ca9181bac8bc55d",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3289,7 +3415,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "fcf8424fa729bcae1161994ca05ca3bed14f2b49466a068b11931ccb450265e2",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3316,7 +3443,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "0cdbc47529171ad861bd3b17df567b88f84531af5d8938fd0f08a4fba9289446",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3341,7 +3469,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "dd976b7573f6806021250b6a7332387f69678be021cbd506a3d5436411f3d80c",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3368,7 +3497,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "b5d43938a29a4933e95de70398325f5d1b4658055fe2c1b531a02630a2f2e486",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3393,7 +3523,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "45965725267462b3d64d97fd588083ac1852b855e5e6c6f260ce60e615d144aa",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3418,7 +3549,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "02b13b83afaee447f20b5d90344571e5336b5036430d23352bf8d0fdd7b40566",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3445,7 +3577,8 @@
                 "contentMode": "stream",
                 "languages": [
                     "en"
-                ]
+                ],
+                "supportsSearch": true
             },
             "checksum": "e0e5b375f9331156e2a312644d9ed2ca7aa437d983d3cf030525b4aace9d506f",
             "updatedAt": "2026-12-24T19:04:42.293460+07:00"
@@ -3472,7 +3605,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "83afdf5f1a72d04b1490574a88da0bff444b21de601e6bb8330ed975ce0086eb",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3499,7 +3633,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "add6a4b86e019508f093e78a93660eb0965ac93ff7386373c62d0a187e6b17a3",
             "updatedAt": "2026-12-21T19:56:15.538720+07:00"
@@ -3524,7 +3659,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "292a189510714ad724aa99a695bfb0a1689a677f42e3967c80e5967a7ccc56c3",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3549,7 +3685,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "c78ce6e3393852d2f269fe0c219bf37e0ad890af41c3b3b08a3a6db4c05137f2",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3574,7 +3711,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "268f6582c8dad6746c1860ff37e2a4479c651f3996bac8344f8486a5b33f9a4d",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
@@ -3601,7 +3739,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "afaa4cbbd67f36f5e8b9d596dfd1a4dfa6c4004e9bb3fd4066576132fe15798d",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3626,7 +3765,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "b14da1cdd493b8085b8eed9ea7f7f9d43d563bf788a8001e03421660856d308c",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00",
@@ -3652,7 +3792,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "9f1dc0a2f5bc6aa4c1ec0c559c20f3986affb596af9447d08260dbccf9214199",
             "updatedAt": "2026-12-22T21:03:49.151773+07:00",
@@ -3678,7 +3819,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "44c46cd54d9f064ccd7392846252d4f1e26508701c3424a74a26476df1b50a01",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3705,7 +3847,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "c4f8e4c19425d8620d3ed55f7b24a318dee48af4c06dae0930631629598c8467",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3729,7 +3872,8 @@
                 "contentMode": "read",
                 "languages": [
                     "en"
-                ]
+                ],
+                "supportsSearch": false
             },
             "checksum": "ecc60d98c31a08f6250d0ba32ed399c85b3efb55a4c455d6abe4fe73a31e8a35",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3756,7 +3900,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "6c790b470e2804546f1856204d9f7c606632a872d10b35da8105689a7b2e743b",
             "updatedAt": "2026-12-25T15:46:25.228785+07:00"
@@ -3781,7 +3926,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "ea417d119e1f041735bb50f4f2cd7b13838be655d504cba4c60de405309d2184",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
@@ -3806,7 +3952,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "cd4679c033c6c37b1b4de723fd9eee7cb4430d8fddb8c925d859bdfc529bee8f",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3831,7 +3978,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "002388a9e7aaa17ff672977b1b38f427eef8b5a8a22ee8991e33c9ac96a3f548",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3858,7 +4006,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "ab0ecc707510c0ecc6d810994563b01f7e877fc6828bfac29f19c8b91d564cc7",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3883,7 +4032,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "8f211e5ad0c99dd8f46cf779a3575b28cd39546f240d2d469eaa103f4e0c4dc6",
             "updatedAt": "2026-12-18T23:07:13.245938+07:00"
@@ -3910,7 +4060,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "e642ea0f4710b9a70fdd8c488ef5ba320d16d7163004c79bfbcb6795477347c0",
             "updatedAt": "2026-12-25T13:02:55.162142+07:00",
@@ -3938,7 +4089,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "4454d67b46f6c602c6575445541f0a2beec8dfcf6b1aa7eff98776e312452202",
             "updatedAt": "2026-12-22T21:00:31.096506+07:00"
@@ -3963,7 +4115,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "f1dac93e2ab4a04f72a80f58027dafa2a058ff5bf8379ff47d136f7b7669383b",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -3988,7 +4141,8 @@
                 "languages": [
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "5b82edc027be9b1d66f94ca3e73e7a726dc23b60aa940ca5807e86d417dffc89",
             "updatedAt": "2026-12-21T21:57:15.324594+07:00"
@@ -4012,7 +4166,8 @@
                 "contentMode": "read",
                 "languages": [
                     "ja"
-                ]
+                ],
+                "supportsSearch": false
             },
             "checksum": "524a77dcd3ea606f7152ced42833aefbe2cbeca34bf46f39a03bcb7e826f213c",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4037,7 +4192,8 @@
                 "languages": [
                     "ja"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "f7c16b51510fc0f62485b0c807ef507d0d7036b71a36419c01031f22c2f721df",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4063,7 +4219,8 @@
                     "ja",
                     "en"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "454dbe0f870e08b8e240e4f169c450fb57c72cd7b4b1cc2f1b914618fc7d9425",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4087,7 +4244,8 @@
                 "contentMode": "read",
                 "languages": [
                     "ja"
-                ]
+                ],
+                "supportsSearch": true
             },
             "checksum": "3e2ba017c82bf245c4970aae7ff3ca2b613622885438d0f617763cfdffdf89a8",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
@@ -4118,7 +4276,8 @@
                     "headers.static",
                     "network.requiresBypass"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": false
             },
             "checksum": "77dc9a77f0d86533d35111f6a8d7376a7386452b02903d809787615a4da152d2",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4145,7 +4304,8 @@
                 "languages": [
                     "zh"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "495d10c93231cff71414f4ae73d294267ecfea8cf2104e04a30f88b8b89c61c8",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4172,7 +4332,8 @@
                 "languages": [
                     "zh"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "8a60b3401dba480eab888926aea492a6c0071480f3fc8c4e1ad2027d590bbcad",
             "updatedAt": "2026-12-26T20:44:32.505727+07:00"
@@ -4199,7 +4360,8 @@
                 "languages": [
                     "zh"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "180bf06acc3c3ae0178ae100d6f86f42885ab8d0fa06de50194b54048a9ef7f7",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4226,7 +4388,8 @@
                 "languages": [
                     "zh"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "577587a16d8ada2871d332475e63b00f23ceb64f8dde8bc8d61d439c1cbca686",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
@@ -4253,7 +4416,8 @@
                 "languages": [
                     "zh"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "ac6f879975edc4cd36757f6d94b1bda16f17b0ffd4add4e9b06d94e53cc2e6ad",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4280,7 +4444,8 @@
                 "languages": [
                     "zh"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "b854878279c60863edfa445d8d26cbe8afa656a7b62d69e248d99e77e437865a",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
@@ -4307,7 +4472,8 @@
                 "languages": [
                     "zh"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "9721f88017a13e53d76189976b6b6ce03187a451adf85f3e7ba8b91c9581a111",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4334,7 +4500,8 @@
                 "languages": [
                     "zh"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "f3c219ec2ef167c5678b45300b576de211987e906eb95f23f1cdf2b832064f0b",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4361,7 +4528,8 @@
                 "languages": [
                     "zh"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "a52edb7b05088d4ae281a06374c073a2d20d62c60e000278f021518f073e8720",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4385,7 +4553,8 @@
                 "contentMode": "read",
                 "languages": [
                     "all"
-                ]
+                ],
+                "supportsSearch": false
             },
             "checksum": "4ab5eb123c15fe3269cc502d076897cbe581c1fdcd619f015b7f7a9ae7ad1406",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4409,7 +4578,8 @@
                 "contentMode": "hybrid",
                 "languages": [
                     "all"
-                ]
+                ],
+                "supportsSearch": false
             },
             "checksum": "c0585fe735ebf16e158f29a88f372ca7b629dbb4039f972174d46d9016ce2cab",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4433,7 +4603,8 @@
                 "contentMode": "read",
                 "languages": [
                     "all"
-                ]
+                ],
+                "supportsSearch": false
             },
             "checksum": "89617a5f2a1d0a318f4070f428760aee9da49b5cf9e6f005dbb133bb2b12cf75",
             "updatedAt": "2026-12-26T20:03:37.605100+07:00"
@@ -4458,7 +4629,8 @@
                 "languages": [
                     "all"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "9eb2e5f97847d51b41b4e208b7e6ef2b3dc314d713f6b45897ed3c702c7f6046",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00",
@@ -4483,7 +4655,8 @@
                 "contentMode": "hybrid",
                 "languages": [
                     "all"
-                ]
+                ],
+                "supportsSearch": false
             },
             "checksum": "48a1bff69b744de4d989f70f6c84082db7dc87fa2d2e91a7c2b58f1a690e388c",
             "updatedAt": "2026-12-22T21:08:16.137135+07:00"
@@ -4507,7 +4680,8 @@
                 "contentMode": "read",
                 "languages": [
                     "all"
-                ]
+                ],
+                "supportsSearch": false
             },
             "checksum": "8ffb7e5683e068c9ef12b63826c422f3f33ff35e0c7abe22eab874a1a7030bc7",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
@@ -4534,7 +4708,8 @@
                 "languages": [
                     "all"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "cde8f35434b626731e60fd6078d00055471ae3eb9f94297a5885b231c7984158",
             "updatedAt": "2026-12-18T01:00:29.024921+07:00"
@@ -4561,7 +4736,8 @@
                 "languages": [
                     "all"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "eed23d8ddda534981bf406e9ddde24bf5fa68dde924035b641360f9accc49530",
             "updatedAt": "2026-12-18T01:00:29.024921+07:00"
@@ -4589,7 +4765,8 @@
                     "en",
                     "ja"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "ab03065fffa35c7c212129dfe12ddf53e6cc551d8801f52b287862ea6a02627b",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4616,7 +4793,8 @@
                 "languages": [
                     "all"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "15ca12e9d4b2b041ab98e9e19ab4c757d1dedfbe870150309c57a0500ec4fc8c",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4640,7 +4818,8 @@
                 "contentMode": "read",
                 "languages": [
                     "en"
-                ]
+                ],
+                "supportsSearch": false
             },
             "checksum": "313bc88b3b922ec7241c66018baae3756aea0a6795036ce7bc4a58e34f63ad76",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4664,7 +4843,8 @@
                 "contentMode": "read",
                 "languages": [
                     "all"
-                ]
+                ],
+                "supportsSearch": false
             },
             "checksum": "1f98972010af2aef4f7797a2342de46b3388fd3cc5330983739d7e0f13868e2e",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4688,7 +4868,8 @@
                 "contentMode": "read",
                 "languages": [
                     "all"
-                ]
+                ],
+                "supportsSearch": false
             },
             "checksum": "80c16e9ecdcc8042d64fb64ba5c61bb5b05d6bf6201fce8f6059eade3bfc422d",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4712,7 +4893,8 @@
                 "contentMode": "hybrid",
                 "languages": [
                     "all"
-                ]
+                ],
+                "supportsSearch": true
             },
             "checksum": "a7e7e5b42cf98f222202e2f61a142ba445b5ee4f6b2bac626ef9a195fe25e565",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4736,7 +4918,8 @@
                 "contentMode": "read",
                 "languages": [
                     "zh"
-                ]
+                ],
+                "supportsSearch": false
             },
             "checksum": "7a1848f7ebf590f024b36e4c54d46f8ac58c43280751ae5338e788b68bfc3cb7",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4761,7 +4944,8 @@
                 "languages": [
                     "all"
                 ],
-                "schemaVersion": "2.0"
+                "schemaVersion": "2.0",
+                "supportsSearch": true
             },
             "checksum": "a5915cef8eb1ff0d6bbf3893f81d838206e1b1814eacdf5de7908935fa22bbfb",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
@@ -4785,7 +4969,8 @@
                 "contentMode": "read",
                 "languages": [
                     "zh"
-                ]
+                ],
+                "supportsSearch": false
             },
             "checksum": "a61395384ed8c9564bf27e1f8941baaf0d94c8a2e32303ae59f468b6f3276e7f",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
