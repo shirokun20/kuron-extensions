@@ -1,0 +1,185 @@
+{
+  "source": "nekopoi",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://nekopoi.care",
+  "description": "NekoPoi Indonesian adult video streaming with catalog, search, and embedded player playback",
+  "contentIdPattern": "^(?:https://nekopoi\\.care)?/((?:[A-Za-z0-9]|%[89A-Fa-f][0-9A-Fa-f])+(?:-(?:[A-Za-z0-9]|%[89A-Fa-f][0-9A-Fa-f])+)*)/?$",
+  "ui": {
+    "displayName": "NekoPoi",
+    "iconPath": "./images/nekopoi.png",
+    "brandColor": "#D8729B",
+    "openInBrowserUrl": "https://nekopoi.care",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "id"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://nekopoi.care/"
+    },
+    "imageHeaders": {
+      "Referer": "https://nekopoi.care/"
+    },
+    "allowedHosts": [
+      "nekopoi.care",
+      "my3cloud.com",
+      "playmogo.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": "#nk-episode-grid .nk-post-card",
+          "fields": {
+            "id": {
+              "selector": "h2 a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://nekopoi\\.care)?/((?:[A-Za-z0-9]|%[89A-Fa-f][0-9A-Fa-f])+(?:-(?:[A-Za-z0-9]|%[89A-Fa-f][0-9A-Fa-f])+)*)/?$"
+            },
+            "title": {
+              "selector": "h2 a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".nk-thumb-crop[style]",
+              "attribute": "style",
+              "regex": "background-image:\\s*url\\(\\s*['\"]?([^'\")]+)['\"]?\\s*\\)"
+            }
+          },
+          "pagination": {
+            "next": ".navigation.pagination a.next.page-numbers[href]",
+            "links": ".navigation.pagination a.page-numbers[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search/{query}",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": ".nk-search-results li",
+          "fields": {
+            "id": {
+              "selector": "a.nk-search-item[href]",
+              "attribute": "href",
+              "regex": "^(?:https://nekopoi\\.care)?/((?:[A-Za-z0-9]|%[89A-Fa-f][0-9A-Fa-f])+(?:-(?:[A-Za-z0-9]|%[89A-Fa-f][0-9A-Fa-f])+)*)/?$"
+            },
+            "title": {
+              "selector": "h2",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".nk-search-thumb[style]",
+              "attribute": "style",
+              "regex": "background-image:\\s*url\\(\\s*['\"]?([^'\")]+)['\"]?\\s*\\)"
+            }
+          },
+          "pagination": {
+            "next": ".navigation.pagination a.next.page-numbers[href]",
+            "links": ".navigation.pagination a.page-numbers[href]"
+          }
+        }
+      },
+      "searchPage": {
+        "url": "/search/{query}/page/{page}/",
+        "tagTransform": "urlEncode",
+        "inherits": "search"
+      },
+      "detail": "/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": ".nk-post-header h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": ".konten",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "#nk-player",
+          "selector": ".nk-player-frame iframe[src]",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "referer": "https://nekopoi.care/",
+          "embedHosts": [
+            "nekopoi.care",
+            "my3cloud.com",
+            "playmogo.com"
+          ],
+          "allowedHosts": [
+            "nekopoi.care",
+            "my3cloud.com",
+            "playmogo.com"
+          ],
+          "extraAdHosts": [
+            "sufae.com",
+            "cdn.tsyndicate.com",
+            "tsyndicate.com",
+            "ad.a-ads.com",
+            "a-ads.com",
+            "bvtpk.com",
+            "ueuee.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Cari..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "related": false,
+    "contentByTag": false
+  },
+  "notes": "1.0.0 (2026-12-26): New Indonesian adult video source (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream, WordPress ThemeNekopoi). Live-verified in Orca Browser (tabs closed, list empty; no CF/CAPTCHA on nekopoi.care, requiresBypass=false) plus SSR curl re-check: home / uses #nk-episode-grid .nk-post-card (10 cards/page, excludes 3 non-grid .nk-post-card items outside the feed); pagination /page/{page}/ (page 1 vs page 2 overlap 0, links reach page 959). Search /?s={query} redirects 302 to /search/{query} using a different layout (.nk-search-results li, 10 cards/page); /search/{query}/page/{page}/ verified distinct page 2. Slug grammar (contentIdPattern, home/search id regex) restricts episode slugs to [A-Za-z0-9] segments separated by hyphens plus percent-encoded non-ASCII bytes (%[89A-Fa-f][0-9A-Fa-f]) to reject dot segments and encoded ASCII delimiters. Detail /{slug}/ verified via SSR curl (HTTP 200, 73 KB; Orca Browser goto to the episode URL bounced back to /search/naruto): .nk-post-header h1 title, meta[property=og:image] cover, .konten synopsis. Genre archives /genres/{tag}/ return /hentai/{slug}/ series pages with a different detail layout (Daftar Episode list, no direct player iframe), so features.contentByTag=false and genreSearch are intentionally omitted. Reader: .nk-player-frame iframe[src] embeds my3cloud.com/e/... (JAV, HTTP 200 DoodStream/video.js) and playmogo.com/e/... (Hentai, HTTP 403 cf-mitigated challenge via curl; no CF bypass performed). mode=webviewSniff with fallbackToPage=true keeps the episode page openable in WebView fallback, though actual playback remains unverified (especially on playmogo.com where curl returned HTTP 403 cf-mitigated challenge); features.download=false until native stream sniffing is verified on Android device. extraAdHosts blocks observed ad/popunder hosts (sufae.com, cdn.tsyndicate.com, tsyndicate.com, ad.a-ads.com, a-ads.com, bvtpk.com, ueuee.com). Icon images/nekopoi.png from official wp-content/uploads/2022/07/favicon.png (20x20) resized to 128x128."
+}

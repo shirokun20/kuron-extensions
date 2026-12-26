@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-26T21:36:34.965826+07:00",
+    "lastUpdated": "2026-12-26T21:50:27.042290+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -504,18 +504,18 @@
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
         },
         {
-            "id": "nekopoirn",
-            "version": "1.0.1",
-            "url": "config/id/nekopoirn-config.json",
+            "id": "nekopoi",
+            "version": "1.0.0",
+            "url": "config/id/nekopoi-config.json",
             "meta": {
-                "displayName": "NekoPoiRN",
-                "description": "NekoPoiRN Indonesian adult video streaming with direct MP4 playback",
-                "iconUrl": "images/nekopoirn.png",
+                "displayName": "NekoPoi",
+                "description": "NekoPoi Indonesian adult video streaming with catalog, search, and embedded player playback",
+                "iconUrl": "images/nekopoi.png",
                 "contentType": "anime",
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "schemaVersion": "2.0",
@@ -527,8 +527,35 @@
                     "id"
                 ]
             },
-            "checksum": "5996f6eb659ce44dfa92a470dccd9b5cb52c9db766d39ea9ae2b3af209329fd3",
-            "updatedAt": "2026-12-24T01:48:17.530200+07:00"
+            "checksum": "e7e2ec1983fe4ce746309e4d42aa0ae5f9753bf00b690d53ca2c39d137f06632",
+            "updatedAt": "2026-12-26T21:50:27.042290+07:00"
+        },
+        {
+            "id": "nekopoirn",
+            "version": "1.0.2",
+            "url": "config/id/nekopoirn-config.json",
+            "meta": {
+                "displayName": "NekoPoiRN",
+                "description": "NekoPoiRN Indonesian adult video streaming with direct MP4 playback",
+                "iconUrl": "images/nekopoirn.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 7,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "schemaVersion": "2.0",
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "id"
+                ]
+            },
+            "checksum": "dfad8cc1b9c330d5ed86640fb101abd2a10885fb9ace0b42f71d59b959736671",
+            "updatedAt": "2026-12-26T21:48:13.373267+07:00"
         },
         {
             "id": "ngefilm",
