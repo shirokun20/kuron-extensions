@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-26T18:02:20.693703+07:00",
+    "lastUpdated": "2026-12-26T20:05:43.760786+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -379,7 +379,7 @@
         },
         {
             "id": "komikindo",
-            "version": "1.0.8",
+            "version": "1.0.9",
             "url": "config/id/komikindo-config.json",
             "meta": {
                 "displayName": "Komikindo",
@@ -389,7 +389,7 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "sfw",
@@ -399,8 +399,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "3a105b48000ed7a063b6687685ae3288e9f3d4df5b362be5950e25efe2c443f7",
-            "updatedAt": "2026-12-18T23:33:57.659499+07:00"
+            "checksum": "d5052a078166373e7ef40d12931fbd7c0c2bbe342e73fdc9a3afa6984a89901d",
+            "updatedAt": "2026-12-26T20:03:37.605100+07:00"
         },
         {
             "id": "komiktap",
@@ -824,7 +824,7 @@
         },
         {
             "id": "shirodoujin",
-            "version": "1.0.7",
+            "version": "1.0.8",
             "url": "config/id/shirodoujin-config.json",
             "meta": {
                 "displayName": "ShiroDoujin",
@@ -834,7 +834,7 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "adult",
@@ -849,8 +849,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "29c079968535a1db63be6d0fa57ddecf11bcccfe2bca9a145d52ab8240496d57",
-            "updatedAt": "2026-12-21T19:37:55.472975+07:00"
+            "checksum": "7e01e848710963859de0224bdea1c1eacc769c40801b9e923858c8ab62f72fdf",
+            "updatedAt": "2026-12-26T19:58:29.014052+07:00"
         },
         {
             "id": "tooncubus",
@@ -879,7 +879,7 @@
         },
         {
             "id": "aidorama",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/aidorama-config.json",
             "meta": {
                 "displayName": "Aidorama",
@@ -901,8 +901,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "c4a0b31b206b1487e34cf14020469cca76d9947e3142a28bb2699e52b5b6a2dc",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "f962b7a36bdf90b4f9884249007fca515bafd74416debcbb7abc4909055308a4",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "akazascans",
@@ -931,7 +931,7 @@
         },
         {
             "id": "allporncomicio",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/allporncomicio-config.json",
             "meta": {
                 "displayName": "Allporncomic",
@@ -951,8 +951,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "64adaba8324b0e8ab7e62bfabac1a0d12ac836d804db5c1daa60075ccc63b05f",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "fe8bf1c5a079cbfc1c70d9da14ba247eaa60b70dd94c94f18ea136235de4c517",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "anihentai",
@@ -1010,7 +1010,7 @@
         },
         {
             "id": "anisascansin",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/anisascansin-config.json",
             "meta": {
                 "displayName": "Anisascans",
@@ -1020,7 +1020,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "sfw",
@@ -1030,12 +1030,12 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "1f640abc6fb57ebb350b7a77b1c8a146e82a947366f71d0685e3643651c507ed",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "26efe23d6e7b11322c5a4cbe5ad0b5633a3ee3f3988959ee4399b557fe6f9d85",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "apcomicsorg",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/apcomicsorg-config.json",
             "meta": {
                 "displayName": "Apcomics",
@@ -1055,12 +1055,12 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "841b0af2fccf4baf4c6faa75220cb397995aa13e0291d6fcd1a2370454e93c18",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "dadb4ac6dd5ef30f5790a03063869cf98331c054ccaa96923f2bab4ec5f1e2a9",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "arenascancom",
-            "version": "1.0.7",
+            "version": "1.0.8",
             "url": "config/en/arenascancom-config.json",
             "meta": {
                 "displayName": "Arenascan",
@@ -1080,8 +1080,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "3086cebbe9d2744ad6e69fdb58723f3cd90cdcae351dbbafb15340130ee6a7b0",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "24a8849aaaa39ca9686ccc3106aff85548082ccfe2c637a34d6a3ca5f3b63591",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "asiangirl",
@@ -1162,7 +1162,7 @@
         },
         {
             "id": "bunmangacom",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/bunmangacom-config.json",
             "meta": {
                 "displayName": "Bunmanga",
@@ -1182,8 +1182,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "0da5cce5692dc235b8070b6c0318a757a454754f035b90cc9cbcceebb6e109ba",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "0296542aa3830f73fd488cb21ec214f25b4d6dd850137c9def213d05006932fb",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "cocomicco",
@@ -1257,11 +1257,11 @@
                 ]
             },
             "checksum": "a3eee2d3f2e5b0a53fa7b1f4b43774acd2183fbcb1c16cd5041f8bd986c1454b",
-            "updatedAt": "2026-12-26T18:02:20.693703+07:00"
+            "updatedAt": "2026-12-26T20:03:37.605100+07:00"
         },
         {
             "id": "culturedworkscom",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/en/culturedworkscom-config.json",
             "meta": {
                 "displayName": "Culturedworks",
@@ -1271,7 +1271,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "sfw",
@@ -1281,8 +1281,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "83b486a2e33b57959da18c9653e73fbadb4855907729c83e18eaa13a426fcf74",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "3ac4615d62076498cc40bc85741f76c73b93472dbfa0315687e3474fb7eb2064",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "elftooncom",
@@ -1363,7 +1363,7 @@
         },
         {
             "id": "erodrama",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/erodrama-config.json",
             "meta": {
                 "displayName": "Erodrama",
@@ -1373,7 +1373,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "poster",
@@ -1385,8 +1385,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "1b2dbccd94d1bc2ea64ee1669c3f95ef3fb65c69786d615fe187849afde66137",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "00ab2c253e54b973ab74b2b06ee22d755c87ed61678c88e55873d940958093ff",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "evascansnet",
@@ -1415,7 +1415,7 @@
         },
         {
             "id": "gakamangascom",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/gakamangascom-config.json",
             "meta": {
                 "displayName": "Gakamangas",
@@ -1425,7 +1425,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "sfw",
@@ -1435,12 +1435,12 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "24e50da5d831ef748b10801b9fa45f00a68589b8ff713b2790c90f286eeecf30",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "4b7c30a140087068c4dd7fbd107d940acc42e82a79bc968c5a73015db74e714a",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "galaxymangaio",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/en/galaxymangaio-config.json",
             "meta": {
                 "displayName": "Galaxymanga",
@@ -1460,8 +1460,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "a804056bf5d5436e2171d2d02543d4712386e983ba8cec2f0db5e39bbd2f4bd8",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "c25f88260f0129be6e08e01a828a9a4e1eacad4bb517aa7d9f36135765bde46d",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "gdscanscom",
@@ -1649,7 +1649,7 @@
         },
         {
             "id": "hentaienvy",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/hentaienvy-config.json",
             "meta": {
                 "displayName": "HentaiEnvy",
@@ -1659,7 +1659,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "adult",
@@ -1669,8 +1669,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "77246c600b4b76b99c0905040f076b63d5a50b558cee36ece237efbd5ac74c78",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "81f3909dc346440336492250e53369886deded0ce352e140c9daefbad4119359",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "hentaiera",
@@ -1699,7 +1699,7 @@
         },
         {
             "id": "hentaifox",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/hentaifox-config.json",
             "meta": {
                 "displayName": "Hentaifox",
@@ -1718,8 +1718,8 @@
                     "en"
                 ]
             },
-            "checksum": "024af1ebe67e566bf3db691547b0246780c5269b8606ca365476b4ca649be8a9",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "703fda1e61079f01973da4250a2b8698f62dc28af272fda16222bb91ecd7747a",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "hentaigasm",
@@ -1807,7 +1807,7 @@
         },
         {
             "id": "hentailoop",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/en/hentailoop-config.json",
             "meta": {
                 "displayName": "Hentailoop",
@@ -1832,8 +1832,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "138560bf4e2392d5f5ea21c7b03db1072545d0a6664cebbf124a879502beb596",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "925277d315988d70caad0eefb749ca534ded2b63274e7194d42113a04b05cdc2",
+            "updatedAt": "2026-12-26T20:03:37.605100+07:00"
         },
         {
             "id": "hentaimama",
@@ -2432,7 +2432,7 @@
         },
         {
             "id": "lilymanga",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/lilymanga-config.json",
             "meta": {
                 "displayName": "Lilymanga",
@@ -2442,7 +2442,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "sfw",
@@ -2452,8 +2452,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "a6530f3414f531e6c321e934981ef682e1415f61bb8fe4ac5fa511473f3aa3c1",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "0fa66f2785a3bd7fb857640b25fae7c14f1a55564b7a31cd7c9596d9ff1b2e28",
+            "updatedAt": "2026-12-26T20:05:43.760786+07:00"
         },
         {
             "id": "madarascans",
@@ -2482,7 +2482,7 @@
         },
         {
             "id": "manga18free",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/manga18free-config.json",
             "meta": {
                 "displayName": "Manga18free",
@@ -2502,8 +2502,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "956025ce69f5f4d23143c370c943295a0b4636321f95b7beb830119936c13884",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "2901d6e843179f9e0cdfab3e65a040aadf2480b2a9d0ec23ce2c95fdb481670c",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "manga18fx",
@@ -2656,7 +2656,7 @@
         },
         {
             "id": "mangaforfree",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/mangaforfree-config.json",
             "meta": {
                 "displayName": "MangaForFree",
@@ -2676,8 +2676,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "8eeb703eb2dec4217dffab389ce5ab9550e3b9054498d16e16228f363bc4dd3a",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "edb4ba8e00f896b3b946e7366515bd7edbdb184b22a3f59c762d4bd5bb8bf62c",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "mangaforfreecom",
@@ -2831,7 +2831,7 @@
         },
         {
             "id": "mangapill",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/en/mangapill-config.json",
             "meta": {
                 "displayName": "MangaPill",
@@ -2851,8 +2851,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "77c0d388987b19841c487ca99a876d8a27d2a8c9bd1647394ea9f6d68e7d9941",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "1b00e1c0296497d34dea76c7f2969238d7d898076e33dab67400942e841899d1",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "mangareadorg",
@@ -3006,7 +3006,7 @@
         },
         {
             "id": "manhwaclubnet",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/manhwaclubnet-config.json",
             "meta": {
                 "displayName": "ManhwaClub",
@@ -3026,8 +3026,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "41b95facf22fa676414f6a9666fdbeaba1f6bb8c7873b052eb9362775da901a4",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "41d530a5460f7e342e17a7ad8c33c72bb8e8387576f30baf02050c117bd498d3",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "manhwaden",
@@ -3522,7 +3522,7 @@
         },
         {
             "id": "readerdecadencescanscom",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/en/readerdecadencescanscom-config.json",
             "meta": {
                 "displayName": "Decadencescans",
@@ -3542,8 +3542,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "b18986d4856bfdb5b879680d8f43d736a6fa5c11529cf2eca05d99713f1e31aa",
-            "updatedAt": "2026-12-18T23:40:19.722903+07:00"
+            "checksum": "268f6582c8dad6746c1860ff37e2a4479c651f3996bac8344f8486a5b33f9a4d",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "rule34video",
@@ -3574,7 +3574,7 @@
         },
         {
             "id": "s2readcom",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/s2readcom-config.json",
             "meta": {
                 "displayName": "S2manga",
@@ -3584,7 +3584,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "sfw",
@@ -3594,8 +3594,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "69702cf7bd7a06791caae7fe4d7bb80db3e1720b0a24b4a5bcb09c5a1e2fff2d",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "b14da1cdd493b8085b8eed9ea7f7f9d43d563bf788a8001e03421660856d308c",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "schale-network",
@@ -3728,7 +3728,7 @@
         },
         {
             "id": "toonizycom",
-            "version": "1.0.7",
+            "version": "1.0.8",
             "url": "config/en/toonizycom-config.json",
             "meta": {
                 "displayName": "Toonizy",
@@ -3738,7 +3738,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "adult",
@@ -3748,8 +3748,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "95d9bc0f8dc5d8c8b41b8b8246d3dc05f9cc5b6c606bba322b9bd27df0123ab8",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "ea417d119e1f041735bb50f4f2cd7b13838be655d504cba4c60de405309d2184",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "topmanhuanet",
@@ -4035,7 +4035,7 @@
         },
         {
             "id": "rawkuma",
-            "version": "1.1.3",
+            "version": "1.2.0",
             "url": "config/ja/rawkuma-config.json",
             "meta": {
                 "displayName": "Rawkuma",
@@ -4045,7 +4045,7 @@
                 "language": "ja",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 5,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "sfw",
@@ -4054,8 +4054,8 @@
                     "ja"
                 ]
             },
-            "checksum": "1dda422d8bd24abac2fec090e442b28801b66312cd9423ca211d201fb5c9a21a",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "3e2ba017c82bf245c4970aae7ff3ca2b613622885438d0f617763cfdffdf89a8",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "vihentai",
@@ -4117,7 +4117,7 @@
         },
         {
             "id": "aihuangdou",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/ch/aihuangdou-config.json",
             "meta": {
                 "displayName": "AIHuangDou",
@@ -4127,7 +4127,7 @@
                 "language": "ch",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "poster",
@@ -4139,8 +4139,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "f81c419f341270a95862210ce3655a46b6b6a1d53dcce486ab5e45e8660191f7",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "899f214c2bc194140a1ec6d701ff06eaf4420aa7a73bee488af272c7415e650d",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "ailieyan",
@@ -4171,7 +4171,7 @@
         },
         {
             "id": "aimiqin",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/ch/aimiqin-config.json",
             "meta": {
                 "displayName": "Aimiqin (迷情短剧)",
@@ -4193,8 +4193,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "ff97e55993d25aa2b8eedac53d2b400ca4442ced071891b96d2437d60d6a2d12",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "577587a16d8ada2871d332475e63b00f23ceb64f8dde8bc8d61d439c1cbca686",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "airugutv",
@@ -4225,7 +4225,7 @@
         },
         {
             "id": "aiyemu",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/ch/aiyemu-config.json",
             "meta": {
                 "displayName": "Aiyemu (夜幕短剧)",
@@ -4247,8 +4247,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "c6273d5299d3062b84a58f02950d83e1bdea3c780a7ccfc59a0d8771876a126f",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "b854878279c60863edfa445d8d26cbe8afa656a7b62d69e248d99e77e437865a",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "hanime1",
@@ -4381,7 +4381,7 @@
         },
         {
             "id": "ehentai",
-            "version": "1.0.12",
+            "version": "1.0.13",
             "url": "config/global/ehentai-config.json",
             "meta": {
                 "displayName": "E-Hentai",
@@ -4400,12 +4400,12 @@
                     "all"
                 ]
             },
-            "checksum": "dc5a62d66f205b51cd54c0132a2ebc27b9621dca902f42fb81dda28c932ced60",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "89617a5f2a1d0a318f4070f428760aee9da49b5cf9e6f005dbb133bb2b12cf75",
+            "updatedAt": "2026-12-26T20:03:37.605100+07:00"
         },
         {
             "id": "hdoujin",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/global/hdoujin-config.json",
             "meta": {
                 "displayName": "HDoujin",
@@ -4425,8 +4425,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "980fdfa1bcc3ec73c4e83dac4cc8c399c74f6638337c4fca8cee4f60194deda1",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "9eb2e5f97847d51b41b4e208b7e6ef2b3dc314d713f6b45897ed3c702c7f6046",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "hentaicosplay",
@@ -4454,7 +4454,7 @@
         },
         {
             "id": "hitomi",
-            "version": "1.0.8",
+            "version": "1.0.9",
             "url": "config/global/hitomi-config.json",
             "meta": {
                 "displayName": "Hitomi.la",
@@ -4464,7 +4464,7 @@
                 "language": "global",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": true,
-                "sizeKb": 3,
+                "sizeKb": 4,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "adult",
@@ -4473,8 +4473,8 @@
                     "all"
                 ]
             },
-            "checksum": "2b70c34cc2d3d9fc7ede81d3d8444e4a92137828e9613fe8b9992a33f86474ae",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "8ffb7e5683e068c9ef12b63826c422f3f33ff35e0c7abe22eab874a1a7030bc7",
+            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
         },
         {
             "id": "iwara",

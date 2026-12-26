@@ -2,7 +2,7 @@
   "source": "aidorama",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://aidorama.org",
@@ -43,7 +43,7 @@
       "home": {
         "url": "/en/",
         "list": {
-          "container": "ul.latest li",
+          "container": "ul.grid:not(.row):not(.latest):not(.pick) li",
           "fields": {
             "id": {
               "selector": "a",
@@ -71,7 +71,7 @@
         "url": "/en/?page={page}",
         "inherits": "home",
         "list": {
-          "container": "ul.grid li"
+          "container": "ul.grid:not(.row):not(.latest):not(.pick) li"
         }
       },
       "search": {
@@ -152,5 +152,6 @@
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": false
-  }
+  },
+  "notes": "2026-12-26: Scoped home and homePage container to ul.grid:not(.row):not(.latest):not(.pick) li to avoid ul.latest empty p2."
 }

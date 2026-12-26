@@ -2,7 +2,7 @@
   "source": "erodrama",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://erodrama.com",
@@ -46,7 +46,7 @@
       "home": {
         "url": "/en/",
         "list": {
-          "container": "ul.grid li",
+          "container": "ul.grid:not(.row):not(.latest):not(.pick) li",
           "fields": {
             "id": {
               "selector": "a",
@@ -175,5 +175,6 @@
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "2026-12-26: Scoped home.list.container to ul.grid:not(.row):not(.latest):not(.pick) li to exclude cross-site and duplicate section cards."
 }

@@ -3,7 +3,7 @@
   "extends": "themesia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://arenascan.com",
@@ -38,7 +38,7 @@
       "home": {
         "url": "/manga/?order=update",
         "list": {
-          "container": ".listupd .bsx",
+          "container": "ul.mrc-titles li.mrc-title",
           "fields": {
             "id": {
               "selector": "a",
@@ -47,7 +47,7 @@
             },
             "title": {
               "transform": "cleanText",
-              "selector": ".tt"
+              "selector": "strong.mrc-title__name"
             },
             "coverUrl": {
               "selector": "img.ts-post-image",
@@ -56,7 +56,7 @@
           },
           "pagination": {
             "mode": "paged",
-            "next": ".hpage a.r, a[rel='next'], .pagination .next.page-numbers, li.pagination-next a"
+            "next": ".pagination a.next.page-numbers"
           }
         }
       },
@@ -67,7 +67,7 @@
       "search": {
         "url": "/?s={query}",
         "list": {
-          "container": ".listupd .bsx",
+          "container": "ul.mrc-titles li.mrc-title",
           "fields": {
             "id": {
               "selector": "a",
@@ -76,7 +76,7 @@
             },
             "title": {
               "transform": "cleanText",
-              "selector": ".tt"
+              "selector": "strong.mrc-title__name"
             },
             "coverUrl": {
               "selector": "img.ts-post-image",
@@ -85,14 +85,14 @@
           },
           "pagination": {
             "mode": "paged",
-            "next": "a[rel='next'], .pagination .next.page-numbers, li.pagination-next a"
+            "next": ".pagination a.next.page-numbers"
           }
         }
       },
       "searchPage": {
         "url": "/page/{page}/?s={query}",
         "list": {
-          "container": ".listupd .bsx",
+          "container": "ul.mrc-titles li.mrc-title",
           "fields": {
             "id": {
               "selector": "a",
@@ -101,7 +101,7 @@
             },
             "title": {
               "transform": "cleanText",
-              "selector": ".tt"
+              "selector": "strong.mrc-title__name"
             },
             "coverUrl": {
               "selector": "img.ts-post-image",
@@ -110,7 +110,7 @@
           },
           "pagination": {
             "mode": "paged",
-            "next": "a[rel='next'], .pagination .next.page-numbers, li.pagination-next a"
+            "next": ".pagination a.next.page-numbers"
           }
         }
       },
@@ -235,5 +235,5 @@
       }
     }
   },
-  "notes": "2026-11-23: search enabled after live verify (#59 audit: search 200 + matching items for 'matriarch', config container/id selectors match; minimal searchForm added)."
+  "notes": "2026-12-26: Updated list selectors for redesigned mrc-* theme (ul.mrc-titles li.mrc-title, strong.mrc-title__name, img.ts-post-image). Detail/reader selectors should be re-verified in a follow-up pass. Previous: 2026-11-23: search enabled after live verify (#59 audit: search 200 + matching items for 'matriarch', config container/id selectors match; minimal searchForm added)."
 }

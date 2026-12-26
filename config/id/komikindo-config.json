@@ -2,7 +2,7 @@
   "source": "komikindo",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/id/komikindo-config.json",
@@ -36,19 +36,19 @@
       "home": {
         "url": "/komik-terbaru/",
         "list": {
-          "container": ".animepost",
+          "container": "article.k3-card",
           "fields": {
             "id": {
-              "selector": "a[href*='/komik/']",
+              "selector": "a.k3-picture",
               "attribute": "href",
               "transform": "slug"
             },
             "title": {
               "transform": "cleanText",
-              "selector": ".tt"
+              "selector": "h3"
             },
             "coverUrl": {
-              "selector": ".limit img",
+              "selector": "img",
               "attribute": "src"
             }
           },
@@ -143,7 +143,7 @@
     }
   },
   "contentIdPattern": "/komik/([^/]+)",
-  "notes": "2026-12-19: baseUrl komikindo.ch -> komikindo.sh (.ch 301 path-preserving to .sh, verified on / and deep /komik/ path; Referer follows). Previously migrated to komikindo.ch, now superseded by komikindo.sh (Ki-Newgen-Pagination theme). Home catalog canonical /komik-terbaru/ (40 items/page, numbered 1..233+ pagination). Search canonical /?s={query} and /page/{page}/?s={query}. Detail canonical /komik/{id}/ with #chapter_list li. Reader renders plain img elements inside .chapter-image img / #chimg-auh img. Genre archive /genres/{tag}/ and /genres/{tag}/page/{page}/.",
+  "notes": "2026-12-26: Updated home.list selectors for redesigned k3-* theme (article.k3-card, a.k3-picture, h3, img[src]); home 40/40 live pass. Follow-up needed: detail cover selector (.thumb img) failed on two sampled redesigned detail pages (live uses img[itemprop='image contentUrl']), and reader selectors should be re-verified. Previous: 2026-12-19: baseUrl komikindo.ch -> komikindo.sh (.ch 301 path-preserving to .sh, verified on / and deep /komik/ path; Referer follows). Home catalog canonical /komik-terbaru/ (40 items/page, numbered 1..233+ pagination). Search canonical /?s={query} and /page/{page}/?s={query}. Detail canonical /komik/{id}/ with #chapter_list li. Reader renders plain img elements inside .chapter-image img / #chimg-auh img. Genre archive /genres/{tag}/ and /genres/{tag}/page/{page}/.",
   "features": {
     "search": true,
     "chapters": true,

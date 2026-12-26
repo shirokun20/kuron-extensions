@@ -2,8 +2,8 @@
   "source": "culturedworkscom",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
-  "enabled": true,
+  "version": "1.0.4",
+  "enabled": false,
   "defaultLanguage": "english",
   "baseUrl": "https://culturedworks.com",
   "ui": {
@@ -216,5 +216,6 @@
     "generatePdf": true,
     "offlineMode": true
   },
-  "displayName": "Culturedworks"
+  "displayName": "Culturedworks",
+  "notes": "2026-12-26: DISABLED — Cloudflare HTTP 526 (invalid origin SSL certificate, cf-ray a70034a108f046a3-SIN). Re-enable only after origin TLS certificate is renewed and live checks pass."
 }

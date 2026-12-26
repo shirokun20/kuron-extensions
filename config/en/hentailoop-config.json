@@ -3,7 +3,7 @@
   "idType": "slug",
   "displayName": "Hentailoop",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "baseUrl": "https://hentailoop.com",
   "enabled": true,
   "defaultLanguage": "english",
@@ -55,7 +55,10 @@
             },
             "coverUrl": {
               "selector": "img",
-              "attribute": "data-src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -98,7 +101,10 @@
             },
             "coverUrl": {
               "selector": "img",
-              "attribute": "data-src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -189,5 +195,5 @@
     "offlineMode": true,
     "related": false
   },
-  "notes": "Theme mangaloop (bukan Madara). Single-gallery: 1 karya = 1 galeri, reader di .../read/ (display as list/gallery)."
+  "notes": "2026-12-26: Changed coverUrl.attribute to [data-src, src] to handle mixed lazy-loaded and eager src-only cards. Previous: mangaloop theme (not Madara). Single-gallery layout: 1 work = 1 gallery, reader at .../read/ (displayed as list/gallery)."
 }

@@ -2,7 +2,7 @@
   "source": "aiyemu",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://aiyemu.com",
@@ -65,7 +65,7 @@
           },
           "pagination": {
             "next": "span.page-current + a.page-number[href]",
-            "last": "a.page-next[title=\"尾頁\"]"
+            "last": "a.page-next[title=\"尾頁\"], a.page-next[title=\"尾页\"]"
           }
         }
       },
@@ -226,5 +226,6 @@
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "2026-12-26: Updated pagination.last to match both Traditional (尾頁) and Simplified (尾页) Chinese titles."
 }

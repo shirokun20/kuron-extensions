@@ -1,7 +1,7 @@
 {
   "source": "hitomi",
   "idType": "real",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hitomi.la",
@@ -44,7 +44,7 @@
     "enabled": true,
     "urlPatterns": {
       "home": {
-        "url": "/index-all.html",
+        "url": "/",
         "list": {
           "container": ".gallery-content > div, .gallery-content > .galleryblock",
           "fields": {
@@ -120,5 +120,6 @@
     "related": true,
     "generatePdf": true,
     "offlineMode": true
-  }
+  },
+  "notes": "2026-12-26: Updated home.url from /index-all.html (301 redirect) to /. Pagination selector .next-page a remains for JS-rendered DOM review."
 }

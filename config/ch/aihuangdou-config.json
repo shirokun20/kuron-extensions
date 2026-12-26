@@ -2,7 +2,7 @@
   "source": "aihuangdou",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://aihuangdou.com",
@@ -59,7 +59,7 @@
       "home": {
         "url": "/ai-duanju/",
         "list": {
-          "container": "article.drama-card",
+          "container": "article.drama-card:not(.pm-ssp-card)",
           "fields": {
             "id": {
               "selector": "a.poster-link",
@@ -177,5 +177,6 @@
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "2026-12-26: Excluded .pm-ssp-card ad slots from home.list.container."
 }

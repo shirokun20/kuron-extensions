@@ -1,8 +1,8 @@
 {
   "source": "hdoujin",
   "idType": "real",
-  "version": "1.0.3",
-  "enabled": true,
+  "version": "1.0.4",
+  "enabled": false,
   "defaultLanguage": "english",
   "baseUrl": "https://api.hdoujin.org",
   "ui": {
@@ -390,5 +390,6 @@
         "valueSuffix": "$\""
       }
     }
-  }
+  },
+  "notes": "2026-12-26: DISABLED — api.hdoujin.org/books?page=1 timed out (curl exit 28, 0 bytes). Re-enable only after API responds reliably (or after VPN re-check) with valid JSON results."
 }

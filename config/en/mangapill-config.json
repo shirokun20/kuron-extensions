@@ -3,7 +3,7 @@
   "idType": "real",
   "displayName": "MangaPill",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://mangapill.com",
@@ -47,7 +47,7 @@
             "id": {
               "selector": "a[href^=\"/manga/\"]",
               "attribute": "href",
-              "transform": "slug"
+              "regex": "/manga/([^?#]+)"
             },
             "title": {
               "transform": "cleanText",
@@ -55,7 +55,10 @@
             },
             "coverUrl": {
               "selector": "img.lazy.object-cover",
-              "attribute": "src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           }
         }
@@ -263,7 +266,7 @@
       }
     }
   },
-  "contentIdPattern": "^\\d+$",
+  "contentIdPattern": "^\\d+(?:/[^/]+)?$",
   "navigation": {
     "genreQueryPrefix": "genre:",
     "genreTagType": "genre",
@@ -287,5 +290,5 @@
     "generatePdf": true,
     "related": false
   },
-  "notes": "MangaPill — pure HTML scraper. Tailwind CSS. Images on cdn.readdetectiveconan.com CDN. Trending manga grid on home page. Search via /search?q={query}. No Cloudflare protection. Chapter IDs follow /chapters/{mangaId}-{chapterNum}/{slug} format. Chapter page images extracted via img.js-page[data-src]."
+  "notes": "2026-12-26: Changed home coverUrl.attribute to [data-src, src] and switched home id extraction to regex /manga/([^?#]+) so 2-segment IDs like 10631/hatsukoi-algorithm keep the numeric ID (slug-only returns HTTP 500). Previous: MangaPill — pure HTML scraper. Tailwind CSS. Images on cdn.readdetectiveconan.com CDN. Trending manga grid on home page. Search via /search?q={query}. No Cloudflare protection. Chapter IDs follow /chapters/{mangaId}-{chapterNum}/{slug} format. Chapter page images extracted via img.js-page[data-src]."
 }

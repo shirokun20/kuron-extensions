@@ -3,8 +3,8 @@
   "extends": "themesia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
-  "enabled": true,
+  "version": "1.0.7",
+  "enabled": false,
   "defaultLanguage": "english",
   "baseUrl": "https://galaxymanga.io",
   "ui": {
@@ -220,5 +220,6 @@
     "generatePdf": true,
     "offlineMode": true
   },
-  "displayName": "Galaxymanga"
+  "displayName": "Galaxymanga",
+  "notes": "2026-12-26: DISABLED — parked ad-redirect interstitial (<title>Redirecting...</title>, ad-overlay/prebid, .bsx = 0). Re-enable only after legitimate site returns and passes live home/search/detail/reader checks."
 }

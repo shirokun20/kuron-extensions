@@ -3,7 +3,7 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/en/manhwaclubnet-config.json",
@@ -50,7 +50,10 @@
             },
             "coverUrl": {
               "selector": ".item-thumb img",
-              "attribute": "data-src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -79,7 +82,10 @@
             },
             "coverUrl": {
               "selector": ".tab-thumb img",
-              "attribute": "data-src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -103,7 +109,10 @@
             },
             "coverUrl": {
               "selector": ".tab-thumb img",
-              "attribute": "data-src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -132,7 +141,10 @@
           },
           "coverUrl": {
             "selector": ".summary_image img",
-            "attribute": "data-src"
+            "attribute": [
+              "data-src",
+              "src"
+            ]
           },
           "description": {
             "selector": ".summary__content, .description-summary .summary__content"
@@ -236,5 +248,5 @@
     "generatePdf": true,
     "offlineMode": true
   },
-  "notes": "Madara. Home uses a[rel=next] (nextpostslink). Search pages have NO rel=next: only 'Posts navigation' block where the Older Posts link is .paging-navigation .nav-previous a (prepended so querySelector hits it before legacy fallbacks). Server search pagination overlaps ~15 items between consecutive pages (theme behavior, per_page mismatch) — content comes from the site's own next link, not a config bug."
+  "notes": "2026-12-26: Changed coverUrl.attribute to [data-src, src] so pure-src Madara covers extract cleanly. Previous: Madara. Home uses a[rel=next] (nextpostslink). Search pages have NO rel=next: only 'Posts navigation' block where the Older Posts link is .paging-navigation .nav-previous a (prepended so querySelector hits it before legacy fallbacks). Server search pagination overlaps ~15 items between consecutive pages (theme behavior, per_page mismatch) — content comes from the site's own next link, not a config bug."
 }

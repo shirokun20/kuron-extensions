@@ -3,7 +3,7 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://toonizy.com",
@@ -51,7 +51,10 @@
             },
             "coverUrl": {
               "selector": ".item-thumb img",
-              "attribute": "data-src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -80,7 +83,10 @@
             },
             "coverUrl": {
               "selector": ".tab-thumb img",
-              "attribute": "data-src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -104,7 +110,10 @@
             },
             "coverUrl": {
               "selector": ".tab-thumb img",
-              "attribute": "data-src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -132,7 +141,10 @@
           },
           "coverUrl": {
             "selector": ".summary_image img",
-            "attribute": "src"
+            "attribute": [
+              "data-src",
+              "src"
+            ]
           },
           "description": {
             "selector": ".summary__content, .description-summary .summary__content"
@@ -236,5 +248,6 @@
     "related": false,
     "generatePdf": true,
     "offlineMode": true
-  }
+  },
+  "notes": "2026-12-26: Changed coverUrl.attribute to [data-src, src] so pure-src Madara covers extract cleanly."
 }

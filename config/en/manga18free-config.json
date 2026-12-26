@@ -3,8 +3,8 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
-  "enabled": true,
+  "version": "1.0.6",
+  "enabled": false,
   "defaultLanguage": "english",
   "baseUrl": "https://manga18free.com",
   "ui": {
@@ -236,5 +236,6 @@
     "related": false,
     "generatePdf": true,
     "offlineMode": true
-  }
+  },
+  "notes": "2026-12-26: DISABLED — TCP connection timeout (curl exit 28) on /manga/. Re-enable only after host responds reliably (or after VPN re-check) and passes live checks."
 }

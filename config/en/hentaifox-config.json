@@ -1,7 +1,7 @@
 {
   "source": "hentaifox",
   "idType": "slug",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaifox.com",
@@ -198,5 +198,6 @@
         ]
       }
     }
-  }
+  },
+  "notes": "2026-12-26: Verified non-uniform pagination quirk: page 2 uses /page/2/ (kept via homePage.pageOverrides) while page 3+ uses /pag/{page}/. Pagination follows .pagination .page-item:last-child a."
 }

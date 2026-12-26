@@ -3,7 +3,7 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://lilymanga.net",
@@ -36,12 +36,12 @@
     "enabled": true,
     "urlPatterns": {
       "home": {
-        "url": "/gl/",
+        "url": "/gl-manga-recently-update/",
         "list": {
           "container": ".page-item-detail",
           "fields": {
             "id": {
-              "selector": ".post-title a[href*='/gl/']",
+              "selector": ".post-title a[href*='/comic/']",
               "attribute": "href",
               "transform": "slug"
             },
@@ -51,7 +51,10 @@
             },
             "coverUrl": {
               "selector": ".item-thumb img",
-              "attribute": "src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -61,7 +64,7 @@
         }
       },
       "homePage": {
-        "url": "/gl/page/{page}/",
+        "url": "/gl-manga-recently-update/page/{page}/",
         "inherits": "home"
       },
       "search": {
@@ -70,7 +73,7 @@
           "container": ".page-item-detail",
           "fields": {
             "id": {
-              "selector": ".post-title a[href*='/gl/']",
+              "selector": ".post-title a[href*='/comic/']",
               "attribute": "href",
               "transform": "slug"
             },
@@ -80,7 +83,10 @@
             },
             "coverUrl": {
               "selector": ".item-thumb img",
-              "attribute": "src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -94,7 +100,7 @@
           "container": ".row.c-tabs-item__content",
           "fields": {
             "id": {
-              "selector": "a[href*='/gl/']",
+              "selector": "a[href*='/comic/']",
               "attribute": "href",
               "transform": "slug"
             },
@@ -104,7 +110,10 @@
             },
             "coverUrl": {
               "selector": ".tab-thumb img",
-              "attribute": "data-src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -120,8 +129,8 @@
         "url": "/gl-genre/{tag}/page/{page}/",
         "inherits": "home"
       },
-      "detail": "/gl/{id}/",
-      "chapter": "/gl/{id}/"
+      "detail": "/comic/{id}/",
+      "chapter": "/comic/{id}/"
     },
     "selectors": {
       "detail": {
@@ -132,7 +141,10 @@
           },
           "coverUrl": {
             "selector": ".summary_image img",
-            "attribute": "src"
+            "attribute": [
+              "data-src",
+              "src"
+            ]
           },
           "description": {
             "selector": ".summary__content, .description-summary .summary__content"
@@ -163,7 +175,7 @@
             "id": {
               "selector": "a",
               "attribute": "href",
-              "regex": "/gl/([^?#]+)"
+              "regex": "/comic/([^?#]+)"
             },
             "title": {
               "transform": "cleanText",
@@ -226,7 +238,7 @@
       }
     }
   },
-  "contentIdPattern": "/gl/([^/]+)",
+  "contentIdPattern": "/comic/([^/]+)",
   "features": {
     "search": false,
     "chapters": true,
@@ -236,5 +248,6 @@
     "related": false,
     "generatePdf": true,
     "offlineMode": true
-  }
+  },
+  "notes": "2026-12-26: Updated home URL to /gl-manga-recently-update/, homePage to /gl-manga-recently-update/page/{page}/, card/detail/chapter routes from /gl/ to /comic/, and coverUrl.attribute to [data-src, src]. Live-verified: home 12/12 pass, page 2 returns 12 distinct titles with 0 overlap (template-based pagination; no total or next link), configured ajaxHtml chapter POST returned 26 and 83 matching chapters with valid IDs on two samples, and sampled reader routes returned images."
 }

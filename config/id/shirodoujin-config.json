@@ -3,7 +3,7 @@
   "idType": "slug",
   "displayName": "ShiroDoujin",
   "schemaVersion": "2.0",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "baseUrl": "https://shirodoujin.com",
   "defaultLanguage": "id",
   "ui": {
@@ -38,7 +38,7 @@
       "home": {
         "url": "/",
         "list": {
-          "container": ".flexbox4 > .flexbox4-item",
+          "container": ".flexbox4.latest-grid > .flexbox4-item",
           "fields": {
             "id": {
               "selector": "a[href*='/series/']",
@@ -61,7 +61,7 @@
         }
       },
       "homePage": {
-        "url": "/page/{page}/",
+        "url": "/?latest_type=manhwa&latest_page={page}",
         "inherits": "home"
       },
       "search": {
@@ -127,7 +127,7 @@
     },
     "selectors": {
       "list": {
-        "item": ".flexbox4 > .flexbox4-item",
+        "item": ".flexbox4.latest-grid > .flexbox4-item",
         "fields": {
           "id": {
             "selector": "a[href*='/series/']",
@@ -195,7 +195,7 @@
     "genreQueryPrefix": "genre:",
     "genreTagType": "genre"
   },
-  "notes": "ZManga theme. Title from h1.series-title (live-verified 2026-12-21; old h1.series-main-title matched 0), covers from ShortPixel CDN (.series-cover-card img), synopsis from .series-synopsis p, chapter list from ul[data-chapter-list] li[data-reading-chapter] with titles in a > strong.",
+  "notes": "2026-12-26: Scoped home list container to .flexbox4.latest-grid > .flexbox4-item (excludes 6 sticky cards) and updated homePage to /?latest_type=manhwa&latest_page={page}. Previous: ZManga theme. Title from h1.series-title (live-verified 2026-12-21; old h1.series-main-title matched 0), covers from ShortPixel CDN (.series-cover-card img), synopsis from .series-synopsis p, chapter list from ul[data-chapter-list] li[data-reading-chapter] with titles in a > strong.",
   "searchForm": {
     "urlPattern": "search",
     "params": {

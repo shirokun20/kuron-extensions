@@ -2,7 +2,7 @@
   "source": "hentaienvy",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/en/hentaienvy-config.json",
@@ -39,10 +39,10 @@
       "home": {
         "url": "/",
         "list": {
-          "container": ".thumb",
+          "container": "article.hnv-gallery-card",
           "fields": {
             "id": {
-              "selector": ".thumb > a[href*='/gallery/']",
+              "selector": ".hnv-gallery-card__media a[href*='/gallery/'], a[href*='/gallery/']",
               "attribute": "href",
               "transform": "slug"
             },
@@ -56,7 +56,7 @@
             }
           },
           "pagination": {
-            "next": ".pagination .page-item a[rel='next'], .pagination li:last-child a"
+            "next": ".hnv-pagination a[href*=\"page=\"]"
           }
         }
       },
@@ -149,5 +149,5 @@
       }
     }
   },
-  "notes": "Rebuilt 2026-11-23 for the site redesign (hnv-gallery-card markup, /category/ taxonomy + /language/ routes, #readerImg + #readerApp[data-reader-total] reader, span.hnv-gallery-entity-items page count). Live-verified: home/search/category/language lists + pagination, gallery detail fields + tags (a.hnv-gallery-tag), /g/ reader JSON (58 pages on sample). Old /tag/ route still 200 (legacy) but tags now link to /category/ + /language/."
+  "notes": "2026-12-26: Changed home.list.container from .thumb to article.hnv-gallery-card so title/media resolve inside card, and updated pagination.next to .hnv-pagination. Previous: Rebuilt 2026-11-23 for the site redesign (hnv-gallery-card markup, /category/ taxonomy + /language/ routes, #readerImg + #readerApp[data-reader-total] reader, span.hnv-gallery-entity-items page count). Live-verified: home/search/category/language lists + pagination, gallery detail fields + tags (a.hnv-gallery-tag), /g/ reader JSON (58 pages on sample). Old /tag/ route still 200 (legacy) but tags now link to /category/ + /language/."
 }

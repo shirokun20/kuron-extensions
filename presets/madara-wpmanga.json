@@ -21,7 +21,10 @@
               },
               "coverUrl": {
                 "selector": ".item-thumb img",
-                "attribute": "data-src"
+                "attribute": [
+                  "data-src",
+                  "src"
+                ]
               }
             },
             "pagination": {
@@ -50,7 +53,10 @@
               },
               "coverUrl": {
                 "selector": ".tab-thumb img",
-                "attribute": "data-src"
+                "attribute": [
+                  "data-src",
+                  "src"
+                ]
               }
             },
             "pagination": {
@@ -74,7 +80,10 @@
               },
               "coverUrl": {
                 "selector": ".tab-thumb img",
-                "attribute": "data-src"
+                "attribute": [
+                  "data-src",
+                  "src"
+                ]
               }
             },
             "pagination": {
@@ -102,7 +111,10 @@
             },
             "coverUrl": {
               "selector": ".summary_image img",
-              "attribute": "data-src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             },
             "description": {
               "selector": ".summary__content, .description-summary .summary__content"
@@ -149,7 +161,10 @@
           "mode": "chapterDataScript",
           "images": {
             "selector": ".reading-content img.wp-manga-chapter-img, .reading-content .page-break img",
-            "attribute": "data-src"
+            "attribute": [
+              "data-src",
+              "src"
+            ]
           },
           "nav": {
             "next": ".next_page, .nav-links .next",

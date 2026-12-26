@@ -1,7 +1,7 @@
 {
   "source": "rawkuma",
   "idType": "slug",
-  "version": "1.1.3",
+  "version": "1.2.0",
   "enabled": true,
   "defaultLanguage": "japanese",
   "baseUrl": "https://rawkuma.net",
@@ -29,170 +29,129 @@
       "enabled": true,
       "requestsPerSecond": 1,
       "maxConcurrentRequests": 2
-    }
+    },
+    "allowedHosts": [
+      "rawkuma.net",
+      "cdn.rawkuma.com"
+    ]
   },
   "scraper": {
     "enabled": true,
     "urlPatterns": {
       "home": {
-        "url": "/latest-update/",
+        "url": "/library",
         "list": {
-          "container": "#search-results > div",
+          "container": "#v17LatestResults article.v17LatestCard",
           "fields": {
             "id": {
-              "selector": "a",
+              "selector": "a.v17LatestTitle",
               "attribute": "href",
-              "transform": "slug"
+              "regex": "/series/([^/?#]+)"
             },
             "title": {
               "transform": "cleanText",
-              "selector": "h1"
+              "selector": "a.v17LatestTitle"
             },
             "coverUrl": {
-              "selector": "a img",
+              "selector": "a.v17LatestCardMedia img",
               "attribute": "src"
-            },
-            "latestChapter": {
-              "selector": "a.link-self p"
             }
           },
           "pagination": {
-            "next": "div.col-span-full a:last-child",
-            "links": "a[href*=\"the_page=\"]"
+            "next": "a.pgStep[aria-label=\"Next page\"]",
+            "links": "nav a[href*=\"page=\"]"
           }
         }
       },
       "homePage": {
-        "url": "/latest-update/?the_page={page}",
+        "url": "/library?page={page}",
         "inherits": "home"
       },
       "search": {
-        "url": "/wp-admin/admin-ajax.php?action=advanced_search",
-        "method": "post",
-        "form": {
-          "action": "advanced_search",
-          "nonce": "{nonce}",
-          "inclusion": "OR",
-          "exclusion": "OR",
-          "page": "{page}",
-          "genre": "[]",
-          "genre_exclude": "[]",
-          "author": "[]",
-          "artist": "[]",
-          "project": "0",
-          "type": "[]",
-          "status": "[]",
-          "order": "desc",
-          "orderby": "popular",
-          "query": "{query}"
-        },
-        "nonce": {
-          "url": "/wp-admin/admin-ajax.php?type=search_form&action=get_nonce"
-        },
+        "url": "/library?q={query}",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/library?q={query}&page={page}",
+        "inherits": "home"
+      },
+      "genreSearch": {
+        "url": "/genre/{tag}",
         "list": {
-          "container": "div.flex.rounded-lg.overflow-hidden",
+          "container": ".catalogGrid article.card",
           "fields": {
             "id": {
-              "selector": "a",
+              "selector": "a.mangaLink",
               "attribute": "href",
-              "transform": "slug"
+              "regex": "/series/([^/?#]+)"
             },
             "title": {
               "transform": "cleanText",
-              "selector": "a.text-base"
+              "selector": "a.mangaLink",
+              "attribute": "title"
             },
             "coverUrl": {
-              "selector": "a img",
+              "selector": ".cover img",
               "attribute": "src"
-            },
-            "latestChapter": {
-              "selector": "span.text-sm"
             }
           },
           "pagination": {
-            "mode": "paged"
+            "next": "a.pgStep[aria-label=\"Next page\"]",
+            "links": "nav a[href*=\"page=\"]"
           }
         }
       },
-      "genreSearch": {
-        "url": "/wp-admin/admin-ajax.php?action=advanced_search",
-        "method": "post",
-        "form": {
-          "action": "advanced_search",
-          "nonce": "{nonce}",
-          "inclusion": "OR",
-          "exclusion": "OR",
-          "page": "{page}",
-          "genre": "[\"{tag}\"]",
-          "genre_exclude": "[]",
-          "author": "[]",
-          "artist": "[]",
-          "project": "0",
-          "type": "[]",
-          "status": "[]",
-          "order": "desc",
-          "orderby": "popular",
-          "query": ""
-        },
-        "nonce": {
-          "url": "/wp-admin/admin-ajax.php?type=search_form&action=get_nonce"
-        },
-        "inherits": "search"
+      "genreSearchPage": {
+        "url": "/genre/{tag}?page={page}",
+        "inherits": "genreSearch"
       },
-      "detail": "/manga/{id}/",
-      "chapter": "/{id}"
+      "detail": "/series/{id}",
+      "chapter": "/series/{id}"
     },
     "selectors": {
       "detail": {
         "fields": {
           "title": {
             "transform": "cleanText",
-            "selector": "h1[itemprop=\"name\"]"
+            "selector": "h1"
           },
           "coverUrl": {
-            "selector": "div[itemprop=\"image\"] img",
+            "selector": ".mangaDetailCover img",
             "attribute": "src"
           },
           "description": {
-            "selector": "[itemprop=\"description\"] p"
+            "selector": "p.mangaSynopsis"
           },
           "tags": {
-            "selector": "a[itemprop=\"genre\"]",
-            "multi": true
+            "selector": "a.mangaGenreBtn",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre"
           }
         },
         "chapters": {
-          "container": "#chapter-list > div[data-chapter-number]",
+          "container": ".chapterRowV11",
           "fields": {
             "id": {
-              "selector": "a",
-              "attribute": "href"
+              "selector": "a.chapterMainLink",
+              "attribute": "href",
+              "regex": "/series/([^?#]+)"
             },
             "title": {
               "transform": "cleanText",
-              "selector": "span"
+              "selector": "a.chapterMainLink"
             },
             "date": {
-              "selector": "time"
+              "selector": ".chapterAge"
             }
           }
         }
       },
       "reader": {
-        "container": "section[data-image-data]",
+        "container": ".readerPages",
         "images": {
-          "selector": "section[data-image-data] img",
+          "selector": ".readerPages img.readerPage",
           "attribute": "src"
-        },
-        "nav": {
-          "next": {
-            "selector": "a[aria-label=\"Next\"]",
-            "attribute": "href"
-          },
-          "prev": {
-            "selector": "a[aria-label=\"Prev\"]",
-            "attribute": "href"
-          }
         }
       }
     }
@@ -213,7 +172,7 @@
     "urlPattern": "search",
     "params": {
       "query": {
-        "queryParam": "query",
+        "queryParam": "q",
         "type": "text",
         "placeholder": "Search manga..."
       },
@@ -222,5 +181,6 @@
         "type": "page"
       }
     }
-  }
+  },
+  "notes": "2026-12-26: Rewritten for redesigned Nuxt 3 SSR site (/library, /library?q=, /genre/{tag}, /series/{slug}, .chapterRowV11, .readerPages img.readerPage). Removed WordPress admin-ajax.php endpoints."
 }

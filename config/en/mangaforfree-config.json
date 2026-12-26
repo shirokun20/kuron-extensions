@@ -3,7 +3,7 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/en/mangaforfree-config.json",
@@ -54,7 +54,10 @@
             },
             "coverUrl": {
               "selector": ".item-thumb img",
-              "attribute": "data-src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -83,7 +86,10 @@
             },
             "coverUrl": {
               "selector": ".tab-thumb img",
-              "attribute": "data-src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -107,7 +113,10 @@
             },
             "coverUrl": {
               "selector": ".tab-thumb img",
-              "attribute": "data-src"
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -136,7 +145,10 @@
           },
           "coverUrl": {
             "selector": ".summary_image img",
-            "attribute": "data-src"
+            "attribute": [
+              "data-src",
+              "src"
+            ]
           },
           "description": {
             "selector": ".summary__content, .description-summary .summary__content"
@@ -240,5 +252,5 @@
     "generatePdf": true,
     "offlineMode": true
   },
-  "notes": "Madara. Same pagination fix as manhwaclubnet: search pages route through .paging-navigation .nav-previous a (Older Posts); server-side search pages overlap partially — site behavior."
+  "notes": "2026-12-26: Changed coverUrl.attribute to [data-src, src] so pure-src Madara covers extract cleanly. Previous: Madara. Same pagination fix as manhwaclubnet: search pages route through .paging-navigation .nav-previous a (Older Posts); server-side search pages overlap partially — site behavior."
 }

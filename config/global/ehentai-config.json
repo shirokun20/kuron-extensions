@@ -1,7 +1,7 @@
 {
   "source": "ehentai",
   "idType": "real",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "enabled": true,
   "defaultLanguage": "unknown",
   "baseUrl": "https://e-hentai.org",
@@ -60,8 +60,11 @@
               "selector": ".glink"
             },
             "coverUrl": {
-              "selector": ".gl2c img",
-              "attribute": "src"
+              "selector": ".gl2c .glthumb img",
+              "attribute": [
+                "data-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -223,7 +226,7 @@
     "genreQueryPrefix": "tag:",
     "genreTagType": "tag"
   },
-  "notes": "Mode chapters aktif (features.chapters=true): satu galeri = satu chapter, jumlah halaman diambil dari pageCount (#gdd) — Jangan perlakukan galeri sebagai chapter list panjang. PARTS: galeri bisa berantai Parent/anak (mis. pengganti/revisi atau split; contoh animated 4258321/90188e4b6f Parent 4249456/943574e1cb yang Visible No Replaced) — tiap part adalah galeri terpisah, dibuka satu per satu via link #gdd Parent, JANGAN auto-chain/bulk-load. ANIMATED: file raksasa (contoh 414.6 MiB/30 halaman WebP animasi dari hath.network, ~14 MB/halaman) — reader WAJIB progresif per halaman via imageUrls ehentai_page_fetch; JANGAN prefetch/unduh sekaligus (limit view + memori). Pertahankan rateLimit 1rps dan heavyImageAutoSwitch=false.",
+  "notes": "2026-12-26: Tightened home coverUrl selector to .gl2c .glthumb img (avoids td.png icons) and set attribute to [data-src, src] for mixed eager/lazy rows. Previous: Chapters mode enabled (features.chapters=true): one gallery = one chapter, page count read from #gdd — do not treat a gallery as a long chapter list. PARTS: galleries may chain via Parent/child links (e.g. revisions or splits); each part is a separate gallery opened one by one via #gdd Parent, do not auto-chain/bulk-load. ANIMATED: huge files (e.g. 414.6 MiB / 30 animated WebP pages from hath.network, ~14 MB/page) — reader must fetch progressively per page via imageUrls ehentai_page_fetch; do not prefetch/download all at once (memory/view limit). Keep rateLimit 1rps and heavyImageAutoSwitch=false.",
   "features": {
     "chapters": true,
     "download": true,
