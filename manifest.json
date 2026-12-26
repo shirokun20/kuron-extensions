@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-26T20:05:43.760786+07:00",
+    "lastUpdated": "2026-12-26T20:44:32.505727+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -379,7 +379,7 @@
         },
         {
             "id": "komikindo",
-            "version": "1.0.9",
+            "version": "1.0.10",
             "url": "config/id/komikindo-config.json",
             "meta": {
                 "displayName": "Komikindo",
@@ -399,8 +399,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "d5052a078166373e7ef40d12931fbd7c0c2bbe342e73fdc9a3afa6984a89901d",
-            "updatedAt": "2026-12-26T20:03:37.605100+07:00"
+            "checksum": "fc0ed41697db2b06d4b2f56b44f715ef232996a7a9fdc09401120b97cfe071cc",
+            "updatedAt": "2026-12-26T20:44:32.505727+07:00"
         },
         {
             "id": "komiktap",
@@ -1699,7 +1699,7 @@
         },
         {
             "id": "hentaifox",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/en/hentaifox-config.json",
             "meta": {
                 "displayName": "Hentaifox",
@@ -1718,8 +1718,8 @@
                     "en"
                 ]
             },
-            "checksum": "703fda1e61079f01973da4250a2b8698f62dc28af272fda16222bb91ecd7747a",
-            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
+            "checksum": "aa3ee42c70494d0a53b47a1ce7cafd0825fe5d5feb277619e656c0d6fbe137bc",
+            "updatedAt": "2026-12-26T20:44:32.505727+07:00"
         },
         {
             "id": "hentaigasm",
@@ -4117,7 +4117,7 @@
         },
         {
             "id": "aihuangdou",
-            "version": "1.0.7",
+            "version": "1.0.8",
             "url": "config/ch/aihuangdou-config.json",
             "meta": {
                 "displayName": "AIHuangDou",
@@ -4139,8 +4139,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "899f214c2bc194140a1ec6d701ff06eaf4420aa7a73bee488af272c7415e650d",
-            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
+            "checksum": "8a60b3401dba480eab888926aea492a6c0071480f3fc8c4e1ad2027d590bbcad",
+            "updatedAt": "2026-12-26T20:44:32.505727+07:00"
         },
         {
             "id": "ailieyan",

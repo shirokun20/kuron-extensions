@@ -2,7 +2,7 @@
   "source": "aihuangdou",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://aihuangdou.com",
@@ -34,7 +34,8 @@
       "iv": "97b60394abc2fbe1",
       "hosts": [
         "pic.jshdwz.cn",
-        "pic.hfdqcn.cn"
+        "pic.hfdqcn.cn",
+        "pic.bnghgs.cn"
       ]
     },
     "allowedHosts": [
@@ -45,6 +46,7 @@
       "expose.eisees.com",
       "pic.jshdwz.cn",
       "tp6.jshdwz.cn",
+      "pic.bnghgs.cn",
       "yd-ymwq-hls.tjyyjk.cn"
     ],
     "rateLimit": {
@@ -178,5 +180,5 @@
     "supportsAuth": false,
     "contentByTag": true
   },
-  "notes": "2026-12-26: Excluded .pm-ssp-card ad slots from home.list.container."
+  "notes": "2026-12-26: Added pic.bnghgs.cn to network.imageDecryption.hosts and network.allowedHosts after live HTML check showed all 22 home, page 2, and detail data-src covers moved to pic.bnghgs.cn (HTTP 200 binary/octet-stream; decrypts to valid 720x1280 JPEG with existing AES-128-CBC key/iv). Previous: 2026-12-26: Excluded .pm-ssp-card ad slots from home.list.container."
 }

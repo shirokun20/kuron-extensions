@@ -1,7 +1,7 @@
 {
   "source": "hentaifox",
   "idType": "slug",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaifox.com",
@@ -105,8 +105,7 @@
             "selector": ".tags .tag_btn",
             "attribute": "href",
             "transform": "slug",
-            "multi": true,
-            "extractTagObjects": true
+            "multi": true
           },
           "pageCount": {
             "selector": ".i_text.pages",
@@ -199,5 +198,5 @@
       }
     }
   },
-  "notes": "2026-12-26: Verified non-uniform pagination quirk: page 2 uses /page/2/ (kept via homePage.pageOverrides) while page 3+ uses /pag/{page}/. Pagination follows .pagination .page-item:last-child a."
+  "notes": "2026-12-26: Removed extractTagObjects from detail.fields.tags so href slug extraction is used directly instead of falling back to the bare <span class=\"t_badge\"> count number (upstream nhasixapp countBadgeRegex only matches parenthesized counts). Verified live on /gallery/180754/ (story-arc) and /gallery/180753/ (lolicon). Previous: 2026-12-26: Verified non-uniform pagination quirk: page 2 uses /page/2/ (kept via homePage.pageOverrides) while page 3+ uses /pag/{page}/. Pagination follows .pagination .page-item:last-child a."
 }
