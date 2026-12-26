@@ -2,14 +2,14 @@
   "source": "miauscan",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
-  "baseUrl": "https://leemiau.com",
+  "baseUrl": "https://leer.lectovela.com",
   "ui": {
     "displayName": "Leemiau",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://leemiau.com",
+    "openInBrowserUrl": "https://leer.lectovela.com",
     "exposure": "sfw",
     "contentMode": "read",
     "languages": [
@@ -19,11 +19,11 @@
   "network": {
     "requiresBypass": false,
     "headers": {
-      "Referer": "https://leemiau.com/",
+      "Referer": "https://leer.lectovela.com/",
       "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     },
     "imageHeaders": {
-      "Referer": "https://leemiau.com/"
+      "Referer": "https://leer.lectovela.com/"
     },
     "rateLimit": {
       "enabled": true,
@@ -201,5 +201,6 @@
     "generatePdf": true,
     "offlineMode": true
   },
-  "displayName": "Leemiau"
+  "displayName": "Leemiau",
+  "notes": "2026-12-26: Migrated baseUrl leemiau.com -> leer.lectovela.com (verified live in Orca Browser: leemiau.com redirects directly to leer.lectovela.com with title 'Leemiau.com - Visor TMO SHOJO Sitio dedicado al Manhua y Manhwa shojo'). Selectors verified: home article.lm-hot-card=20, detail li.lm4-chapter-card=79, reader #readerarea img.ts-main-image=26 + ts_reader.run present. features.search kept false for minimal diff."
 }

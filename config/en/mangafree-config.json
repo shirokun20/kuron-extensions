@@ -3,14 +3,14 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
-  "baseUrl": "https://mangafree.info",
+  "baseUrl": "https://eggplants.net",
   "ui": {
     "displayName": "Mangafree",
     "brandColor": "#FF6B35",
-    "openInBrowserUrl": "https://mangafree.info",
+    "openInBrowserUrl": "https://eggplants.net",
     "exposure": "mixedAdult",
     "contentMode": "read",
     "languages": [
@@ -20,11 +20,11 @@
   "network": {
     "requiresBypass": false,
     "headers": {
-      "Referer": "https://mangafree.info/",
+      "Referer": "https://eggplants.net/",
       "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     },
     "imageHeaders": {
-      "Referer": "https://mangafree.info/"
+      "Referer": "https://eggplants.net/"
     },
     "rateLimit": {
       "enabled": true,
@@ -179,7 +179,7 @@
         "mode": "chapterDataScript",
         "images": {
           "selector": ".reading-content img.wp-manga-chapter-img, .reading-content .page-break img",
-          "attribute": "data-src"
+          "attribute": "src"
         },
         "nav": {
           "next": ".next_page, .nav-links .next",
@@ -236,5 +236,6 @@
     "related": false,
     "generatePdf": true,
     "offlineMode": true
-  }
+  },
+  "notes": "2026-12-26: Migrated baseUrl mangafree.info -> eggplants.net (verified live in Orca Browser: mangafree.info redirects directly to eggplants.net / EGGPLANTSMANGA; mixedAdult BL/adult Madara site with 1082 titles). Selectors verified: /manga/ (.page-item-detail=10), /?s=love&post_type=wp-manga (.row.c-tabs-item__content=10), detail /manga/dear-00/ (88 chapters via ajaxHtml), reader img uses src without data-src (updated reader.images.attribute to src). features.search kept false for minimal diff."
 }

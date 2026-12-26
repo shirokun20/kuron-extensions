@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-25T20:04:09.899512+07:00",
+    "lastUpdated": "2026-12-26T18:02:20.693703+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1237,7 +1237,7 @@
         },
         {
             "id": "comix",
-            "version": "1.0.8",
+            "version": "1.0.9",
             "url": "config/en/comix-config.json",
             "meta": {
                 "displayName": "Comix",
@@ -1247,7 +1247,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": true,
-                "sizeKb": 3,
+                "sizeKb": 4,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
                 "exposure": "mixedAdult",
@@ -1256,8 +1256,8 @@
                     "en"
                 ]
             },
-            "checksum": "28847183a8d0d5ac5c1b750e73960be88eee1dd2d94154912310117c1f906eb8",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "a3eee2d3f2e5b0a53fa7b1f4b43774acd2183fbcb1c16cd5041f8bd986c1454b",
+            "updatedAt": "2026-12-26T18:02:20.693703+07:00"
         },
         {
             "id": "culturedworkscom",
@@ -2706,7 +2706,7 @@
         },
         {
             "id": "mangafree",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/mangafree-config.json",
             "meta": {
                 "displayName": "Mangafree",
@@ -2716,7 +2716,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "mixedAdult",
@@ -2726,8 +2726,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "e1bf7cc3567de0e09fa53c76bd42fad0ff6965d1dd9c7e0aaf991e8154cee818",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "29785c1d92c1010adfaa10930ede156d53280a959d22d7fa00cfc877d2ac017a",
+            "updatedAt": "2026-12-26T18:02:20.693703+07:00"
         },
         {
             "id": "mangago",
@@ -3081,7 +3081,7 @@
         },
         {
             "id": "manhwanex",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/manhwanex-config.json",
             "meta": {
                 "displayName": "Manhwanex",
@@ -3101,8 +3101,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "c7830b8fc22317a71761aa27bad324e67a71e01d877ccd09c4159dd404f0c94f",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "fb742e8e6511cfc810006f4fa1887721b666bb42dcf142e9f0d25117be1e1b7b",
+            "updatedAt": "2026-12-26T18:02:20.693703+07:00"
         },
         {
             "id": "manhwaread",
@@ -3187,7 +3187,7 @@
         },
         {
             "id": "miauscan",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/miauscan-config.json",
             "meta": {
                 "displayName": "Leemiau",
@@ -3197,7 +3197,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "sfw",
@@ -3207,8 +3207,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "checksum": "e8ff084b5496627bd94249b6e472eba8684806747ccb0c6cf000d9b1c6f9d275",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "4a888ed6246bee4d59a620a66bc7d4fd415b55a21e597cb65e4ab7293cb46f67",
+            "updatedAt": "2026-12-26T18:02:20.693703+07:00"
         },
         {
             "id": "mihentai",

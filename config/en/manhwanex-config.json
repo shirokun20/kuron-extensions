@@ -3,8 +3,8 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
-  "enabled": true,
+  "version": "1.0.6",
+  "enabled": false,
   "defaultLanguage": "english",
   "baseUrl": "https://manhwanex.com",
   "ui": {
@@ -263,5 +263,5 @@
       }
     }
   },
-  "notes": "2026-11-23: search enabled after live verify (#59 audit: search 200 + matching items for 'awakening', config container/id selectors match; minimal searchForm added)."
+  "notes": "2026-12-26: DISABLED — manhwanex.com redirects to gambling/slot registration referral page (https://kuat7.gawarangerhijau.com/auth-register?reff=496STP, 'GAWATOTO | Platform Hiburan Game Online Terpercaya 24 Jam Untuk Indonesia') verified live in Orca Browser (no forms submitted). Re-enable only if an official legitimate domain returns and passes live home/search/detail/reader checks. Previous: 2026-11-23: search enabled after live verify (#59 audit: search 200 + matching items for 'awakening', config container/id selectors match; minimal searchForm added)."
 }

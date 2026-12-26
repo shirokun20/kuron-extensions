@@ -1,7 +1,7 @@
 {
   "source": "comix",
   "idType": "slug",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://comix.to",
@@ -24,6 +24,10 @@
       ".comix.to",
       "comix.ws",
       ".comix.ws",
+      "comix.li",
+      ".comix.li",
+      "comix.st",
+      ".comix.st",
       "challenges.cloudflare.com"
     ],
     "headers": {
@@ -134,5 +138,6 @@
         "mode": "name"
       }
     }
-  }
+  },
+  "notes": "2026-12-26: Checked https://comix.to/user/domain-move live in Orca Browser (no CF challenge). Official notice states Comix is preparing to leave comix.to; directory is comix.name; official domains are comix.li, comix.st, and comix.ws (all share the same account/library/history). Both comix.li and comix.ws load live without CF challenge; comix.li/api/v1/manga?page=1 returns 403 missing_token (expected WebView token flow). Added comix.li and comix.st to allowedHosts while keeping baseUrl on comix.to pending owner decision on primary domain switch."
 }
