@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-28T19:00:24.829999+07:00",
+    "lastUpdated": "2026-12-28T19:28:17.409920+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1021,7 +1021,7 @@
         },
         {
             "id": "anihentai",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/en/anihentai-config.json",
             "meta": {
                 "displayName": "AniHentai",
@@ -1031,7 +1031,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -1044,8 +1044,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "83e40feeeb627c4ef805d98f4c61ec609526598b908f1c2355cc183aef4f3bdc",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "6c21ea25d4aed97c1777ba47bc2dbc098055fb5f57245bd9191aa7465ad3fbd8",
+            "updatedAt": "2026-12-28T19:28:17.409920+07:00"
         },
         {
             "id": "animeidhentai",

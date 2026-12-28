@@ -2,7 +2,7 @@
   "source": "anihentai",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://anihentai.com",
@@ -30,7 +30,9 @@
     },
     "allowedHosts": [
       "anihentai.com",
-      "nhplayer.com"
+      "nhplayer.com",
+      "1hanime.com",
+      "htstreaming.com"
     ],
     "rateLimit": {
       "enabled": true,
@@ -146,9 +148,17 @@
           "attribute": "src",
           "mode": "webviewSniff",
           "fallbackToPage": true,
+          "inlineEmbedPattern": "<iframe[^>]*?\\bsrc=\"(https://nhplayer\\.com/v/[^\"\\s<>]+)\"",
+          "sniffTriggerSelectors": [
+            ".frame .play",
+            ".servers ul li"
+          ],
+          "sniffTimeoutMs": 30000,
           "allowedHosts": [
             "anihentai.com",
-            "nhplayer.com"
+            "nhplayer.com",
+            "1hanime.com",
+            "htstreaming.com"
           ]
         }
       }
@@ -177,5 +187,6 @@
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "1.0.3 fix (Item 315 Part 1): reader playback was empty because the nhplayer embed is click-gated, the signed stream serves from r2.1hanime.com, and subtitles are served from cdn.htstreaming.com. Added 1hanime.com and htstreaming.com to network.allowedHosts and reader.video.allowedHosts (suffix matching also admits r2.1hanime.com and cdn.htstreaming.com). Added reader.video.inlineEmbedPattern capturing the static nhplayer iframe src (the selector/attribute placement alone only fills videoUrls, never rawEmbedCandidates) so the embed enters the candidate pipeline, plus sniffTriggerSelectors [.frame .play, .servers ul li] + sniffTimeoutMs 30000: those controls live in the nhplayer player document (verified in live nhplayer.com HTML; absent from the anihentai episode page), so they are clicked when Phase 2 sniffs the nhplayer embed URL as the top-level page (generic_scraper_adapter_reader.dart _sniffVideoStreams pageUrl=candidate.embedUrl), not inside the cross-origin iframe of the episode page. Requires Part 2 (nhasixapp _extractNhPlayer returns empty so the bare unsigned 403 MP4 is never emitted and the candidate stays unresolved for Phase 2). Known app-side limitation: mode webviewSniff also awaits the episode-page sniff after a successful Phase 2 (generic_scraper_adapter_reader.dart guard `(videoSources.isEmpty || sniffMode) && (videoUrls.isEmpty || sniffMode)`), which can hold the result until sniffTimeoutMs because the click-gated cross-origin iframe emits no media to early-settle on; skipping that redundant sniff when Phase 2 produced a source is an nhasixapp-side fix, not config-side (dropping webviewSniff would also skip the episode sniff on Phase 2 failure, removing the fallback). No anti-bot challenge was solved or bypassed; no signature/PoW was forged."
 }
