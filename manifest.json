@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-27T04:08:43.645215+07:00",
+    "lastUpdated": "2026-12-28T18:40:07.900228+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -394,7 +394,7 @@
         },
         {
             "id": "komikindo",
-            "version": "1.0.10",
+            "version": "1.0.11",
             "url": "config/id/komikindo-config.json",
             "meta": {
                 "displayName": "Komikindo",
@@ -415,8 +415,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "fc0ed41697db2b06d4b2f56b44f715ef232996a7a9fdc09401120b97cfe071cc",
-            "updatedAt": "2026-12-26T20:44:32.505727+07:00"
+            "checksum": "6ba2830c054079ecda6b86fe9f9552d75e181f4e60bdca391f254e8a749dd600",
+            "updatedAt": "2026-12-28T18:33:20.573269+07:00"
         },
         {
             "id": "komiktap",
@@ -580,7 +580,7 @@
         },
         {
             "id": "ngefilm",
-            "version": "1.0.7",
+            "version": "1.0.8",
             "url": "config/id/ngefilm-config.json",
             "meta": {
                 "displayName": "Ngefilm",
@@ -603,8 +603,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "695829f93cd60c7e54a3e8255081e6af2f8393725a8dc43e66bd2bb9a7061af4",
-            "updatedAt": "2026-12-24T19:04:42.293460+07:00"
+            "checksum": "58670305fb47c13598c0b1bb852237446e90796432561e649a5d9d1bc5a93364",
+            "updatedAt": "2026-12-28T18:33:20.573269+07:00"
         },
         {
             "id": "ngomik",
@@ -746,7 +746,7 @@
         },
         {
             "id": "otakudesu",
-            "version": "1.0.9",
+            "version": "1.0.10",
             "url": "config/id/otakudesu-config.json",
             "meta": {
                 "displayName": "Otakudesu",
@@ -769,8 +769,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "5fedc1b87aa34eb2090fbb9c1f8a6540f55bbc9810d74d83decc13b89232b3b2",
-            "updatedAt": "2026-12-20T09:38:34.516349+07:00"
+            "checksum": "777d7a3d8f6f647ad7768c352aafa45a3473c2eb92c817e124c7a232ce98c8cf",
+            "updatedAt": "2026-12-28T18:33:20.573269+07:00"
         },
         {
             "id": "probokeptv",
@@ -1716,7 +1716,7 @@
         },
         {
             "id": "hentaibros",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/en/hentaibros-config.json",
             "meta": {
                 "displayName": "Hentai Bros",
@@ -1726,7 +1726,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -1739,8 +1739,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "e7f7bc951169f0ba102ae257e0afdfc7fdd5951263570894330de84324e3398e",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "9588cc3996b096b2df23f84c192669f3d73e1e116209eb6fd2e168dd33aab5f9",
+            "updatedAt": "2026-12-28T18:40:07.900228+07:00"
         },
         {
             "id": "hentaienvy",

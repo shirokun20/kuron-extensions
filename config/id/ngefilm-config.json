@@ -2,13 +2,13 @@
   "source": "ngefilm",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "enabled": true,
   "defaultLanguage": "indonesian",
-  "baseUrl": "https://new39.ngefilm.site",
+  "baseUrl": "https://new40.ngefilm.site",
   "ui": {
     "displayName": "Ngefilm",
-    "openInBrowserUrl": "https://new39.ngefilm.site/",
+    "openInBrowserUrl": "https://new40.ngefilm.site/",
     "iconPath": "./images/ngefilm.png",
     "brandColor": "#0EA5E9",
     "videoLayout": "poster",
@@ -49,10 +49,10 @@
   "network": {
     "requiresBypass": false,
     "headers": {
-      "Referer": "https://new39.ngefilm.site/"
+      "Referer": "https://new40.ngefilm.site/"
     },
     "allowedHosts": [
-      "new39.ngefilm.site",
+      "new40.ngefilm.site",
       "acek-cdn.com",
       "storage.googleapis.com",
       "iamcdn.net",
@@ -223,7 +223,7 @@
             "maxTabs": 12
           },
           "allowedHosts": [
-            "new39.ngefilm.site",
+            "new40.ngefilm.site",
             "morencius.com",
             "player.abyssplayer.com",
             "gdplayer.to",
@@ -333,5 +333,5 @@
     "related": true,
     "contentByTag": true
   },
-  "notes": "1.0.7 fix (diagnosis 2026-12-24): added acek-cdn.com, storage.googleapis.com, iamcdn.net and nuvorel.top to network.allowedHosts and reader.video.allowedHosts, and nuvorel.top to reader.video.embedHosts (Server 3). morencius.com (Server 1) streams from acek-cdn.com and AbyssPlayer (Server 2) streams from storage.googleapis.com via iamcdn.net; without these hosts the strict reader.video.allowedHosts gate dropped the sniffed media and the app silently fell back to the web page."
+  "notes": "1.0.8 fix (2026-12-28): rotated baseUrl new39.ngefilm.site -> new40.ngefilm.site (new39 301s to new40 path-preserving, verified live HTTP 200; home/search containers match unchanged on new40). openInBrowserUrl, Referer and network+reader.video allowedHosts follow. Previous: 1.0.7 fix (diagnosis 2026-12-24): added acek-cdn.com, storage.googleapis.com, iamcdn.net and nuvorel.top to network.allowedHosts and reader.video.allowedHosts, and nuvorel.top to reader.video.embedHosts (Server 3). morencius.com (Server 1) streams from acek-cdn.com and AbyssPlayer (Server 2) streams from storage.googleapis.com via iamcdn.net; without these hosts the strict reader.video.allowedHosts gate dropped the sniffed media and the app silently fell back to the web page."
 }

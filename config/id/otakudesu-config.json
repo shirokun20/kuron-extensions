@@ -2,15 +2,16 @@
   "source": "otakudesu",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "enabled": true,
   "defaultLanguage": "indonesian",
-  "baseUrl": "https://otakudesu.show",
+  "baseUrl": "https://otakudesu.host",
+  "notes": "1.0.10 fix (2026-12-28): rotated baseUrl otakudesu.show -> otakudesu.host (.show 301s to .host path-preserving, verified live HTTP 200; home/ongoing and search containers match unchanged on .host). openInBrowserUrl, Referer/imageHeaders, reader.video referer and allowedHosts follow (.blog kept as mirror).",
   "ui": {
     "displayName": "Otakudesu",
     "iconPath": "./images/otakudesu.png",
     "brandColor": "#2563EB",
-    "openInBrowserUrl": "https://otakudesu.show",
+    "openInBrowserUrl": "https://otakudesu.host",
     "videoLayout": "poster",
     "watchRole": "anime",
     "exposure": "sfw",
@@ -53,13 +54,13 @@
     "requiresBypass": false,
     "headers": {
       "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
-      "Referer": "https://otakudesu.show/"
+      "Referer": "https://otakudesu.host/"
     },
     "imageHeaders": {
-      "Referer": "https://otakudesu.show/"
+      "Referer": "https://otakudesu.host/"
     },
     "allowedHosts": [
-      "otakudesu.show",
+      "otakudesu.host",
       "otakudesu.blog"
     ],
     "rateLimit": {
@@ -228,7 +229,7 @@
           "attribute": "src",
           "mode": "webviewSniff",
           "fallbackToPage": true,
-          "referer": "https://otakudesu.show/",
+          "referer": "https://otakudesu.host/",
           "embedHosts": [
             "desustream.net",
             "dstream.desustream.net",
@@ -237,7 +238,7 @@
             "cdn.odcloud.net"
           ],
           "allowedHosts": [
-            "otakudesu.show",
+            "otakudesu.host",
             "otakudesu.blog",
             "desustream.net",
             "dstream.desustream.net",

@@ -81,6 +81,102 @@ class SelectorTest(unittest.TestCase):
         self.assertEqual([n.text() for n in lib.select(three, "li:nth-child(odd)")], ["a", "c"])
         self.assertEqual([n.text() for n in lib.select(three, "li:nth-child(even)")], ["b", "d"])
 
+    def test_self_selector_matches_scope_node(self):
+        # Anchor containers (a.module-poster-item[href*=...]) carry their id
+        # on the card node itself: field selector "self" must not look for a
+        # descendant <self> element.
+        html = ('<a class="module-poster-item" href="/detail/abc-123.html">'
+                '<span class="t">Title</span></a>')
+        root = lib.parse_html(html)
+        node = lib.select(root, "a.module-poster-item")[0]
+        # "self" is a field-extraction alias only: select() as a container
+        # must not return the search root (#document) as a card.
+        self.assertEqual(lib.select(root, "self"), [])
+        self.assertIsNone(lib.extract_first_item(html, {
+            "container": "self",
+            "fields": {"id": {"selector": "self", "attribute": "href"}},
+        }))
+        self.assertEqual(
+            lib.field_value(node, {"selector": "self", "attribute": "href",
+                                   "regex": r"/detail/([^/?#]+)\.html"}),
+            "abc-123")
+        item = lib.extract_first_item(html, {
+            "container": 'a.module-poster-item[href*="/detail/"]',
+            "fields": {
+                "id": {"selector": "self", "attribute": "href",
+                       "regex": r"/detail/([^/?#]+)\.html"},
+                "title": {"selector": ".t"},
+            },
+        })
+        self.assertEqual(item["id"], "abc-123")
+        self.assertEqual(item["title"], "Title")
+
+    def test_sibling_and_child_combinators(self):
+        root = lib.parse_html(
+            '<div id="a"></div><div class="b">B1</div><span>C</span>'
+            '<div class="b">B2</div>'
+            '<ul id="list"><li><span class="deep">D</span></li></ul>')
+        self.assertEqual([n.text() for n in lib.select(root, "#a + .b")], ["B1"])
+        self.assertEqual([n.text() for n in lib.select(root, "#a+.b")], ["B1"])
+        self.assertEqual([n.text() for n in lib.select(root, "#a ~ .b")],
+                         ["B1", "B2"])
+        self.assertEqual([n.text() for n in lib.select(root, "#a + .b + span")],
+                         ["C"])
+        self.assertEqual([n.text() for n in lib.select(root, ".b + span")], ["C"])
+        # '>' must not degrade into descendant matching.
+        self.assertEqual(lib.select(root, "#list > .deep"), [])
+        self.assertEqual(len(lib.select(root, "#list li")), 1)
+        self.assertEqual([n.text() for n in lib.select(root, "#list > li .deep")],
+                         ["D"])
+        # areakomik-style chain: adjacents then descendant.
+        chain = lib.parse_html(
+            '<div id="lin-update-terbaru"></div><div class="status-filter">F</div>'
+            '<div class="komik-grid"><div class="komik-card">K1</div></div>')
+        self.assertEqual(
+            [n.text() for n in lib.select(
+                chain, "#lin-update-terbaru + .status-filter + .komik-grid .komik-card")],
+            ["K1"])
+
+    def test_quoted_attribute_selectors(self):
+        root = lib.parse_html(
+            '<a class="x" href="/detail/1.html">1</a>'
+            '<a class="x" href="/other/(2).html">2</a>'
+            '<span title="has ] bracket, and (parens)">S</span>')
+        self.assertEqual([n.text() for n in lib.select(root, 'a.x[href*="/detail/"]')],
+                         ["1"])
+        self.assertEqual([n.text() for n in lib.select(root, "a.x[href*='/other/']")],
+                         ["2"])
+        self.assertEqual([n.text() for n in lib.select(root, 'span[title*="] bracket,"]')],
+                         ["S"])
+        # ')' inside the quoted value must not end the :not(...) argument.
+        self.assertEqual(
+            [n.text() for n in lib.select(root, 'a.x:not([href*="/other/(2)"])')],
+            ["1"])
+        self.assertEqual(
+            [n.text() for n in lib.select(
+                root, 'a[href*="/detail/1.html"], span[title*="(parens)"]')],
+            ["1", "S"])
+
+    def test_malformed_functional_pseudo_rejected(self):
+        root = lib.parse_html('<a class="x" href="/a">A</a><a class="x" href="/b">B</a>')
+        # Unterminated :not( must not silently degrade into "match all".
+        self.assertEqual(lib.select(root, "a.x:not(.y"), [])
+        self.assertEqual(lib.select(root, "a.x:not(.x]"), [])
+        self.assertEqual(lib.select(root, "a.x:not()"), [])
+        self.assertEqual(lib.select(root, "a.x:not(:not())"), [])
+        self.assertEqual(lib.select(root, 'a.x:not([href*="/a"])'), [lib.select(root, "a.x")[1]])
+        # Well-formed nested negation still works.
+        self.assertEqual(len(lib.select(root, "a.x:not(:not(.y))")), 0)
+        self.assertEqual(len(lib.select(root, "a.x:not(:not(.x))")), 2)
+
+    def test_mixed_combinator_chain(self):
+        root = lib.parse_html(
+            '<div><ul><li>1</li><li>2</li><span>gap</span><li>3</li></ul></div>')
+        # Adjacent step must stop at the intervening <span> sibling.
+        self.assertEqual([n.text() for n in lib.select(root, "div > ul li + li")], ["2"])
+        # General-sibling step crosses the gap.
+        self.assertEqual([n.text() for n in lib.select(root, "ul li ~ li")], ["2", "3"])
+
     def test_deep_dom_no_recursion_error(self):
         deep = "<div>" * 400 + "<p>leaf</p>" + "</div>" * 400
         root = lib.parse_html(deep)

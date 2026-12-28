@@ -2,16 +2,16 @@
   "source": "komikindo",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/id/komikindo-config.json",
-  "baseUrl": "https://komikindo.sh",
+  "baseUrl": "https://s1.komikindo.ceo",
   "ui": {
     "displayName": "Komikindo",
     "iconPath": "./images/komikindo.png",
     "brandColor": "#E3456F",
-    "openInBrowserUrl": "https://komikindo.sh/",
+    "openInBrowserUrl": "https://s1.komikindo.ceo/",
     "exposure": "sfw",
     "contentMode": "read",
     "languages": [
@@ -20,8 +20,13 @@
   },
   "network": {
     "requiresBypass": false,
+    "allowedHosts": [
+      "s1.komikindo.ceo",
+      "komikindo.to",
+      "komikindo.sh"
+    ],
     "headers": {
-      "Referer": "https://komikindo.sh/",
+      "Referer": "https://s1.komikindo.ceo/",
       "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     },
     "rateLimit": {
@@ -143,7 +148,7 @@
     }
   },
   "contentIdPattern": "/komik/([^/]+)",
-  "notes": "2026-12-26: Fixed detail coverUrl (.thumb img -> .ks-cover img[itemprop='image contentUrl'], .ks-cover img; HTTP 200 image/jpeg) and detail tags (.genre-info a, a[href*='/genres/'] -> .ks-genres a[href*='/genres/'] to stop matching 18 global header nav genres). Verified live on /komik/mermaid-trap/ (3 genres, 17 chapters, reader .chapter-image img 77) and /komik/837557-eleceed (3 genres, 433 chapters). Previous: 2026-12-26: Updated home.list selectors for redesigned k3-* theme (article.k3-card, a.k3-picture, h3, img[src]); home 40/40 live pass. Previous: 2026-12-19: baseUrl komikindo.ch -> komikindo.sh (.ch 301 path-preserving to .sh, verified on / and deep /komik/ path; Referer follows). Home catalog canonical /komik-terbaru/ (40 items/page, numbered 1..233+ pagination). Search canonical /?s={query} and /page/{page}/?s={query}. Detail canonical /komik/{id}/ with #chapter_list li. Reader renders plain img elements inside .chapter-image img / #chimg-auh img. Genre archive /genres/{tag}/ and /genres/{tag}/page/{page}/.",
+  "notes": "2026-12-28: baseUrl komikindo.sh -> https://s1.komikindo.ceo (.sh 301s to komikindo.to, whose bookcard home/detail is a shell: the .to detail page states the chapter list is only on s1.komikindo.ceo; s1 serves the k3 theme these selectors target, verified live home /komik-terbaru/ 40 cards, detail 580 chapters, reader 50 images). allowedHosts added (s1 + .to/.sh mirrors); Referer/openInBrowserUrl follow. Previous: 2026-12-26: Fixed detail coverUrl (.thumb img -> .ks-cover img[itemprop='image contentUrl'], .ks-cover img; HTTP 200 image/jpeg) and detail tags (.genre-info a, a[href*='/genres/'] -> .ks-genres a[href*='/genres/'] to stop matching 18 global header nav genres). Verified live on /komik/mermaid-trap/ (3 genres, 17 chapters, reader .chapter-image img 77) and /komik/837557-eleceed (3 genres, 433 chapters). Previous: 2026-12-26: Updated home.list selectors for redesigned k3-* theme (article.k3-card, a.k3-picture, h3, img[src]); home 40/40 live pass. Previous: 2026-12-19: baseUrl komikindo.ch -> komikindo.sh (.ch 301 path-preserving to .sh, verified on / and deep /komik/ path; Referer follows). Home catalog canonical /komik-terbaru/ (40 items/page, numbered 1..233+ pagination). Search canonical /?s={query} and /page/{page}/?s={query}. Detail canonical /komik/{id}/ with #chapter_list li. Reader renders plain img elements inside .chapter-image img / #chimg-auh img. Genre archive /genres/{tag}/ and /genres/{tag}/page/{page}/.",
   "features": {
     "search": true,
     "chapters": true,

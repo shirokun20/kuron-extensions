@@ -670,12 +670,58 @@ def _parse_compound(compound):
             checks.append(("attr", (name, op, value)))
             pos = m.end()
         elif ch == ":":
-            m = re.match(r":([\w-]+)(?:\(([^)]*)\))?", compound[pos:])
+            m = re.match(r":([\w-]+)", compound[pos:])
             if not m:
                 break
-            name, arg = m.group(1).lower(), m.group(2)
+            name = m.group(1).lower()
+            pos += m.end()
+            arg = None
+            malformed = False
+            if pos < len(compound) and compound[pos] == "(":
+                # Scan to the matching ')', respecting quotes and nested
+                # brackets/parens so e.g. :not([href*="x(y)"]) does not
+                # stop at the ')' inside the quoted attribute value.
+                # Delimiters are typed: a ']' cannot close a '(' (stack of
+                # expected closers, mismatches are malformed).
+                stack, quote, start = [")"], None, pos + 1
+                pos += 1  # step past '('; stack holds its expected closer
+                while pos < len(compound) and stack:
+                    c = compound[pos]
+                    if quote:
+                        if c == quote:
+                            quote = None
+                    elif c in "\"'":
+                        quote = c
+                    elif c == "(":
+                        stack.append(")")
+                    elif c == "[":
+                        stack.append("]")
+                    elif c in ")]":
+                        if c != stack[-1]:
+                            malformed = True
+                            break
+                        stack.pop()
+                        if not stack:
+                            break
+                    pos += 1
+                if malformed or stack:
+                    malformed = True  # mismatch, unterminated '(' or quote
+                else:
+                    arg = compound[start:pos]
+                    pos += 1  # consume the closing ')'
+            if malformed or (name == "not" and not (arg and arg.strip())):
+                # Reject malformed functional pseudos instead of silently
+                # dropping them (which would invert :not(...) semantics).
+                checks.append(("never", None))
+                break
             if name == "not" and arg:
-                checks.append(("not", _parse_compound(arg.strip())))
+                inner = _parse_compound(arg.strip())
+                if any(kind == "never" for kind, _v in inner):
+                    # Malformed status propagates through negation instead
+                    # of inverting into a match-all.
+                    checks.append(("never", None))
+                    break
+                checks.append(("not", inner))
             elif name == "first-child":
                 checks.append(("nth", (0, 0)))
             elif name == "last-child":
@@ -685,7 +731,6 @@ def _parse_compound(compound):
             elif name == "contains" and arg:
                 checks.append(("contains", arg.strip("'\" ")))
             # unknown pseudo classes are ignored on purpose
-            pos += m.end()
         elif ch == "*":
             pos += 1
         else:
@@ -707,6 +752,8 @@ def _nth(arg):
 
 def _matches(node, checks):
     for kind, value in checks:
+        if kind == "never":
+            return False
         if kind == "tag" and node.tag != value:
             return False
         if kind == "id" and node.attrs.get("id") != value:
@@ -757,38 +804,49 @@ def _matches(node, checks):
 def _select_tokens(tokens, nodes):
     matched = []
     for node in nodes:
-        if _matches(node, tokens[-1][1]) and _match_prefix(node, tokens[:-1]):
+        if _matches(node, tokens[-1][1]) and _match_chain(node, tokens, len(tokens) - 1):
             matched.append(node)
     return matched
 
 
-def _match_prefix(node, tokens):
-    if not tokens:
+def _previous_sibling(node):
+    parent = node.parent
+    if parent is None:
+        return None
+    idx = parent.children.index(node)
+    return parent.children[idx - 1] if idx > 0 else None
+
+
+def _match_chain(node, tokens, idx):
+    """Check the combinator chain left of tokens[idx] (node matches it).
+
+    tokens[idx][0] is the combinator linking tokens[idx-1] to tokens[idx];
+    the previous implementation read the combinator stored on the prefix
+    token instead, silently turning '+'/'~'/'>' into descendant matching.
+    """
+    if idx == 0:
         return True
-    combinator, compound = tokens[-1]
-    checks = compound
+    combinator = tokens[idx][0] or " "
+    checks = tokens[idx - 1][1]
     if combinator == ">":
         parent = node.parent
         return (parent is not None and _matches(parent, checks)
-                and _match_prefix(parent, tokens[:-1]))
+                and _match_chain(parent, tokens, idx - 1))
     if combinator == "+":
-        parent = node.parent
-        if parent is None:
-            return False
-        idx = parent.children.index(node)
-        return (idx > 0 and _matches(parent.children[idx - 1], checks)
-                and _match_prefix(parent.children[idx - 1], tokens[:-1]))
+        sib = _previous_sibling(node)
+        return (sib is not None and _matches(sib, checks)
+                and _match_chain(sib, tokens, idx - 1))
     if combinator == "~":
         parent = node.parent
         if parent is None:
             return False
-        idx = parent.children.index(node)
-        return any(_matches(sib, checks) and _match_prefix(sib, tokens[:-1])
-                   for sib in parent.children[:idx])
+        before = parent.children.index(node)
+        return any(_matches(sib, checks) and _match_chain(sib, tokens, idx - 1)
+                   for sib in parent.children[:before])
     # descendant
     parent = node.parent
     while parent is not None:
-        if _matches(parent, checks) and _match_prefix(parent, tokens[:-1]):
+        if _matches(parent, checks) and _match_chain(parent, tokens, idx - 1):
             return True
         parent = parent.parent
     return False
@@ -829,8 +887,14 @@ def field_value(node, spec):
     if not isinstance(spec, dict):
         return ""
     scope = node
-    if spec.get("selector"):
-        matches = select(scope, spec["selector"])
+    selector = spec.get("selector")
+    if isinstance(selector, str) and selector.strip().lower() == "self":
+        # Field-spec alias for the scope (card) node itself, used when the
+        # container is the anchor element. Scoped to field extraction only:
+        # select() must not return the search root (e.g. #document) as a card.
+        pass
+    elif selector:
+        matches = select(scope, selector)
         if not matches:
             return ""
         scope = matches[0]

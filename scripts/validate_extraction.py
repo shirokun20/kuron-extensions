@@ -531,11 +531,18 @@ SAFE_CONFIG_HEADERS = frozenset(
 )
 
 
-def _safe_config_headers(cfg: Mapping[str, Any]) -> dict[str, str]:
+# REST steps keep the historical JSON-inclusive Accept; HTML steps use the
+# browser-like pinned_http.DEFAULT_ACCEPT because listing application/json
+# makes some sites content-negotiate an escaped (\/, \uXXXX) HTML variant
+# that no browser/app fetch would receive.
+_API_ACCEPT = "text/html,application/json,application/xhtml+xml,*/*"
+
+
+def _safe_config_headers(cfg: Mapping[str, Any], accept: str) -> dict[str, str]:
     """Build outbound safe headers using a positive allowlist only."""
     headers = {
         "User-Agent": pinned_http.DEFAULT_USER_AGENT,
-        "Accept": "text/html,application/json,application/xhtml+xml,*/*",
+        "Accept": accept,
         "Accept-Language": "en-US,en;q=0.9",
         "Accept-Encoding": "identity",
     }
@@ -833,7 +840,8 @@ def _detect_pagination_mode(
 def _build_home_step(cfg: Mapping[str, Any], allowed_hosts: tuple[str, ...]) -> ProbeStep:
     cfg_dict = dict(cfg)
     kind, target = canary_lib.home_target(cfg_dict)
-    headers = _safe_config_headers(cfg)
+    headers = _safe_config_headers(
+        cfg, pinned_http.DEFAULT_ACCEPT if kind == "html" else _API_ACCEPT)
     if kind == "html":
         list_block = canary_lib.resolve_list_block(cfg_dict, "home")
         pag_mode, pag_block = _detect_pagination_mode("html", cfg, list_block)
@@ -888,7 +896,8 @@ def _build_search_step(
     cfg_dict = dict(cfg)
     encoded = urllib.parse.quote_plus(query)
     raw_pattern = canary_lib.pattern_url(cfg_dict, "search")
-    headers = _safe_config_headers(cfg)
+    headers = _safe_config_headers(
+        cfg, pinned_http.DEFAULT_ACCEPT if raw_pattern else _API_ACCEPT)
     if raw_pattern:
         url = canary_lib.absolute_url(
             cfg_dict,
