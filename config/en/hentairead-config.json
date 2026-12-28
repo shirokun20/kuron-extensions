@@ -3,7 +3,7 @@
   "idType": "slug",
   "displayName": "Hentairead",
   "schemaVersion": "2.0",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "baseUrl": "https://hentairead.io",
   "enabled": true,
   "defaultLanguage": "english",
@@ -19,7 +19,7 @@
     ]
   },
   "network": {
-    "requiresBypass": false,
+    "requiresBypass": true,
     "headers": {
       "Referer": "https://hentairead.io/",
       "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.230 Mobile Safari/537.36"
@@ -159,5 +159,5 @@
     "offlineMode": true,
     "related": false
   },
-  "notes": "Custom PHP CMS, bukan Madara. Search asli: ?act=search&f[status]=all&f[sortby]=lastest-chap&f[keyword]= (endpoint ?act=ajax hanya autocomplete)."
+  "notes": "Custom PHP CMS, bukan Madara. Search asli: ?act=search&f[status]=all&f[sortby]=lastest-chap&f[keyword]= (endpoint ?act=ajax hanya autocomplete). 2026-12-28: baseUrl served a Cloudflare interstitial to a browser-UA curl (HTTP 403, 'Just a moment...', cf-ray a71097b50f2afce0-SIN); network.requiresBypass false->true (app-side WebView CF clearance unverified); re-verify on device."
 }

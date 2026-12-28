@@ -3,7 +3,7 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://gedecomix.com",
@@ -18,7 +18,7 @@
     ]
   },
   "network": {
-    "requiresBypass": false,
+    "requiresBypass": true,
     "headers": {
       "Referer": "https://gedecomix.com/",
       "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
@@ -269,5 +269,5 @@
       }
     }
   },
-  "notes": "2026-12-21: site rebuilt (no longer 403; old Madara selectors matched 0). Live: home /porncomic/ 18 .mc-card, search /?s=&post_type=wp-manga 18 .mc-card + next /page/2/?s=..., detail h1.mc-hero__title + img.mc-hero__img, chapters .mc-chapter-list .mc-chapter (13, newest-first), reader .mc-rpage__img @src (98). Old /comics-genre/ route 404 -> genreSearch now /comics-tag/{tag}/ (live 18 cards). No synopsis paragraph on live detail (description selector kept, matches 0). 2026-12-21 Codex re-audit fixes: genreSearch restored to /comics-genre/{tag}/ (+page) AND tagSearch /comics-tag/{tag}/ (+page) added — live both 18 .mc-card (genre hentai-manga next -> /comics-genre/hentai-manga/page/2/, tag alien/page/2 next -> page/3/). contentIdPattern /manga/([^/]+) -> /porncomic/([^/?#]+) so chapter/share URLs (/porncomic/<series>/<chapter>/) resolve the series slug. Pagination Last .mc-pager__edge matched First (live home p20: first edge = First href /porncomic/, last edge = Last href /page/658/) -> a[aria-label^=\"Last page\"] quicklink (live aria-label=\"Last page (658)\" href /page/658/). Removed forced mode:paged (home/search/searchPage) — site supplies explicit .mc-pager__step--next link. Reader nav switched to object-form {selector, attribute:href, regex:/porncomic/([^?#]+)} (same capture as chapters.fields.id) per generic_scraper_adapter_reader.dart _extractNavChapterId object path (fieldDefToSelector honors regex); string form fell back to extractSlugFromUrl = series slug, never matching chapter ids."
+  "notes": "2026-12-21: site rebuilt (no longer 403; old Madara selectors matched 0). Live: home /porncomic/ 18 .mc-card, search /?s=&post_type=wp-manga 18 .mc-card + next /page/2/?s=..., detail h1.mc-hero__title + img.mc-hero__img, chapters .mc-chapter-list .mc-chapter (13, newest-first), reader .mc-rpage__img @src (98). Old /comics-genre/ route 404 -> genreSearch now /comics-tag/{tag}/ (live 18 cards). No synopsis paragraph on live detail (description selector kept, matches 0). 2026-12-21 Codex re-audit fixes: genreSearch restored to /comics-genre/{tag}/ (+page) AND tagSearch /comics-tag/{tag}/ (+page) added — live both 18 .mc-card (genre hentai-manga next -> /comics-genre/hentai-manga/page/2/, tag alien/page/2 next -> page/3/). contentIdPattern /manga/([^/]+) -> /porncomic/([^/?#]+) so chapter/share URLs (/porncomic/<series>/<chapter>/) resolve the series slug. Pagination Last .mc-pager__edge matched First (live home p20: first edge = First href /porncomic/, last edge = Last href /page/658/) -> a[aria-label^=\"Last page\"] quicklink (live aria-label=\"Last page (658)\" href /page/658/). Removed forced mode:paged (home/search/searchPage) — site supplies explicit .mc-pager__step--next link. Reader nav switched to object-form {selector, attribute:href, regex:/porncomic/([^?#]+)} (same capture as chapters.fields.id) per generic_scraper_adapter_reader.dart _extractNavChapterId object path (fieldDefToSelector honors regex); string form fell back to extractSlugFromUrl = series slug, never matching chapter ids. 2026-12-28: baseUrl served a Cloudflare interstitial to a browser-UA curl (HTTP 403, 'Just a moment...', cf-ray a71097b129b1fd13-SIN); network.requiresBypass false->true (app-side WebView CF clearance unverified); re-verify on device."
 }

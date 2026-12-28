@@ -1,7 +1,7 @@
 {
   "source": "mitaku",
   "idType": "slug",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "enabled": true,
   "defaultLanguage": "global",
   "baseUrl": "https://mitaku.net",
@@ -19,7 +19,7 @@
     ]
   },
   "network": {
-    "requiresBypass": false,
+    "requiresBypass": true,
     "headers": {
       "User-Agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36",
       "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -120,5 +120,6 @@
     "offlineMode": true,
     "advancedSearch": false,
     "supportsAuth": false
-  }
+  },
+  "notes": "2026-12-28: baseUrl served a Cloudflare interstitial to a browser-UA curl (HTTP 403, 'Just a moment...', cf-ray a71097bd2f735f99-SIN); network.requiresBypass false->true (app-side WebView CF clearance unverified); re-verify on device."
 }

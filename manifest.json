@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-28T19:28:17.409920+07:00",
+    "lastUpdated": "2026-12-28T19:38:16.024319+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1579,7 +1579,7 @@
         },
         {
             "id": "gedecomixcom",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/en/gedecomixcom-config.json",
             "meta": {
                 "displayName": "Gedecomix",
@@ -1589,9 +1589,9 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 8,
-                "bypassStatus": "none",
-                "requiresBypass": false,
+                "sizeKb": 9,
+                "bypassStatus": "lazy",
+                "requiresBypass": true,
                 "exposure": "adult",
                 "contentMode": "read",
                 "languages": [
@@ -1600,8 +1600,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "935d086979c364dc0f7dfadf28f908adfdea2231a7a6c651da672de4400ecea2",
-            "updatedAt": "2026-12-21T19:56:15.538720+07:00"
+            "checksum": "c3e286eca8dcc6c80ca4dbd419283773e8e99e378d03593eb4c9f8370be4c430",
+            "updatedAt": "2026-12-28T19:38:16.024319+07:00"
         },
         {
             "id": "grabberzone",
@@ -2048,7 +2048,7 @@
         },
         {
             "id": "hentairead",
-            "version": "1.0.9",
+            "version": "1.0.10",
             "url": "config/en/hentairead-config.json",
             "meta": {
                 "displayName": "Hentairead",
@@ -2059,8 +2059,8 @@
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
                 "sizeKb": 4,
-                "bypassStatus": "none",
-                "requiresBypass": false,
+                "bypassStatus": "lazy",
+                "requiresBypass": true,
                 "exposure": "adult",
                 "contentMode": "read",
                 "languages": [
@@ -2074,8 +2074,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "8abd6ee6320f35aa8368680d0b4705c87279d4d73658c2497a3d58fa1f4f13dc",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "d9d7863df0802f7d87c8e4cbd37c8850085d57a33e98eaec29a25749a1f0ebd1",
+            "updatedAt": "2026-12-28T19:38:16.024319+07:00"
         },
         {
             "id": "hentairox",
@@ -2479,7 +2479,7 @@
         },
         {
             "id": "lagoonscans",
-            "version": "1.0.9",
+            "version": "1.0.10",
             "url": "config/en/lagoonscans-config.json",
             "meta": {
                 "displayName": "Lagoonscans",
@@ -2490,8 +2490,8 @@
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
                 "sizeKb": 6,
-                "bypassStatus": "none",
-                "requiresBypass": false,
+                "bypassStatus": "lazy",
+                "requiresBypass": true,
                 "exposure": "sfw",
                 "contentMode": "read",
                 "languages": [
@@ -2500,8 +2500,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "be21de64a99decfcf8ac8f095897410b416e57796f239198700db05eb053723e",
-            "updatedAt": "2026-12-18T23:21:43.087708+07:00"
+            "checksum": "0acf7ac935d664001a9ce34c63416bf01b1e2735cce992b64587413e5dfb51a0",
+            "updatedAt": "2026-12-28T19:38:16.024319+07:00"
         },
         {
             "id": "lhtranslation",
@@ -4876,7 +4876,7 @@
         },
         {
             "id": "mitaku",
-            "version": "1.1.3",
+            "version": "1.1.4",
             "url": "config/global/mitaku-config.json",
             "meta": {
                 "displayName": "Mitaku",
@@ -4887,8 +4887,8 @@
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
                 "sizeKb": 3,
-                "bypassStatus": "none",
-                "requiresBypass": false,
+                "bypassStatus": "lazy",
+                "requiresBypass": true,
                 "exposure": "mixedAdult",
                 "contentMode": "hybrid",
                 "languages": [
@@ -4896,8 +4896,8 @@
                 ],
                 "supportsSearch": true
             },
-            "checksum": "a7e7e5b42cf98f222202e2f61a142ba445b5ee4f6b2bac626ef9a195fe25e565",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "cfabb6ab38acadbe8e73eabc58191418f17a081f7bac6d2bf3922012ecf16e9d",
+            "updatedAt": "2026-12-28T19:38:16.024319+07:00"
         },
         {
             "id": "photos18",

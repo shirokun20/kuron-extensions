@@ -336,6 +336,10 @@ def analyze(cfg):
     reader = _reader_cell(cfg, sel, api)
     if reader.startswith("✖️"):
         issues.append(reader[2:].strip())
+    elif reader.startswith("⚠️ 🎥 video (declared"):
+        issues.append(
+            "reader: reader.video declared, playback unverified "
+            "(no HLS/MP4 evidence recorded in notes)")
 
     # --- Genre / Tag / Author / Artist + pagination -----------------------
     facets = _facet_cells(cfg, up, is_api, search, search_pag, issues)
@@ -505,6 +509,11 @@ def _reader_cell(cfg, sel, api):
     )
     if images:
         return "✅ image (API)" + video
+    # Declared reader.video with no image fallback above and no recorded
+    # stream evidence: partial (unverified), not missing images. Placed
+    # last so mode, evidence, and every image fallback keep precedence.
+    if isinstance(rdr, dict) and rdr.get("video"):
+        return "⚠️ 🎥 video (declared; unverified)"
     if not cfg.get("scraper") and not api:
         return "✖️ reader: tidak ada scraper/adapter"
     return "✖️ reader: selectors.reader.images hilang"
