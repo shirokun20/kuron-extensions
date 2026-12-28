@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-28T19:38:16.024319+07:00",
+    "lastUpdated": "2026-12-29T00:02:31.758254+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -2479,7 +2479,7 @@
         },
         {
             "id": "lagoonscans",
-            "version": "1.0.10",
+            "version": "1.0.11",
             "url": "config/en/lagoonscans-config.json",
             "meta": {
                 "displayName": "Lagoonscans",
@@ -2489,7 +2489,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
                 "exposure": "sfw",
@@ -2500,8 +2500,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "0acf7ac935d664001a9ce34c63416bf01b1e2735cce992b64587413e5dfb51a0",
-            "updatedAt": "2026-12-28T19:38:16.024319+07:00"
+            "checksum": "b24c7aec47be2d5500795d1983227ec07a3245a9cba4897c09b758b9322ed48b",
+            "updatedAt": "2026-12-29T00:02:31.758254+07:00"
         },
         {
             "id": "lhtranslation",
