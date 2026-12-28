@@ -2,7 +2,7 @@
   "source": "anihentai",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://anihentai.com",
@@ -22,7 +22,6 @@
   "network": {
     "requiresBypass": false,
     "headers": {
-      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
       "Referer": "https://anihentai.com/"
     },
     "imageHeaders": {
@@ -153,6 +152,9 @@
             "nhplayer.com",
             "1hanime.com",
             "htstreaming.com"
+          ],
+          "extraAdHosts": [
+            "hentaitracking.com"
           ]
         }
       }
@@ -182,5 +184,5 @@
     "supportsAuth": false,
     "contentByTag": true
   },
-  "notes": "1.0.4 (Item 325): reader.video.mode webviewSniff -> page so VideoPlayerActivity opens the real anihentai.com/episodes/... page (owner-verified in Brave Browser, episode plays 00:02/26:13) instead of the synthetic nhplayer embed wrapper that only surfaced Server 1. Runtime (generic_scraper_adapter_reader.dart): mode page clears harvested videoUrls/videoSources, skips Phase 1/2 + episode sniff, and sets videoUrls=[preferredFallbackPage] with sniffedReferer=workingUrl; _preferFallbackPage returns the sole candidate embedUrl when rawEmbedCandidates has exactly one entry, so reader.video.inlineEmbedPattern (Item 315) is removed — keeping it would make the nhplayer embed the fallback page and defeat this change — and sniffTriggerSelectors/sniffTimeoutMs are removed as dead keys (only read by _sniffVideoStreams, unreachable in page mode). fallbackToPage=true kept so ChapterData.fallbackPageUrl is the episode page; container/selector/attribute kept (harvest is cleared in page mode; same shape as underhentai iframe+page). network.allowedHosts and reader.video.allowedHosts keep anihentai.com, nhplayer.com, 1hanime.com, htstreaming.com (suffix matching admits r2.1hanime.com/cdn.htstreaming.com): WebPlayerConfig merges reader.video+network allowedHosts into the Web Page allow-list regardless of mode, so in-page nhplayer/CDN navigations pass and the Universal Web-Page Stream Interceptor (Play Native pill) can still hand the stream to the native player after the user presses Play in-page. Tradeoff: no upfront native Media3 stream; playback is in-page like Brave. No anti-bot challenge solved/bypassed; no signature/PoW forged."
+  "notes": "1.0.5 (Item 327 Part 1): removed the forced desktop Windows Chrome/131 User-Agent from network.headers (Referer kept; animeidhentai/hentaitv precedent omit UA) so Android WebView uses its honest native engine UA consistent with platform/Sec-CH-UA; added hentaitracking.com to scraper.selectors.reader.video.extraAdHosts (open readerBlock; supjav/xhamster precedent). adtng.com not added: no observed evidence in this repo that it is an anihentai ad host, and extraAdHosts entries are not guessed. 1.0.4 (Item 325): reader.video.mode webviewSniff -> page so VideoPlayerActivity opens the real anihentai.com/episodes/... page (owner-verified in Brave Browser, episode plays 00:02/26:13) instead of the synthetic nhplayer embed wrapper that only surfaced Server 1. Runtime (generic_scraper_adapter_reader.dart): mode page clears harvested videoUrls/videoSources, skips Phase 1/2 + episode sniff, and sets videoUrls=[preferredFallbackPage] with sniffedReferer=workingUrl; _preferFallbackPage returns the sole candidate embedUrl when rawEmbedCandidates has exactly one entry, so reader.video.inlineEmbedPattern (Item 315) is removed — keeping it would make the nhplayer embed the fallback page and defeat this change — and sniffTriggerSelectors/sniffTimeoutMs are removed as dead keys (only read by _sniffVideoStreams, unreachable in page mode). fallbackToPage=true kept so ChapterData.fallbackPageUrl is the episode page; container/selector/attribute kept (harvest is cleared in page mode; same shape as underhentai iframe+page). network.allowedHosts and reader.video.allowedHosts keep anihentai.com, nhplayer.com, 1hanime.com, htstreaming.com (suffix matching admits r2.1hanime.com/cdn.htstreaming.com): WebPlayerConfig merges reader.video+network allowedHosts into the Web Page allow-list regardless of mode, so in-page nhplayer/CDN navigations pass and the Universal Web-Page Stream Interceptor (Play Native pill) can still hand the stream to the native player after the user presses Play in-page. Tradeoff: no upfront native Media3 stream; playback is in-page like Brave. No anti-bot challenge solved/bypassed; no signature/PoW forged."
 }
