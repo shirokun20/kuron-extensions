@@ -56,7 +56,7 @@ CONFIG_DIR = ROOT / "config"
 
 REPORT_SCHEMA_VERSION = 1
 BASELINE_SCHEMA_VERSION = 1
-ENGINE_VERSION = "1.0.0"
+ENGINE_VERSION = "1.1.0"
 
 ALL_STAGES = ("home", "search", "pagination")
 DEFAULT_SAMPLE_LIMIT = 12
@@ -215,6 +215,7 @@ class ProbeStep:
     explicit: bool = True
     headers: dict[str, str] = field(default_factory=dict)
     query_label: str = ""
+    form: tuple[tuple[str, str], ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -837,12 +838,141 @@ def _detect_pagination_mode(
     return "none", pag_map
 
 
+def _is_post_route(cfg: Mapping[str, Any], name: str) -> bool:
+    entry = canary_lib.url_patterns(dict(cfg)).get(name)
+    return isinstance(entry, Mapping) and str(entry.get("method") or "").lower() == "post"
+
+
+def _route_form_pairs(
+    cfg: Mapping[str, Any], name: str
+) -> tuple[tuple[str, str], ...] | None:
+    """Return urlencoded POST form pairs for a route, or None if not a POST form route."""
+    if not _is_post_route(cfg, name):
+        return None
+    entry = canary_lib.url_patterns(dict(cfg)).get(name)
+    if not isinstance(entry, Mapping):
+        return None
+    form = entry.get("form")
+    if not isinstance(form, Mapping) or not form:
+        return None
+    pairs: list[tuple[str, str]] = []
+    for key, value in form.items():
+        if not isinstance(key, str) or isinstance(value, bool) or not isinstance(value, (str, int)):
+            return None
+        pairs.append((key, str(value)))
+    return tuple(pairs)
+
+
+def _encode_form(
+    form: tuple[tuple[str, str], ...], values: Mapping[str, Any]
+) -> bytes | None:
+    """Substitute placeholders into form values; None if any placeholder remains."""
+    encoded: list[tuple[str, str]] = []
+    for key, value in form:
+        substituted = canary_lib.substitute(value, dict(values))
+        if canary_lib.unresolved_placeholders(substituted):
+            return None
+        encoded.append((key, substituted))
+    return urllib.parse.urlencode(encoded).encode("utf-8")
+
+
+def _step_request(
+    step: ProbeStep,
+    url: str | None = None,
+    page: int = 1,
+) -> pinned_http.RequestSpec:
+    """Build the transport request for a step, honoring a POST form when present."""
+    headers = dict(step.headers)
+    body: bytes | None = None
+    method = "GET"
+    if step.form is not None:
+        body = _encode_form(step.form, {"page": page})
+        if body is None:
+            raise ValueError(f"unbuildable POST form on step {step.stage!r}")
+        method = "POST"
+        headers.setdefault("Content-Type", "application/x-www-form-urlencoded")
+    return pinned_http.RequestSpec(
+        method=method,
+        url=url or step.url,
+        headers=headers,
+        body=body,
+        allowed_hosts=step.allowed_hosts,
+    )
+
+
+def _skip_reason(step: ProbeStep, fallback: str) -> str:
+    return step.skip_reason if step.skip_reason == "unsupported_post_form" else fallback
+
+
+def _post_page2_route(
+    cfg: Mapping[str, Any], name: str
+) -> tuple[str | None, tuple[tuple[str, str], ...] | None, bool]:
+    """Resolve page 2 (URL + form) from one selected POST route.
+
+    Returns (url, pairs, unsupported): (None, None, False) when the route is
+    not a POST route; (None, None, True) when it is POST but cannot serve
+    page 2 (invalid form, templated URL with unresolved placeholders, or
+    unencodable form); otherwise the substituted absolute URL and pairs.
+    A static form (no {page} placeholder) is buildable and resolves here;
+    identical-body detection downstream reports it as a self-link.
+    """
+    if not _is_post_route(cfg, name):
+        return (None, None, False)
+    cfg_dict = dict(cfg)
+    pairs = _route_form_pairs(cfg, name)
+    url_pat = canary_lib.pattern_url(cfg_dict, name)
+    url = (
+        canary_lib.absolute_url(cfg_dict, canary_lib.substitute(url_pat, {"page": 2}))
+        if url_pat
+        else ""
+    )
+    if (
+        pairs is None
+        or not url
+        or canary_lib.unresolved_placeholders(url)
+        or _encode_form(pairs, {"page": 2}) is None
+    ):
+        return (None, None, True)
+    if name == "home" and "{page}" not in url_pat and not any(
+        "{page}" in value for _, value in pairs
+    ):
+        # Home doubles as its own page-2 route only when it can advance;
+        # a static home form with no paging token invented no candidate.
+        return (None, None, False)
+    return (url, pairs, False)
+
+
+def _skipped_none_step(
+    stage: str,
+    sample_key: str,
+    allowed_hosts: tuple[str, ...],
+    skip_reason: str,
+    query_label: str = "",
+) -> ProbeStep:
+    return ProbeStep(
+        stage=stage,
+        sample_key=sample_key,
+        kind="none",
+        url="",
+        engine="none",
+        strategy="unsupported",
+        allowed_hosts=allowed_hosts,
+        skip_reason=skip_reason,
+        query_label=query_label,
+    )
+
+
 def _build_home_step(cfg: Mapping[str, Any], allowed_hosts: tuple[str, ...]) -> ProbeStep:
     cfg_dict = dict(cfg)
     kind, target = canary_lib.home_target(cfg_dict)
     headers = _safe_config_headers(
         cfg, pinned_http.DEFAULT_ACCEPT if kind == "html" else _API_ACCEPT)
     if kind == "html":
+        form_pairs = _route_form_pairs(cfg, "home")
+        if _is_post_route(cfg, "home") and (
+            form_pairs is None or _encode_form(form_pairs, {"page": 1}) is None
+        ):
+            return _skipped_none_step("home", "default", allowed_hosts, "unsupported_post_form")
         list_block = canary_lib.resolve_list_block(cfg_dict, "home")
         pag_mode, pag_block = _detect_pagination_mode("html", cfg, list_block)
         strategy = "script_json" if isinstance(list_block, Mapping) and list_block.get("scriptJson") else "dom_list"
@@ -858,6 +988,7 @@ def _build_home_step(cfg: Mapping[str, Any], allowed_hosts: tuple[str, ...]) -> 
             pagination_block=pag_block,
             pagination_mode=pag_mode,
             headers=headers,
+            form=form_pairs,
         )
     if kind == "api":
         api_list = (cfg.get("api") or {}).get("list") if isinstance(cfg.get("api"), Mapping) else None
@@ -903,6 +1034,21 @@ def _build_search_step(
             cfg_dict,
             canary_lib.substitute(raw_pattern, {"query": encoded, "q": encoded, "page": 1}),
         )
+        form_pairs = _route_form_pairs(cfg, "search")
+        if _is_post_route(cfg, "search"):
+            baked = (
+                tuple(
+                    (key, canary_lib.substitute(value, {"query": query, "q": query}))
+                    for key, value in form_pairs
+                )
+                if form_pairs is not None
+                else None
+            )
+            if baked is None or _encode_form(baked, {"page": 1}) is None:
+                return _skipped_none_step(
+                    "search", query_label, allowed_hosts, "unsupported_post_form", query_label
+                )
+            form_pairs = baked
         list_block = canary_lib.resolve_list_block(cfg_dict, "search")
         return ProbeStep(
             stage="search",
@@ -915,6 +1061,7 @@ def _build_search_step(
             list_block=list_block if isinstance(list_block, Mapping) else None,
             headers=headers,
             query_label=query_label,
+            form=form_pairs,
         )
     raw_ep = canary_lib.api_endpoint(cfg_dict, "search")
     if raw_ep:
@@ -946,7 +1093,7 @@ def _build_search_step(
         engine="none",
         strategy="unsupported",
         allowed_hosts=allowed_hosts,
-        skip_reason="no search route in config",
+        skip_reason="no_search_route",
         query_label=query_label,
     )
 
@@ -980,6 +1127,7 @@ def plan_probes(
                 skip_reason=base_home.skip_reason,
                 explicit=home_explicit,
                 headers=base_home.headers,
+                form=base_home.form,
             )
         )
 
@@ -1126,12 +1274,11 @@ def _build_page2_url(
                     ep, {"page": 2, "offset": page_size, "query": ""}
                 ).lstrip("/")
     else:
-        hp = canary_lib.pattern_url(cfg_dict, "homePage")
-        if hp and "{page}" in hp:
-            return canary_lib.absolute_url(cfg_dict, canary_lib.substitute(hp, {"page": 2}))
-        home = canary_lib.pattern_url(cfg_dict, "home")
-        if home and "{page}" in home:
-            return canary_lib.absolute_url(cfg_dict, canary_lib.substitute(home, {"page": 2}))
+        patterns = canary_lib.url_patterns(cfg_dict)
+        sel = patterns.get("homePage") if "homePage" in patterns else patterns.get("home")
+        sel_url = sel.get("url") if isinstance(sel, Mapping) else sel if isinstance(sel, str) else ""
+        if sel_url and "{page}" in sel_url:
+            return canary_lib.absolute_url(cfg_dict, canary_lib.substitute(sel_url, {"page": 2}))
     return ""
 
 
@@ -1997,7 +2144,7 @@ def run_source(
         if dry_run:
             if step.explicit:
                 if step.kind == "none":
-                    stage_reports.append(_skipped_stage(step, "no_route_configured"))
+                    stage_reports.append(_skipped_stage(step, _skip_reason(step, "no_route_configured")))
                 else:
                     stage_reports.append(
                         StageReport(
@@ -2047,7 +2194,7 @@ def run_source(
             home_step = step
             if step.kind == "none" or not step.url:
                 if step.explicit:
-                    stage_reports.append(_skipped_stage(step, "no_home_route"))
+                    stage_reports.append(_skipped_stage(step, _skip_reason(step, "no_home_route")))
                 continue
             if requests_used >= limits.max_requests or (now() - source_start) >= limits.source_budget_seconds:
                 if step.explicit:
@@ -2066,12 +2213,7 @@ def run_source(
                     )
                 continue
 
-            req = pinned_http.RequestSpec(
-                method="GET",
-                url=step.url,
-                headers=step.headers,
-                allowed_hosts=step.allowed_hosts,
-            )
+            req = _step_request(step)
             pol = pinned_http.FetchPolicy(
                 deadline_seconds=min(limits.request_deadline_seconds, max(0.001, limits.source_budget_seconds - (now() - source_start))),
                 max_hops=min(limits.max_hops, max(0, limits.max_requests - requests_used - 1)),
@@ -2119,6 +2261,23 @@ def run_source(
                     home_step.pagination_block,
                     home_facts.ephemeral_next_url,
                 )
+            p2_form: tuple[tuple[str, str], ...] | None = None
+            if home_step.kind == "html":
+                sel_name = (
+                    "homePage"
+                    if "homePage" in canary_lib.url_patterns(dict(src.config))
+                    else "home"
+                )
+                sel_url, sel_pairs, sel_unsupported = _post_page2_route(src.config, sel_name)
+                if sel_unsupported:
+                    stage_reports.append(_skipped_stage(step, "unsupported_post_form"))
+                    continue
+                if sel_pairs is not None and (
+                    not next_url
+                    or pinned_http.canonical_request_key(sel_url or "")
+                    == pinned_http.canonical_request_key(next_url)
+                ):
+                    next_url, p2_form = sel_url or next_url, sel_pairs
 
             base_metrics: dict[str, Any] = {
                 "paginationMode": pag_mode,
@@ -2167,7 +2326,16 @@ def run_source(
                 continue
 
             base_metrics["nextUrlValid"] = True
-            if pinned_http.canonical_request_key(next_url) == pinned_http.canonical_request_key(p1_url):
+            p1_body = (
+                _encode_form(home_step.form, {"page": 1}) if home_step.form is not None else None
+            )
+            p2_body = _encode_form(p2_form, {"page": 2}) if p2_form is not None else None
+            is_self_link = (
+                pinned_http.canonical_request_key(next_url)
+                == pinned_http.canonical_request_key(p1_url)
+                and p1_body == p2_body
+            )
+            if is_self_link:
                 base_metrics["nextIsSelfLink"] = True
                 pag_facts = ExtractionFacts(
                     stage="pagination",
@@ -2210,13 +2378,9 @@ def run_source(
                 pagination_block=home_step.pagination_block,
                 pagination_mode=pag_mode,
                 headers=home_step.headers,
+                form=p2_form,
             )
-            req = pinned_http.RequestSpec(
-                method="GET",
-                url=next_url,
-                headers=home_step.headers,
-                allowed_hosts=home_step.allowed_hosts,
-            )
+            req = _step_request(p2_step, page=2)
             pol = pinned_http.FetchPolicy(
                 deadline_seconds=min(limits.request_deadline_seconds, max(0.001, limits.source_budget_seconds - (now() - source_start))),
                 max_hops=min(limits.max_hops, max(0, limits.max_requests - requests_used - 1)),
@@ -2270,7 +2434,12 @@ def run_source(
                     query_label = "query-derived-token"
             search_step = _build_search_step(src.config, query, query_label, step.allowed_hosts)
             if search_step.kind == "none" or not search_step.url:
-                stage_reports.append(_skipped_stage(search_step, "no_search_route"))
+                stage_reports.append(
+                    _skipped_stage(
+                        search_step,
+                        search_step.skip_reason or "no_search_route",
+                    )
+                )
                 continue
             unresolved = canary_lib.unresolved_placeholders(search_step.url)
             if unresolved:
@@ -2304,12 +2473,7 @@ def run_source(
                 )
                 continue
 
-            req = pinned_http.RequestSpec(
-                method="GET",
-                url=search_step.url,
-                headers=search_step.headers,
-                allowed_hosts=search_step.allowed_hosts,
-            )
+            req = _step_request(search_step)
             pol = pinned_http.FetchPolicy(
                 deadline_seconds=min(limits.request_deadline_seconds, max(0.001, limits.source_budget_seconds - (now() - source_start))),
                 max_hops=min(limits.max_hops, max(0, limits.max_requests - requests_used - 1)),

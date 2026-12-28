@@ -558,6 +558,531 @@ class ValidateExtractionTests(unittest.TestCase):
         self.assertNotIn("dragon", dumped)
         self.assertTrue(any("q=dragon" in u for u in seen_urls))
 
+    def _post_form_source(self, source_id: str = "postsample") -> ve.SourceSpec:
+        cfg = {
+            "source": source_id,
+            "version": "1.0.0",
+            "enabled": True,
+            "baseUrl": "https://example.test",
+            "scraper": {
+                "enabled": True,
+                "urlPatterns": {
+                    "home": {
+                        "url": "/api/search.php",
+                        "method": "post",
+                        "form": {"text": "", "order": "recent", "page": "1"},
+                        "list": {
+                            "container": ".card",
+                            "fields": {
+                                "id": {"selector": "self", "attribute": "href", "regex": "/watch/([^/?#]+)"},
+                                "title": {"selector": ".title", "transform": "cleanText"},
+                                "coverUrl": {"selector": "img", "attribute": "src"},
+                            },
+                            "pagination": {"mode": "paged"},
+                        },
+                    },
+                    "homePage": {
+                        "url": "/api/search.php",
+                        "method": "post",
+                        "form": {"text": "", "order": "recent", "page": "{page}"},
+                        "inherits": "home",
+                    },
+                    "search": {
+                        "url": "/api/search.php",
+                        "method": "post",
+                        "form": {"text": "{query}", "order": "recent", "page": "1"},
+                        "inherits": "home",
+                    },
+                    "detail": {"url": "/watch/{id}"},
+                },
+            },
+        }
+        return ve.SourceSpec(
+            source_id=source_id,
+            bucket="en",
+            config_path=f"config/en/{source_id}-config.json",
+            config_version="1.0.0",
+            contract_fingerprint=ve.compute_contract_fingerprint(cfg),
+            enabled=True,
+            config=cfg,
+        )
+
+    def test_post_form_home_search_and_page2_send_encoded_bodies(self) -> None:
+        home_html = """
+        <a class="card" href="/watch/alpha-1"><img src="https://img.example.test/1.jpg"><span class="title">Dragon Tale</span></a>
+        <a class="card" href="/watch/beta-2"><img src="https://img.example.test/2.jpg"><span class="title">Beta Story</span></a>
+        """
+        page2_html = """
+        <a class="card" href="/watch/gamma-3"><img src="https://img.example.test/3.jpg"><span class="title">Gamma Story</span></a>
+        """
+        search_html = """
+        <a class="card" href="/watch/dragon-9"><img src="https://img.example.test/9.jpg"><span class="title">Dragon Other</span></a>
+        """
+        seen: list[tuple[str, str, str]] = []
+
+        def _fake_fetch(req, pol):
+            body = (req.body or b"").decode("utf-8")
+            seen.append((req.method, req.url, body))
+            if "page=2" in body:
+                return _ok_fetch(req.url, page2_html)
+            if "text=dragon" in body:
+                return _ok_fetch(req.url, search_html)
+            return _ok_fetch(req.url, home_html)
+
+        src = self._post_form_source()
+        plan = ve.plan_probes(src, ("home", "search", "pagination"), ve.Limits())
+        sr = ve.run_source(plan, _fake_fetch, ve.DefaultStageExtractor())
+        home_stage = [s for s in sr.stages if s.name == "home"][0]
+        search_stage = [s for s in sr.stages if s.name == "search"][0]
+        pag_stage = [s for s in sr.stages if s.name == "pagination"][0]
+        self.assertEqual(home_stage.verdict, "pass")
+        self.assertTrue(any(m == "POST" and "text=" in b and "page=1" in b for m, _, b in seen))
+        self.assertTrue(any(m == "POST" and "text=dragon" in b for m, _, b in seen))
+        self.assertTrue(any(m == "POST" and "page=2" in b for m, _, b in seen))
+        self.assertEqual(search_stage.verdict, "pass")
+        self.assertFalse(pag_stage.metrics.get("nextIsSelfLink"))
+        self.assertEqual(pag_stage.metrics.get("page2MappedCount"), 1)
+
+    def test_nonce_post_form_search_is_skipped_not_fetched_as_get(self) -> None:
+        src = _html_source()
+        cfg = dict(src.config)
+        cfg["scraper"] = {
+            "enabled": True,
+            "urlPatterns": {
+                **src.config["scraper"]["urlPatterns"],
+                "search": {
+                    "url": "/search",
+                    "method": "post",
+                    "form": {"_token": "{nonce}", "live-search": "{query}"},
+                    "nonce": {"url": "/", "pattern": "name=\"_token\" value=\"([^\"]+)\""},
+                    "inherits": "home",
+                },
+            },
+        }
+        src = ve.SourceSpec(
+            source_id=src.source_id,
+            bucket=src.bucket,
+            config_path=src.config_path,
+            config_version=src.config_version,
+            contract_fingerprint=ve.compute_contract_fingerprint(cfg),
+            enabled=True,
+            config=cfg,
+        )
+        seen_urls: list[str] = []
+
+        def _fake_fetch(req, pol):
+            seen_urls.append(req.url)
+            return _ok_fetch(req.url, "<html></html>")
+
+        plan = ve.plan_probes(src, ("home", "search"), ve.Limits())
+        sr = ve.run_source(plan, _fake_fetch, ve.DefaultStageExtractor())
+        search_stage = [s for s in sr.stages if s.name == "search"][0]
+        self.assertEqual(search_stage.verdict, "skipped")
+        self.assertTrue(any(f.code == "unsupported_post_form" for f in search_stage.findings))
+        self.assertFalse(any("/search" in u for u in seen_urls))
+
+    def _rebuild_with_patterns(self, src: ve.SourceSpec, patterns: dict) -> ve.SourceSpec:
+        cfg = dict(src.config)
+        cfg["scraper"] = {"enabled": True, "urlPatterns": patterns}
+        return ve.SourceSpec(
+            source_id=src.source_id,
+            bucket=src.bucket,
+            config_path=src.config_path,
+            config_version=src.config_version,
+            contract_fingerprint=ve.compute_contract_fingerprint(cfg),
+            enabled=True,
+            config=cfg,
+        )
+
+    def test_unbuildable_home_post_form_step_is_none(self) -> None:
+        src = self._post_form_source()
+        cfg = dict(src.config)
+        cfg["scraper"] = {
+            "enabled": True,
+            "urlPatterns": {
+                **src.config["scraper"]["urlPatterns"],
+                "home": {
+                    "url": "/api/search.php",
+                    "method": "post",
+                    "form": {"_token": "{nonce}", "page": "1"},
+                    "list": src.config["scraper"]["urlPatterns"]["home"]["list"],
+                },
+            },
+        }
+        step = ve._build_home_step(cfg, ("example.test",))
+        self.assertEqual(step.kind, "none")
+        self.assertEqual(step.skip_reason, "unsupported_post_form")
+
+    def test_invalid_post_form_search_skipped_through_runner(self) -> None:
+        src0 = _html_source()
+        patterns = {
+            **src0.config["scraper"]["urlPatterns"],
+            "search": {
+                "url": "/search",
+                "method": "post",
+                "form": {"enabled": True},
+                "inherits": "home",
+            },
+        }
+        src = self._rebuild_with_patterns(src0, patterns)
+        seen: list[tuple[str, str]] = []
+
+        def _fake_fetch(req, pol):
+            seen.append((req.method, req.url))
+            return _ok_fetch(req.url, "<html></html>")
+
+        plan = ve.plan_probes(src, ("home", "search"), ve.Limits())
+        sr = ve.run_source(plan, _fake_fetch, ve.DefaultStageExtractor())
+        search_stage = [s for s in sr.stages if s.name == "search"][0]
+        self.assertEqual(search_stage.verdict, "skipped")
+        self.assertTrue(any(f.code == "unsupported_post_form" for f in search_stage.findings))
+        self.assertFalse(any("/search" in u for _, u in seen))
+
+    def test_nonce_home_skip_reason_through_runner(self) -> None:
+        src0 = self._post_form_source()
+        patterns = {
+            **src0.config["scraper"]["urlPatterns"],
+            "home": {
+                "url": "/api/search.php",
+                "method": "post",
+                "form": {"_token": "{nonce}", "page": "1"},
+                "list": src0.config["scraper"]["urlPatterns"]["home"]["list"],
+            },
+        }
+        src = self._rebuild_with_patterns(src0, patterns)
+        seen: list[str] = []
+
+        def _fake_fetch(req, pol):
+            seen.append(req.url)
+            return _ok_fetch(req.url, "<html></html>")
+
+        plan = ve.plan_probes(src, ("home",), ve.Limits())
+        sr = ve.run_source(plan, _fake_fetch, ve.DefaultStageExtractor())
+        home_stage = [s for s in sr.stages if s.name == "home"][0]
+        self.assertEqual(home_stage.verdict, "skipped")
+        self.assertTrue(any(f.code == "unsupported_post_form" for f in home_stage.findings))
+        self.assertEqual(seen, [])
+
+    def _post_cards_html(self, *ids: str, next_link: bool = False) -> str:
+        cards = "".join(
+            f'<a class="card" href="/watch/{i}"><img src="https://img.example.test/{i}.jpg">'
+            f'<span class="title">Title {i}</span></a>'
+            for i in ids
+        )
+        if next_link:
+            cards += '<a class="next" href="/api/search.php">Next</a>'
+        return cards
+
+    def test_post_pagination_extracted_next_keeps_body(self) -> None:
+        src0 = self._post_form_source()
+        home_entry = dict(src0.config["scraper"]["urlPatterns"]["home"])
+        home_entry["list"] = {**home_entry["list"], "pagination": {"mode": "paged", "next": "a.next"}}
+        patterns = {**src0.config["scraper"]["urlPatterns"], "home": home_entry}
+        src = self._rebuild_with_patterns(src0, patterns)
+        seen: list[tuple[str, str]] = []
+
+        def _fake_fetch(req, pol):
+            body = (req.body or b"").decode("utf-8")
+            seen.append((req.method, body))
+            if "page=2" in body:
+                return _ok_fetch(req.url, self._post_cards_html("gamma-3"))
+            return _ok_fetch(req.url, self._post_cards_html("alpha-1", "beta-2", next_link=True))
+
+        plan = ve.plan_probes(src, ("home", "pagination"), ve.Limits())
+        sr = ve.run_source(plan, _fake_fetch, ve.DefaultStageExtractor())
+        pag = [s for s in sr.stages if s.name == "pagination"][0]
+        self.assertTrue(any(m == "POST" and "page=2" in b for m, b in seen))
+        self.assertEqual(pag.metrics.get("page2MappedCount"), 1)
+        self.assertFalse(pag.metrics.get("nextIsSelfLink"))
+
+    def test_body_only_home_post_pagination(self) -> None:
+        src0 = self._post_form_source()
+        patterns = dict(src0.config["scraper"]["urlPatterns"])
+        home_entry = dict(patterns["home"])
+        home_entry["form"] = {"text": "", "page": "{page}"}
+        patterns["home"] = home_entry
+        del patterns["homePage"]
+        src = self._rebuild_with_patterns(src0, patterns)
+        seen: list[tuple[str, str]] = []
+
+        def _fake_fetch(req, pol):
+            body = (req.body or b"").decode("utf-8")
+            seen.append((req.method, body))
+            if "page=2" in body:
+                return _ok_fetch(req.url, self._post_cards_html("gamma-3"))
+            return _ok_fetch(req.url, self._post_cards_html("alpha-1"))
+
+        plan = ve.plan_probes(src, ("home", "pagination"), ve.Limits())
+        sr = ve.run_source(plan, _fake_fetch, ve.DefaultStageExtractor())
+        pag = [s for s in sr.stages if s.name == "pagination"][0]
+        self.assertTrue(any(m == "POST" and "page=2" in b for m, b in seen))
+        self.assertEqual(pag.metrics.get("page2MappedCount"), 1)
+
+    def test_post_pagination_identical_body_is_self_link(self) -> None:
+        src0 = self._post_form_source()
+        home_entry = dict(src0.config["scraper"]["urlPatterns"]["home"])
+        home_entry["form"] = {"text": "", "page": "2"}
+        home_entry["list"] = {**home_entry["list"], "pagination": {"mode": "paged", "next": "a.next"}}
+        hp_entry = dict(src0.config["scraper"]["urlPatterns"]["homePage"])
+        hp_entry["form"] = {"text": "", "page": "{page}"}
+        patterns = {
+            **src0.config["scraper"]["urlPatterns"],
+            "home": home_entry,
+            "homePage": hp_entry,
+        }
+        src = self._rebuild_with_patterns(src0, patterns)
+
+        def _fake_fetch(req, pol):
+            return _ok_fetch(req.url, self._post_cards_html("alpha-1", next_link=True))
+
+        plan = ve.plan_probes(src, ("home", "pagination"), ve.Limits())
+        sr = ve.run_source(plan, _fake_fetch, ve.DefaultStageExtractor())
+        pag = [s for s in sr.stages if s.name == "pagination"][0]
+        self.assertEqual(pag.verdict, "fail")
+        self.assertTrue(pag.metrics.get("nextIsSelfLink"))
+        self.assertTrue(any(f.code == "pagination_self_link" for f in pag.findings))
+
+    def test_templated_post_homepage_url_and_form_resolve_together(self) -> None:
+        src0 = self._post_form_source()
+        hp_entry = dict(src0.config["scraper"]["urlPatterns"]["homePage"])
+        hp_entry["url"] = "/api/search.php?page={page}"
+        patterns = {**src0.config["scraper"]["urlPatterns"], "homePage": hp_entry}
+        src = self._rebuild_with_patterns(src0, patterns)
+        seen: list[tuple[str, str, str]] = []
+
+        def _fake_fetch(req, pol):
+            seen.append((req.method, req.url, (req.body or b"").decode("utf-8")))
+            if "page=2" in (req.body or b"").decode("utf-8"):
+                return _ok_fetch(req.url, self._post_cards_html("gamma-3"))
+            return _ok_fetch(req.url, self._post_cards_html("alpha-1"))
+
+        plan = ve.plan_probes(src, ("home", "pagination"), ve.Limits())
+        sr = ve.run_source(plan, _fake_fetch, ve.DefaultStageExtractor())
+        pag = [s for s in sr.stages if s.name == "pagination"][0]
+        self.assertTrue(
+            any(m == "POST" and u.endswith("?page=2") and "page=2" in b for m, u, b in seen)
+        )
+        self.assertEqual(pag.metrics.get("page2MappedCount"), 1)
+
+    def test_nonce_post_homepage_skips_pagination_through_runner(self) -> None:
+        src0 = self._post_form_source()
+        hp_entry = dict(src0.config["scraper"]["urlPatterns"]["homePage"])
+        hp_entry["form"] = {"_token": "{nonce}", "page": "{page}"}
+        patterns = {**src0.config["scraper"]["urlPatterns"], "homePage": hp_entry}
+        src = self._rebuild_with_patterns(src0, patterns)
+        seen: list[tuple[str, str]] = []
+
+        def _fake_fetch(req, pol):
+            seen.append((req.method, req.url))
+            return _ok_fetch(req.url, self._post_cards_html("alpha-1"))
+
+        plan = ve.plan_probes(src, ("home", "pagination"), ve.Limits())
+        sr = ve.run_source(plan, _fake_fetch, ve.DefaultStageExtractor())
+        pag = [s for s in sr.stages if s.name == "pagination"][0]
+        self.assertEqual(pag.verdict, "skipped")
+        self.assertTrue(any(f.code == "unsupported_post_form" for f in pag.findings))
+        self.assertEqual(len(seen), 1)
+
+    def test_static_post_homepage_resolves_own_route_not_home(self) -> None:
+        src0 = self._post_form_source()
+        home_entry = dict(src0.config["scraper"]["urlPatterns"]["home"])
+        home_entry["url"] = "/api/list.php"
+        home_entry["list"] = {**home_entry["list"], "pagination": {"mode": "paged", "next": "a.next"}}
+        hp_entry = {
+            "url": "/api/search.php",
+            "method": "post",
+            "form": {"text": "", "page": "1"},
+            "inherits": "home",
+        }
+        patterns = {
+            **src0.config["scraper"]["urlPatterns"],
+            "home": home_entry,
+            "homePage": hp_entry,
+        }
+        src = self._rebuild_with_patterns(src0, patterns)
+        seen: list[tuple[str, str, str]] = []
+
+        def _fake_fetch(req, pol):
+            seen.append((req.method, req.url, (req.body or b"").decode("utf-8")))
+            if req.url.endswith("search.php"):
+                return _ok_fetch(req.url, self._post_cards_html("gamma-3"))
+            return _ok_fetch(req.url, self._post_cards_html("alpha-1", next_link=True))
+
+        plan = ve.plan_probes(src, ("home", "pagination"), ve.Limits())
+        sr = ve.run_source(plan, _fake_fetch, ve.DefaultStageExtractor())
+        pag = [s for s in sr.stages if s.name == "pagination"][0]
+        self.assertTrue(
+            any(m == "POST" and u.endswith("search.php") and "page=1" in b for m, u, b in seen)
+        )
+        self.assertEqual(pag.metrics.get("page2MappedCount"), 1)
+        self.assertFalse(pag.metrics.get("nextIsSelfLink"))
+
+    def test_mixed_get_homepage_selected_over_post_home(self) -> None:
+        src0 = self._post_form_source()
+        home_entry = dict(src0.config["scraper"]["urlPatterns"]["home"])
+        home_entry["list"] = {**home_entry["list"], "pagination": {"next": "a.next"}}
+        hp_entry = {"url": "/page/{page}/", "inherits": "home"}
+        patterns = {
+            **src0.config["scraper"]["urlPatterns"],
+            "home": home_entry,
+            "homePage": hp_entry,
+        }
+        src = self._rebuild_with_patterns(src0, patterns)
+        seen: list[tuple[str, str]] = []
+
+        def _fake_fetch(req, pol):
+            seen.append((req.method, req.url))
+            if req.url.endswith("/page/2/"):
+                return _ok_fetch(req.url, self._post_cards_html("gamma-3"))
+            html = self._post_cards_html("alpha-1")
+            return _ok_fetch(req.url, html + '<a class="next" href="/page/2/">Next</a>')
+
+        plan = ve.plan_probes(src, ("home", "pagination"), ve.Limits())
+        sr = ve.run_source(plan, _fake_fetch, ve.DefaultStageExtractor())
+        pag = [s for s in sr.stages if s.name == "pagination"][0]
+        self.assertTrue(any(m == "GET" and u.endswith("/page/2/") for m, u in seen))
+        self.assertEqual(pag.metrics.get("page2MappedCount"), 1)
+
+    def test_templated_home_fallback_does_not_override_static_post_homepage(self) -> None:
+        src0 = self._post_form_source()
+        home_entry = dict(src0.config["scraper"]["urlPatterns"]["home"])
+        home_entry["url"] = "/api/list.php?page={page}"
+        home_entry["form"] = {"text": "", "page": "{page}"}
+        hp_entry = {
+            "url": "/api/search.php",
+            "method": "post",
+            "form": {"text": "", "page": "1"},
+            "inherits": "home",
+        }
+        patterns = {
+            **src0.config["scraper"]["urlPatterns"],
+            "home": home_entry,
+            "homePage": hp_entry,
+        }
+        src = self._rebuild_with_patterns(src0, patterns)
+        seen: list[tuple[str, str, str]] = []
+
+        def _fake_fetch(req, pol):
+            seen.append((req.method, req.url, (req.body or b"").decode("utf-8")))
+            if req.url.endswith("search.php"):
+                return _ok_fetch(req.url, self._post_cards_html("gamma-3"))
+            return _ok_fetch(req.url, self._post_cards_html("alpha-1"))
+
+        plan = ve.plan_probes(src, ("home", "pagination"), ve.Limits())
+        sr = ve.run_source(plan, _fake_fetch, ve.DefaultStageExtractor())
+        pag = [s for s in sr.stages if s.name == "pagination"][0]
+        self.assertTrue(
+            any(m == "POST" and u.endswith("search.php") and "page=1" in b for m, u, b in seen)
+        )
+        self.assertFalse(any(m == "GET" and "list.php?page=2" in u for m, u, _ in seen))
+        self.assertEqual(pag.metrics.get("page2MappedCount"), 1)
+
+    def test_static_post_home_without_homepage_invents_no_candidate(self) -> None:
+        src0 = self._post_form_source()
+        patterns = dict(src0.config["scraper"]["urlPatterns"])
+        del patterns["homePage"]
+        src = self._rebuild_with_patterns(src0, patterns)
+        seen: list[tuple[str, str]] = []
+
+        def _fake_fetch(req, pol):
+            seen.append((req.method, req.url))
+            return _ok_fetch(req.url, self._post_cards_html("alpha-1"))
+
+        plan = ve.plan_probes(src, ("home", "pagination"), ve.Limits())
+        sr = ve.run_source(plan, _fake_fetch, ve.DefaultStageExtractor())
+        pag = [s for s in sr.stages if s.name == "pagination"][0]
+        self.assertEqual(len(seen), 1)
+        self.assertNotEqual(pag.verdict, "fail")
+        self.assertFalse(pag.metrics.get("nextIsSelfLink"))
+        self.assertTrue(any(f.code == "no_next_page_advertised" for f in pag.findings))
+
+    def _api_source_with_homepage(self, hp_entry: dict) -> ve.SourceSpec:
+        cfg = {
+            "source": "rest-post-demo",
+            "version": "1.0.0",
+            "enabled": True,
+            "baseUrl": "https://api.example.test",
+            "api": {
+                "enabled": True,
+                "endpoints": {"allGalleries": "/items?page={page}", "detail": "/items/{id}"},
+                "list": {
+                    "items": "$.data[*]",
+                    "pagination": {
+                        "currentPage": {"path": "$.page"},
+                        "total": {"path": "$.total"},
+                    },
+                    "fields": {
+                        "id": {"selector": "$.id"},
+                        "title": {"selector": "$.title"},
+                        "coverUrl": {"selector": "$.cover"},
+                    },
+                },
+            },
+            "scraper": {"enabled": True, "urlPatterns": {"homePage": hp_entry}},
+        }
+        return ve.SourceSpec(
+            source_id="rest-post-demo",
+            bucket="en",
+            config_path="config/en/rest-post-demo-config.json",
+            config_version="1.0.0",
+            contract_fingerprint=ve.compute_contract_fingerprint(cfg),
+            enabled=True,
+            config=cfg,
+        )
+
+    def _api_paged_fetch(self, seen: list[tuple[str, str]]):
+        def _fake_fetch(req, pol):
+            seen.append((req.method, req.url))
+            page = "2" if "page=2" in req.url else "1"
+            payload = json.dumps(
+                {
+                    "page": int(page),
+                    "total": 40,
+                    "data": [
+                        {
+                            "id": f"{page}0",
+                            "title": f"Title {page}",
+                            "cover": "https://img.example.test/x.jpg",
+                        }
+                    ],
+                }
+            )
+            return _ok_fetch(req.url, payload)
+
+        return _fake_fetch
+
+    def test_api_pagination_ignores_static_scraper_post_homepage(self) -> None:
+        src = self._api_source_with_homepage(
+            {
+                "url": "/api/search.php",
+                "method": "post",
+                "form": {"text": "", "page": "1"},
+            }
+        )
+        seen: list[tuple[str, str]] = []
+        plan = ve.plan_probes(src, ("home", "pagination"), ve.Limits())
+        sr = ve.run_source(plan, self._api_paged_fetch(seen), ve.DefaultStageExtractor())
+        pag = [s for s in sr.stages if s.name == "pagination"][0]
+        self.assertTrue(any(m == "GET" and "page=2" in u for m, u in seen))
+        self.assertFalse(any(m == "POST" for m, _ in seen))
+        self.assertEqual(pag.metrics.get("page2MappedCount"), 1)
+
+    def test_api_pagination_ignores_nonce_scraper_post_homepage(self) -> None:
+        src = self._api_source_with_homepage(
+            {
+                "url": "/api/search.php",
+                "method": "post",
+                "form": {"_token": "{nonce}", "page": "{page}"},
+            }
+        )
+        seen: list[tuple[str, str]] = []
+        plan = ve.plan_probes(src, ("home", "pagination"), ve.Limits())
+        sr = ve.run_source(plan, self._api_paged_fetch(seen), ve.DefaultStageExtractor())
+        pag = [s for s in sr.stages if s.name == "pagination"][0]
+        self.assertNotEqual(pag.verdict, "skipped")
+        self.assertTrue(any(m == "GET" and "page=2" in u for m, u in seen))
+        self.assertEqual(pag.metrics.get("page2MappedCount"), 1)
+
     def test_unsupported_css_syntax_marks_partial_coverage(self) -> None:
         src = _html_source(container=".card:has(img)")
         plan = ve.plan_probes(src, ("home",), ve.Limits())
