@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-28T18:40:07.900228+07:00",
+    "lastUpdated": "2026-12-28T19:00:24.829999+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -148,7 +148,7 @@
         },
         {
             "id": "areakomik",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/id/areakomik-config.json",
             "meta": {
                 "displayName": "Areakomik",
@@ -175,8 +175,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": false
             },
-            "checksum": "55bcd9e709c89fb69dbd9d90821a441f405d623414d38cfdefed01bf36411e78",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "95895741e391127da5ac4ee92558428b7eff9261a1a885f0756a7020ec6d1860",
+            "updatedAt": "2026-12-28T18:58:15.650539+07:00"
         },
         {
             "id": "bokepbox",
@@ -1939,7 +1939,7 @@
         },
         {
             "id": "hentaimama",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/hentaimama-config.json",
             "meta": {
                 "displayName": "Hentaimama",
@@ -1949,7 +1949,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -1962,8 +1962,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "09d99c3d64c7de93be20974f83f3a6608335fb1a4afc8a5ffcb440b71078a273",
-            "updatedAt": "2026-12-17T22:41:52.243661+07:00"
+            "checksum": "04cf97a8fa0f25e9391553e4e625eecd2bfd7dea905c80bbf23e8a1e231977b5",
+            "updatedAt": "2026-12-28T18:51:34.405700+07:00"
         },
         {
             "id": "hentaimoon",
@@ -3908,7 +3908,7 @@
         },
         {
             "id": "toonizycom",
-            "version": "1.0.8",
+            "version": "1.0.9",
             "url": "config/en/toonizycom-config.json",
             "meta": {
                 "displayName": "Toonizy",
@@ -3929,8 +3929,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "ea417d119e1f041735bb50f4f2cd7b13838be655d504cba4c60de405309d2184",
-            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
+            "checksum": "821f76fc46381ad13d66b678e3dc09fe05c81819e3b8a28c197f5997c2df538c",
+            "updatedAt": "2026-12-28T19:00:24.829999+07:00"
         },
         {
             "id": "topmanhuanet",
@@ -4149,7 +4149,7 @@
         },
         {
             "id": "nicomanga",
-            "version": "1.3.6",
+            "version": "1.3.7",
             "url": "config/ja/nicomanga-config.json",
             "meta": {
                 "displayName": "Nicomanga",
@@ -4159,7 +4159,7 @@
                 "language": "ja",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "sfw",
@@ -4169,8 +4169,8 @@
                 ],
                 "supportsSearch": false
             },
-            "checksum": "524a77dcd3ea606f7152ced42833aefbe2cbeca34bf46f39a03bcb7e826f213c",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "70eb2b888e404986084639735625acb58f95629a6e6eed990ddd365087c0ac3c",
+            "updatedAt": "2026-12-28T18:58:15.650539+07:00"
         },
         {
             "id": "rawbaka",

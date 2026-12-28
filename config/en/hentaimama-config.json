@@ -2,7 +2,7 @@
   "source": "hentaimama",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaimama.io",
@@ -52,7 +52,7 @@
       "home": {
         "url": "/hentai-series/",
         "list": {
-          "container": "article.series-card",
+          "container": "article.series-card:not(.dt-ad-native)",
           "fields": {
             "id": {
               "selector": "a.sc-poster",
@@ -211,5 +211,6 @@
     "supportsAuth": false,
     "contentByTag": true,
     "directory": true
-  }
+  },
+  "notes": "1.0.5 fix (2026-12-28): exclude the native ad card (article.series-card.dt-ad-native.dt-ad-native-sc, iframe placeholder with empty id/cover) from the shared home listing container via :not(.dt-ad-native); search/searchPage/genre/tag/author inherit home. Live home: 25 nodes incl. 1 ad card -> 24 series cards, 0 missing id/cover. The remaining 1-item p1/p2 boundary overlap is site-side: pagination next (a.dt-pg-next) and the homePage template both resolve to /hentai-series/page/2/."
 }

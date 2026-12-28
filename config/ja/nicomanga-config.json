@@ -2,7 +2,7 @@
   "source": "nicomanga",
   "extends": "nextjs-adframe",
   "idType": "slug",
-  "version": "1.3.6",
+  "version": "1.3.7",
   "enabled": true,
   "defaultLanguage": "japanese",
   "baseUrl": "https://nicomanga.com",
@@ -105,7 +105,7 @@
         "inherits": "home"
       },
       "genreSearchPage": {
-        "url": "/manga-list.html?g={tag}&v=grid",
+        "url": "/manga-list.html?g={tag}&p={page}&v=grid",
         "inherits": "home"
       },
       "tagSearch": {
@@ -227,5 +227,6 @@
       }
     }
   },
-  "contentIdPattern": "/((?:manga\\d+/)[^?#\\s\"]+\\.html|[a-f0-9]+\\.html)"
+  "contentIdPattern": "/((?:manga\\d+/)[^?#\\s\"]+\\.html|[a-f0-9]+\\.html)",
+  "notes": "1.3.7 fix (2026-12-28): genreSearchPage repeats the page-1 URL; added &p={page} so genre pagination advances. Live-verified at the secondaryFetch envelope level: ?g=action -> pagination page 1, total 2586, last_page 87; ?g=action&p=2 -> page 2, items 31-60. Home (?p=1 -> total 8904) and search (n=naruto -> total 2) envelopes also verified live. The decoded item fields (secondaryFetch itemFields ur/n/c) remain unverified here: the python validator does not implement secondaryFetch/XOR decoding, so home/search still read empty_list in the validator while the app-side decode path is unchanged."
 }

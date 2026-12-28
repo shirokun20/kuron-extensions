@@ -3,7 +3,7 @@
   "extends": "madara-wpmanga",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://toonizy.com",
@@ -59,7 +59,7 @@
           },
           "pagination": {
             "mode": "paged",
-            "next": ".nav-links .nav-previous a, .nav-links a, a[rel='next'], .pagination .next.page-numbers, li.pagination-next a"
+            "next": ".nav-links .nav-previous a, a[rel='next'], .pagination .next.page-numbers, li.pagination-next a"
           }
         }
       },
@@ -90,7 +90,7 @@
             }
           },
           "pagination": {
-            "next": ".nav-links a, a[rel='next'], .pagination .next.page-numbers, li.pagination-next a"
+            "next": ".nav-links .nav-previous a, a[rel='next'], .pagination .next.page-numbers, li.pagination-next a"
           }
         }
       },
@@ -117,7 +117,7 @@
             }
           },
           "pagination": {
-            "next": ".nav-links a, a[rel='next'], .pagination .next.page-numbers, li.pagination-next a"
+            "next": ".nav-links .nav-previous a, a[rel='next'], .pagination .next.page-numbers, li.pagination-next a"
           }
         }
       },
@@ -249,5 +249,5 @@
     "generatePdf": true,
     "offlineMode": true
   },
-  "notes": "2026-12-26: Changed coverUrl.attribute to [data-src, src] so pure-src Madara covers extract cleanly."
+  "notes": "1.0.9 fix (2026-12-28): dropped the broad .nav-links a arm from home/search/searchPage pagination.next (it also matches the Newer Posts anchor; on page >=2 it is only saved by document order). Next now resolves via .nav-links .nav-previous a (Older Posts) plus the rel=next/pagination arms; live-verified first match unchanged on home p1->p2, p2->p3 and search p1->p2, p2->p3. The remaining intermittent 0-2 item p1/p2 overlap is site-side (page 2 head sometimes repeats page-1 tail items; next URL == homePage template; p1/p3 and p2/p3 disjoint). 2026-12-26: Changed coverUrl.attribute to [data-src, src] so pure-src Madara covers extract cleanly."
 }

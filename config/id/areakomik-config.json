@@ -2,7 +2,7 @@
   "source": "areakomik",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://areakomik.com",
@@ -43,7 +43,7 @@
       "home": {
         "url": "/",
         "list": {
-          "container": "#lin-update-terbaru + .status-filter + .komik-grid .komik-card",
+          "container": "#lin-update-terbaru + .status-filter + .komik-grid .komik-card:not(.native-ad-slot)",
           "fields": {
             "id": {
               "selector": "a.thumb-wrap",
@@ -72,7 +72,7 @@
       "search": {
         "url": "/?s={query}",
         "list": {
-          "container": ".komik-card",
+          "container": ".komik-card:not(.native-ad-slot)",
           "fields": {
             "id": {
               "selector": "a.thumb-wrap",
@@ -101,7 +101,7 @@
       "genreSearch": {
         "url": "/genre/{tag}/",
         "list": {
-          "container": ".komik-card",
+          "container": ".komik-card:not(.native-ad-slot)",
           "fields": {
             "id": {
               "selector": "a.thumb-wrap",
@@ -217,5 +217,6 @@
         ]
       }
     }
-  }
+  },
+  "notes": "1.0.4 fix (2026-12-28): exclude empty JS ad placeholder cards (article.komik-card.native-ad-slot, no id/title/cover) from home/search/genre listing containers via :not(.native-ad-slot). Live-verified: home grid 24 nodes incl. 2 ad slots -> 22 real cards with 0 missing id/cover (pagination p1/p2 already disjoint); genre page carries the same ad slots. Search page 1 sampled clean, but search page 2 (?s=naruto) carries 1 ad slot among 14 cards, so the search container needs the same exclusion."
 }
