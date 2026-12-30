@@ -1,0 +1,182 @@
+{
+  "source": "ohentai",
+  "idType": "real",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://ohentai.org",
+  "contentIdPattern": "^(?:(?:https://ohentai\\.org)?/detail\\.php\\?vid=)?([A-Za-z0-9][A-Za-z0-9+/]*={0,2})(?:[?#][^\\s\\\\]*)?$",
+  "ui": {
+    "displayName": "Ohentai",
+    "iconPath": "./images/ohentai.png",
+    "brandColor": "#C62828",
+    "openInBrowserUrl": "https://ohentai.org",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": true,
+    "headers": {
+      "Referer": "https://ohentai.org/"
+    },
+    "imageHeaders": {
+      "Referer": "https://ohentai.org/"
+    },
+    "allowedHosts": [
+      "ohentai.org",
+      "videos.ohentai.org",
+      "openload.b-cdn.net"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": ".videobrick",
+          "fields": {
+            "id": {
+              "selector": ".videotitle a",
+              "attribute": "href",
+              "regex": "detail\\.php\\?vid=([^&\\s]+)"
+            },
+            "title": {
+              "selector": ".videotitle a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".videocontentblock img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/index.php?p={page}",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search.php?k={query}",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/search.php?k={query}&p={page}",
+        "inherits": "home"
+      },
+      "tagSearch": {
+        "url": "/tagsearch.php?tag={tag}",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/tagsearch.php?tag={tag}&p={page}",
+        "inherits": "home"
+      },
+      "detail": "/detail.php?vid={id}",
+      "chapter": "/detail.php?vid={id}"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1.title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "tags": {
+            "selector": "a[href^=\"tagsearch.php?tag=\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": ".detailreclist",
+        "fields": {
+          "id": {
+            "selector": ".detailreclistname a",
+            "attribute": "href",
+            "regex": "detail\\.php\\?vid=([^&\\s]+)"
+          },
+          "title": {
+            "selector": ".detailreclistname a",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "body",
+          "selector": "video source, video",
+          "attribute": "src",
+          "regex": "^(https://videos\\.ohentai\\.org/videos/[^\"\\\\?#\\r\\n\\t]+?\\.mp4\\?token=[A-Za-z0-9_-]+&expires=\\d+)$",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://ohentai.org/",
+          "inlineEmbedPattern": "sources:\\s*\\[\\{\\s*\"file\"\\s*:\\s*\"(https://videos\\.ohentai\\.org/videos/[^\"\\\\\\r\\n\\t]+?\\.mp4\\?token=[A-Za-z0-9_-]+&expires=\\d+)\"",
+          "allowedHosts": [
+            "ohentai.org",
+            "videos.ohentai.org",
+            "openload.b-cdn.net"
+          ],
+          "extraAdHosts": [
+            "logivanta42.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "k",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "1.0.0 (2026-12-30, new EN config; Orca Browser live-verified, own tab opened and closed, tab list empty after, no CAPTCHA/CF solved or bypassed): legacy PHP tube (curl HTTP 403 Cloudflare, hence requiresBypass true; no forced desktop User-Agent, Referer only). Home is the publish-time feed (index.php?sort=publish_time default; homePage /index.php?p={page} live-verified 24 bricks/page, p1/p2 disjoint ids, 318 pages). Cards: .videobrick with .videotitle a -> detail.php?vid={base64 id} (title text) and .videocontentblock img @src (same-origin video_data/.../Episode-N.png covers); one sponsored .videobrick per page carries an external logivanta title link, dropped by the detail.php id regex, and logivanta42.com is listed in reader.video.extraAdHosts. Search is a GET form (action search.php, input name=k): k=Totonito returns matching bricks only and k=zzznonsense123 returns 0, so the query discriminates; searchPage /search.php?k={query}&p={page} live-verified (82 pages for k=Collection, p2 disjoint). Tags: detail tag pills a[href^='tagsearch.php?tag='] (tagType tag); tagSearch /tagsearch.php?tag={tag} and tagSearchPage with &p={page} live-verified (Big Boobs: 239 pages, p2 disjoint); no genre/author/artist routes exist on the site. Detail /detail.php?vid={id}: h1.title, og:image cover, single-video chapters via a[rel=chapter] container (0 live matches) + addCurrentPageAsChapter=true (hanime1 convention; the Episode1 self-link is not a chapter list). Related lives in .detailreclist cards (title .detailreclistname a, cover img; the sponsored detailreclist ad card is dropped by the id regex). Playback: JWPlayer 8 (SendPlay.setup) with preload:none; the SSR inline sources file is https://videos.ohentai.org/videos/storage.bunnycdn.com/...mp4?token=<token>&expires=<unix> (Snowcore server, literal spaces in the path segment as served), harvested via inlineEmbedPattern in directExtract mode (hentaisea precedent) and gated by the whole-URL-anchored videos.ohentai.org mp4 regex (spaces allowed in the path segment because the live file value contains them; the browser plays the %20-encoded form). Orca Browser verified playback via the JW API: readyState 4, currentSrc on videos.ohentai.org, duration 3584s for vid NzM5Nw==. The second server tab (Openload) AJAX-swaps the playlist to openload.b-cdn.net mp4s (both hosts in network + reader.video allowedHosts); extraction uses the SSR Snowcore source, fallbackToPage keeps manual playback."
+}

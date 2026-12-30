@@ -1,0 +1,182 @@
+{
+  "source": "hentaifreak",
+  "idType": "real",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://hentaifreak.org",
+  "contentIdPattern": "^(?:(?:https://hentaifreak\\.org)?/)?([A-Za-z0-9][A-Za-z0-9_-]*-hentai-video)/?(?:[?#][^\\s\\\\]*)?$",
+  "ui": {
+    "displayName": "Hentai Freak",
+    "iconPath": "./images/hentaifreak.png",
+    "brandColor": "#FF0000",
+    "openInBrowserUrl": "https://hentaifreak.org",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": true,
+    "headers": {
+      "Referer": "https://hentaifreak.org/"
+    },
+    "imageHeaders": {
+      "Referer": "https://hentaifreak.org/"
+    },
+    "allowedHosts": [
+      "hentaifreak.org",
+      "search.fsmgo.com",
+      "media.freeones.com",
+      "freeones.com",
+      "thumbs.freeones.com",
+      "thumbs-fo.b-cdn.net"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "api": {
+    "enabled": true,
+    "url": "https://search.fsmgo.com/collections/hentaifreak-org_videos_alias/documents",
+    "endpoints": {
+      "latest": "/search?x-typesense-api-key=Lf9T0ZMEcwFy9TwWQ53ojzpprWWNmnME&q=*&page={page}&per_page=24",
+      "allGalleries": "/search?x-typesense-api-key=Lf9T0ZMEcwFy9TwWQ53ojzpprWWNmnME&q=*&page={page}&per_page=24",
+      "search": "/search?x-typesense-api-key=Lf9T0ZMEcwFy9TwWQ53ojzpprWWNmnME&q={query}&query_by=title&page={page}&per_page=24",
+      "tagSearch": "/search?x-typesense-api-key=Lf9T0ZMEcwFy9TwWQ53ojzpprWWNmnME&q=*&filter_by=tags%3A%3D%60{tag}%60&page={page}&per_page=24"
+    },
+    "list": {
+      "items": "$.hits[*]",
+      "pagination": {
+        "currentPage": {
+          "path": "$.page"
+        },
+        "limit": {
+          "path": "$.request_params.per_page"
+        },
+        "total": {
+          "path": "$.found"
+        }
+      },
+      "fields": {
+        "id": {
+          "selector": "$.document.slug",
+          "composeTemplate": "{slug}-hentai-video"
+        },
+        "title": {
+          "selector": "$.document.title",
+          "transform": "cleanText"
+        },
+        "coverUrl": {
+          "selector": "$.document.teaser"
+        }
+      }
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "detail": "/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "tags": {
+            "selector": "a.newtube-chip",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": "article.video-card",
+        "fields": {
+          "id": {
+            "selector": "h3 a",
+            "attribute": "href",
+            "regex": "/([^/]+-hentai-video)/"
+          },
+          "title": {
+            "selector": "h3 a",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "body",
+          "selector": "video source, video",
+          "attribute": "src",
+          "regex": "^(https://media\\.freeones\\.com/freeones-video-generated/(?:%[0-9A-Fa-f]{2}|[^\\s'\"?#%\\\\])+/\\d+p\\.mp4)$",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://hentaifreak.org/",
+          "inlineEmbedPattern": "sources:\\s*\\[\\{\"label\":\"\\d+p\",\"res\":\\d+,\"src\":\"(https:[^\"]+?\\.mp4)\"",
+          "allowedHosts": [
+            "hentaifreak.org",
+            "media.freeones.com",
+            "freeones.com"
+          ]
+        }
+      }
+    }
+  },
+  "navigation": {
+    "tagQueryMapping": {
+      "tag": {
+        "mode": "name"
+      }
+    }
+  },
+  "searchForm": {
+    "urlPattern": "search",
+    "params": {
+      "query": {
+        "queryParam": "q",
+        "type": "text",
+        "label": "Search",
+        "placeholder": "Search videos..."
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "1.0.0 (2026-12-30, new EN config; Orca Browser live-verified, own tab opened and closed, tab list empty after, no CAPTCHA/CF solved or bypassed; the google.com/recaptcha iframe on detail pages does not gate the player): WordPress tube whose listing pages render zero cards in SSR HTML (verified: fetched / and /ahegao/ contain no article.video-card) and hydrate client-side from a public Typesense search backend, so home/search/tag run through api.endpoints against search.fsmgo.com (komiku/aniporn hybrid precedent: API lists + scraper detail/reader). curl to hentaifreak.org HTML returns HTTP 403 Cloudflare, hence requiresBypass true (no forced desktop User-Agent, Referer only); the Typesense host itself answers plain GET 200. The site embeds its public search-only Typesense key in page JS (used as the x-typesense-api-key query param, the same form the site multi_search calls use; a header would be stripped by tooling allowlists). Endpoints (GET documents/search): latest/allGalleries q=* (found 2180, page/per_page envelope $.page + $.request_params.per_page + $.found), search q={query}&query_by=title (q=Gakuen found 66; q=Gakuen de Jikan found 4 with the exact Ep3 doc first - discriminating), tagSearch q=*&filter_by=tags:=`{tag}` with navigation tagQueryMapping mode=name so multi-word tag names (Big Boobs, found 1631) reach the filter instead of their slugs (big-boobs found 0; single-word slugs match case-insensitively). Items $.hits[*] with $.document.* fields: id $.document.slug composed to {slug}-hentai-video via composeTemplate (aniporn precedent), title $.document.title, coverUrl $.document.teaser (thumbs.freeones.com). No genre/author/artist facet is declared: detail chips a.newtube-chip are tags only (href /{tag-slug}/, e.g. /ahegao/; /tag/ and /tags/{slug}/ are 404) and the API categories field is the single value Hentai. Detail /{slug}-hentai-video/ is SSR: h1 title, og:image cover (thumbs-fo.b-cdn.net), related article.video-card cards in the aside (id/title h3 a, cover img @src; 5 related on the sampled detail). Chapters: single-video detail via a[rel=chapter] container (0 live matches) + addCurrentPageAsChapter=true. Playback: Video.js (#fxgp-vod-scene-player) sources are inline in the SSR HTML as escaped-slash JSON (sources: [{label:720p,res:720,src:https:\\/\\/media.freeones.com\\/freeones-video-generated\\/...\\/720p.mp4},480p,360p]); inlineEmbedPattern captures the first (highest) source and the extractor unescapes \\/ sequences, gated by the whole-URL-anchored media.freeones.com <N>p.mp4 regex in directExtract mode (hentaisea precedent). Orca Browser verified playback: readyState 4, currentSrc https://media.freeones.com/freeones-video-generated/2m/39/p5AZdovAahH4Y2bd6D/720p.mp4, duration 1746s. media.freeones.com and freeones.com are in network + reader.video allowedHosts; search.fsmgo.com, thumbs.freeones.com and thumbs-fo.b-cdn.net in network.allowedHosts."
+}

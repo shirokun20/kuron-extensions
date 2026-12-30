@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-30T21:53:10.351947+07:00",
+    "lastUpdated": "2026-12-30T22:10:46.827795+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1905,6 +1905,34 @@
             "updatedAt": "2026-12-26T20:44:32.505727+07:00"
         },
         {
+            "id": "hentaifreak",
+            "version": "1.0.0",
+            "url": "config/en/hentaifreak-config.json",
+            "meta": {
+                "displayName": "Hentai Freak",
+                "description": "Hentai Freak hentai tube streaming with MP4 playback",
+                "iconUrl": "images/hentaifreak.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "supportsSearch": true,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0",
+                "sizeKb": 8,
+                "bypassStatus": "lazy",
+                "requiresBypass": true
+            },
+            "updatedAt": "2026-12-30T22:05:49.831186+07:00",
+            "checksum": "abdd196398e9bfba975e988c8b371b014e0c070a3792cb9dd31f149e32da2828"
+        },
+        {
             "id": "hentaigasm",
             "version": "1.0.3",
             "url": "config/en/hentaigasm-config.json",
@@ -3615,6 +3643,34 @@
             },
             "checksum": "dd976b7573f6806021250b6a7332387f69678be021cbd506a3d5436411f3d80c",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+        },
+        {
+            "id": "ohentai",
+            "version": "1.0.0",
+            "url": "config/en/ohentai-config.json",
+            "meta": {
+                "displayName": "Ohentai",
+                "description": "Ohentai hentai tube streaming with MP4 playback",
+                "iconUrl": "images/ohentai.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "supportsSearch": true,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0",
+                "sizeKb": 7,
+                "bypassStatus": "lazy",
+                "requiresBypass": true
+            },
+            "updatedAt": "2026-12-30T22:10:46.827795+07:00",
+            "checksum": "5c5fd3f965b7867834171564f5aefb0199adf24771aadde3113aaa05d9578f8f"
         },
         {
             "id": "oppaistream",
