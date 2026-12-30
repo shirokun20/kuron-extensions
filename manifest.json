@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-30T23:59:55.117823+07:00",
+    "lastUpdated": "2026-12-31T00:04:52.297521+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -3916,7 +3916,7 @@
         },
         {
             "id": "rule34gen",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/rule34gen-config.json",
             "meta": {
                 "displayName": "Rule34Gen",
@@ -3935,12 +3935,12 @@
                 ],
                 "schemaVersion": "2.0",
                 "supportsSearch": true,
-                "sizeKb": 11,
+                "sizeKb": 12,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "updatedAt": "2026-12-30T21:15:20.484389+07:00",
-            "checksum": "11119727adec665d958c736865c2de2f12a77743ead331f2921185122d34b644"
+            "updatedAt": "2026-12-31T00:04:52.297521+07:00",
+            "checksum": "859d11d0b94d5a36f8657498c63f1526d22e5e12f7d352938e8684d74be3a2bc"
         },
         {
             "id": "rule34video",

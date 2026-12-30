@@ -2,7 +2,7 @@
   "source": "rule34gen",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://rule34gen.com",
@@ -57,7 +57,10 @@
             },
             "coverUrl": {
               "selector": "img.thumb",
-              "attribute": "data-rd-jpg"
+              "attribute": [
+                "data-rd-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -86,7 +89,10 @@
             },
             "coverUrl": {
               "selector": "img.thumb",
-              "attribute": "data-rd-jpg"
+              "attribute": [
+                "data-rd-src",
+                "src"
+              ]
             }
           },
           "pagination": {
@@ -197,7 +203,10 @@
           },
           "coverUrl": {
             "selector": "img.thumb",
-            "attribute": "data-rd-jpg"
+            "attribute": [
+              "data-rd-src",
+              "src"
+            ]
           }
         }
       },
@@ -242,5 +251,5 @@
     "supportsAuth": false,
     "contentByTag": true
   },
-  "notes": "2026-12-30 (1.0.0): new KVS video config modeled on rule34video (home/search/detail/related DOM) plus the hentaimoon reader hardening. Live-verified in Orca Browser (no CAPTCHA/CF encountered or bypassed): home /latest-updates/ 24 cards in #custom_list_videos_latest_videos_list_items .item.thumb > a.th -> /video/{id}/{slug}/, title .thumb_title, cover img.thumb @data-rd-jpg; page 2 distinct (first 64910 vs 65105), pager .fs-pager a[rel=next] -> /latest-updates/{page}/. Search /search/{query}/ (form GET q=, data-url /search/%QUERY%/) 24 cards in #custom_list_videos_videos_list_search_items; canonical pagination is ?from_videos={page} (next href /search/{query}/?from_videos=2, page 2 distinct 24 cards) — /search/{query}/2/ is NOT the canonical page shape and is not declared. Detail h1.title_video, ld+json thumbnailUrl cover, tags #tab_video_info a.tag_item /tags/{id}/ (numeric ids, paginated /tags/{tag}/{page}/ verified), genres a.video_meta_pill /categories/{slug}/, models a.video_meta_pill /models/{slug}/ exposed as both author and artist (rule34video precedent; pages paginate verified). Related #custom_list_videos_related_videos_items 24 cards. Reader: tokenized same-host MP4 https://rule34gen.com/get_file/3/{token}/{bucket}/{id}/{file}.mp4/?v-acctoken=... — selector pinned to exact host+path prefix AND token substring a[data-attach-session][href^=https://rule34gen.com/get_file/3/][href*=.mp4/?v-acctoken=] inside .video_tools (download anchors, 720p first) so same-page ad anchors on other hosts/paths, bare same-prefix mp4s and jpg anchors never match; inlineEmbedPattern anchored at a statement boundary ([;}] + bounded whitespace — live shape is the closing } of the embed-if block) before var flashvars = {, bounded [^{}]{0,4000} lazy span that cannot cross into another object (measured flashvars->video_url distance 937 chars on the sampled detail, well under the bound), capturing only the https://rule34gen.com/get_file/3/.../*.mp4/ URL with a mandatory ?v-acctoken= token in group 1 (untokenized bare .mp4/ rejected; the token class excludes & so empty/short tokens followed by &download= are rejected, token last before optional &params; path segments exclude ? so /download?next=x.mp4/... decoys fail). reader.video.regex additionally whole-href-anchors the extracted URL (group 1 must equal the full href: exact host+path, .mp4/ then token) so substring decoys such as x.jpg?next=...mp4/?v-acctoken=... that pass the CSS prefilter still fail extraction. Dart probe after Codex review: live SSR exactly 1 match (the flashvars token URL); bare-at-start, multiline-comment, quoted and $ decoy copies prepended to live SSR all rejected; untokenized-only block 0 matches; 200k-char hostile input 0 matches. Honest limit: a decoy placed immediately after a ; or } inside a string/comment is indistinguishable by regex alone; mode directExtract + fallbackToPage. /embed/{id} serves the same /get_file/3/ ..._360.mp4/ URL (fallback page shape, not separately declared). Preview mp4s under /get_file/3/..._preview.mp4/ on cards are not matched by the detail reader selectors. The search list override repeats the home fields verbatim (identical selectors) because the python extraction validator does not merge inherited fields for container-only overrides (rule34video search is inconclusive there for the same reason); the app-side inherits chain is unchanged. Playback evidence (2026-12-30, curl with cookie jar): the tokenized get_file URL 302-redirects to a gen-cdn01-*.rule34gen.com/remote_control.php?file=...mp4 host (gen-cdn01-861 observed by author on 3 details, gen-cdn01-972-eu observed by reviewer — the CDN node rotates) and then serves HTTP 200 video/mp4 (HEAD; range GET 206 video/mp4), so only the parent rule34gen.com is kept in network.allowedHosts + reader.video.allowedHosts (parent covers rotating gen-cdn01-* subdomains; an exact gen-cdn01-861 entry shipped in the first draft was removed after review)."
+  "notes": "1.0.1 (2026-12-31): fixed home/search/related cover extraction (Item #349): coverUrl attribute changed from data-rd-jpg to [data-rd-src, src] because data-rd-jpg 320x180 URLs return HTTP 404, while the live 336x189 covers reside on data-rd-src for lazy cards (src is a data:image/gif placeholder there) and on src for eager cards. 2026-12-30 (1.0.0): new KVS video config modeled on rule34video (home/search/detail/related DOM) plus the hentaimoon reader hardening. Live-verified in Orca Browser (no CAPTCHA/CF encountered or bypassed): home /latest-updates/ 24 cards in #custom_list_videos_latest_videos_list_items .item.thumb > a.th -> /video/{id}/{slug}/, title .thumb_title, cover img.thumb @data-rd-jpg; page 2 distinct (first 64910 vs 65105), pager .fs-pager a[rel=next] -> /latest-updates/{page}/. Search /search/{query}/ (form GET q=, data-url /search/%QUERY%/) 24 cards in #custom_list_videos_videos_list_search_items; canonical pagination is ?from_videos={page} (next href /search/{query}/?from_videos=2, page 2 distinct 24 cards) — /search/{query}/2/ is NOT the canonical page shape and is not declared. Detail h1.title_video, ld+json thumbnailUrl cover, tags #tab_video_info a.tag_item /tags/{id}/ (numeric ids, paginated /tags/{tag}/{page}/ verified), genres a.video_meta_pill /categories/{slug}/, models a.video_meta_pill /models/{slug}/ exposed as both author and artist (rule34video precedent; pages paginate verified). Related #custom_list_videos_related_videos_items 24 cards. Reader: tokenized same-host MP4 https://rule34gen.com/get_file/3/{token}/{bucket}/{id}/{file}.mp4/?v-acctoken=... — selector pinned to exact host+path prefix AND token substring a[data-attach-session][href^=https://rule34gen.com/get_file/3/][href*=.mp4/?v-acctoken=] inside .video_tools (download anchors, 720p first) so same-page ad anchors on other hosts/paths, bare same-prefix mp4s and jpg anchors never match; inlineEmbedPattern anchored at a statement boundary ([;}] + bounded whitespace — live shape is the closing } of the embed-if block) before var flashvars = {, bounded [^{}]{0,4000} lazy span that cannot cross into another object (measured flashvars->video_url distance 937 chars on the sampled detail, well under the bound), capturing only the https://rule34gen.com/get_file/3/.../*.mp4/ URL with a mandatory ?v-acctoken= token in group 1 (untokenized bare .mp4/ rejected; the token class excludes & so empty/short tokens followed by &download= are rejected, token last before optional &params; path segments exclude ? so /download?next=x.mp4/... decoys fail). reader.video.regex additionally whole-href-anchors the extracted URL (group 1 must equal the full href: exact host+path, .mp4/ then token) so substring decoys such as x.jpg?next=...mp4/?v-acctoken=... that pass the CSS prefilter still fail extraction. Dart probe after Codex review: live SSR exactly 1 match (the flashvars token URL); bare-at-start, multiline-comment, quoted and $ decoy copies prepended to live SSR all rejected; untokenized-only block 0 matches; 200k-char hostile input 0 matches. Honest limit: a decoy placed immediately after a ; or } inside a string/comment is indistinguishable by regex alone; mode directExtract + fallbackToPage. /embed/{id} serves the same /get_file/3/ ..._360.mp4/ URL (fallback page shape, not separately declared). Preview mp4s under /get_file/3/..._preview.mp4/ on cards are not matched by the detail reader selectors. The search list override repeats the home fields verbatim (identical selectors) because the python extraction validator does not merge inherited fields for container-only overrides (rule34video search is inconclusive there for the same reason); the app-side inherits chain is unchanged. Playback evidence (2026-12-30, curl with cookie jar): the tokenized get_file URL 302-redirects to a gen-cdn01-*.rule34gen.com/remote_control.php?file=...mp4 host (gen-cdn01-861 observed by author on 3 details, gen-cdn01-972-eu observed by reviewer — the CDN node rotates) and then serves HTTP 200 video/mp4 (HEAD; range GET 206 video/mp4), so only the parent rule34gen.com is kept in network.allowedHosts + reader.video.allowedHosts (parent covers rotating gen-cdn01-* subdomains; an exact gen-cdn01-861 entry shipped in the first draft was removed after review)."
 }
