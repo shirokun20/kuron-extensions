@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-30T19:38:08.996295+07:00",
+    "lastUpdated": "2026-12-30T20:12:22.514214+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -4453,7 +4453,7 @@
         },
         {
             "id": "hanime1",
-            "version": "1.0.7",
+            "version": "1.0.8",
             "url": "config/ch/hanime1-config.json",
             "meta": {
                 "displayName": "Hanime1.me",
@@ -4463,7 +4463,7 @@
                 "language": "ch",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 8,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
                 "videoLayout": "tube",
@@ -4476,8 +4476,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "9721f88017a13e53d76189976b6b6ce03187a451adf85f3e7ba8b91c9581a111",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "4c161f1787cf416f052593e88f736877891a973465efd8f5de1b3e4a0452471c",
+            "updatedAt": "2026-12-30T20:12:22.514214+07:00"
         },
         {
             "id": "xduanju",

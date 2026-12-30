@@ -2,7 +2,7 @@
   "source": "hanime1",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://hanime1.me",
@@ -84,12 +84,12 @@
         "inherits": "home"
       },
       "genreSearch": {
-        "url": "/search?tags%5B%5D={tag}&page={page}",
+        "url": "/search?genre={tag}&page={page}",
         "tagTransform": "urlEncode",
         "inherits": "home"
       },
       "genreSearchPage": {
-        "url": "/search?tags%5B%5D={tag}&page={page}",
+        "url": "/search?genre={tag}&page={page}",
         "tagTransform": "urlEncode",
         "inherits": "home"
       },
@@ -144,7 +144,7 @@
           }
         },
         "chapters": {
-          "container": ".no-playlist-chapters",
+          "container": "a[rel=\"chapter\"]",
           "addCurrentPageAsChapter": true,
           "defaultTitle": "Watch",
           "fields": {
@@ -214,6 +214,41 @@
               "value": "觀看次數"
             }
           ]
+        },
+        "genre": {
+          "queryParam": "genre",
+          "type": "select",
+          "label": "Genre",
+          "options": [
+            {
+              "name": "Cosplay",
+              "value": "Cosplay"
+            },
+            {
+              "name": "3DCG",
+              "value": "3DCG"
+            },
+            {
+              "name": "MMD",
+              "value": "MMD"
+            },
+            {
+              "name": "Motion Anime",
+              "value": "Motion Anime"
+            },
+            {
+              "name": "2.5D",
+              "value": "2.5D"
+            },
+            {
+              "name": "2D動畫",
+              "value": "2D動畫"
+            },
+            {
+              "name": "AI生成",
+              "value": "AI生成"
+            }
+          ]
         }
       }
     }
@@ -230,5 +265,6 @@
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "1.0.8 (2026-12-30, #66 + genres; canonical routes live-verified in Orca Browser Items 335/337 + Codex review round, tabs closed): single-video chapters container '.no-playlist-chapters' (0 live matches) replaced with 'a[rel=\"chapter\"]' keeping addCurrentPageAsChapter=true, defaultTitle 'Watch' and the self watch?v=([0-9]+) id regex (eporner/asiangirl convention), so a plain watch page yields exactly the current video as its sole chapter (verified live: 0 old/new chapter matches, 119 related cards); related selector unchanged ('#related-tabcontent .horizontal-card'). Genres Cosplay, 3DCG, MMD, Motion Anime, 2.5D, 2D動畫, AI生成 live-verified at genreSearch '/search?genre={tag}&page={page}' (exact case-sensitive values, 59 IDs/page, p1/p2 distinct, inherits home .horizontal-card / a.video-link listing) and exposed via searchForm.params.genre select options (drawer reads them as genre: entries, cap 18, typed route preserves exact values via tagTransform urlEncode). ui.homeRails tabs were tried and removed in review: the app raw rail query lowercases/hyphenates params.tag (genre=cosplay -> 0 IDs) and video home/drawer cap rails at 4. tagSearch unchanged ('/search?tags%5B%5D={tag}&page={page}'). 裏番 / 泡麵番 / 新番預告 excluded (0 matching cards at genre=)."
 }
