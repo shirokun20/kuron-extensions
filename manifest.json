@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-30T22:10:46.827795+07:00",
+    "lastUpdated": "2026-12-30T23:59:55.117823+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1078,7 +1078,7 @@
         },
         {
             "id": "aniporn",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/aniporn-config.json",
             "meta": {
                 "displayName": "AniPorn",
@@ -1097,12 +1097,12 @@
                     "en"
                 ],
                 "schemaVersion": "2.0",
-                "sizeKb": 9,
+                "sizeKb": 10,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "updatedAt": "2026-12-30T21:52:21.355056+07:00",
-            "checksum": "343e299b9e8deb3112c00684812d9bcffff8053fd826ea33c091f57cfe02e5a5"
+            "updatedAt": "2026-12-30T23:59:55.117823+07:00",
+            "checksum": "33a72e3e94e24d817968f1e04a296f1e1deae0e4907c56f4c41fe9b7a0cf7049"
         },
         {
             "id": "anisascansin",
@@ -1688,7 +1688,7 @@
         },
         {
             "id": "hdongman",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/hdongman-config.json",
             "meta": {
                 "displayName": "Hdongman",
@@ -1707,12 +1707,12 @@
                     "en"
                 ],
                 "schemaVersion": "2.0",
-                "sizeKb": 8,
+                "sizeKb": 11,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "updatedAt": "2026-12-30T21:53:10.351947+07:00",
-            "checksum": "03d9361b4bef43bf801d4ac9a6b531ae4393d2de248d50e628d0d9c81d4e3234"
+            "updatedAt": "2026-12-30T23:59:55.117823+07:00",
+            "checksum": "f0a2e203b5229140561266f83882df7c6ef85f5b5ab192054bd5113975b60087"
         },
         {
             "id": "hentai3",

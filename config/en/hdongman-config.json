@@ -2,7 +2,7 @@
   "source": "hdongman",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hdongman.me",
@@ -105,6 +105,16 @@
         "url": "/en/creator/{tag}",
         "inherits": "home"
       },
+      "tagSearch": {
+        "url": "/en/tag/{tag}?page={page}",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/en/tag/{tag}?page={page}",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
       "detail": "/en/watch/{id}",
       "chapter": "/en/watch/{id}"
     },
@@ -132,6 +142,14 @@
             "extractTagObjects": true,
             "tagType": "author",
             "transform": "cleanText"
+          },
+          "tags": {
+            "selector": "a[href^=\"/en/tag/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText",
+            "preserveCase": true
           }
         },
         "chapters": {
@@ -163,7 +181,7 @@
           "container": "body",
           "selector": "video#player source, video#player",
           "attribute": "src",
-          "regex": "^(https://vdownload\\.hembed\\.com/[^\\s'\"?#]+\\.mp4(?:\\?[^\\s'#]*)?)$",
+          "regex": "^(https://vdownload\\.hembed\\.com/[^\\s'\"?#\\\\]+\\.mp4(?:\\?[^\\s'#\\\\]*)?)$",
           "mode": "webviewSniff",
           "fallbackToPage": true,
           "referer": "https://vdownload.hembed.com/",
@@ -183,6 +201,35 @@
           "type": "text",
           "label": "Search",
           "placeholder": "Search videos..."
+        },
+        "genre": {
+          "queryParam": "genre",
+          "type": "tag",
+          "urlPattern": "genreSearch",
+          "label": "Genre",
+          "placeholder": "Genre slug (lifan, 3dcg, cosplay...)",
+          "options": [
+            {"name": "Hentai", "value": "lifan"},
+            {"name": "Short Hentai", "value": "paomianfan"},
+            {"name": "Motion Anime", "value": "motion-anime"},
+            {"name": "3D Hentai", "value": "3dcg"},
+            {"name": "2.5D", "value": "2-5d"},
+            {"name": "2D Animation", "value": "2d-donghua"},
+            {"name": "AI Generated", "value": "ai"},
+            {"name": "MMD", "value": "mmd"},
+            {"name": "Cosplay", "value": "cosplay"},
+            {"name": "Upcoming", "value": "yugao"}
+          ]
+        },
+        "sort": {
+          "queryParam": "sort",
+          "type": "select",
+          "label": "Sort by",
+          "options": [
+            {"name": "Latest Releases", "value": "latest"},
+            {"name": "New Uploads", "value": ""},
+            {"name": "Most Viewed", "value": "views"}
+          ]
         }
       }
     }
@@ -200,5 +247,5 @@
     "supportsAuth": false,
     "contentByTag": true
   },
-  "notes": "1.0.0 (2026-12-30, new EN config; Orca Browser live-verified, own tab opened and closed, tab list empty after, no CAPTCHA/CF solved or bypassed): SSR Next.js site (curl and browser both render .horizontal-card listings, no bypass needed). Home is the ranking feed: home.url /en/ranking/latest and homePage /en/ranking/latest?page={page} (live-verified 60 distinct watch ids per page, p1/p2 disjoint; the pagination hrefs embedded in the page drop the /en prefix — /ranking/latest?page=N — so the template uses the direct-verified /en form instead of following the href). Cards: a.video-link -> /en/watch/{numeric id}, .title text, img.main-thumb /cover/{id}.webp. Search is a GET form (action /en/search, input name=q; Orca Browser form present, 60 cards for q=monster): discriminating live — q=zzznonsense123 returns 0 cards while the ignored query= param returns the unfiltered feed — and single-page: /en/search?q=monster&page=2 returns 0 cards, so no searchPage is declared. Genre /en/genre/{slug} paginates (?page=2 verified, 60 distinct ids/page); creator /en/creator/{name} is single-page (page 2 = 0 ids), wired as authorSearch without a Page variant. Creator names are case-sensitive (curl-verified /en/creator/Floraxis 200 vs /en/creator/floraxis 404; GOLD-BEAR likewise); where the app lowercases the tag id before substitution, mixed-case creators land on 404, so the author facet is partial (lowercase names work) and recorded as such in SUPPORT-CONFIG.md. The genre list is declared explicitly instead of inheriting the home/ranking list so a ranking-markup change cannot silently zero the genre feed. Detail /en/watch/{id}: h1 title, og:image cover /cover/{id}.jpg, genre links a[href^='/en/genre/'] (tagType genre) and creator links a[href^='/en/creator/'] (tagType author, percent-encoded names carried in href). Related lives in #related-tabcontent .horizontal-card (hanime1 precedent). Playback: the SSR <video id=player> has no src; page JS fetches /api/play/{id} and sets the source (Orca Browser verified currentSrc = vdownload.hembed.com/{id}-720p.mp4?secure=<token>,<expiry> with referrerpolicy=no-referrer, ready without a boot click). There is no reader/play JSON endpoint key in the app generic adapter (endpoint keys in use repo-wide: latest/allGalleries/search/genreSearch/tagSearch/authorSearch/detail/images/contentUrl/related), so playback wires webviewSniff on the watch page (hanime1/hentaihaven precedent) with the whole-URL-anchored hembed mp4 regex; fallbackToPage keeps manual playback. Referer matters: the ?secure= mp4 returns HTTP 403 when fetched with Referer https://hdongman.me/... but 206 video/mp4 with no Referer or with Referer https://vdownload.hembed.com/ (curl-verified on /api/play/410094 sources), hence reader.video.referer is the hembed host. vdownload.hembed.com is in network + reader.video allowedHosts (hembed.com root also listed for rotation). Chapters: single-video detail via a[rel=chapter] container (0 live matches) + addCurrentPageAsChapter=true (hanime1/hentaicity convention)."
+  "notes": "1.0.1 (2026-12-30, new EN config; Orca Browser live-verified, own tab opened and closed, tab list empty after, no CAPTCHA/CF solved or bypassed): SSR Next.js site (curl and browser both render .horizontal-card listings, no bypass needed). Home is the ranking feed: home.url /en/ranking/latest and homePage /en/ranking/latest?page={page} (live-verified 60 distinct watch ids per page, p1/p2 disjoint; the pagination hrefs embedded in the page drop the /en prefix — /ranking/latest?page=N — so the template uses the direct-verified /en form instead of following the href). Cards: a.video-link -> /en/watch/{numeric id}, .title text, img.main-thumb /cover/{id}.webp. Search is a GET form (action /en/search, input name=q; Orca Browser form present, 60 cards for q=monster): discriminating live — q=zzznonsense123 returns 0 cards while the ignored query= param returns the unfiltered feed — and single-page: /en/search?q=monster&page=2 returns 0 cards, so no searchPage is declared. Genre /en/genre/{slug} paginates (?page=2 verified, 60 distinct ids/page); creator /en/creator/{name} is single-page (page 2 = 0 ids), wired as authorSearch without a Page variant. Creator names are case-sensitive (curl-verified /en/creator/Floraxis 200 vs /en/creator/floraxis 404; GOLD-BEAR likewise); where the app lowercases the tag id before substitution, mixed-case creators land on 404, so the author facet is partial (lowercase names work) and recorded as such in SUPPORT-CONFIG.md. The genre list is declared explicitly instead of inheriting the home/ranking list so a ranking-markup change cannot silently zero the genre feed. Detail /en/watch/{id}: h1 title, og:image cover /cover/{id}.jpg, genre links a[href^='/en/genre/'] (tagType genre) and creator links a[href^='/en/creator/'] (tagType author, percent-encoded names carried in href). Related lives in #related-tabcontent .horizontal-card (hanime1 precedent). Playback: the SSR <video id=player> has no src; page JS fetches /api/play/{id} and sets the source (Orca Browser verified currentSrc = vdownload.hembed.com/{id}-720p.mp4?secure=<token>,<expiry> with referrerpolicy=no-referrer, ready without a boot click). There is no reader/play JSON endpoint key in the app generic adapter (endpoint keys in use repo-wide: latest/allGalleries/search/genreSearch/tagSearch/authorSearch/detail/images/contentUrl/related), so playback wires webviewSniff on the watch page (hanime1/hentaihaven precedent) with the whole-URL-anchored hembed mp4 regex; fallbackToPage keeps manual playback. Referer matters: the ?secure= mp4 returns HTTP 403 when fetched with Referer https://hdongman.me/... but 206 video/mp4 with no Referer or with Referer https://vdownload.hembed.com/ (curl-verified on /api/play/410094 sources), hence reader.video.referer is the hembed host. vdownload.hembed.com is in network + reader.video allowedHosts (hembed.com root also listed for rotation). Chapters: single-video detail via a[rel=chapter] container (0 live matches) + addCurrentPageAsChapter=true (hanime1/hentaicity convention). 1.0.1 (2026-12-30; Orca Browser live-verified, own tab opened and closed, tab list empty after, no CAPTCHA/CF solved or bypassed): searchForm genre facet is a tag-typed field with urlPattern genreSearch, so the app field-driven routing substitutes the exact slug into /en/genre/{tag} (a ?genre= query on /en/search is ignored by the site, curl-verified identical first ids); options enumerated live from the site nav and search genre modal: lifan=Hentai, paomianfan=Short Hentai, motion-anime=Motion Anime, 3dcg=3D Hentai, 2-5d=2.5D, 2d-donghua=2D Animation, ai=AI Generated, mmd=MMD, cosplay=Cosplay, yugao=Upcoming (all HTTP 200 with cards). searchForm sort select enumerates the live Sort menu exactly: Latest Releases (sort=latest), New Uploads (no param, site default), Most Viewed (sort=views); curl-verified server reorder on /en/search?q=monster (views puts watch 38923 first vs default 410094, latest shifts the default first page). Tags: detail.fields.tags = a[href^='/en/tag/'] extractTagObjects tagType=tag with preserveCase=true (ASCII tag slugs are case-sensitive live: /en/tag/JK 200 vs /en/tag/jk 404; percent-encoded CJK href slugs decode from path segments and re-encode via tagTransform urlEncode); tagSearch/tagSearchPage = /en/tag/{tag}?page={page} (60 cards/page, p1/p2 distinct, ?page=1 verified)."
 }
