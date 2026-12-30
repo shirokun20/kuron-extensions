@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-30T21:33:14.356038+07:00",
+    "lastUpdated": "2026-12-30T21:53:10.351947+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1077,6 +1077,34 @@
             "updatedAt": "2026-12-30T19:08:59.824240+07:00"
         },
         {
+            "id": "aniporn",
+            "version": "1.0.0",
+            "url": "config/en/aniporn-config.json",
+            "meta": {
+                "displayName": "AniPorn",
+                "description": "AniPorn hentai tube streaming via JSON API with MP4 playback",
+                "iconUrl": "images/aniporn.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "supportsSearch": true,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0",
+                "sizeKb": 9,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "updatedAt": "2026-12-30T21:52:21.355056+07:00",
+            "checksum": "343e299b9e8deb3112c00684812d9bcffff8053fd826ea33c091f57cfe02e5a5"
+        },
+        {
             "id": "anisascansin",
             "version": "1.0.6",
             "url": "config/en/anisascansin-config.json",
@@ -1657,6 +1685,34 @@
             },
             "checksum": "15c87285776cfe5df06247135a5f5a3d89543271e819e9b9e9044920c6aaf904",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+        },
+        {
+            "id": "hdongman",
+            "version": "1.0.0",
+            "url": "config/en/hdongman-config.json",
+            "meta": {
+                "displayName": "Hdongman",
+                "description": "Hdongman hentai tube streaming with MP4 playback",
+                "iconUrl": "images/hdongman.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "supportsSearch": true,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0",
+                "sizeKb": 8,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "updatedAt": "2026-12-30T21:53:10.351947+07:00",
+            "checksum": "03d9361b4bef43bf801d4ac9a6b531ae4393d2de248d50e628d0d9c81d4e3234"
         },
         {
             "id": "hentai3",

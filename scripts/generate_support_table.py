@@ -585,7 +585,7 @@ def _facet_cells(cfg, up, is_api, search, search_pag, issues):
         cells["genre"] = "✖️ nonaktif"
         issues.append("genre: features.contentByTag=false - fitur tag/genre dimatikan")
     else:
-        pth, pag = _facet_api(cfg, ("tagSearch", "genres", "tagsSearch"))
+        pth, pag = _facet_api(cfg, ("genreSearch", "tagSearch", "genres", "tagsSearch"))
         if pth:
             cells["genre"] = ("✅ " if pag else "⚠️ ") + route(pth, 40) + (" API+pag" if pag else " API tanpa pag")
             if not pag:
