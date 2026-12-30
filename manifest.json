@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-30T20:12:22.514214+07:00",
+    "lastUpdated": "2026-12-30T21:15:20.484389+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -2105,6 +2105,34 @@
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
         },
         {
+            "id": "hentaismile",
+            "version": "1.0.0",
+            "url": "config/en/hentaismile-config.json",
+            "meta": {
+                "displayName": "HentaiSmile",
+                "description": "HentaiSmile uncensored anime and 3D streaming with direct MP4 playback",
+                "iconUrl": "images/hentaismile.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0",
+                "supportsSearch": false,
+                "sizeKb": 9,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "updatedAt": "2026-12-30T21:15:20.484389+07:00",
+            "checksum": "7975de8b1c9acd3d684af440703a50cce0ba68f416d8ab3434d683a5b35d2540"
+        },
+        {
             "id": "hentaitube",
             "version": "1.0.4",
             "url": "config/en/hentaitube-config.json",
@@ -3717,6 +3745,34 @@
             },
             "checksum": "268f6582c8dad6746c1860ff37e2a4479c651f3996bac8344f8486a5b33f9a4d",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
+        },
+        {
+            "id": "rule34gen",
+            "version": "1.0.0",
+            "url": "config/en/rule34gen-config.json",
+            "meta": {
+                "displayName": "Rule34Gen",
+                "description": "Rule34Gen 3D, AI, and animation streaming with direct MP4 playback",
+                "iconUrl": "images/rule34gen.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0",
+                "supportsSearch": true,
+                "sizeKb": 11,
+                "bypassStatus": "none",
+                "requiresBypass": false
+            },
+            "updatedAt": "2026-12-30T21:15:20.484389+07:00",
+            "checksum": "11119727adec665d958c736865c2de2f12a77743ead331f2921185122d34b644"
         },
         {
             "id": "rule34video",

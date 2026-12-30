@@ -1,0 +1,190 @@
+{
+  "source": "hentaismile",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://www.hentaismile.com",
+  "contentIdPattern": "^(?:(?:https://www\\.hentaismile\\.com)?/videos/)?(\\d+/[^/?#]+)/?(?:[?#].*)?$",
+  "ui": {
+    "displayName": "HentaiSmile",
+    "iconPath": "./images/hentaismile.png",
+    "brandColor": "#E9380A",
+    "openInBrowserUrl": "https://www.hentaismile.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://www.hentaismile.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://www.hentaismile.com/"
+    },
+    "allowedHosts": [
+      "www.hentaismile.com",
+      "o5.swiftsrv9.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/latest-updates/",
+        "list": {
+          "container": "#list_videos_latest_videos_list_items .thumb.item > a[href*=\"/videos/\"]",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "/videos/(\\d+/[^/?#]+)/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": ".title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.lazy-load",
+              "attribute": [
+                "data-original",
+                "data-webp",
+                "src"
+              ]
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/latest-updates/{page}/",
+        "inherits": "home"
+      },
+      "tagSearch": {
+        "url": "/tags/{tag}/",
+        "inherits": "home",
+        "list": {
+          "container": "#list_videos_common_videos_list_items .thumb.item > a[href*=\"/videos/\"]",
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "tagSearchPage": {
+        "url": "/tags/{tag}/{page}/",
+        "inherits": "tagSearch"
+      },
+      "genreSearch": {
+        "url": "/categories/{tag}/",
+        "inherits": "tagSearch"
+      },
+      "genreSearchPage": {
+        "url": "/categories/{tag}/{page}/",
+        "inherits": "tagSearch"
+      },
+      "detail": "/videos/{id}/",
+      "chapter": "/videos/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1.title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "tags": {
+            "selector": ".tags-row a[href*=\"/tags/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          },
+          "genres": {
+            "selector": ".tags-row a[href*=\"/categories/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": "#list_videos_related_videos_items .thumb.item > a[href*=\"/videos/\"]",
+        "fields": {
+          "id": {
+            "selector": "self",
+            "attribute": "href",
+            "regex": "/videos/(\\d+/[^/?#]+)/?(?:[?#].*)?$"
+          },
+          "title": {
+            "selector": ".title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img.lazy-load",
+            "attribute": [
+              "data-original",
+              "data-webp",
+              "src"
+            ]
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://www.hentaismile.com/",
+          "inlineEmbedPattern": "[;}](?:[ \\t\\r\\n]{0,64})var[ \\t]{0,8}flashvars[ \\t]{0,8}=[ \\t]{0,8}\\{(?:[ \\t\\r\\n]{0,32}video_url:[ \\t]{0,8}|[^{}]{0,4000}?[{,;][ \\t\\r\\n]{0,32}video_url:[ \\t]{0,8})'(https://www\\.hentaismile\\.com/get_file/4/(?:(?:%[0-9A-Fa-f]{2}|[^\\s'\"#%\\\\/.?]){1,128}/)*(?:%[0-9A-Fa-f]{2}|[^\\s'\"#%\\\\/.?]){1,128}\\.mp4/\\?v-acctoken=(?:%[0-9A-Fa-f]{2}|[^\\s'\"#%\\\\&]){8,512}(?:&(?:%[0-9A-Fa-f]{2}|[^\\s'\"#%\\\\]){1,128})*)'",
+          "excludeEmbedPatterns": [
+            "adtng.com"
+          ],
+          "allowedHosts": [
+            "www.hentaismile.com",
+            "o5.swiftsrv9.com"
+          ],
+          "extraAdHosts": [
+            "adtng.com"
+          ]
+        }
+      }
+    }
+  },
+  "features": {
+    "search": false,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "2026-12-30 (1.0.0): new KVS video config modeled on hentaimoon. SEARCH IS DISABLED (features.search=false, no search route declared): the site search form is GET /search/?q={query} (data-url /search/%QUERY%/) yet every live search attempt returns a plain 403 Forbidden page — curl /search/?q=hentai, /search/hentai/ and /search/?q= (all 403), Orca Browser direct goto of both shapes (403), and submitting the real search form in Orca Browser (lands on /search/hentai/ 403). No CAPTCHA/CF challenge was presented or bypassed; the 403 is a plain permission page. No search route or searchForm is declared (hentaiocean precedent for search:false): re-add the canonical KVS shapes (/search/{query}/ and ?from_videos={page}) only after a live 200 re-verify. Home /latest-updates/ 20 cards in #list_videos_latest_videos_list_items .thumb.item -> /videos/{id}/{slug}/, title .title, cover img.lazy-load @data-original (SSR src is a data: gif placeholder, real URL in data-original/data-webp, supjav lazy-load precedent); /latest-updates/2/ distinct (first 41443 vs 41475). On-page pagination links are AJAX (#more, data-parameters from:{page}) with no rel=next/li.next anchor, so pagination is mode paged with no next selector (direct /{page}/ URLs verified distinct live). Root / also carries a watched-now rail (#list_videos_videos_watched_right_now_items, 25 cards) which is deliberately not the home list. Tags /tags/{slug}/ and genres /categories/{slug}/ use #list_videos_common_videos_list_items and paginate /{page}/ (verified distinct page 2 on both). Models exist (/models/{slug}/, e.g. bigcherry with 1 video) but detail pages carry no /models/ anchor (video_models only in flashvars, usually empty for anime) and no author/artist route is declared. Detail h1.title, og:image cover, tags/genres .tags-row a[href*=/tags/] resp. a[href*=/categories/], related #list_videos_related_videos_items (15 cards sampled). Reader: tokenized same-host MP4 https://www.hentaismile.com/get_file/4/{token}/{bucket}/{id}/{file}.mp4/?v-acctoken=... — inlineEmbedPattern anchored at a statement boundary ([;}] + bounded whitespace — live shape is the closing } of the embed-if block) before var flashvars = {, bounded [^{}]{0,4000} lazy span that cannot cross into another object (measured flashvars->video_url distance 891 chars on the sampled detail), capturing only that exact host+path with a mandatory ?v-acctoken= token in group 1 (untokenized bare .mp4/ rejected; the token class excludes & so empty/short tokens followed by &download= are rejected, token last before optional &params; path segments exclude ? so /download?next=x.mp4/... decoys fail), so same-page ad anchors (adtng iframes excluded via excludeEmbedPatterns/extraAdHosts; /get_file/0/ screenshot anchors never match the /4/ prefix) are rejected; this detail template renders no get_file download anchors, so no DOM selector is declared; mode directExtract + fallbackToPage. Dart probe after Codex review: live SSR exactly 1 match (the flashvars token URL); bare-at-start, multiline-comment, quoted and $ decoy copies prepended to live SSR all rejected; untokenized-only block 0 matches; 200k-char hostile input 0 matches. Honest limit: a decoy placed immediately after a ; or } inside a string/comment is indistinguishable by regex alone. /embed/{id} serves the same /get_file/4/ tokenized MP4 (fallback page shape, not separately declared). Playback evidence (2026-12-30, curl with cookie jar): the tokenized get_file URL 302-redirects to o5.swiftsrv9.com/remote_control.php?file=...mp4 (same host on 3 sampled details) and then serves HTTP 200 video/mp4 (HEAD; range GET 206 video/mp4), so o5.swiftsrv9.com is kept in network.allowedHosts + reader.video.allowedHosts; if the redirect host rotates, add the new host the same way (hentaimoon cloudnet precedent)."
+}
