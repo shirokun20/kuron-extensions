@@ -2,7 +2,7 @@
   "source": "aihuangdou",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://aihuangdou.com",
@@ -35,7 +35,8 @@
       "hosts": [
         "pic.jshdwz.cn",
         "pic.hfdqcn.cn",
-        "pic.bnghgs.cn"
+        "pic.bnghgs.cn",
+        "pic.efzstic.cn"
       ]
     },
     "allowedHosts": [
@@ -47,7 +48,9 @@
       "pic.jshdwz.cn",
       "tp6.jshdwz.cn",
       "pic.bnghgs.cn",
-      "yd-ymwq-hls.tjyyjk.cn"
+      "pic.efzstic.cn",
+      "yd-ymwq-hls.tjyyjk.cn",
+      "bustvg.cn"
     ],
     "rateLimit": {
       "enabled": true,
@@ -151,7 +154,11 @@
         "video": {
           "mode": "directExtract",
           "fallbackToPage": true,
-          "referer": "https://aihuangdou.com/"
+          "referer": "https://aihuangdou.com/",
+          "allowedHosts": [
+            "aihuangdou.com",
+            "bustvg.cn"
+          ]
         }
       }
     },
@@ -180,5 +187,5 @@
     "supportsAuth": false,
     "contentByTag": true
   },
-  "notes": "2026-12-26: Added pic.bnghgs.cn to network.imageDecryption.hosts and network.allowedHosts after live HTML check showed all 22 home, page 2, and detail data-src covers moved to pic.bnghgs.cn (HTTP 200 binary/octet-stream; decrypts to valid 720x1280 JPEG with existing AES-128-CBC key/iv). Previous: 2026-12-26: Excluded .pm-ssp-card ad slots from home.list.container."
+  "notes": "1.0.9 (2026-12-30): added pic.efzstic.cn to network.imageDecryption.hosts and network.allowedHosts; SSR home covers are 24/24 on pic.efzstic.cn and a browser-rendered sample showed 13/13 cards carrying a cover data-src pointing there; sample cover HTTP 200 binary/octet-stream and decrypts to a valid JPEG (FFD8) with the existing AES-128-CBC key/iv; also added bustvg.cn to network.allowedHosts and reader.video.allowedHosts after live audit Item 333 showed the HLS host rotating to yd-ymwq-hls.bustvg.cn. Previous note: 2026-12-26: Added pic.bnghgs.cn to network.imageDecryption.hosts and network.allowedHosts after live HTML check showed all 22 home, page 2, and detail data-src covers moved to pic.bnghgs.cn (HTTP 200 binary/octet-stream; decrypts to valid 720x1280 JPEG with existing AES-128-CBC key/iv). Previous: 2026-12-26: Excluded .pm-ssp-card ad slots from home.list.container."
 }

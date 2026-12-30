@@ -2,7 +2,7 @@
   "source": "sfmcompile",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://sfmcompile.club",
@@ -54,7 +54,10 @@
             },
             "coverUrl": {
               "selector": ".entry-featured-media video",
-              "attribute": "data-poster-image"
+              "attribute": [
+                "data-poster-image",
+                "poster"
+              ]
             }
           },
           "pagination": {
@@ -179,5 +182,6 @@
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "1.0.5 (2026-12-30): home list coverUrl attribute changed from data-poster-image to [data-poster-image, poster]. Live probe: home video cards carry data-poster-image (8/8 sampled) while search (?s=tifa) video cards carry only poster= (6/6 sampled), so search results previously rendered without covers."
 }

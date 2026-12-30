@@ -2,7 +2,7 @@
   "source": "animeidhentai",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://animeidhentai.com",
@@ -30,7 +30,9 @@
     },
     "allowedHosts": [
       "animeidhentai.com",
-      "nhplayer.com"
+      "nhplayer.com",
+      "1hanime.com",
+      "htstreaming.com"
     ],
     "rateLimit": {
       "enabled": true,
@@ -130,7 +132,12 @@
           "referer": "https://animeidhentai.com/",
           "allowedHosts": [
             "animeidhentai.com",
-            "nhplayer.com"
+            "nhplayer.com",
+            "1hanime.com",
+            "htstreaming.com"
+          ],
+          "extraAdHosts": [
+            "hentaitracking.com"
           ]
         }
       }
@@ -159,5 +166,6 @@
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "1.0.4 (2026-12-30): added 1hanime.com and htstreaming.com to network.allowedHosts and reader.video.allowedHosts (aligned with anihentai 1.0.5) and hentaitracking.com to reader.video.extraAdHosts. Verified scope: sampled episode pages embed a nhplayer.com iframe and carry hentaitracking.com ad slots in SSR (also confirmed in Orca Browser); curl-decoding the nhplayer embed payload (base64 vid/s parameters) shows an r2.1hanime.com MP4 and a cdn.htstreaming.com subtitle URL. Playback itself is UNVERIFIED (no player run; the decoded MP4 may be unsigned and return 403 outside the player session per app nhplayer diagnostics), so no playback-success claim is made."
 }

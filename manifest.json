@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-29T00:44:36.009868+07:00",
+    "lastUpdated": "2026-12-30T19:19:05.623748+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1049,7 +1049,7 @@
         },
         {
             "id": "animeidhentai",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/en/animeidhentai-config.json",
             "meta": {
                 "displayName": "AnimeIDHentai",
@@ -1059,7 +1059,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -1072,8 +1072,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "6bb606244555d5e313688eaae64639436db954ee3bb475f04c2f721c2b4ea3f8",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "3f11295725668d40723fd0e66a8260aeae5581fdcb2c3223be380f164bb5f5e7",
+            "updatedAt": "2026-12-30T19:08:59.824240+07:00"
         },
         {
             "id": "anisascansin",
@@ -1908,7 +1908,7 @@
         },
         {
             "id": "hentailoop",
-            "version": "1.0.7",
+            "version": "1.0.8",
             "url": "config/en/hentailoop-config.json",
             "meta": {
                 "displayName": "Hentailoop",
@@ -1918,7 +1918,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "exposure": "adult",
@@ -1934,12 +1934,12 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "925277d315988d70caad0eefb749ca534ded2b63274e7194d42113a04b05cdc2",
-            "updatedAt": "2026-12-26T20:03:37.605100+07:00"
+            "checksum": "38493eed4f0cf266064eca00e94bc1976eb12cad89982b68aa1866651952da63",
+            "updatedAt": "2026-12-30T19:01:16.839528+07:00"
         },
         {
             "id": "hentaimama",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/hentaimama-config.json",
             "meta": {
                 "displayName": "Hentaimama",
@@ -1962,8 +1962,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "04cf97a8fa0f25e9391553e4e625eecd2bfd7dea905c80bbf23e8a1e231977b5",
-            "updatedAt": "2026-12-28T18:51:34.405700+07:00"
+            "checksum": "483210421fe0320336bdfef8fdfaa66ace1581041feb7a65f5e818250158b65a",
+            "updatedAt": "2026-12-30T19:08:59.824240+07:00"
         },
         {
             "id": "hentaimoon",
@@ -3827,7 +3827,7 @@
         },
         {
             "id": "sfmcompile",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/sfmcompile-config.json",
             "meta": {
                 "displayName": "SFM Compile",
@@ -3850,8 +3850,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "c4f8e4c19425d8620d3ed55f7b24a318dee48af4c06dae0930631629598c8467",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "a3a8e65e88576b11d1efb61a14669e3d3953ab1bfa348ec393ab4955b47078f3",
+            "updatedAt": "2026-12-30T19:01:16.839528+07:00"
         },
         {
             "id": "spyfakku",
@@ -4312,7 +4312,7 @@
         },
         {
             "id": "aihuangdou",
-            "version": "1.0.8",
+            "version": "1.0.9",
             "url": "config/ch/aihuangdou-config.json",
             "meta": {
                 "displayName": "AIHuangDou",
@@ -4322,7 +4322,7 @@
                 "language": "ch",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "poster",
@@ -4335,8 +4335,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "8a60b3401dba480eab888926aea492a6c0071480f3fc8c4e1ad2027d590bbcad",
-            "updatedAt": "2026-12-26T20:44:32.505727+07:00"
+            "checksum": "6334e184c1c6659eb0bc121ce3fa0651a6c8c1cc46edb8e82c0470130f314887",
+            "updatedAt": "2026-12-30T19:19:05.623748+07:00"
         },
         {
             "id": "ailieyan",

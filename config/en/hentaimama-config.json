@@ -2,7 +2,7 @@
   "source": "hentaimama",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaimama.io",
@@ -179,6 +179,7 @@
           "selector": "iframe, video source, video",
           "attribute": "src",
           "mode": "webviewSniff",
+          "fallbackToPage": true,
           "referer": "https://hentaimama.io/",
           "allowedHosts": [
             "hentaimama.io",
@@ -212,5 +213,5 @@
     "contentByTag": true,
     "directory": true
   },
-  "notes": "1.0.5 fix (2026-12-28): exclude the native ad card (article.series-card.dt-ad-native.dt-ad-native-sc, iframe placeholder with empty id/cover) from the shared home listing container via :not(.dt-ad-native); search/searchPage/genre/tag/author inherit home. Live home: 25 nodes incl. 1 ad card -> 24 series cards, 0 missing id/cover. The remaining 1-item p1/p2 boundary overlap is site-side: pagination next (a.dt-pg-next) and the homePage template both resolve to /hentai-series/page/2/."
+  "notes": "1.0.6 fix (2026-12-30): probed searchPage pagination live; the canonical site pager href /page/{page}/?s={query} is retained (multi-page query s=the: HTTP 200, page 2 distinct from page 1 with the known 1-item site-side overlap; s=tifa page 2 returns 404 under both /page/ and ?paged= forms because tifa has 13 results on a single page). Added reader.video.fallbackToPage=true so a failed webviewSniff opens the episode page instead of a dead player. Previous note: 1.0.5 fix (2026-12-28): exclude the native ad card (article.series-card.dt-ad-native.dt-ad-native-sc, iframe placeholder with empty id/cover) from the shared home listing container via :not(.dt-ad-native); search/searchPage/genre/tag/author inherit home. Live home: 25 nodes incl. 1 ad card -> 24 series cards, 0 missing id/cover. The remaining 1-item p1/p2 boundary overlap is site-side: pagination next (a.dt-pg-next) and the homePage template both resolve to /hentai-series/page/2/."
 }

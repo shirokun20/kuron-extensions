@@ -3,7 +3,7 @@
   "idType": "slug",
   "displayName": "Hentailoop",
   "schemaVersion": "2.0",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "baseUrl": "https://hentailoop.com",
   "enabled": true,
   "defaultLanguage": "english",
@@ -77,11 +77,35 @@
       },
       "search": {
         "url": "/?s={query}&post_type=manga",
-        "inherits": "home"
+        "list": {
+          "container": "div.manga-card",
+          "fields": {
+            "id": {
+              "selector": "a",
+              "attribute": "href",
+              "transform": "slug"
+            },
+            "title": {
+              "transform": "cleanText",
+              "selector": ".title"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": [
+                "data-src",
+                "src"
+              ]
+            }
+          },
+          "pagination": {
+            "next": "a.next.page-numbers",
+            "links": "a.page-numbers"
+          }
+        }
       },
       "searchPage": {
         "url": "/page/{page}/?s={query}&post_type=manga",
-        "inherits": "home"
+        "inherits": "search"
       },
       "detail": "/manga/{id}/",
       "chapter": "/manga/{id}/read/",
@@ -195,5 +219,5 @@
     "offlineMode": true,
     "related": false
   },
-  "notes": "2026-12-26: Changed coverUrl.attribute to [data-src, src] to handle mixed lazy-loaded and eager src-only cards. Previous: mangaloop theme (not Madara). Single-gallery layout: 1 work = 1 gallery, reader at .../read/ (displayed as list/gallery)."
+  "notes": "1.0.8 (2026-12-30): search and searchPage now carry their own list config with title selector .title (searchPage inherits search) instead of inheriting home. Live probe: home cards use h2.title while search SSR cards use div.title, so the inherited h2.title selector missed search titles and produced raw img markup as titles. Previous note: 2026-12-26: Changed coverUrl.attribute to [data-src, src] to handle mixed lazy-loaded and eager src-only cards. Previous: mangaloop theme (not Madara). Single-gallery layout: 1 work = 1 gallery, reader at .../read/ (displayed as list/gallery)."
 }
