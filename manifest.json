@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-30T21:15:20.484389+07:00",
+    "lastUpdated": "2026-12-30T21:33:14.356038+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1744,6 +1744,34 @@
             "updatedAt": "2026-12-28T18:40:07.900228+07:00"
         },
         {
+            "id": "hentaicity",
+            "version": "1.0.0",
+            "url": "config/en/hentaicity-config.json",
+            "meta": {
+                "displayName": "HentaiCity",
+                "description": "HentaiCity anime tube streaming with signed HLS playback",
+                "iconUrl": "images/hentaicity.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 8,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "supportsSearch": true,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0"
+            },
+            "updatedAt": "2026-12-30T21:33:14.356038+07:00",
+            "checksum": "a18aa7577a3d0721f692c249036ceb176feb449af3561079f06d3e2942e5ab2b"
+        },
+        {
             "id": "hentaienvy",
             "version": "1.0.6",
             "url": "config/en/hentaienvy-config.json",
@@ -2103,6 +2131,34 @@
             },
             "checksum": "ccac985184ccafd1f80a79b7f29aefc43371cd81271dfb462f6b9e6f7e6d3517",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+        },
+        {
+            "id": "hentaisea",
+            "version": "1.0.0",
+            "url": "config/en/hentaisea-config.json",
+            "meta": {
+                "displayName": "HentaiSea",
+                "description": "HentaiSea uncensored anime streaming with direct MP4 playback",
+                "iconUrl": "images/hentaisea.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 6,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "supportsSearch": true,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0"
+            },
+            "updatedAt": "2026-12-30T21:33:14.356038+07:00",
+            "checksum": "dc0ed99d6970475514b676e519c1a92598783ead5e377a05ff7ed6b504b035e2"
         },
         {
             "id": "hentaismile",
@@ -4040,6 +4096,34 @@
             },
             "checksum": "002388a9e7aaa17ff672977b1b38f427eef8b5a8a22ee8991e33c9ac96a3f548",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+        },
+        {
+            "id": "uncensoredhentai",
+            "version": "1.0.0",
+            "url": "config/en/uncensoredhentai-config.json",
+            "meta": {
+                "displayName": "UncensoredHentai",
+                "description": "UncensoredHentai uncensored anime episode streaming in the embedded player page",
+                "iconUrl": "images/uncensoredhentai.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 7,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "supportsSearch": true,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0"
+            },
+            "updatedAt": "2026-12-30T21:33:14.356038+07:00",
+            "checksum": "a34fbd5ac711cc56fa7c859c3cb5ce3506ab841e0154eb7f6e41cdc97902954e"
         },
         {
             "id": "underhentai",

@@ -1,0 +1,207 @@
+{
+  "source": "hentaicity",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://www.hentaicity.com",
+  "contentIdPattern": "^(?:(?:https://www\\.hentaicity\\.com)?/(?:click/\\d+-\\d+/)?video/)?([A-Za-z0-9][A-Za-z0-9_-]*-[A-Za-z0-9]{6,})(?:\\.html)?/?(?:[?#][^\\s\\\\]*)?$",
+  "ui": {
+    "displayName": "HentaiCity",
+    "iconPath": "./images/hentaicity.png",
+    "brandColor": "#9B6561",
+    "openInBrowserUrl": "https://www.hentaicity.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://www.hentaicity.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://www.hentaicity.com/"
+    },
+    "allowedHosts": [
+      "www.hentaicity.com",
+      "hls.hentaicity.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/videos/straight/all-popular.html",
+        "list": {
+          "container": ".thumb-list .outer-item .item",
+          "fields": {
+            "id": {
+              "selector": "a.thumb-img[href*=\"/click/\"]",
+              "attribute": "href",
+              "regex": "/video/([A-Za-z0-9][A-Za-z0-9_-]*-[A-Za-z0-9]{6,})\\.html$"
+            },
+            "title": {
+              "selector": ".video-title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/videos/straight/all-popular-{page}.html",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search/video/{query}",
+        "inherits": "home",
+        "list": {
+          "container": ".thumb-list .outer-item .item",
+          "fields": {
+            "id": {
+              "selector": "a.thumb-img[href*=\"/click/\"]",
+              "attribute": "href",
+              "regex": "/video/([A-Za-z0-9][A-Za-z0-9_-]*-[A-Za-z0-9]{6,})\\.html$"
+            },
+            "title": {
+              "selector": ".video-title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "searchPage": {
+        "url": "/search/video/{query}/{page}/",
+        "inherits": "search"
+      },
+      "tagSearch": {
+        "url": "/tags/video/{tag}",
+        "inherits": "search"
+      },
+      "tagSearchPage": {
+        "url": "/tags/video/{tag}/{page}/",
+        "inherits": "tagSearch"
+      },
+      "genreSearch": {
+        "url": "/videos/straight/{tag}-popular.html",
+        "inherits": "search"
+      },
+      "genreSearchPage": {
+        "url": "/videos/straight/{tag}-popular-{page}.html",
+        "inherits": "genreSearch"
+      },
+      "detail": "/video/{id}.html",
+      "chapter": "/video/{id}.html"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "tags": {
+            "selector": "a[href*=\"/tags/video/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": ".thumb-list .outer-item .item",
+        "fields": {
+          "id": {
+            "selector": "a.thumb-img[href*=\"/click/\"]",
+            "attribute": "href",
+            "regex": "/video/([A-Za-z0-9][A-Za-z0-9_-]*-[A-Za-z0-9]{6,})\\.html$"
+          },
+          "title": {
+            "selector": ".video-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "video#video-id",
+          "selector": "source",
+          "attribute": "src",
+          "regex": "^(https://hls\\.hentaicity\\.com/_hls/flv/(?:%[0-9A-Fa-f]{2}|[^\\s'\"?#%\\\\])+/master\\.m3u8(?:\\?(?:%[0-9A-Fa-f]{2}|[^\\s'\"?#%\\\\])*)?|https://www\\.hentaicity\\.com/flv/(?:%[0-9A-Fa-f]{2}|[^\\s'\"?#%\\\\])+/mobile\\.mp4)$",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://www.hentaicity.com/",
+          "inlineEmbedPattern": "property=\"og:video:url\" content=\"(https://www\\.hentaicity\\.com/flv/(?:%[0-9A-Fa-f]{2}|[^\\s'\"?#%\\\\])+/mobile\\.mp4)\"",
+          "allowedHosts": [
+            "www.hentaicity.com",
+            "hls.hentaicity.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "2026-12-30 (1.0.0): new config live-verified in Orca Browser (no CAPTCHA/CF encountered or bypassed). Cards .thumb-list .outer-item .item (34/page): anchor a.thumb-img href is the redirect /click/{n}-{m}/video/{slug}-{token}.html — the id regex captures {slug}-{token} after /video/ and detail composes the canonical /video/{id}.html (verified: the click URL 302s to the canonical page, whose link[rel=canonical] matches). Title .video-title, cover img @src (cdn1.images.hentaicity.com). Home /videos/straight/all-popular.html with paged all-popular-{page}.html (page 2 distinct first title verified in Orca Browser; root / is a different mixed feed and is not declared as home). Search /search/video/{query} paged /search/video/{query}/{page}/ (page links /2/, /3/, /4/ verified). Tags /tags/video/{tag} (NO trailing slash — detail pills link slashless and the slashed form returns HTTP 404, verified live in review round 1; page 2 keeps /{page}/ and is distinct verified). Genres are the category feeds /videos/straight/{tag}-popular.html paged -popular-{page}.html ({tag}-popular-2.html distinct verified on 3d-popular); the detail page carries no category pills (only /categories/ index + tag pills), so no detail.genres field is declared. Reader: directExtract from the FluidPlayer video#video-id source — signed HLS https://hls.hentaicity.com/_hls/flv/{id}/,default,mobile,480p,720p,1080p,.mp4.urlset/master.m3u8?validfrom=..&validto=..&hash=.. (observed live) — strictly whole-anchored regex pinned to hls.hentaicity.com master.m3u8 plus the same-host mobile.mp4 fallback arm (https://www.hentaicity.com/flv/{id}/mobile.mp4) harvested via inlineEmbedPattern anchored on the og:video:url meta tag (the mobile URL lives only in og:video:url / og:video:secure_url metas, outside the scoped source selector — review round 1); xhamster/eporner strict-regex precedent. Card hover previews (cdn1.hentaicity.com/{id}/trailer.mp4?nvb=..) can never match: different host and path, and the selector is scoped to video#video-id. HLS hash is signed and expiring, so download=false. Playback evidence (curl 2026-12-30): the captured master.m3u8 GET 200 #EXTM3U (variant ladder 426x238 avc1.640015 through higher rungs, segments on the same signed host) and the same-host mobile.mp4 HEAD 200 video/mp4 (81 MB) — both anonymous with only the site Referer. Caveat: bare curl to some paths intermittently returns a 503 Service Unavailable anti-bot page (detail page and occasional listing/search/tag requests; Orca Browser loads the same URLs fine with no challenge) — native SSR extraction may hit that on some requests; no bypass is configured (requiresBypass=false, nothing solved or waited out)."
+}

@@ -1,0 +1,171 @@
+{
+  "source": "hentaisea",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://hentaisea.com",
+  "contentIdPattern": "^(?:(?:https://hentaisea\\.com)?/video/)?([A-Za-z0-9][A-Za-z0-9_-]*(?:\\.[A-Za-z0-9_-]+)*)/?(?:[?#][^\\s\\\\]*)?$",
+  "ui": {
+    "displayName": "HentaiSea",
+    "iconPath": "./images/hentaisea.png",
+    "brandColor": "#04232F",
+    "openInBrowserUrl": "https://hentaisea.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Referer": "https://hentaisea.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://hentaisea.com/"
+    },
+    "allowedHosts": [
+      "hentaisea.com",
+      "freakpornos.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/online-stream/",
+        "list": {
+          "container": ".card",
+          "fields": {
+            "id": {
+              "selector": ".card__title a[href]",
+              "attribute": "href",
+              "regex": "/video/([A-Za-z0-9][A-Za-z0-9_-]*(?:\\.[A-Za-z0-9_-]+)*)/?$"
+            },
+            "title": {
+              "selector": ".card__title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".card__thumb img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/videos?page={page}",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search?q={query}",
+        "inherits": "home"
+      },
+      "tagSearch": {
+        "url": "/tag/{tag}",
+        "inherits": "home"
+      },
+      "tagSearchPage": {
+        "url": "/tag/{tag}?page={page}",
+        "inherits": "tagSearch"
+      },
+      "detail": "/video/{id}",
+      "chapter": "/video/{id}"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "tags": {
+            "selector": "a[href^=\"/tag/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": ".card",
+        "fields": {
+          "id": {
+            "selector": ".card__title a[href]",
+            "attribute": "href",
+            "regex": "/video/([A-Za-z0-9][A-Za-z0-9_-]*(?:\\.[A-Za-z0-9_-]+)*)/?$"
+          },
+          "title": {
+            "selector": ".card__title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".card__thumb img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://hentaisea.com/",
+          "inlineEmbedPattern": "\"contentUrl\"\\s*:\\s*\"(https://hentaisea\\.com/stream/\\d+\\.mp4)\"",
+          "regex": "^(https://hentaisea\\.com/stream/\\d+\\.mp4)$",
+          "allowedHosts": [
+            "hentaisea.com",
+            "freakpornos.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "2026-12-30 (1.0.0): new config live-verified in Orca Browser (no CAPTCHA/CF encountered or bypassed). Cards .card (60/page): .card__thumb img @src cover, .card__title a -> /video/{slug}, title .card__title. Root / redirects to /online-stream/ (60 cards, home declared there); canonical pagination is /videos?page={page} (page 2 distinct first card verified) — /online-stream/?page=2 repeats page 1 verbatim (verified) and is deliberately not declared. Search /search?q={query} (49 cards for q=harem, form GET q=); search pagination does not exist (?page=2 is dropped by the site, same first card) so no searchPage is declared and Search+Pag stays unsupported. Tags /tag/{tag} paged ?page={page} (page 2 distinct verified); detail pills are /tag/{slug} only — the site has no genre/category taxonomy (only a /tags index), so no genreSearch is declared. Detail h1 title, og:image cover (also JSON-LD thumbnailUrl), related .card grid (16 cards). Reader: directExtract via inlineEmbedPattern on the JSON-LD VideoObject contentUrl https://hentaisea.com/stream/{id}.mp4 (strict whole-anchored regex, group 1 pinned to that exact host+path). Playback evidence (curl, 2026-12-30): GET /stream/459.mp4 answers 302 to a signed cross-domain https://freakpornos.com/mp4/episodes/{slug}.mp4?st=..&e=..&s=.. which serves HTTP 200 video/mp4, so freakpornos.com is in both network.allowedHosts and reader.video.allowedHosts for the cross-domain redirect hop; the signature is IP-bound and expiring (generated per request), hence download=false. mode=directExtract (not webviewSniff/page): the stream URL is static HTML (JSON-LD), so no WebView sniff is needed and nothing breaks on the 302 beyond the allowlist entry."
+}

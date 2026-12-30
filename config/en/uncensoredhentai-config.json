@@ -1,0 +1,181 @@
+{
+  "source": "uncensoredhentai",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://uncensoredhentai.xxx",
+  "contentIdPattern": "^(?:(?:https://uncensoredhentai\\.xxx)?/watch/)?([A-Za-z0-9][A-Za-z0-9_-]*(?:\\.[A-Za-z0-9_-]+)*)/?(?:[?#][^\\s\\\\]*)?$",
+  "ui": {
+    "displayName": "UncensoredHentai",
+    "iconPath": "./images/uncensoredhentai.png",
+    "brandColor": "#92124A",
+    "openInBrowserUrl": "https://uncensoredhentai.xxx",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://uncensoredhentai.xxx/"
+    },
+    "imageHeaders": {
+      "Referer": "https://uncensoredhentai.xxx/"
+    },
+    "allowedHosts": [
+      "uncensoredhentai.xxx",
+      "nhplayer.com",
+      "1hanime.com",
+      "htstreaming.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": "article.catalog-card",
+          "fields": {
+            "id": {
+              "selector": "a.catalog-card-link[href]",
+              "attribute": "href",
+              "regex": "/watch/([A-Za-z0-9][A-Za-z0-9_-]*(?:\\.[A-Za-z0-9_-]+)*)/?$"
+            },
+            "title": {
+              "selector": ".catalog-title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.poster-image",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search/?q={query}",
+        "inherits": "home"
+      },
+      "searchPage": {
+        "url": "/search/page/{page}/?q={query}",
+        "inherits": "search"
+      },
+      "genreSearch": {
+        "url": "/genres/{tag}/",
+        "inherits": "home"
+      },
+      "genreSearchPage": {
+        "url": "/genres/{tag}/page/{page}/",
+        "inherits": "genreSearch"
+      },
+      "detail": "/watch/{id}/",
+      "chapter": "/watch/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "genres": {
+            "selector": "a[href^=\"/genres/\"]:not([href=\"/genres/\"])",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": "article.catalog-card",
+        "fields": {
+          "id": {
+            "selector": "a.catalog-card-link[href]",
+            "attribute": "href",
+            "regex": "/watch/([A-Za-z0-9][A-Za-z0-9_-]*(?:\\.[A-Za-z0-9_-]+)*)/?$"
+          },
+          "title": {
+            "selector": ".catalog-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img.poster-image",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": ".aspect-video",
+          "selector": "iframe[src^=\"https://nhplayer.com/v/\"]",
+          "attribute": "src",
+          "mode": "page",
+          "fallbackToPage": true,
+          "allowedHosts": [
+            "uncensoredhentai.xxx",
+            "nhplayer.com",
+            "1hanime.com",
+            "htstreaming.com"
+          ],
+          "extraAdHosts": [
+            "adtng.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search episodes..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "2026-12-30 (1.0.0): new config live-verified in Orca Browser (no CAPTCHA/CF encountered or bypassed). Listing decision: although the site is Next.js (RSC flight payloads in the HTML), the SSR HTML already contains fully rendered article.catalog-card markup (verified by curl and in Orca Browser: 28 watch links on /, card link a.catalog-card-link -> /watch/{slug}-episode-{n}/, title .catalog-title, cover img.poster-image @src), so native HTTP extraction works and no webviewDom reader/list mode is needed. Home / paged /page/{page}/ (page 2 distinct verified). Search /search/?q={query} paged /search/page/{page}/?q={query} (site pager links /search/page/2/?q=harem verified; page 2 distinct). Genres /genres/{tag}/ paged /genres/{tag}/page/{page}/ (big-boobs page 2 distinct verified); detail pills a[href^=/genres/{slug}/] exposed as genres; no tag/author/artist taxonomy observed. Detail h1 title, og:image cover, related article.catalog-card grid (8 cards). Reader follows the anihentai 1.0.5 lesson: the watch page embeds nhplayer.com/v/{id}/ (click-gated iframe; og:video carries the same URL) whose signed stream serves from 1hanime/htstreaming CDNs, so reader.video.mode=page opens the real watch page in the WebView instead of a synthetic embed wrapper, with fallbackToPage=true and the iframe container/selector/attribute kept for parity (harvest is cleared in page mode). NO forced desktop Windows User-Agent in network.headers (Referer only, matching anihentai 1.0.5) so the Android WebView keeps its honest native UA. allowedHosts (network + reader.video) include uncensoredhentai.xxx, nhplayer.com, 1hanime.com and htstreaming.com (suffix matching admits the r2.1hanime.com / cdn.htstreaming.com stream and subtitle hosts) so in-page playback and the Play Native interceptor handoff still work. adtng.com (observed ad iframe a.adtng.com/get/.. on the watch page) is in extraAdHosts. Tradeoff: no upfront native Media3 stream; playback is in-page. No signature/PoW forged, no challenge solved or waited out."
+}
