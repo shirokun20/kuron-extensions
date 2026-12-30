@@ -25,13 +25,13 @@ Sumber data: `config/*/*-config.json` (kecuali `config/new/`) - regenerate: `pyt
 | Kolom | ✅ | ⚠️ | ✖️ | 🚫 |
 |---|---:|---:|---:|---:|
 | Home | 184 | 0 | 1 | 0 |
-| Home + Pag + Total | 77 | 104 | 4 | 0 |
+| Home + Pag + Total | 78 | 103 | 4 | 0 |
 | Search | 181 | 0 | 3 | 1 |
-| Search + Pag + Total | 64 | 104 | 16 | 1 |
+| Search + Pag + Total | 65 | 104 | 15 | 1 |
 | Detail + Chapters | 181 | 0 | 1 | 3 |
 | Reader (image/video) | 138 | 45 | 2 | 0 |
 | Genre + Pag | 155 | 15 | 13 | 2 |
-| Tag + Pag | 67 | 103 | 13 | 2 |
+| Tag + Pag | 68 | 102 | 13 | 2 |
 | Author + Pag | 19 | 7 | 159 | 0 |
 | Artist + Pag | 21 | 4 | 160 | 0 |
 
@@ -59,15 +59,11 @@ Perbaikan berurutan: 🚫 klaim palsu → ✖️ kritis → ✖️ genre/tag →
   - genre: features.contentByTag=true tapi route/selector tidak ada
   - tag: features.contentByTag=true tapi route/selector tidak ada
 
-### 2. ✖️ Kritis - fitur inti rusak (17 config)
+### 2. ✖️ Kritis - fitur inti rusak (16 config)
 
 - **anichin** (`config/id/anichin-config.json`) - kolom: search_pag
   - search+pagination: list tanpa blok pagination
   - reader: reader.video declared, playback unverified (no HLS/MP4 evidence recorded in notes)
-- **komiku** (`config/id/komiku-config.json`) - kolom: search_pag
-  - home+total: pagination hanya punya `next` - total halaman tidak terbaca
-  - search+pagination: list tanpa blok pagination
-  - tag: config tanpa tagSearch - kemungkinan memakai route genre
 - **nekopoirn** (`config/id/nekopoirn-config.json`) - kolom: search_pag
   - search+pagination: list tanpa blok pagination
   - genre: features.contentByTag=false - fitur tag/genre dimatikan
@@ -216,7 +212,7 @@ Author/artist route jarang dideklarasikan - ini statistik, **bukan** daftar issu
 | 14 | `config/id/komikdewasa-config.json`<br>https://komikdewasa.mom | ✅ `/` | ⚠️ `/page/{page}/` (next-only) | ✅ `/?s={query}&paged={page}` | ⚠️ `/page/{page}/?s={query}` (next-only) | ✅ listed `/komik/{id}/` | ✅ image | ✅ `/genres/{tag}/` +pag | ⚠️ via genre route | ✖️ | ✖️ | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search+total: pagination hanya punya `next` - total halaman tidak terbaca<br>tag: config tanpa tagSearch - kemungkinan memakai route genre<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |
 | 15 | `config/id/komikindo-config.json`<br>https://s1.komikindo.ceo | ✅ `/komik-terbaru/` | ✅ `/komik-terbaru/page/{page}/` | ✅ `/?s={query}` | ✅ `/page/{page}/?s={query}` | ✅ `/komik/{id}/` | ✅ image | ✅ `/genres/{tag}/` +pag | ⚠️ via genre route | ✖️ | ✖️ | tag: config tanpa tagSearch - kemungkinan memakai route genre<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist<br>2026-12-26 live: home 40/40 pass on k3-* theme; detail cover .thumb img failed on two sampled redesigned pages (follow-up); fixed detail coverUrl (.ks-cover img[itemprop='image contentUrl'], .ks-cover img; HTTP 200 image/jpeg) and detail tags (.ks-genres a[href*='/genres/']) verified on mermaid-trap (3 genres, 17 ch, reader 77 imgs) and eleceed (3 genres, 433 ch)<br>live 2026-12-28: baseUrl rotated to https://s1.komikindo.ceo (komikindo.sh 301s to the komikindo.to bookcard shell, whose detail page diverts the chapter list to s1; s1 serves the k3 theme) - validator home/search/pagination pass; curl SSR detail 580 chapters, reader page 50 imgs (image loads not probed) |
 | 16 | `config/id/komiktap-config.json`<br>https://ktapk.org | ✅ `/api/v2/catalog/comics?page={page}&perPage=20&orderBy=l…` (API) | ✅ `/api/v2/catalog/comics?page={page}&perPage=20&orderBy=l…` (API+total) | ✅ `/api/v2/catalog/comics?search={query}&page={page}&perPa…` (API) | ✅ `/api/v2/catalog/comics?search={query}&page={page}&perPa…` (API+total) | ✅ listed `/api/v2/catalog/comics/{id}` | ✅ image (API) | ✅ `/api/v2/catalog/genres/{tagId}?page={pa…` API+pag | ✅ via-search | ✖️ | ✖️ | author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |
-| 17 | `config/id/komiku-config.json`<br>https://komiku.org | ✅ `https://api.komiku.org/manga/` | ⚠️ `https://api.komiku.org/manga/page/{page}/` (next-only) | ✅ `https://api.komiku.org/?post_type=manga&s={query}` | ✖️ tanpa pagination | ✅ listed `https://komiku.org/manga/{id}/` | ✅ image | ✅ `https://api.komiku.org/genre/{tag}/` +pag | ⚠️ via genre route | ✖️ | ✖️ | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search+pagination: list tanpa blok pagination<br>tag: config tanpa tagSearch - kemungkinan memakai route genre<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist |
+| 17 | `config/id/komiku-config.json`<br>https://komiku.to | ✅ `/comics?view=list&page={page}` (API) | ✅ `/comics?view=list&page={page}` (API+total) | ✅ `/search?q={query}&page={page}` (API) | ✅ `/search?q={query}&page={page}` (API+total) | ✅ listed `/manga/{id}` | ✅ image | ✅ `/comics?view=list&genre={tag}&page={page}` API+pag | ✅ `/comics?view=list&tema={tag}&page={page}` API+pag | ✖️ | ✖️ | author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist<br>live 2026-12-30: migrated 1.0.9→1.0.10 to komiku.to (Orca Browser verified, tabs closed/empty); listing HTML is CSR-only so lists use JSON API (24/page + total), detail/reader SSR HTML, chapters JSON ascending all (392 sampled on black-clover), reader `[data-page] img` pages on dual hosts (`img.mangaku.top` legacy 52 sampled + `img.komiku.to` new chapters 112/85/17 sampled in Codex review round 1); legacy `?s=` ignored by new site; author/artist honestly unsupported (no author field in detail dl, API `creator` null sampled); genre/tema taps typed via `navigation.tagQueryMapping` mode=name (`genre:`/`tag:` prefixes) |
 | 18 | `config/id/lk21-config.json`<br>https://lk21layarkaca21.cam | ✅ `/` | ✅ `/page/{page}/` | ✅ `/page/{page}/?s={query}` | ✅ `/page/{page}/?s={query}` | ✅ listed `/{id}/` | ⚠️ 🎥 video (declared; unverified) | ✅ `/genre/{tag}/` +pag | ✅ `/genre/{tag}/` +pag | ✖️ | ✅ `/cast/{tag}/` +pag | reader: reader.video declared, playback unverified (no HLS/MP4 evidence recorded in notes)<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author |
 | 19 | `config/id/mangaread-config.json`<br>https://www.mangaread.org | ✅ `/` | ⚠️ `/page/{page}/` (next-only) | ✅ `/?s={query}&post_type=wp-manga` | ⚠️ `/page/{page}/?s={query}&post_type=wp-manga` (next-only) | ✅ listed `/manga/{id}/` | ✅ image (chapterDataScript) | ✅ `/genres/{tag}/` +pag | ⚠️ via genre route | ⚠️ `/m-author/{tag}/` | ⚠️ `/artist/{tag}/` | home+total: pagination hanya punya `next` - total halaman tidak terbaca<br>search+total: pagination hanya punya `next` - total halaman tidak terbaca<br>tag: config tanpa tagSearch - kemungkinan memakai route genre<br>author: route authorSearch ada tapi authorSearchPage hilang<br>artist: route artistSearch ada tapi artistSearchPage hilang |
 | 20 | `config/id/nekopoi-config.json`<br>https://nekopoi.care | ✅ `/` | ✅ `/page/{page}/` | ✅ `/search/{query}` | ✅ `/search/{query}/page/{page}/` | ✅ listed `/{id}/` | ⚠️ 🎥 video (webviewSniff + fallbackToPage; my3cloud 200 DoodStream, playmogo 403 CF) | ✖️ nonaktif | ✖️ nonaktif | ✖️ | ✖️ | genre: /genres/{tag}/ lists /hentai/{slug}/ series pages without direct player iframe so features.contentByTag=false<br>tag: features.contentByTag=false<br>author: tidak ada authorSearch dan tanpa tagQueryMapping.author<br>artist: tidak ada artistSearch dan tanpa tagQueryMapping.artist<br>live: Orca Browser 2026-12-26 home/page2/search/searchPage verified (no CF on nekopoi.care, tabs closed), 10 cards/page overlap 0, pagination links reach 959; episode detail SSR curl 200 (Orca Browser goto bounced to /search/naruto); reader embeds my3cloud.com (HTTP 200 DoodStream) and playmogo.com (HTTP 403 cf-mitigated challenge, no CF bypass performed); extraAdHosts blocks sufae.com/tsyndicate.com/a-ads.com/bvtpk.com/ueuee.com; download=false pending Android verification |

@@ -1,16 +1,17 @@
 {
   "source": "komiku",
   "idType": "slug",
-  "version": "1.0.9",
+  "version": "1.0.10",
+  "schemaVersion": "2.0",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "configUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/config/id/komiku-config.json",
-  "baseUrl": "https://komiku.org",
+  "baseUrl": "https://komiku.to",
   "ui": {
     "displayName": "Komiku",
     "iconPath": "./images/komiku.png",
     "brandColor": "#4164b2",
-    "openInBrowserUrl": "https://komiku.org",
+    "openInBrowserUrl": "https://komiku.to",
     "exposure": "sfw",
     "contentMode": "read",
     "languages": [
@@ -18,182 +19,147 @@
     ]
   },
   "network": {
-    "requiresBypass": true,
+    "requiresBypass": false,
     "headers": {
       "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json,*/*;q=0.8",
       "Accept-Language": "id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7",
-      "Referer": "https://komiku.org/"
+      "Referer": "https://komiku.to/"
     },
+    "allowedHosts": [
+      "komiku.to",
+      "image.komiku.to",
+      "img.komiku.to",
+      "thumbnail.komiku.to",
+      "img.mangaku.top"
+    ],
     "rateLimit": {
       "enabled": true,
       "requestsPerSecond": 1,
       "maxConcurrentRequests": 2
     }
   },
+  "api": {
+    "enabled": true,
+    "url": "https://komiku.to/api",
+    "endpoints": {
+      "latest": "/comics?view=list&page={page}",
+      "allGalleries": "/comics?view=list&page={page}",
+      "search": "/search?q={query}&page={page}",
+      "genreSearch": "/comics?view=list&genre={tag}&page={page}",
+      "tagSearch": "/comics?view=list&tema={tag}&page={page}"
+    },
+    "list": {
+      "items": "$.items[*]",
+      "pagination": {
+        "currentPage": {
+          "path": "$.page"
+        },
+        "limit": {
+          "path": "$.per_page"
+        },
+        "total": {
+          "path": "$.total"
+        }
+      },
+      "fields": {
+        "id": {
+          "selector": "$.slug"
+        },
+        "title": {
+          "transform": "cleanText",
+          "selector": "$.title"
+        },
+        "coverUrl": {
+          "selector": "$.thumbnail.variants.*"
+        }
+      }
+    }
+  },
   "scraper": {
     "enabled": true,
     "urlPatterns": {
-      "home": {
-        "url": "https://api.komiku.org/manga/",
-        "list": {
-          "container": ".bge",
-          "fields": {
-            "id": {
-              "selector": ".bgei a, .kan a",
-              "attribute": "href",
-              "transform": "slug"
-            },
-            "title": {
-              "transform": "cleanText",
-              "selector": ".kan h3"
-            },
-            "coverUrl": {
-              "selector": ".bgei img",
-              "attribute": "src"
-            },
-            "latestChapter": {
-              "selector": ".new1 a span:last-child"
-            },
-            "views": {
-              "selector": ".new1"
-            },
-            "uploadDate": {
-              "selector": ".judul2",
-              "optional": true
-            }
-          },
-          "pagination": {
-            "next": "span[hx-get]"
-          }
-        }
-      },
-      "homePage": {
-        "url": "https://api.komiku.org/manga/page/{page}/",
-        "inherits": "home"
-      },
-      "search": {
-        "url": "https://api.komiku.org/?post_type=manga&s={query}",
-        "list": {
-          "container": ".bge",
-          "fields": {
-            "id": {
-              "selector": ".bgei a, .kan a",
-              "attribute": "href",
-              "transform": "slug"
-            },
-            "title": {
-              "transform": "cleanText",
-              "selector": ".kan h3"
-            },
-            "coverUrl": {
-              "selector": ".bgei img",
-              "attribute": "src"
-            },
-            "uploadDate": {
-              "selector": ".judul2",
-              "optional": true
-            },
-            "latestChapter": {
-              "selector": ".new1 a span:last-child"
-            },
-            "views": {
-              "selector": ".new1"
-            }
-          }
-        }
-      },
-      "genreSearch": {
-        "url": "https://api.komiku.org/genre/{tag}/",
-        "inherits": "home",
-        "list": {
-          "pagination": {
-            "mode": "paged"
-          }
-        }
-      },
-      "genreSearchPage": {
-        "url": "https://api.komiku.org/genre/{tag}/page/{page}/",
-        "inherits": "home",
-        "list": {
-          "pagination": {
-            "mode": "paged"
-          }
-        }
-      },
-      "detail": "https://komiku.org/manga/{id}/",
-      "chapter": "https://komiku.org/{id}/"
+      "detail": "/manga/{id}",
+      "chapter": "/{id}"
     },
     "selectors": {
       "detail": {
         "fields": {
           "title": {
             "transform": "cleanText",
-            "selector": "h1 span[itemprop='name']"
+            "selector": "h1#comic-title",
+            "regex": "^(?:Komik\\s+)?(.+)$"
           },
           "coverUrl": {
-            "selector": "img[itemprop='image']",
-            "attribute": "src"
+            "selector": "meta[property='og:image']",
+            "attribute": "content"
           },
           "alternativeTitle": {
-            "selector": ".j2"
+            "selector": "p[data-alt-titles] span"
           },
           "type": {
-            "selector": "table.inftable tr:contains('Tipe:') td:nth-child(2)"
+            "selector": "a[href^='/tipe/']"
           },
-          "author": {
-            "selector": "table.inftable tr:contains('Author:') td:nth-child(2)",
-            "multi": true,
-            "extractTagObjects": true,
-            "tagType": "author"
-          },
-          "status": {
-            "selector": "table.inftable tr:contains('Status:') td:nth-child(2)"
-          },
-          "rating": {
-            "selector": "table.inftable tr:contains('Rating:') td:nth-child(2)"
-          },
-          "views": {
-            "selector": "table.inftable tr:contains('Pembaca:') td:nth-child(2)"
+          "synopsis": {
+            "selector": "[data-summary-text]"
           },
           "tags": {
-            "selector": "table.inftable ul.genre li.genre a",
+            "selector": "dd a[href^='/genre/']",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre"
+          },
+          "themes": {
+            "selector": "dd a[href^='/tema/']",
             "multi": true,
             "extractTagObjects": true,
             "tagType": "tag"
-          },
-          "synopsis": {
-            "selector": "p.desc[itemprop='description']"
           }
         },
         "chapters": {
-          "container": "tr[itemprop='itemListElement']",
+          "mode": "json",
+          "url": "/api/comics/{id}/chapters",
+          "itemsPath": "chapters",
           "fields": {
             "id": {
-              "selector": "td.judulseries a",
-              "attribute": "href",
-              "transform": "slug"
+              "path": "slug",
+              "template": "{id}-{slug}"
             },
             "title": {
-              "transform": "cleanText",
-              "selector": "td.judulseries a span[itemprop='name']"
+              "path": "number",
+              "template": "Chapter {number}",
+              "transform": "cleanText"
+            },
+            "url": {
+              "path": "slug",
+              "template": "/{id}-{slug}"
             },
             "date": {
-              "selector": "td.tanggalseries"
+              "path": "published_at"
             }
           }
         }
       },
       "reader": {
-        "container": "#Baca_Komik",
+        "container": "main",
         "images": {
-          "selector": "img.klazy, img.ww",
+          "selector": "[data-page] img",
           "attribute": "src"
         },
         "nav": {
-          "next": ".toolbar a.btn[aria-label='Next']",
-          "prev": ".toolbar a.btn[aria-label='Prev']"
+          "next": "a[aria-label^='Berikutnya']",
+          "prev": "a[aria-label^='Sebelumnya']"
         }
+      }
+    }
+  },
+  "navigation": {
+    "tagQueryMapping": {
+      "genre": {
+        "mode": "name"
+      },
+      "tag": {
+        "mode": "name"
       }
     }
   },
@@ -201,14 +167,20 @@
     "urlPattern": "search",
     "params": {
       "query": {
-        "queryParam": "s",
+        "queryParam": "q",
         "type": "text",
         "placeholder": "Cari manga, manhwa, manhua..."
+      },
+      "page": {
+        "queryParam": "page",
+        "type": "page"
       }
     }
   },
   "contentIdPattern": "/manga/([^/]+)",
   "features": {
+    "search": true,
+    "contentByTag": true,
     "comments": false,
     "related": false,
     "download": true,
@@ -217,5 +189,6 @@
     "generatePdf": true,
     "offlineMode": true,
     "advancedSearch": true
-  }
+  },
+  "notes": "1.0.10 (Item 329 migration, Orca Browser live-verified 2026-12-30; Codex review rounds 1-2 fixes applied; PATCH bump per AGENTS.md versioning rule): komiku.org rotated to komiku.to (301) with a completely new SvelteKit layout; api.komiku.org/manga/{slug}/ detail returns 200 EMPTY (0 bytes), so no route points at the legacy api host. Listing HTML routes (/pustaka, /search, /genre/{tag}, /tema/{tag}) are CSR shells (SSR HTML has no cards) — home/search/genre/tema lists therefore use the site JSON API via schale-network pattern (api.list + HTML detail/reader): home GET /api/comics?view=list&page=N (24/page, total 8156 sampled), search /api/search?q={query}&page=N (q min 2 chars; page2 distinct), genre facet endpoints.genreSearch (&genre={tag}, total filtered 4231 for action), tema facet endpoints.tagSearch (&tema={tag}, 2632 for fantasy) — endpoint keys use genreSearch/tagSearch because the app GenericRestAdapter/content_by_tag routing looks up exactly those names (nhasixapp content_by_tag_screen.dart apiEndpoints.containsKey('genreSearch'/'tagSearch')); legacy genres/tagsSearch keys were ignored by the adapter and fell back to q= search, which the site rejects without a query. navigation.tagQueryMapping genre/tag mode=name is required on top: DetailTagQueryResolver otherwise emits a plain name (its genre path only checks scraper.urlPatterns, absent here), which the content-by-tag screen types as plain tag, collapsing genre taps onto the tema endpoint; mode=name makes the resolver emit genre:/tag: prefixed queries that the screen parses into correctly typed FilterItems routed to endpoints.genreSearch/tagSearch respectively. Cover variants map has exactly one key w{width} per item, so coverUrl selector $.thumbnail.variants.* takes the sole value (canary_lib.jget bare-* support added; nhasixapp json_path 0.9.0 map wildcard + first-match confirmed in review). Detail/reader HTML is SSR: h1#comic-title carries a 'Komik ' prefix stripped by regex group 1 (fallback keeps full text), cover meta og:image (image.komiku.to), synopsis [data-summary-text], genre tags dd a[href^='/genre/'] with tagType genre plus tema links dd a[href^='/tema/'] exported as field 'themes' with tagType 'tag' (footer genre mega-list excluded; app merges every extractTagObjects field into tagObjects typed by tagType, so tema taps route to endpoints.tagSearch — this is the configured Tema entry point justifying the Tag facet), alternativeTitle p[data-alt-titles] span (first match wins over the ellipsis button span). Chapters: detail SSR embeds only the newest ~60 rows and lazy-loads the rest on scroll, so chapters use mode json GET /api/comics/{id}/chapters (all chapters ascending number 1..N, sample 392 entries 1-393 except 363; order/sort params ignored by the API; nhasixapp presenter infers ascending order); chapter id/url compose {slug}-chapter-{n} at root /{id}. Reader: page images are [data-page] img @src on TWO hosts by chapter age — legacy img.mangaku.top (52 pages black-clover ch1) and new img.komiku.to WebP (112 pages the-lords-coins-arent-decreasing ch233, 85 legend-of-star-general ch417, 17 tougen-anki ch288 sampled in review; HTTP 200 with and without Referer) — host-filtered mangaku-only selector extracted ZERO pages on new chapters, so the selector is host-agnostic [data-page] img; nav a[aria-label^='Berikutnya'/'Sebelumnya']; hosts image.komiku.to + img.komiku.to + thumbnail.komiku.to + img.mangaku.top in network.allowedHosts; requiresBypass false (API/SSR direct 200, no CF challenge observed in Orca Browser). No author/artist: detail dl has no author/artist rows (only 'Diunggah oleh' uploader) and comic.creator is null on sampled titles; no authorSearch/artistSearch declared. Legacy ?s= query is ignored by the new site (home returned) — search only via /search?q= / /api/search. Related ('Komik Serupa' aside) not wired: features.related stays false."
 }

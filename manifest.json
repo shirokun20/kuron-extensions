@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-30T19:19:05.623748+07:00",
+    "lastUpdated": "2026-12-30T19:38:08.996295+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -445,28 +445,29 @@
         },
         {
             "id": "komiku",
-            "version": "1.0.9",
+            "version": "1.0.10",
             "url": "config/id/komiku-config.json",
             "meta": {
                 "displayName": "Komiku",
-                "description": "Manga reader for komiku.id",
+                "description": "Manga reader for komiku.to",
                 "iconUrl": "images/komiku.png",
                 "contentType": "manga",
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
-                "bypassStatus": "lazy",
-                "requiresBypass": true,
+                "sizeKb": 9,
+                "bypassStatus": "none",
+                "requiresBypass": false,
                 "exposure": "sfw",
                 "contentMode": "read",
                 "languages": [
                     "id"
                 ],
-                "supportsSearch": false
+                "supportsSearch": true,
+                "schemaVersion": "2.0"
             },
-            "checksum": "227850e43e2a6d353a7098c156752494272d404a791ddf30b900602d13a3eaa8",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "4b137cd941a6bb99a01253039aa0f5256be5a0f2ffb672c9663e92c80143c4b5",
+            "updatedAt": "2026-12-30T19:38:08.996295+07:00"
         },
         {
             "id": "lk21",

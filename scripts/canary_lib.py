@@ -966,7 +966,10 @@ def jget(obj, path, default=None):
         want_list = part.endswith("[*]")
         part = part[:-3] if want_list else part
         if isinstance(cur, dict):
-            cur = cur.get(part)
+            # Bare "*" segment (e.g. $.thumbnail.variants.*): single-variant
+            # maps keyed by an unstable name (w{width}) resolve to the first
+            # value in insertion order.
+            cur = next(iter(cur.values()), None) if part == "*" else cur.get(part)
         else:
             return default
         if want_list:
