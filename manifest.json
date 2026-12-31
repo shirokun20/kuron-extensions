@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-31T09:37:50.254679+07:00",
+    "lastUpdated": "2026-12-31T09:50:44.989383+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1688,7 +1688,7 @@
         },
         {
             "id": "hdongman",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/hdongman-config.json",
             "meta": {
                 "displayName": "Hdongman",
@@ -1707,12 +1707,12 @@
                     "en"
                 ],
                 "schemaVersion": "2.0",
-                "sizeKb": 11,
+                "sizeKb": 12,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "updatedAt": "2026-12-30T23:59:55.117823+07:00",
-            "checksum": "f0a2e203b5229140561266f83882df7c6ef85f5b5ab192054bd5113975b60087"
+            "updatedAt": "2026-12-31T09:50:44.989383+07:00",
+            "checksum": "bfc447d00be20608de8a796dd7ea30fd5505727499a01e10d161c74bf09cd425"
         },
         {
             "id": "hentai3",
