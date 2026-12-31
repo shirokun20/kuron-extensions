@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-31T10:13:29.875189+07:00",
+    "lastUpdated": "2026-12-31T17:14:31.130312+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1801,7 +1801,7 @@
         },
         {
             "id": "hentaicity",
-            "version": "1.0.0",
+            "version": "1.0.3",
             "url": "config/en/hentaicity-config.json",
             "meta": {
                 "displayName": "HentaiCity",
@@ -1811,7 +1811,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 8,
+                "sizeKb": 12,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "supportsSearch": true,
@@ -1824,8 +1824,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "updatedAt": "2026-12-30T21:33:14.356038+07:00",
-            "checksum": "a18aa7577a3d0721f692c249036ceb176feb449af3561079f06d3e2942e5ab2b"
+            "updatedAt": "2026-12-31T17:14:31.130312+07:00",
+            "checksum": "19f51a417bc8772fd284369e291df759db3f5e103e82132b34037d3ba27f3d2c"
         },
         {
             "id": "hentaienvy",
@@ -1906,7 +1906,7 @@
         },
         {
             "id": "hentaifreak",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/hentaifreak-config.json",
             "meta": {
                 "displayName": "Hentai Freak",
@@ -1929,8 +1929,8 @@
                 "bypassStatus": "lazy",
                 "requiresBypass": true
             },
-            "updatedAt": "2026-12-30T22:05:49.831186+07:00",
-            "checksum": "abdd196398e9bfba975e988c8b371b014e0c070a3792cb9dd31f149e32da2828"
+            "updatedAt": "2026-12-31T16:55:37.956328+07:00",
+            "checksum": "11e0436eaef16a169ab5aebf63398f6fd579c43a54dd73ac1d2040ce257790ba"
         },
         {
             "id": "hentaigasm",
@@ -2302,7 +2302,7 @@
         },
         {
             "id": "hentaitv",
-            "version": "1.0.3",
+            "version": "1.0.5",
             "url": "config/en/hentaitv-config.json",
             "meta": {
                 "displayName": "Hentai.tv",
@@ -2312,7 +2312,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -2325,8 +2325,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "9010c7c8a0f5e2815ab9ecaa188565f65ec497a89804276d62c0e8e239fdcdf7",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "7c081fe2a283dface3f0b4129d776a4c68d45617feb835a1597b0258eec09b6f",
+            "updatedAt": "2026-12-31T17:07:15.410577+07:00"
         },
         {
             "id": "hentaiworld",
@@ -4761,7 +4761,7 @@
         },
         {
             "id": "yeshex",
-            "version": "1.0.4",
+            "version": "1.0.6",
             "url": "config/ch/yeshex-config.json",
             "meta": {
                 "displayName": "Yeshex",
@@ -4771,7 +4771,7 @@
                 "language": "ch",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 8,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "poster",
@@ -4784,8 +4784,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "a52edb7b05088d4ae281a06374c073a2d20d62c60e000278f021518f073e8720",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "639f4c3b662292168b3453d7b284ca34323b920d98d194cd3cf6ea4888940a1f",
+            "updatedAt": "2026-12-31T17:07:15.410577+07:00"
         },
         {
             "id": "beauty3600000",

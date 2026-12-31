@@ -117,6 +117,11 @@
             "title": {
               "selector": ".module-poster-item-title",
               "transform": "cleanText"
+            },
+            "duration": {
+              "selector": ".time",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)",
+              "transform": "cleanText"
             }
           }
         },
@@ -149,6 +154,11 @@
             "title": {
               "selector": ".module-poster-item-title",
               "transform": "cleanText"
+            },
+            "duration": {
+              "selector": ".time",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)",
+              "transform": "cleanText"
             }
           },
           "pagination": {
@@ -177,6 +187,11 @@
             },
             "title": {
               "selector": ".module-poster-item-title",
+              "transform": "cleanText"
+            },
+            "duration": {
+              "selector": ".time",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)",
               "transform": "cleanText"
             }
           }
@@ -209,6 +224,11 @@
             },
             "title": {
               "selector": ".module-poster-item-title",
+              "transform": "cleanText"
+            },
+            "duration": {
+              "selector": ".time",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)",
               "transform": "cleanText"
             }
           }
@@ -243,5 +263,6 @@
       "zh"
     ]
   },
-  "version": "1.0.4"
+  "version": "1.0.6",
+  "notes": "1.0.5 (2026-12-31): added list duration from card .time (live-verified in Orca Browser, own tab only, closed after, tab list empty; no CAPTCHA/CF bypassed), present as mm:ss on video/anime/audio cards on /filter/1.html and search. Creator audit: detail pages (AI short-drama id 618499 and movie id 618308 sampled in Orca Browser) expose only classification/genre rows in div.dinfo; no author, actor, director, studio, or uploader links exist in live detail DOM, so no creator field or archive route was added (never invented). 1.0.6 (2026-12-31): review round 1 caught that pure-numeric .time badges on movie cards (e.g. 24, 126 seen on search for the Death Note title) would be parsed by the app as seconds and rendered as false runtimes (0:24, 2:06), and series cards show an episode count (e.g. 3 eps) in the same element; guarded every list duration field with a colon-only regex capture (\\d{1,3}:\\d{2}(:\\d{2})?) so only true mm:ss/hh:mm:ss badges surface and numeric/count badges extract null."
 }

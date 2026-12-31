@@ -2,7 +2,7 @@
   "source": "hentaitv",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentai.tv",
@@ -75,6 +75,9 @@
         "tags": {
           "selector": "$.tags[*]",
           "multi": true
+        },
+        "duration": {
+          "selector": "$.duration"
         }
       }
     }
@@ -101,6 +104,10 @@
             "multi": true,
             "extractTagObjects": true,
             "tagType": "genre",
+            "transform": "cleanText"
+          },
+          "studio": {
+            "selector": ".info-v.accent-text",
             "transform": "cleanText"
           }
         },
@@ -159,5 +166,6 @@
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "1.0.4 (2026-12-31): added api.list duration from $.duration (mm:ss string in the browse payload, live-verified by curl on pages 1 and 3: present on every sampled video, always matching hh:mm:ss or mm:ss colon form; Orca Browser detail re-verified, own tab only, closed after, tab list empty; no CAPTCHA/CF bypassed). Creator audit: the payload also carries $.brand (studio name, e.g. T Rex) and the browse API ignores brand/studio/genre-name filter params (total and first items unchanged under brand=T Rex, brand=t-rex, studio=T Rex probes). 1.0.5 (2026-12-31): review round 1 corrected the 1.0.4 audit above — brand is not API-only: the live detail meta block displays an unlinked Brand cell (e.g. BRAND / T Rex on Sakura Saku Chiru Hanabira Episode 2, verified in Orca Browser; the cell is .info-cell > .info-v.accent-text, the only accent-text cell among Brand/Quality/Rating/Year/Language/Release date). Wired it as detail.fields.studio (plain text, cleanText); no studioSearch route exists because the browse API ignores every brand/studio filter probe (total 3515 and first-page IDs unchanged), so the pill renders inert/dashed by design until the site exposes a brand archive — never invented."
 }
