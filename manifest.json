@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-31T09:25:25.726297+07:00",
+    "lastUpdated": "2026-12-31T09:37:50.254679+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1078,7 +1078,7 @@
         },
         {
             "id": "aniporn",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/en/aniporn-config.json",
             "meta": {
                 "displayName": "AniPorn",
@@ -1097,12 +1097,12 @@
                     "en"
                 ],
                 "schemaVersion": "2.0",
-                "sizeKb": 11,
+                "sizeKb": 13,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "updatedAt": "2026-12-31T08:14:04.017969+07:00",
-            "checksum": "592ff3c3a17abf98835d4732cc4affe574e39a89fd7db2d57344f1394dea4533"
+            "updatedAt": "2026-12-31T09:37:50.254679+07:00",
+            "checksum": "0f99215f1503fa5190d78e969d8519c89df32dcef58d40d60cb0bd271e696b6d"
         },
         {
             "id": "anisascansin",
