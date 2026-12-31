@@ -2,10 +2,11 @@
   "source": "hentaihaven",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaihaven.xxx",
+  "notes": "1.0.6 (2026-12-31): creator (studio) route verified live in Orca Browser - detail author links main a[href*=/studio/] (extractTagObjects, tagType author; e.g. XTER on /watch/my-mother/, T-REX on trending titles); authorSearch /studio/{tag}/ inherits home list (main div.block, 20 cards/page) and authorSearchPage /studio/{tag}/page/{page}/ (t-rex page1 vs page2 distinct first ids, site pagination links /studio/t-rex/page/2/).",
   "ui": {
     "displayName": "HentaiHaven",
     "brandColor": "#FF003C",
@@ -88,6 +89,14 @@
       },
       "tagSearchPage": {
         "url": "/series/{tag}/page/{page}/",
+        "inherits": "home"
+      },
+      "authorSearch": {
+        "url": "/studio/{tag}/",
+        "inherits": "home"
+      },
+      "authorSearchPage": {
+        "url": "/studio/{tag}/page/{page}/",
         "inherits": "home"
       },
       "detail": "/watch/{id}/",

@@ -2,11 +2,11 @@
   "source": "iwara",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "enabled": true,
   "defaultLanguage": "global",
   "baseUrl": "https://api.iwara.tv",
-  "notes": "Live probe 2026-12-11: api.iwara.tv switches catalog by X-Site header (www.iwara.tv for MMD/3D vs www.iwara.ai for AI videos). Referer stays https://www.iwara.ai/ because https://www.iwara.tv/ Referer triggers Cloudflare 403.",
+  "notes": "Live probe 2026-12-11: api.iwara.tv switches catalog by X-Site header (www.iwara.tv for MMD/3D vs www.iwara.ai for AI videos). Referer stays https://www.iwara.ai/ because https://www.iwara.tv/ Referer triggers Cloudflare 403. 1.1.6 (2026-12-31): creator route verified live in Orca Browser + API - detail $.user{name,id,username} via api.detail.tagRelations (namePath name, idPath id, tagType artist, appendToArtists) feeds navigation.tagQueryMapping.artist (rawParam user, valueSource tagId, valueSuffix &type=videos, uuid requiredPattern) which the REST adapter resolves onto allGalleries /{type}?sort=date&page={page}&limit=32 (startPage 0, search endpoint untouched; an api.endpoints.artistSearch key is ignored by the adapter and was removed); GET /videos?sort=date&user=<uuid>&type=videos verified on the tv catalog (amdiwara 4158e1c7-ca35-4365-9af7-1a97f9202e05: 47 distinct, page0 32 + page1 15; salmina ca60ae89-340b-48a8-8a64-4b8197f238e7 likewise only her own videos; frontend /profile/amdiwara/videos ids match); user=<name> returns 0 and /search without query returns HTTP 500, so the uuid tagId is required; route+API verified live, on-device tap pending.",
   "ui": {
     "displayName": "Iwara",
     "description": "Iwara MMD/3D video catalog with paginated browse, video search, tag filter, detail and signed multi-resolution MP4 playback",
@@ -124,6 +124,17 @@
       "idPrefixFromType": true
     },
     "detail": {
+      "tagRelations": {
+        "mappings": [
+          {
+            "sourcePath": "$.user",
+            "tagType": "artist",
+            "namePath": "name",
+            "idPath": "id",
+            "appendToArtists": true
+          }
+        ]
+      },
       "fields": {
         "id": {
           "selector": "$.id"
@@ -201,6 +212,17 @@
     },
     "defaultParams": {
       "type": "videos"
+    }
+  },
+  "navigation": {
+    "tagQueryMapping": {
+      "artist": {
+        "mode": "rawParam",
+        "param": "user",
+        "valueSource": "tagId",
+        "valueSuffix": "&type=videos",
+        "requiredPattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+      }
     }
   },
   "searchForm": {

@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-31T08:14:04.017969+07:00",
+    "lastUpdated": "2026-12-31T09:25:25.726297+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1962,7 +1962,7 @@
         },
         {
             "id": "hentaihaven",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/hentaihaven-config.json",
             "meta": {
                 "displayName": "HentaiHaven",
@@ -1972,7 +1972,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
                 "videoLayout": "tube",
@@ -1985,8 +1985,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "7cfb900729b7f0b8bd6c1ad9b6908cc154c6aca7d9d2f2fe7bf8eb8ef29e1c93",
-            "updatedAt": "2026-12-20T09:38:34.516349+07:00"
+            "checksum": "8c06a1d2896fdb1f7bfea3711d2be90739b3149575a7e810e5c6089f6407f19e",
+            "updatedAt": "2026-12-31T09:19:19.297621+07:00"
         },
         {
             "id": "hentaikun",
@@ -2542,7 +2542,7 @@
         },
         {
             "id": "jable",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/jable-config.json",
             "meta": {
                 "displayName": "Jable.tv",
@@ -2552,7 +2552,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 8,
+                "sizeKb": 9,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
                 "videoLayout": "tube",
@@ -2565,8 +2565,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "f2a4110bc17343e211d4e33f0209d2d9e48cc5445afd315a29d8cfae027b616c",
-            "updatedAt": "2026-12-24T01:21:46.575975+07:00"
+            "checksum": "1dbb842cad55f754d26ca3e7b1afa2e687a99e9b1a02278dc8ba3e1076198ca5",
+            "updatedAt": "2026-12-31T09:25:25.726297+07:00"
         },
         {
             "id": "kingofshojo",
@@ -4941,10 +4941,10 @@
         },
         {
             "id": "iwara",
-            "version": "1.1.5",
+            "version": "1.1.6",
             "url": "config/global/iwara-config.json",
             "meta": {
-                "sizeKb": 7,
+                "sizeKb": 8,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -4964,15 +4964,15 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "cde8f35434b626731e60fd6078d00055471ae3eb9f94297a5885b231c7984158",
-            "updatedAt": "2026-12-18T01:00:29.024921+07:00"
+            "checksum": "3f639131d8a45440917b990b2a2872215a9b35349b2b6c8b079b4963c97ef39f",
+            "updatedAt": "2026-12-31T09:25:25.726297+07:00"
         },
         {
             "id": "iwaraai",
-            "version": "1.1.5",
+            "version": "1.1.6",
             "url": "config/global/iwaraai-config.json",
             "meta": {
-                "sizeKb": 7,
+                "sizeKb": 8,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -4992,8 +4992,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "eed23d8ddda534981bf406e9ddde24bf5fa68dde924035b641360f9accc49530",
-            "updatedAt": "2026-12-18T01:00:29.024921+07:00"
+            "checksum": "6e8abdd3048c78f2a5a5e7b36e1b4615ca723285dd8e9be6b58b426f692b2504",
+            "updatedAt": "2026-12-31T09:25:25.726297+07:00"
         },
         {
             "id": "javguru",
