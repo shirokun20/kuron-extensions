@@ -2,7 +2,7 @@
   "source": "hentaitv",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentai.tv",
@@ -43,8 +43,8 @@
     "endpoints": {
       "allGalleries": "/api/browse?page={page}",
       "search": "/api/search?q={query}",
-      "genreSearch": "/api/browse?page={page}&genre={tag}",
-      "tagSearch": "/api/browse?page={page}&genre={tag}"
+      "genreSearch": "/api/browse?page={page}&genres={tag}",
+      "tagSearch": "/api/browse?page={page}&genres={tag}"
     },
     "list": {
       "items": "$.videos[*]",
@@ -104,7 +104,8 @@
             "multi": true,
             "extractTagObjects": true,
             "tagType": "genre",
-            "transform": "cleanText"
+            "transform": "cleanText",
+            "preserveCase": true
           },
           "studio": {
             "selector": ".info-v.accent-text",
@@ -167,5 +168,5 @@
     "supportsAuth": false,
     "contentByTag": true
   },
-  "notes": "1.0.4 (2026-12-31): added api.list duration from $.duration (mm:ss string in the browse payload, live-verified by curl on pages 1 and 3: present on every sampled video, always matching hh:mm:ss or mm:ss colon form; Orca Browser detail re-verified, own tab only, closed after, tab list empty; no CAPTCHA/CF bypassed). Creator audit: the payload also carries $.brand (studio name, e.g. T Rex) and the browse API ignores brand/studio/genre-name filter params (total and first items unchanged under brand=T Rex, brand=t-rex, studio=T Rex probes). 1.0.5 (2026-12-31): review round 1 corrected the 1.0.4 audit above — brand is not API-only: the live detail meta block displays an unlinked Brand cell (e.g. BRAND / T Rex on Sakura Saku Chiru Hanabira Episode 2, verified in Orca Browser; the cell is .info-cell > .info-v.accent-text, the only accent-text cell among Brand/Quality/Rating/Year/Language/Release date). Wired it as detail.fields.studio (plain text, cleanText); no studioSearch route exists because the browse API ignores every brand/studio filter probe (total 3515 and first-page IDs unchanged), so the pill renders inert/dashed by design until the site exposes a brand archive — never invented."
+  "notes": "1.0.4 (2026-12-31): added api.list duration from $.duration (mm:ss string in the browse payload, live-verified by curl on pages 1 and 3: present on every sampled video, always matching hh:mm:ss or mm:ss colon form; Orca Browser detail re-verified, own tab only, closed after, tab list empty; no CAPTCHA/CF bypassed). Creator audit: the payload also carries $.brand (studio name, e.g. T Rex) and the browse API ignores brand/studio/genre-name filter params (total and first items unchanged under brand=T Rex, brand=t-rex, studio=T Rex probes). 1.0.5 (2026-12-31): review round 1 corrected the 1.0.4 audit above — brand is not API-only: the live detail meta block displays an unlinked Brand cell (e.g. BRAND / T Rex on Sakura Saku Chiru Hanabira Episode 2, verified in Orca Browser; the cell is .info-cell > .info-v.accent-text, the only accent-text cell among Brand/Quality/Rating/Year/Language/Release date). Wired it as detail.fields.studio (plain text, cleanText); no studioSearch route exists because the browse API ignores every brand/studio filter probe (total 3515 and first-page IDs unchanged), so the pill renders inert/dashed by design until the site exposes a brand archive — never invented. 1.0.6 (2027-01-01): genre/tag API param fixed genre={tag} -> genres={tag} (the singular param was silently ignored: total stayed 3515 for every probe; genres=Ahegao returns total 433 with disjoint p1/p2, lowercase genres=ahegao returns 0, so exact-case display names are required and genres field gained preserveCase:true; live-verified by curl). Detail Related section exists live (10 side-row buttons) but rows carry no href/id in DOM (slug/title only in the RSC flight payload, no public detail API), so no selectors.related block is wired and features.related stays false rather than shipping empty-id cards."
 }

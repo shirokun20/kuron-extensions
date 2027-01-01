@@ -2,7 +2,7 @@
   "source": "animeidhentai",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://animeidhentai.com",
@@ -45,8 +45,8 @@
     "endpoints": {
       "allGalleries": "/api/browse?page={page}",
       "search": "/api/search?q={query}",
-      "genreSearch": "/api/browse?page={page}&genre={tag}",
-      "tagSearch": "/api/browse?page={page}&genre={tag}"
+      "genreSearch": "/api/browse?page={page}&genres={tag}",
+      "tagSearch": "/api/browse?page={page}&genres={tag}"
     },
     "list": {
       "items": "$.videos[*]",
@@ -103,7 +103,8 @@
             "multi": true,
             "extractTagObjects": true,
             "tagType": "genre",
-            "transform": "cleanText"
+            "transform": "cleanText",
+            "preserveCase": true
           }
         },
         "chapters": {
@@ -119,6 +120,26 @@
               "selector": "self",
               "transform": "cleanText"
             }
+          }
+        }
+      },
+      "related": {
+        "container": ".watch-more section.rail .rail-cell",
+        "fields": {
+          "id": {
+            "selector": "a.card[href]",
+            "attribute": "href",
+            "regex": "/\\d+/([^/?#]+)"
+          },
+          "title": {
+            "selector": ".card-title",
+            "transform": "cleanText",
+            "regex": "^(.+?)(?:\\s*·\\s*EP\\s*\\d+)?$"
+          },
+          "coverUrl": {
+            "selector": ".card-thumb img.poster-img",
+            "attribute": "src",
+            "resolveBase": true
           }
         }
       },
@@ -160,12 +181,12 @@
     "download": true,
     "favorite": true,
     "comments": false,
-    "related": false,
+    "related": true,
     "generatePdf": false,
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
   },
-  "notes": "1.0.4 (2026-12-30): added 1hanime.com and htstreaming.com to network.allowedHosts and reader.video.allowedHosts (aligned with anihentai 1.0.5) and hentaitracking.com to reader.video.extraAdHosts. Verified scope: sampled episode pages embed a nhplayer.com iframe and carry hentaitracking.com ad slots in SSR (also confirmed in Orca Browser); curl-decoding the nhplayer embed payload (base64 vid/s parameters) shows an r2.1hanime.com MP4 and a cdn.htstreaming.com subtitle URL. Playback itself is UNVERIFIED (no player run; the decoded MP4 may be unsigned and return 403 outside the player session per app nhplayer diagnostics), so no playback-success claim is made."
+  "notes": "1.0.4 (2026-12-30): added 1hanime.com and htstreaming.com to network.allowedHosts and reader.video.allowedHosts (aligned with anihentai 1.0.5) and hentaitracking.com to reader.video.extraAdHosts. Verified scope: sampled episode pages embed a nhplayer.com iframe and carry hentaitracking.com ad slots in SSR (also confirmed in Orca Browser); curl-decoding the nhplayer embed payload (base64 vid/s parameters) shows an r2.1hanime.com MP4 and a cdn.htstreaming.com subtitle URL. Playback itself is UNVERIFIED (no player run; the decoded MP4 may be unsigned and return 403 outside the player session per app nhplayer diagnostics), so no playback-success claim is made. 1.0.5 (2027-01-01): genre/tag API param fixed genre={tag} -> genres={tag} (singular param silently ignored, total stayed 3755; genres=Ahegao total 396 disjoint p1/p2, lowercase genres=ahegao = 0, exact-case display names required, genres field gained preserveCase:true; live-verified by curl). Added selectors.related for the live More Like This rail (.watch-more section.rail .rail-cell cards, href /{numericId}/{slug} serving 200, id captured as the slug segment) and set features.related=true."
 }

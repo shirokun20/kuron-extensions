@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2027-01-01T10:59:28.959215+07:00",
+    "lastUpdated": "2027-01-01T11:25:58.535063+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1050,7 +1050,7 @@
         },
         {
             "id": "animeidhentai",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/animeidhentai-config.json",
             "meta": {
                 "displayName": "AnimeIDHentai",
@@ -1060,7 +1060,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -1073,8 +1073,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "3f11295725668d40723fd0e66a8260aeae5581fdcb2c3223be380f164bb5f5e7",
-            "updatedAt": "2026-12-30T19:08:59.824240+07:00"
+            "checksum": "cdff82676f9bb65a02daf7f0071b6473cdad9897d9a946732dfe607a23590406",
+            "updatedAt": "2027-01-01T11:17:25.711380+07:00"
         },
         {
             "id": "aniporn",
@@ -1447,7 +1447,7 @@
         },
         {
             "id": "eporner",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/eporner-config.json",
             "meta": {
                 "displayName": "EPORNER",
@@ -1457,7 +1457,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 16,
+                "sizeKb": 17,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -1470,8 +1470,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "88c779c55833c2736cfb8b5d0cff97efb7421832d4f1a6f28346ddac171020cd",
-            "updatedAt": "2026-12-23T00:53:59.134796+07:00"
+            "checksum": "5052a4434e126aead69ec870cf23cb573fb8fd3c5394c2d3f9be6cab6a8f9366",
+            "updatedAt": "2027-01-01T11:24:41.025872+07:00"
         },
         {
             "id": "erodrama",
@@ -2133,7 +2133,7 @@
         },
         {
             "id": "hentaiocean",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/hentaiocean-config.json",
             "meta": {
                 "displayName": "Hentai Ocean",
@@ -2156,8 +2156,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": false
             },
-            "checksum": "5408395623190e64ed29d11e3fe56c4f6c528711f3b50477eb95d256831c4aed",
-            "updatedAt": "2026-12-21T21:37:42.913589+07:00"
+            "checksum": "26d0c7b950d33cba838871ef671f8248c8b39747eda5896cbcb51633c67b467d",
+            "updatedAt": "2027-01-01T11:25:58.535063+07:00"
         },
         {
             "id": "hentairead",
@@ -2302,7 +2302,7 @@
         },
         {
             "id": "hentaitv",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/hentaitv-config.json",
             "meta": {
                 "displayName": "Hentai.tv",
@@ -2312,7 +2312,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -2325,8 +2325,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "7c081fe2a283dface3f0b4129d776a4c68d45617feb835a1597b0258eec09b6f",
-            "updatedAt": "2026-12-31T17:07:15.410577+07:00"
+            "checksum": "f4847a414aa0e34f243e37d359e645033905baa382b6737b84cde2724d716ba2",
+            "updatedAt": "2027-01-01T11:17:25.711380+07:00"
         },
         {
             "id": "hentaiworld",
@@ -2542,7 +2542,7 @@
         },
         {
             "id": "jable",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "url": "config/en/jable-config.json",
             "meta": {
                 "displayName": "Jable.tv",
@@ -2552,7 +2552,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 9,
+                "sizeKb": 10,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
                 "videoLayout": "tube",
@@ -2565,8 +2565,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "1dbb842cad55f754d26ca3e7b1afa2e687a99e9b1a02278dc8ba3e1076198ca5",
-            "updatedAt": "2026-12-31T09:25:25.726297+07:00"
+            "checksum": "31e1f51b8e9f7e2ddf1ddb11983f36a61851623a20a648958cc63ef19182df58",
+            "updatedAt": "2027-01-01T11:24:41.025872+07:00"
         },
         {
             "id": "kingofshojo",
