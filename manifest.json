@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2027-01-01T11:25:58.535063+07:00",
+    "lastUpdated": "2027-01-01T11:39:51.964042+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -525,7 +525,7 @@
         },
         {
             "id": "nekopoi",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/id/nekopoi-config.json",
             "meta": {
                 "displayName": "NekoPoi",
@@ -535,7 +535,7 @@
                 "language": "id",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 7,
+                "sizeKb": 8,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "schemaVersion": "2.0",
@@ -548,12 +548,12 @@
                 ],
                 "supportsSearch": true
             },
-            "checksum": "e7e2ec1983fe4ce746309e4d42aa0ae5f9753bf00b690d53ca2c39d137f06632",
-            "updatedAt": "2026-12-26T21:50:27.042290+07:00"
+            "checksum": "7e0deee8d91c5d0a04ebce5ffdc4cdd64872cb4d6eea9b7149ecae28b82646e5",
+            "updatedAt": "2027-01-01T11:39:51.964042+07:00"
         },
         {
             "id": "nekopoirn",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/id/nekopoirn-config.json",
             "meta": {
                 "displayName": "NekoPoiRN",
@@ -576,8 +576,8 @@
                 ],
                 "supportsSearch": true
             },
-            "checksum": "46a2cea0e55923a08684df5b7208f522d5a4c76960fd3ed33f9f6a8232892157",
-            "updatedAt": "2026-12-26T21:58:58.855195+07:00"
+            "checksum": "a9a28963be3d4fe4f4e99a154f323e38477bdea6a00d9d7a174cf7870b63408d",
+            "updatedAt": "2027-01-01T11:39:51.964042+07:00"
         },
         {
             "id": "ngefilm",
@@ -803,7 +803,7 @@
         },
         {
             "id": "pusatfilm21",
-            "version": "1.0.16",
+            "version": "1.0.17",
             "url": "config/id/pusatfilm21-config.json",
             "meta": {
                 "displayName": "PusatFilm21",
@@ -826,8 +826,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "eb73ebaa9d121f475881af57ba632c8d055a154dd6a1593b6230dc897924382e",
-            "updatedAt": "2026-12-24T19:19:02.548058+07:00"
+            "checksum": "f52d8be5152e7f5d78f4e65e921bcf65410d52c1463bdca44dfba8090bb7cff9",
+            "updatedAt": "2027-01-01T11:39:51.964042+07:00"
         },
         {
             "id": "samehadaku",
@@ -942,7 +942,7 @@
         },
         {
             "id": "aidorama",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/aidorama-config.json",
             "meta": {
                 "displayName": "Aidorama",
@@ -965,8 +965,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "f962b7a36bdf90b4f9884249007fca515bafd74416debcbb7abc4909055308a4",
-            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
+            "checksum": "f72e5a5d0f819f8fb4cac15105df5e88e7adb65c4d3d28d661bb6e13a0a02821",
+            "updatedAt": "2027-01-01T11:39:51.964042+07:00"
         },
         {
             "id": "akazascans",
@@ -1475,7 +1475,7 @@
         },
         {
             "id": "erodrama",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/erodrama-config.json",
             "meta": {
                 "displayName": "Erodrama",
@@ -1498,8 +1498,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "00ab2c253e54b973ab74b2b06ee22d755c87ed61678c88e55873d940958093ff",
-            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
+            "checksum": "ecda62a4a6b286c8d691e2a9b34d3cb8802a54dcfc0ed8d5cb99ce2cf26941bf",
+            "updatedAt": "2027-01-01T11:39:51.964042+07:00"
         },
         {
             "id": "evascansnet",
@@ -2052,7 +2052,7 @@
         },
         {
             "id": "hentaimama",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/en/hentaimama-config.json",
             "meta": {
                 "displayName": "Hentaimama",
@@ -2062,7 +2062,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -2075,8 +2075,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "483210421fe0320336bdfef8fdfaa66ace1581041feb7a65f5e818250158b65a",
-            "updatedAt": "2026-12-30T19:08:59.824240+07:00"
+            "checksum": "3b9aefa3d861e6391c2e1b00dd588dc10f47d895b692c51a4e17f19a87c9ae91",
+            "updatedAt": "2027-01-01T11:39:51.964042+07:00"
         },
         {
             "id": "hentaimoon",
@@ -2330,7 +2330,7 @@
         },
         {
             "id": "hentaiworld",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/hentaiworld-config.json",
             "meta": {
                 "displayName": "HentaiWorld",
@@ -2340,7 +2340,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 4,
+                "sizeKb": 5,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -2353,8 +2353,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "126813f3e8726ed1d7ec85d4e6bd2ffb1f14c113a056cfa7ae4e348cbe676a8f",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "277b49cb0141899ff15948de805e4ba52d7b4b6bde42ac69476e3bd2d149cbf7",
+            "updatedAt": "2027-01-01T11:39:51.964042+07:00"
         },
         {
             "id": "hentaixcomic",

@@ -2,7 +2,7 @@
   "source": "pusatfilm21",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.16",
+  "version": "1.0.17",
   "enabled": true,
   "defaultLanguage": "indonesian",
   "baseUrl": "https://new3.pusatfilm21info.com",
@@ -159,6 +159,14 @@
       }
     },
     "selectors": {
+      "related": {
+        "container": "section a[href^=\"/movie/\"], section a[href^=\"/series/\"]",
+        "fields": {
+          "id": {"selector": "self", "attribute": "href", "regex": "(?:https?://[^/]+)?/((?:movie|series)/[^/?#]+)"},
+          "title": {"selector": "img", "attribute": "alt", "transform": "cleanText"},
+          "coverUrl": {"selector": "img", "attribute": "src"}
+        }
+      },
       "detail": {
         "fields": {
           "title": {
@@ -254,12 +262,12 @@
     "download": false,
     "favorite": true,
     "comments": false,
-    "related": false,
+    "related": true,
     "generatePdf": false,
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
   },
-  "notes": "1.0.16 fix (diagnosis 2026-12-24): added tapecontent.net (Streamtape resolved CDN, HTTP 200) to network.allowedHosts; io.cloud.ovh.net (VikingFile resolved CDN, HTTP 206 after Turnstile) and gdrivecdn.work to network.allowedHosts; gdriveplayer.to to reader.video.embedHosts and network.allowedHosts. Streamtape caveat: resolved media URL appears only after a second click/play interaction, so sniff may need a retry. Prior 1.0.15: added superplayer.my.id (rotated Hydrax host behind kotakajaib.me mirrors) to reader.video.embedHosts and network.allowedHosts, and iamcdn.net plus storage.googleapis.com to network.allowedHosts; kotakajaib.me requires Referer https://new3.pusatfilm21info.com/ (already set as reader.video.referer), without it the embed redirects to pusatfilm21.asia."
+  "notes": "1.0.16 fix (diagnosis 2026-12-24): added tapecontent.net (Streamtape resolved CDN, HTTP 200) to network.allowedHosts; io.cloud.ovh.net (VikingFile resolved CDN, HTTP 206 after Turnstile) and gdrivecdn.work to network.allowedHosts; gdriveplayer.to to reader.video.embedHosts and network.allowedHosts. Streamtape caveat: resolved media URL appears only after a second click/play interaction, so sniff may need a retry. Prior 1.0.15: added superplayer.my.id (rotated Hydrax host behind kotakajaib.me mirrors) to reader.video.embedHosts and network.allowedHosts, and iamcdn.net plus storage.googleapis.com to network.allowedHosts; kotakajaib.me requires Referer https://new3.pusatfilm21info.com/ (already set as reader.video.referer), without it the embed redirects to pusatfilm21.asia. 1.0.17 (2027-01-01): wired selectors.related + features.related=true for the live Rekomendasi Serupa carousel (section-scoped movie/series anchors, 12 cards live-verified in Orca Browser; cast/comments sections carry no movie/series anchors; id=self home composite regex, title img alt, cover img src)."
 }

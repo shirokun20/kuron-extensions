@@ -2,7 +2,7 @@
   "source": "erodrama",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://erodrama.com",
@@ -100,6 +100,14 @@
       "chapter": "/en/drama/{id}/"
     },
     "selectors": {
+      "related": {
+        "container": "ul.grid li",
+        "fields": {
+          "id": {"selector": "a", "attribute": "href", "regex": "/en/drama/([^/?#]+)/?"},
+          "title": {"selector": "span.t", "transform": "cleanText"},
+          "coverUrl": {"selector": "img", "attribute": "src"}
+        }
+      },
       "detail": {
         "fields": {
           "title": {
@@ -169,12 +177,12 @@
     "download": true,
     "favorite": true,
     "comments": false,
-    "related": false,
+    "related": true,
     "generatePdf": false,
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
   },
-  "notes": "2026-12-26: Scoped home.list.container to ul.grid:not(.row):not(.latest):not(.pick) li to exclude cross-site and duplicate section cards."
+  "notes": "2026-12-26: Scoped home.list.container to ul.grid:not(.row):not(.latest):not(.pick) li to exclude cross-site and duplicate section cards. 1.0.6 (2027-01-01): wired selectors.related + features.related=true for the live You may also like rail (ul.grid li is the only ul.grid on detail pages, 6 cards live-verified in Orca Browser; id/title/cover reuse the home field selectors)."
 }

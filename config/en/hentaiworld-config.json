@@ -2,7 +2,7 @@
   "source": "hentaiworld",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaiworld.tv",
@@ -98,6 +98,14 @@
       "chapter": "/videos/{id}"
     },
     "selectors": {
+      "related": {
+        "container": "section[aria-labelledby=\"related-heading\"] article",
+        "fields": {
+          "id": {"selector": "a[href^=\"/videos/\"]", "attribute": "href", "regex": "/videos/([^/?#]+)"},
+          "title": {"selector": "h3", "transform": "cleanText"},
+          "coverUrl": {"selector": "img", "attribute": "src"}
+        }
+      },
       "detail": {
         "fields": {
           "title": {
@@ -159,11 +167,12 @@
     "download": false,
     "favorite": true,
     "comments": false,
-    "related": false,
+    "related": true,
     "generatePdf": false,
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "1.0.5 (2027-01-01): wired selectors.related + features.related=true for the live Related videos section (section[aria-labelledby=\"related-heading\"] article, 12 cards live-verified in Orca Browser; id slug from a[href^=\"/videos/\"] href, title h3, cover img src)."
 }
