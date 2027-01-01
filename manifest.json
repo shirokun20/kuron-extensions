@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2026-12-31T17:14:31.130312+07:00",
+    "lastUpdated": "2027-01-01T10:47:08.872346+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1801,7 +1801,7 @@
         },
         {
             "id": "hentaicity",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/en/hentaicity-config.json",
             "meta": {
                 "displayName": "HentaiCity",
@@ -1824,8 +1824,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "updatedAt": "2026-12-31T17:14:31.130312+07:00",
-            "checksum": "19f51a417bc8772fd284369e291df759db3f5e103e82132b34037d3ba27f3d2c"
+            "updatedAt": "2027-01-01T10:47:08.872346+07:00",
+            "checksum": "72f0e70abfdb3d82d79e5c9cfec07495dec5dcd865975931b4850dca09c48979"
         },
         {
             "id": "hentaienvy",
@@ -2218,7 +2218,7 @@
         },
         {
             "id": "hentaisea",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/hentaisea-config.json",
             "meta": {
                 "displayName": "HentaiSea",
@@ -2228,7 +2228,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "supportsSearch": true,
@@ -2241,8 +2241,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "updatedAt": "2026-12-30T21:33:14.356038+07:00",
-            "checksum": "dc0ed99d6970475514b676e519c1a92598783ead5e377a05ff7ed6b504b035e2"
+            "updatedAt": "2027-01-01T10:47:08.872346+07:00",
+            "checksum": "f0cd3e0b52de6fa0674c523be0c8c96bea79cf3ea58f166df6e271abd6926b3f"
         },
         {
             "id": "hentaismile",
