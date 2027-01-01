@@ -2,7 +2,7 @@
   "source": "xduanju",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://xduanju.net",
@@ -94,6 +94,14 @@
       "chapter": "{id}"
     },
     "selectors": {
+      "related": {
+        "container": ".cards-track a.drama-card",
+        "fields": {
+          "id": {"selector": "self", "attribute": "href", "regex": "^/drama/([^/?#]+)"},
+          "title": {"selector": ".card-copy h3", "transform": "cleanText"},
+          "coverUrl": {"selector": ".poster img", "attribute": "src"}
+        }
+      },
       "detail": {
         "fields": {
           "title": {
@@ -187,10 +195,12 @@
     "chapters": true,
     "download": false,
     "favorite": true,
+    "related": true,
     "contentByTag": true
   },
   "meta": {
     "language": "ch"
   },
-  "contentType": "anime"
+  "contentType": "anime",
+  "notes": "1.0.4 (2027-01-01): wired selectors.related + features.related=true for the live 相关推荐 rail on detail pages (12 cards SSR-verified 2027-01-01, covers on stream.megafile.media already in allowedHosts; id/title/cover reuse the home field selectors)."
 }

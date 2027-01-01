@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2027-01-01T11:39:51.964042+07:00",
+    "lastUpdated": "2027-01-01T11:47:40.767319+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -4565,7 +4565,7 @@
         },
         {
             "id": "aihuangdou",
-            "version": "1.0.9",
+            "version": "1.0.10",
             "url": "config/ch/aihuangdou-config.json",
             "meta": {
                 "displayName": "AIHuangDou",
@@ -4588,12 +4588,12 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "6334e184c1c6659eb0bc121ce3fa0651a6c8c1cc46edb8e82c0470130f314887",
-            "updatedAt": "2026-12-30T19:19:05.623748+07:00"
+            "checksum": "1adab159547aad25f9667d70e6dfa09c70ea40ec8ab5ef629e7b64c9394f0d9d",
+            "updatedAt": "2027-01-01T11:47:40.767319+07:00"
         },
         {
             "id": "ailieyan",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/ch/ailieyan-config.json",
             "meta": {
                 "displayName": "Ailieyan (獵艷短劇)",
@@ -4603,7 +4603,7 @@
                 "language": "ch",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "poster",
@@ -4616,12 +4616,12 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "180bf06acc3c3ae0178ae100d6f86f42885ab8d0fa06de50194b54048a9ef7f7",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "48a66cfc61a06f2f4a8f273e7c1075c3efde01f9a0f0e3daf6eaf600e776f965",
+            "updatedAt": "2027-01-01T11:47:40.767319+07:00"
         },
         {
             "id": "aimiqin",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/ch/aimiqin-config.json",
             "meta": {
                 "displayName": "Aimiqin (迷情短剧)",
@@ -4631,7 +4631,7 @@
                 "language": "ch",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 6,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "poster",
@@ -4644,12 +4644,12 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "577587a16d8ada2871d332475e63b00f23ceb64f8dde8bc8d61d439c1cbca686",
-            "updatedAt": "2026-12-26T19:56:26.710104+07:00"
+            "checksum": "ff229ce9a6cf40d93e76e07ffe6d719947bc27662fdad4c13ac1ae07200b5f44",
+            "updatedAt": "2027-01-01T11:47:40.767319+07:00"
         },
         {
             "id": "airugutv",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/ch/airugutv-config.json",
             "meta": {
                 "displayName": "Airugutv (入骨短劇)",
@@ -4672,8 +4672,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "ac6f879975edc4cd36757f6d94b1bda16f17b0ffd4add4e9b06d94e53cc2e6ad",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "16fb713b8b2bf6fbd7bb0dfd2673321a2ed9239d1853045275aeec1cb8872eb7",
+            "updatedAt": "2027-01-01T11:47:40.767319+07:00"
         },
         {
             "id": "aiyemu",
@@ -4733,7 +4733,7 @@
         },
         {
             "id": "xduanju",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/ch/xduanju-config.json",
             "meta": {
                 "sizeKb": 5,
@@ -4756,12 +4756,12 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "f3c219ec2ef167c5678b45300b576de211987e906eb95f23f1cdf2b832064f0b",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "19e9c61a4546316e9b34c8c0f0fca31b28a972f26ef584ec6d59f46772960408",
+            "updatedAt": "2027-01-01T11:47:40.767319+07:00"
         },
         {
             "id": "yeshex",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/ch/yeshex-config.json",
             "meta": {
                 "displayName": "Yeshex",
@@ -4771,7 +4771,7 @@
                 "language": "ch",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 8,
+                "sizeKb": 9,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "poster",
@@ -4784,8 +4784,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "639f4c3b662292168b3453d7b284ca34323b920d98d194cd3cf6ea4888940a1f",
-            "updatedAt": "2026-12-31T17:07:15.410577+07:00"
+            "checksum": "447493f94006bb43c20a00786cd313931b58b08aae479a2da9d8feb2117c165f",
+            "updatedAt": "2027-01-01T11:47:40.767319+07:00"
         },
         {
             "id": "beauty3600000",

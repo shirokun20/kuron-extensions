@@ -2,7 +2,7 @@
   "source": "aimiqin",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://aimiqin.com",
@@ -118,6 +118,14 @@
       "chapter": "/play/{id}.html"
     },
     "selectors": {
+      "related": {
+        "container": ".mqd-related a.mqc-card[href*=\"/detail/\"]",
+        "fields": {
+          "id": {"selector": "self", "attribute": "href", "regex": "/detail/([^/?#]+)\\.html"},
+          "title": {"selector": "h3", "transform": "cleanText"},
+          "coverUrl": {"selector": "img", "attribute": "src"}
+        }
+      },
       "detail": {
         "fields": {
           "title": {
@@ -194,12 +202,12 @@
     "download": false,
     "favorite": true,
     "comments": false,
-    "related": false,
+    "related": true,
     "generatePdf": false,
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
   },
-  "notes": "2026-12-26: Updated pagination.last to match both Traditional (尾頁) and Simplified (尾页) Chinese titles."
+  "notes": "2026-12-26: Updated pagination.last to match both Traditional (尾頁) and Simplified (尾页) Chinese titles. 1.0.7 (2027-01-01): wired selectors.related + features.related=true for the live 下一次心动 rail on detail pages (18 cards SSR-verified 2027-01-01, covers on vods3.v3v7ye3zj3eon9cfcm.com already in allowedHosts; id/title/cover reuse the home field selectors)."
 }

@@ -2,7 +2,7 @@
   "source": "airugutv",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "chinese",
   "baseUrl": "https://airugutv.com",
@@ -139,6 +139,14 @@
       "chapter": "/play/{id}.html"
     },
     "selectors": {
+      "related": {
+        "container": ".rugu-poster-grid a.module-poster-item[href*=\"/detail/\"]",
+        "fields": {
+          "id": {"selector": "self", "attribute": "href", "regex": "/detail/([^/?#]+)\\.html"},
+          "title": {"selector": ".module-poster-item-title", "transform": "cleanText"},
+          "coverUrl": {"selector": "img", "attribute": "src"}
+        }
+      },
       "detail": {
         "fields": {
           "title": {
@@ -206,11 +214,12 @@
     "download": false,
     "favorite": true,
     "comments": false,
-    "related": false,
+    "related": true,
     "generatePdf": false,
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "1.0.7 (2027-01-01): wired selectors.related + features.related=true for the live 猜你喜歡 rail on detail pages (30 cards SSR-verified 2027-01-01, covers on vods3.v3v7ye3zj3eon9cfcm.com already in allowedHosts; id/title/cover reuse the home field selectors)."
 }
