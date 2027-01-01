@@ -2,11 +2,11 @@
   "source": "iwara",
   "idType": "real",
   "schemaVersion": "2.0",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "enabled": true,
   "defaultLanguage": "global",
   "baseUrl": "https://api.iwara.tv",
-  "notes": "Live probe 2026-12-11: api.iwara.tv switches catalog by X-Site header (www.iwara.tv for MMD/3D vs www.iwara.ai for AI videos). Referer stays https://www.iwara.ai/ because https://www.iwara.tv/ Referer triggers Cloudflare 403. 1.1.6 (2026-12-31): creator route verified live in Orca Browser + API - detail $.user{name,id,username} via api.detail.tagRelations (namePath name, idPath id, tagType artist, appendToArtists) feeds navigation.tagQueryMapping.artist (rawParam user, valueSource tagId, valueSuffix &type=videos, uuid requiredPattern) which the REST adapter resolves onto allGalleries /{type}?sort=date&page={page}&limit=32 (startPage 0, search endpoint untouched; an api.endpoints.artistSearch key is ignored by the adapter and was removed); GET /videos?sort=date&user=<uuid>&type=videos verified on the tv catalog (amdiwara 4158e1c7-ca35-4365-9af7-1a97f9202e05: 47 distinct, page0 32 + page1 15; salmina ca60ae89-340b-48a8-8a64-4b8197f238e7 likewise only her own videos; frontend /profile/amdiwara/videos ids match); user=<name> returns 0 and /search without query returns HTTP 500, so the uuid tagId is required; route+API verified live, on-device tap pending.",
+  "notes": "Live probe 2026-12-11: api.iwara.tv switches catalog by X-Site header (www.iwara.tv for MMD/3D vs www.iwara.ai for AI videos). Referer stays https://www.iwara.ai/ because https://www.iwara.tv/ Referer triggers Cloudflare 403. 1.1.6 (2026-12-31): creator route verified live in Orca Browser + API - detail $.user{name,id,username} via api.detail.tagRelations (namePath name, idPath id, tagType artist, appendToArtists) feeds navigation.tagQueryMapping.artist (rawParam user, valueSource tagId, valueSuffix &type=videos, uuid requiredPattern) which the REST adapter resolves onto allGalleries /{type}?sort=date&page={page}&limit=32 (startPage 0, search endpoint untouched; an api.endpoints.artistSearch key is ignored by the adapter and was removed); GET /videos?sort=date&user=<uuid>&type=videos verified on the tv catalog (amdiwara 4158e1c7-ca35-4365-9af7-1a97f9202e05: 47 distinct, page0 32 + page1 15; salmina ca60ae89-340b-48a8-8a64-4b8197f238e7 likewise only her own videos; frontend /profile/amdiwara/videos ids match); user=<name> returns 0 and /search without query returns HTTP 500, so the uuid tagId is required; route+API verified live, on-device tap pending. 2027-01-01 (1.1.7): Sibling of iwaraai - wired api.endpoints.related=/video/{id1}/related + api.related (items/fields mirror api.list) + features.related=true; live-verified GET /video/{id}/related 200 with 12 results in $.results[*] (same shape, file.id covers; related id carries composeTemplate video/{id} because fetchRelated does not apply idPrefixFromType). Detail /{id0}/{id1} re-verified correct and untouched: idPrefixFromType prefixes singular video/, GET /video/{id} 200 while /videos/{id} 404s.",
   "ui": {
     "displayName": "Iwara",
     "description": "Iwara MMD/3D video catalog with paginated browse, video search, tag filter, detail and signed multi-resolution MP4 playback",
@@ -72,7 +72,48 @@
       "tagSearch": "/{type}?tags={tag}&page={page}&limit=32",
       "detail": "/{id0}/{id1}",
       "contentUrl": "/{contentId}",
-      "images": "/{id0}/{id1}"
+      "images": "/{id0}/{id1}",
+      "related": "/video/{id1}/related"
+    },
+    "related": {
+      "items": "$.results[*]",
+      "fields": {
+        "id": {
+          "selector": "$.id",
+          "composeTemplate": "video/{id}"
+        },
+        "title": {
+          "selector": "$.title",
+          "transform": "cleanText"
+        },
+        "mediaId": {
+          "selector": "$.file.id"
+        },
+        "coverUrl": {
+          "type": "coverBuilder",
+          "mangaIdPath": "$.file.id",
+          "filenamePath": "$.file.id",
+          "template": "https://i.iwara.tv/image/thumbnail/{mangaId}/thumbnail-00.jpg",
+          "fallbackSelectors": [
+            {
+              "type": "coverBuilder",
+              "mangaIdPath": "$.thumbnail.id",
+              "filenamePath": "$.thumbnail.name",
+              "template": "https://i.iwara.tv/image/thumbnail/{mangaId}/{fileName}"
+            }
+          ]
+        },
+        "description": {
+          "selector": "$.body",
+          "transform": "cleanText",
+          "optional": true
+        },
+        "tags": {
+          "selector": "$.tags[*].id",
+          "multi": true,
+          "optional": true
+        }
+      }
     },
     "list": {
       "items": "$.results[*]",
@@ -261,6 +302,7 @@
     "chapters": true,
     "download": true,
     "favorite": true,
+    "related": true,
     "contentByTag": true
   },
   "meta": {

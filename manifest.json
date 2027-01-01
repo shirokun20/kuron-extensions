@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2027-01-01T11:47:40.767319+07:00",
+    "lastUpdated": "2027-01-01T12:00:47.678905+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1660,7 +1660,7 @@
         },
         {
             "id": "hanime",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/hanime-config.json",
             "meta": {
                 "displayName": "Hanime.tv",
@@ -1670,7 +1670,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": true,
-                "sizeKb": 2,
+                "sizeKb": 3,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -1683,8 +1683,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "15c87285776cfe5df06247135a5f5a3d89543271e819e9b9e9044920c6aaf904",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "70020d6c5ee8ecbf56f7369940cfeb20400c861bc94469b4194c48dcc7989e0b",
+            "updatedAt": "2027-01-01T11:57:16.273049+07:00"
         },
         {
             "id": "hdongman",
@@ -3592,7 +3592,7 @@
         },
         {
             "id": "missav",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/missav-config.json",
             "meta": {
                 "displayName": "MissAV",
@@ -3602,7 +3602,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
                 "videoLayout": "tube",
@@ -3615,8 +3615,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "0cdbc47529171ad861bd3b17df567b88f84531af5d8938fd0f08a4fba9289446",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "d8ae1bfcbb5b5bcaccdd11befc644b1b63613c1deb2f47e9fa2f1e227bb60103",
+            "updatedAt": "2027-01-01T12:00:47.678905+07:00"
         },
         {
             "id": "octopusmangacom",
@@ -3674,7 +3674,7 @@
         },
         {
             "id": "oppaistream",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/en/oppaistream-config.json",
             "meta": {
                 "displayName": "Oppai.Stream",
@@ -3684,7 +3684,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 6,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -3697,8 +3697,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "b5d43938a29a4933e95de70398325f5d1b4658055fe2c1b531a02630a2f2e486",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "d2b45363c10f334bd8aeee9ea3c339c162cf8f454aba85191b661e1c49f79c41",
+            "updatedAt": "2027-01-01T12:00:47.678905+07:00"
         },
         {
             "id": "orchisasia",
@@ -3782,7 +3782,7 @@
         },
         {
             "id": "porntasia",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "url": "config/en/porntasia-config.json",
             "meta": {
                 "displayName": "Porntasia",
@@ -3792,7 +3792,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 5,
+                "sizeKb": 7,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -3805,8 +3805,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "83afdf5f1a72d04b1490574a88da0bff444b21de601e6bb8330ed975ce0086eb",
-            "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+            "checksum": "b13b390a6dd6c4ec8700dd5955c8c550fe6514fe04491859cb543b4810c21cf9",
+            "updatedAt": "2027-01-01T11:57:16.273049+07:00"
         },
         {
             "id": "pornvideo",
@@ -4941,10 +4941,10 @@
         },
         {
             "id": "iwara",
-            "version": "1.1.6",
+            "version": "1.1.7",
             "url": "config/global/iwara-config.json",
             "meta": {
-                "sizeKb": 8,
+                "sizeKb": 10,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -4964,15 +4964,15 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "3f639131d8a45440917b990b2a2872215a9b35349b2b6c8b079b4963c97ef39f",
-            "updatedAt": "2026-12-31T09:25:25.726297+07:00"
+            "checksum": "569db31125bde703f8e1d0d3affccd0c499e16343f13c9e4d4b9e156f4f0a7d6",
+            "updatedAt": "2027-01-01T12:00:47.678905+07:00"
         },
         {
             "id": "iwaraai",
-            "version": "1.1.6",
+            "version": "1.1.7",
             "url": "config/global/iwaraai-config.json",
             "meta": {
-                "sizeKb": 8,
+                "sizeKb": 10,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -4992,8 +4992,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "6e8abdd3048c78f2a5a5e7b36e1b4615ca723285dd8e9be6b58b426f692b2504",
-            "updatedAt": "2026-12-31T09:25:25.726297+07:00"
+            "checksum": "c47f7fc66befa80e0efadb967a0949a7c1ef365b783a7d6fad985dd9f492f617",
+            "updatedAt": "2027-01-01T12:00:47.678905+07:00"
         },
         {
             "id": "javguru",

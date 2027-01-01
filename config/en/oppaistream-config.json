@@ -2,7 +2,7 @@
   "source": "oppaistream",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://oppai.stream",
@@ -218,6 +218,24 @@
           }
         }
       },
+      "related": {
+        "container": "#related-wrap a.episode",
+        "fields": {
+          "id": {
+            "selector": "self",
+            "attribute": "href",
+            "regex": "/watch/([^/?#]+)"
+          },
+          "title": {
+            "selector": ".episode-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img.cover",
+            "attribute": ["data-src", "src"]
+          }
+        }
+      },
       "reader": {
         "video": {
           "container": ".video-wrapper",
@@ -264,11 +282,12 @@
     "download": true,
     "favorite": true,
     "comments": false,
-    "related": false,
+    "related": true,
     "generatePdf": false,
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "1.0.7 (2027-01-01): Wired scraper.selectors.related (container #related-wrap a.episode; id self /watch/([^/?#]+), title .episode-title, cover img.cover attribute [data-src, src] ordered fallback - related imgs carry the real cover on data-src with empty src in raw HTML, unlike the home list) + features.related=true; live-verified in Orca Browser on a detail page (10 related cards, own tab closed, tab list [])."
 }

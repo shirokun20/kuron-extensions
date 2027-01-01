@@ -2,7 +2,7 @@
   "source": "missav",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://missav.live",
@@ -133,6 +133,16 @@
         "tagTransform": "urlEncode",
         "inherits": "home"
       },
+      "studioSearch": {
+        "url": "/en/makers/{tag}",
+        "tagTransform": "urlEncode",
+        "inherits": "home"
+      },
+      "studioSearchPage": {
+        "url": "/en/makers/{tag}?page={page}",
+        "tagTransform": "urlEncode",
+        "inherits": "studioSearch"
+      },
       "detail": "/en/{id}",
       "chapter": "/en/{id}",
       "todayHot": {
@@ -168,6 +178,12 @@
             "extractTagObjects": true,
             "tagType": "author"
           },
+          "studio": {
+            "selector": ".space-y-2 a[href*='/makers/']",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "studio"
+          },
           "tags": {
             "selector": ".space-y-2 a[href*='/genres/']",
             "multi": true,
@@ -189,6 +205,24 @@
               "regex": "/en/([^/?#]+)",
               "transform": "cleanText"
             }
+          }
+        }
+      },
+      "related": {
+        "container": ".grid .thumbnail",
+        "fields": {
+          "id": {
+            "selector": "a",
+            "attribute": "href",
+            "regex": "/en/([^/?#]+)"
+          },
+          "title": {
+            "selector": ".my-2 a",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img",
+            "attribute": "data-src"
           }
         }
       },
@@ -229,11 +263,12 @@
     "download": true,
     "favorite": true,
     "comments": false,
-    "related": false,
+    "related": true,
     "generatePdf": false,
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "1.0.5 (2027-01-01): Wired scraper.selectors.related (container .grid .thumbnail = the bottom watch-next rail; id a /en/([^/?#]+), title .my-2 a, cover img data-src) + features.related=true; live-verified in Orca Browser (16 bottom-rail cards with titles; the 13-card desktop side rail has no title element and is excluded by the .grid scope; own tab closed, tab list []). Also wired studio: detail field .space-y-2 a[href*='/makers/'] (tagType studio) + studioSearch/studioSearchPage /en/makers/{tag} (?page={page}); live-verified maker page (OPPAI, 12 cards, rel=next pagination)."
 }

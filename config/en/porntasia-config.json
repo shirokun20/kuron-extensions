@@ -2,7 +2,7 @@
   "source": "porntasia",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://porntasia.app",
@@ -58,7 +58,34 @@
       "search": "/pwa/videos/{video_type}/keyword?keyword={query}&order={order}&page={page}&limit=25&lang=en&platform=web",
       "tagSearch": "/pwa/videos/{video_type}/list?order={order}&tag_id={tagId}&page={page}&limit=25&lang=en&platform=web",
       "detail": "/pwa/video/info/{id1}?lang=en&platform=web&limit=25&token=&video_type={id0}",
-      "images": "/pwa/video/info/{id1}?lang=en&platform=web&limit=25&token=&video_type={id0}"
+      "images": "/pwa/video/info/{id1}?lang=en&platform=web&limit=25&token=&video_type={id0}",
+      "related": "/pwa/videos/recommend/{id1}?lang=en&platform=web&limit=25&token=&video_type={id0}"
+    },
+    "related": {
+      "items": "$.response.videos[*]",
+      "fields": {
+        "video_type": {
+          "selector": "$.video_type"
+        },
+        "video_id": {
+          "selector": "$.video_id"
+        },
+        "id": {
+          "selector": "$.video_id",
+          "composeTemplate": "{video_type}/{video_id}"
+        },
+        "title": {
+          "selector": "$.video_title",
+          "transform": "cleanText"
+        },
+        "coverUrl": {
+          "selector": "$.video_thumb",
+          "fallbackSelectors": [
+            "$.video_cover"
+          ],
+          "resolveBase": true
+        }
+      }
     },
     "list": {
       "items": "$.response.videos[*]",
@@ -206,5 +233,6 @@
     "advancedSearch": true,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "1.0.6 (2027-01-01): Wired api.endpoints.related + api.related (items/fields mirror api.list) to GET /pwa/videos/recommend/{video_id}?video_type={video_type} (live 200, 24 videos, same $.response.videos[*] shape; no {page} placeholder - the REST related resolver substitutes only composite-id params {id}/{id0}/{id1}). features.related was already true with no route. Studio left unwired: GET /pwa/studio/info/{studio_id} is live (200, videos array) but no API-mode config declares a studio route or tagQueryMapping.studio, so it is not guessed; video_actor/publisher mappings likewise unproven."
 }

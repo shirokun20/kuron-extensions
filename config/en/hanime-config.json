@@ -2,7 +2,7 @@
   "source": "hanime",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hanime.tv",
@@ -93,11 +93,12 @@
     "download": true,
     "favorite": true,
     "comments": false,
-    "related": true,
+    "related": false,
     "generatePdf": false,
     "offlineMode": false,
     "advancedSearch": false,
     "supportsAuth": false,
     "contentByTag": true
-  }
+  },
+  "notes": "1.0.6 (2027-01-01): features.related true->false. Live-verified in Orca Browser on two detail pages (spiral-over, gedou-gakuen-1; own tabs closed, tab list []): no related-videos rail exists - only a single Next Video card, More-from-<same title> episode links, and Related Playlists. The config previously claimed true with no route/selector; no selector was invented."
 }
