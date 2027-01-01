@@ -2,7 +2,7 @@
   "source": "oppaistream",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://oppai.stream",
@@ -153,7 +153,7 @@
         "method": "post",
         "form": {
           "text": "",
-          "studios": "{tag}",
+          "studios": "{query}",
           "order": "recent",
           "limit": "16",
           "page": "1"
@@ -165,7 +165,7 @@
         "method": "post",
         "form": {
           "text": "",
-          "studios": "{tag}",
+          "studios": "{query}",
           "order": "recent",
           "limit": "16",
           "page": "{page}"
@@ -190,7 +190,7 @@
             "selector": "#episode-description-text"
           },
           "author": {
-            "selector": "a[href*=\"/studio/\"]",
+            "selector": ".wrap-genres a[href*=\"/studio/\"]",
             "multi": true,
             "extractTagObjects": true,
             "tagType": "author"
@@ -204,7 +204,7 @@
         },
         "chapters": {
           "container": "a.episode.other-episodes",
-          "addCurrentPageAsChapter": true,
+          "addCurrentPageAsChapter": false,
           "fields": {
             "id": {
               "selector": "self",
@@ -276,6 +276,15 @@
       }
     }
   },
+  "navigation": {
+    "tagQueryMapping": {
+      "author": {
+        "mode": "rawParam",
+        "param": "query",
+        "valueSource": "tagName"
+      }
+    }
+  },
   "features": {
     "search": true,
     "chapters": true,
@@ -289,5 +298,5 @@
     "supportsAuth": false,
     "contentByTag": true
   },
-  "notes": "1.0.7 (2027-01-01): Wired scraper.selectors.related (container #related-wrap a.episode; id self /watch/([^/?#]+), title .episode-title, cover img.cover attribute [data-src, src] ordered fallback - related imgs carry the real cover on data-src with empty src in raw HTML, unlike the home list) + features.related=true; live-verified in Orca Browser on a detail page (10 related cards, own tab closed, tab list [])."
+  "notes": "1.0.8 (2027-01-01): Fixed author tap returning empty (Item #381): scope author selector to .wrap-genres a[href*=\"/studio/\"] so the a.episode.morestudioep rail header (All Episodes by <studio>) no longer leaks as a second AUTHOR pill; navigation.tagQueryMapping.author rawParam param=query valueSource=tagName (tap sends raw:query=<display name> into search POST text={query} verbatim; structured author:<name> taps lose the query in ContentByTagScreen.splitTagQuery so studios={query} would send empty, and slugified pink-pineapple = 0 live vs Pink Pineapple = 219 total with text= and studios= result sets identical p1/p2 disjoint); authorSearch/authorSearchPage keep studios={query} for direct typed author: dispatch; chapters.addCurrentPageAsChapter=false (live other-episodes rail already includes the current episode, synthetic 1 duplicate removed). 1.0.7 (2027-01-01): Wired scraper.selectors.related (container #related-wrap a.episode; id self /watch/([^/?#]+), title .episode-title, cover img.cover attribute [data-src, src] ordered fallback - related imgs carry the real cover on data-src with empty src in raw HTML, unlike the home list) + features.related=true; live-verified in Orca Browser on a detail page (10 related cards, own tab closed, tab list [])."
 }

@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2027-01-01T13:27:09.722709+07:00",
+    "lastUpdated": "2027-01-01T14:09:47.329548+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -3674,7 +3674,7 @@
         },
         {
             "id": "oppaistream",
-            "version": "1.0.7",
+            "version": "1.0.8",
             "url": "config/en/oppaistream-config.json",
             "meta": {
                 "displayName": "Oppai.Stream",
@@ -3684,7 +3684,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 7,
+                "sizeKb": 8,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "videoLayout": "tube",
@@ -3697,8 +3697,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "d2b45363c10f334bd8aeee9ea3c339c162cf8f454aba85191b661e1c49f79c41",
-            "updatedAt": "2027-01-01T12:00:47.678905+07:00"
+            "checksum": "9eaeb0f6a106352076803259a8767b1bf84ae5534d1af5be3adff93ebe1adaf5",
+            "updatedAt": "2027-01-01T14:09:47.329548+07:00"
         },
         {
             "id": "orchisasia",
