@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2027-01-01T12:00:47.678905+07:00",
+    "lastUpdated": "2027-01-01T13:27:09.722709+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1078,7 +1078,7 @@
         },
         {
             "id": "aniporn",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/en/aniporn-config.json",
             "meta": {
                 "displayName": "AniPorn",
@@ -1101,8 +1101,8 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "updatedAt": "2026-12-31T09:37:50.254679+07:00",
-            "checksum": "0f99215f1503fa5190d78e969d8519c89df32dcef58d40d60cb0bd271e696b6d"
+            "updatedAt": "2027-01-01T13:27:09.722709+07:00",
+            "checksum": "2ca90422d6fe1123c9c59683ed20f365fff4839307d6a425bcd84c5b92943adc"
         },
         {
             "id": "anisascansin",
@@ -1447,7 +1447,7 @@
         },
         {
             "id": "eporner",
-            "version": "1.0.6",
+            "version": "1.0.7",
             "url": "config/en/eporner-config.json",
             "meta": {
                 "displayName": "EPORNER",
@@ -1470,8 +1470,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "5052a4434e126aead69ec870cf23cb573fb8fd3c5394c2d3f9be6cab6a8f9366",
-            "updatedAt": "2027-01-01T11:24:41.025872+07:00"
+            "checksum": "5ce4ddd41ba10650ef3d8d52240ebf9b883b7a3f758bdb46f9f0d562310475f4",
+            "updatedAt": "2027-01-01T13:27:09.722709+07:00"
         },
         {
             "id": "erodrama",
@@ -1688,7 +1688,7 @@
         },
         {
             "id": "hdongman",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/hdongman-config.json",
             "meta": {
                 "displayName": "Hdongman",
@@ -1707,12 +1707,12 @@
                     "en"
                 ],
                 "schemaVersion": "2.0",
-                "sizeKb": 14,
+                "sizeKb": 15,
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "updatedAt": "2027-01-01T10:55:29.096086+07:00",
-            "checksum": "0ccb3baf3dd95b501d4e8cdb2e2c98fc9861b9c2bcc574286cf3283fa7ca0cd2"
+            "updatedAt": "2027-01-01T13:27:09.722709+07:00",
+            "checksum": "8be9bc0e8c85511f4f1bce808c7ae1a4ae10ed62cdd172010bcc836ff98e9998"
         },
         {
             "id": "hentai3",
@@ -1801,7 +1801,7 @@
         },
         {
             "id": "hentaicity",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "url": "config/en/hentaicity-config.json",
             "meta": {
                 "displayName": "HentaiCity",
@@ -1824,8 +1824,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "updatedAt": "2027-01-01T10:47:08.872346+07:00",
-            "checksum": "72f0e70abfdb3d82d79e5c9cfec07495dec5dcd865975931b4850dca09c48979"
+            "updatedAt": "2027-01-01T13:27:09.722709+07:00",
+            "checksum": "962725402d767add34112ab6792039771f3f80957f32000561df47f21ef66e48"
         },
         {
             "id": "hentaienvy",
@@ -2542,7 +2542,7 @@
         },
         {
             "id": "jable",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/en/jable-config.json",
             "meta": {
                 "displayName": "Jable.tv",
@@ -2552,7 +2552,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 10,
+                "sizeKb": 11,
                 "bypassStatus": "lazy",
                 "requiresBypass": true,
                 "videoLayout": "tube",
@@ -2565,8 +2565,8 @@
                 "schemaVersion": "2.0",
                 "supportsSearch": true
             },
-            "checksum": "31e1f51b8e9f7e2ddf1ddb11983f36a61851623a20a648958cc63ef19182df58",
-            "updatedAt": "2027-01-01T11:24:41.025872+07:00"
+            "checksum": "5c3e8947731a9a22e24dd0c92653c8a596240ba2e263bbaf28f8908509bba0eb",
+            "updatedAt": "2027-01-01T13:27:09.722709+07:00"
         },
         {
             "id": "kingofshojo",
