@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2027-01-01T10:47:08.872346+07:00",
+    "lastUpdated": "2027-01-01T10:59:28.959215+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -1688,7 +1688,7 @@
         },
         {
             "id": "hdongman",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "url": "config/en/hdongman-config.json",
             "meta": {
                 "displayName": "Hdongman",
@@ -1711,8 +1711,8 @@
                 "bypassStatus": "none",
                 "requiresBypass": false
             },
-            "updatedAt": "2026-12-31T10:13:29.875189+07:00",
-            "checksum": "28d3036d3da499fd68a01744d8beef8e19af9e70033112e402bdcc0b2ce52268"
+            "updatedAt": "2027-01-01T10:55:29.096086+07:00",
+            "checksum": "0ccb3baf3dd95b501d4e8cdb2e2c98fc9861b9c2bcc574286cf3283fa7ca0cd2"
         },
         {
             "id": "hentai3",
@@ -2218,7 +2218,7 @@
         },
         {
             "id": "hentaisea",
-            "version": "1.0.1",
+            "version": "1.0.2",
             "url": "config/en/hentaisea-config.json",
             "meta": {
                 "displayName": "HentaiSea",
@@ -2228,7 +2228,7 @@
                 "language": "en",
                 "requiresAuth": false,
                 "requiresSpecialAdapter": false,
-                "sizeKb": 7,
+                "sizeKb": 8,
                 "bypassStatus": "none",
                 "requiresBypass": false,
                 "supportsSearch": true,
@@ -2241,8 +2241,8 @@
                 ],
                 "schemaVersion": "2.0"
             },
-            "updatedAt": "2027-01-01T10:47:08.872346+07:00",
-            "checksum": "f0cd3e0b52de6fa0674c523be0c8c96bea79cf3ea58f166df6e271abd6926b3f"
+            "updatedAt": "2027-01-01T10:59:28.959215+07:00",
+            "checksum": "e62437046d64507e8d9c38c44840d187712aecc0c060d98a2c8766735bb55791"
         },
         {
             "id": "hentaismile",
@@ -3646,7 +3646,7 @@
         },
         {
             "id": "ohentai",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "url": "config/en/ohentai-config.json",
             "meta": {
                 "displayName": "Ohentai",
@@ -3665,12 +3665,12 @@
                     "en"
                 ],
                 "schemaVersion": "2.0",
-                "sizeKb": 7,
+                "sizeKb": 8,
                 "bypassStatus": "lazy",
                 "requiresBypass": true
             },
-            "updatedAt": "2026-12-30T22:10:46.827795+07:00",
-            "checksum": "5c5fd3f965b7867834171564f5aefb0199adf24771aadde3113aaa05d9578f8f"
+            "updatedAt": "2027-01-01T10:55:29.096086+07:00",
+            "checksum": "aeb6f01a08af8c5ec3a0c2eb0db6e895bf30785100e8a7af3c2b9e72bbfd10be"
         },
         {
             "id": "oppaistream",

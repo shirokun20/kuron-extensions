@@ -2,7 +2,7 @@
   "source": "hentaisea",
   "idType": "slug",
   "schemaVersion": "2.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "enabled": true,
   "defaultLanguage": "english",
   "baseUrl": "https://hentaisea.com",
@@ -86,6 +86,14 @@
         "url": "/tag/{tag}?page={page}",
         "inherits": "tagSearch"
       },
+      "studioSearch": {
+        "url": "/studio/{tag}",
+        "inherits": "home"
+      },
+      "studioSearchPage": {
+        "url": "/studio/{tag}?page={page}",
+        "inherits": "studioSearch"
+      },
       "detail": "/video/{id}",
       "chapter": "/video/{id}"
     },
@@ -105,6 +113,13 @@
             "multi": true,
             "extractTagObjects": true,
             "tagType": "tag",
+            "transform": "cleanText"
+          },
+          "studio": {
+            "selector": "dd a[href^=\"/studio/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "studio",
             "transform": "cleanText"
           }
         },
@@ -171,5 +186,5 @@
     "supportsAuth": false,
     "contentByTag": true
   },
-  "notes": "2027-01-01 (1.0.1): pagination fix from live audit — home moved from /online-stream/ (no pagination links in its DOM, caused the app to cap at Page 2 of 2) to /videos, whose page 1 carries the paginator (161 pages, disjoint with homePage pages 2-3); added searchPage /search?q={query}&page={page} matching the live search paginator (query the: 59 pages, pages 1-3 disjoint; single-page queries such as harem drop page=2 server-side). 2026-12-30 (1.0.0): new config live-verified in Orca Browser (no CAPTCHA/CF encountered or bypassed). Cards .card (60/page): .card__thumb img @src cover, .card__title a -> /video/{slug}, title .card__title. Root / redirects to /online-stream/ (60 cards, home declared there); canonical pagination is /videos?page={page} (page 2 distinct first card verified) — /online-stream/?page=2 repeats page 1 verbatim (verified) and is deliberately not declared. Search /search?q={query} (49 cards for q=harem, form GET q=); the earlier claim that search pagination does not exist was based on that single-page query (site drops page=2) and is corrected by the searchPage added in 1.0.1. Tags /tag/{tag} paged ?page={page} (page 2 distinct verified); detail pills are /tag/{slug} only — the site has no genre/category taxonomy (only a /tags index), so no genreSearch is declared. Detail h1 title, og:image cover (also JSON-LD thumbnailUrl), related .card grid (16 cards). Reader: directExtract via inlineEmbedPattern on the JSON-LD VideoObject contentUrl https://hentaisea.com/stream/{id}.mp4 (strict whole-anchored regex, group 1 pinned to that exact host+path). Playback evidence (curl, 2026-12-30): GET /stream/459.mp4 answers 302 to a signed cross-domain https://freakpornos.com/mp4/episodes/{slug}.mp4?st=..&e=..&s=.. which serves HTTP 200 video/mp4, so freakpornos.com is in both network.allowedHosts and reader.video.allowedHosts for the cross-domain redirect hop; the signature is IP-bound and expiring (generated per request), hence download=false. mode=directExtract (not webviewSniff/page): the stream URL is static HTML (JSON-LD), so no WebView sniff is needed and nothing breaks on the 302 beyond the allowlist entry."
+  "notes": "2027-01-01 (1.0.2): added studio click-through — detail field studio (dd a[href^='/studio/'] scoped to the meta definition so the breadcrumb duplicate is not extracted, tagType studio) and studioSearch /studio/{tag} + studioSearchPage /studio/{tag}?page={page} (both inherit home). Live-verified in Orca Browser: detail studio link present on video pages; larger studios paginate (noname p1/p2 disjoint via ?page=2) while tiny studios stay single-page; studio slugs are lowercase-hyphenated and mixed-case URLs redirect to lowercase, so no preserveCase/urlEncode. 2027-01-01 (1.0.1): pagination fix from live audit — home moved from /online-stream/ (no pagination links in its DOM, caused the app to cap at Page 2 of 2) to /videos, whose page 1 carries the paginator (161 pages, disjoint with homePage pages 2-3); added searchPage /search?q={query}&page={page} matching the live search paginator (query the: 59 pages, pages 1-3 disjoint; single-page queries such as harem drop page=2 server-side). 2026-12-30 (1.0.0): new config live-verified in Orca Browser (no CAPTCHA/CF encountered or bypassed). Cards .card (60/page): .card__thumb img @src cover, .card__title a -> /video/{slug}, title .card__title. Root / redirects to /online-stream/ (60 cards, home declared there); canonical pagination is /videos?page={page} (page 2 distinct first card verified) — /online-stream/?page=2 repeats page 1 verbatim (verified) and is deliberately not declared. Search /search?q={query} (49 cards for q=harem, form GET q=); the earlier claim that search pagination does not exist was based on that single-page query (site drops page=2) and is corrected by the searchPage added in 1.0.1. Tags /tag/{tag} paged ?page={page} (page 2 distinct verified); detail pills are /tag/{slug} only — the site has no genre/category taxonomy (only a /tags index), so no genreSearch is declared. Detail h1 title, og:image cover (also JSON-LD thumbnailUrl), related .card grid (16 cards). Reader: directExtract via inlineEmbedPattern on the JSON-LD VideoObject contentUrl https://hentaisea.com/stream/{id}.mp4 (strict whole-anchored regex, group 1 pinned to that exact host+path). Playback evidence (curl, 2026-12-30): GET /stream/459.mp4 answers 302 to a signed cross-domain https://freakpornos.com/mp4/episodes/{slug}.mp4?st=..&e=..&s=.. which serves HTTP 200 video/mp4, so freakpornos.com is in both network.allowedHosts and reader.video.allowedHosts for the cross-domain redirect hop; the signature is IP-bound and expiring (generated per request), hence download=false. mode=directExtract (not webviewSniff/page): the stream URL is static HTML (JSON-LD), so no WebView sniff is needed and nothing breaks on the 302 beyond the allowlist entry."
 }
