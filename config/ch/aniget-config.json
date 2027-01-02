@@ -1,0 +1,292 @@
+{
+  "source": "aniget",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.1",
+  "enabled": true,
+  "defaultLanguage": "chinese",
+  "baseUrl": "https://aniget.org",
+  "description": "AniGet CN anime and hentai streaming with search, tags, categories and in-page playback",
+  "contentIdPattern": "^(?:https://aniget\\.org)?/(\\d{4,8})/$",
+  "ui": {
+    "displayName": "AniGet",
+    "iconPath": "./images/aniget.png",
+    "brandColor": "#6c5ce7",
+    "openInBrowserUrl": "https://aniget.org",
+    "videoLayout": "poster",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "zh"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://aniget.org/"
+    },
+    "imageHeaders": {
+      "Referer": "https://aniget.org/"
+    },
+    "allowedHosts": [
+      "aniget.org"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": ".main-content .container-fluid > .row.g-3.mb-3:nth-child(3) .post-card",
+          "fields": {
+            "id": {
+              "selector": "a.text-decoration-none[href]",
+              "attribute": "href",
+              "regex": "^(?:https://aniget\\.org)?/(\\d{4,8})/$"
+            },
+            "title": {
+              "selector": ".card-text-line",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".card-img-top[data-bg]",
+              "attribute": "data-bg"
+            },
+            "duration": {
+              "selector": "span.badge.bg-dark",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)",
+              "transform": "cleanText"
+            }
+          },
+          "pagination": {
+            "next": ".pagination .next.page-numbers[href]",
+            "links": ".pagination a.page-numbers[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "list": {
+          "container": ".row.g-3 .post-card",
+          "fields": {
+            "id": {
+              "selector": "a.text-decoration-none[href]",
+              "attribute": "href",
+              "regex": "^(?:https://aniget\\.org)?/(\\d{4,8})/$"
+            },
+            "title": {
+              "selector": ".card-text-line",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".card-img-top[data-bg]",
+              "attribute": "data-bg"
+            },
+            "duration": {
+              "selector": "span.badge.bg-dark",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)",
+              "transform": "cleanText"
+            }
+          },
+          "pagination": {
+            "next": ".pagination .next.page-numbers[href]",
+            "links": ".pagination a.page-numbers[href]"
+          }
+        },
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/search/{query}/page/{page}/",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/category/{tag}/",
+        "list": {
+          "container": ".row.g-3 .post-card",
+          "fields": {
+            "id": {
+              "selector": "a.text-decoration-none[href]",
+              "attribute": "href",
+              "regex": "^(?:https://aniget\\.org)?/(\\d{4,8})/$"
+            },
+            "title": {
+              "selector": ".card-text-line",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".card-img-top[data-bg]",
+              "attribute": "data-bg"
+            },
+            "duration": {
+              "selector": "span.badge.bg-dark",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)",
+              "transform": "cleanText"
+            }
+          },
+          "pagination": {
+            "next": ".pagination .next.page-numbers[href]",
+            "links": ".pagination a.page-numbers[href]"
+          }
+        },
+        "tagTransform": "slug"
+      },
+      "genreSearchPage": {
+        "url": "/category/{tag}/page/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "tagSearch": {
+        "url": "/tag/{tag}/",
+        "list": {
+          "container": ".row.g-3 .post-card",
+          "fields": {
+            "id": {
+              "selector": "a.text-decoration-none[href]",
+              "attribute": "href",
+              "regex": "^(?:https://aniget\\.org)?/(\\d{4,8})/$"
+            },
+            "title": {
+              "selector": ".card-text-line",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".card-img-top[data-bg]",
+              "attribute": "data-bg"
+            },
+            "duration": {
+              "selector": "span.badge.bg-dark",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)",
+              "transform": "cleanText"
+            }
+          },
+          "pagination": {
+            "next": ".pagination .next.page-numbers[href]",
+            "links": ".pagination a.page-numbers[href]"
+          }
+        },
+        "tagTransform": "urlEncode"
+      },
+      "tagSearchPage": {
+        "url": "/tag/{tag}/page/{page}/",
+        "inherits": "tagSearch",
+        "tagTransform": "urlEncode"
+      },
+      "detail": "/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "related": {
+        "container": ".post-card",
+        "fields": {
+          "id": {
+            "selector": "a.text-decoration-none[href]",
+            "attribute": "href",
+            "regex": "^(?:https://aniget\\.org)?/(\\d{4,8})/$"
+          },
+          "title": {
+            "selector": ".card-text-line",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".card-img-top[data-bg]",
+            "attribute": "data-bg"
+          },
+          "duration": {
+            "selector": "span.badge.bg-dark",
+            "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)",
+            "transform": "cleanText"
+          }
+        }
+      },
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "meta[property=\"og:title\"]",
+            "attribute": "content",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": "#content p",
+            "transform": "cleanText"
+          },
+          "genres": {
+            "selector": "#tags a[href*=\"/category/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          },
+          "tags": {
+            "selector": "#tags a[href*=\"/tag/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "body",
+          "selector": "video[data-encoded-src]",
+          "attribute": "data-encoded-src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "referer": "https://aniget.org/",
+          "embedHosts": [
+            "aniget.org"
+          ],
+          "allowedHosts": [
+            "aniget.org"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search anime..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "1.0.1 (2027-01-02): home container scoped after antigravity round-1 review - the unscoped .post-card also matched the static hot-articles row repeated on every page (14/28 p1/p2 overlap), so home/homePage now select only the paginated latest-resources row (.main-content .container-fluid > .row.g-3.mb-3:nth-child(3) .post-card; the #game row at nth-child(4) and hot row at nth-child(5) are excluded) and search/genre/tag carry their own list scoped to the single archive row. New CN anime/hentai stream source (AniGet, WordPress; schemaVersion 2.0, videoLayout poster, watchRole/exposure adult, contentMode stream; no forced desktop User-Agent - Referer only). Live-verified 2027-01-02 (curl SSR probes): home .post-card cards in the latest row (id a.text-decoration-none href /{zero-padded numeric}/, title .card-text-line, cover div.card-img-top[data-bg] on i0.wp.com, duration span.badge.bg-dark guarded by a colon regex so view-count badges never parse as runtimes); sponsored cards linking off-domain (url.268888.xyz, AD badge) are dropped by the anchored same-origin id regex. Pagination /page/{page}/ disjoint on the scoped latest row. Search /?s={query} (site redirects to /search/{query}/) + /search/{query}/page/{page}/ disjoint on multi-page terms. Categories /category/{tag}/ + paged (2D/3D/donjin/anime/real slugs); tags /tag/{percent-encoded CJK}/ + paged (tagTransform urlEncode; detail pills from #tags with extractTagObjects and no attribute/regex so CJK labels are kept verbatim). No author/artist/studio pills exist on detail (tags + one category only), so creator routes stay unwired. Detail: og:title/og:image, description #content p, single synthetic chapter via addCurrentPageAsChapter. Related rail (heading guess-you-like) reuses .post-card cards. Reader: the player is a Plyr <video data-encoded-src=\"<base64 MP4 URL>\">; the MP4 itself is plain (decoded sample returned HTTP 206 video/mp4 with Referer) but the extractor cannot base64-decode an attribute, so mode is webviewSniff + fallbackToPage and the WebView sniffs the MP4 the page JS builds - native playback pending Android device verification. Icon images/aniget.png from the official apple-touch-icon-180x180.png resized to 128x128."
+}

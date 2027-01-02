@@ -1,0 +1,205 @@
+{
+  "source": "91dongman",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "chinese",
+  "baseUrl": "https://91dongman.net",
+  "description": "91Dongman CN manga, doujinshi and 3D comics reading with search, tags and authors",
+  "contentIdPattern": "^(?:https://91dongman\\.net)?/comic/(\\d{2,10})/$",
+  "ui": {
+    "displayName": "91Dongman",
+    "iconPath": "./images/91dongman.png",
+    "brandColor": "#5865f2",
+    "openInBrowserUrl": "https://91dongman.net/manga/",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "zh"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://91dongman.net/"
+    },
+    "imageHeaders": {
+      "Referer": "https://91dongman.net/"
+    },
+    "allowedHosts": [
+      "91dongman.net",
+      "pic.efzstic.cn"
+    ],
+    "imageDecryption": {
+      "algorithm": "aes-128-cbc",
+      "key": "f5d965df75336270",
+      "iv": "97b60394abc2fbe1",
+      "hosts": [
+        "pic.efzstic.cn"
+      ]
+    },
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/manga/",
+        "list": {
+          "container": "article.dm-card--comic",
+          "fields": {
+            "id": {
+              "selector": "a[href^=\"/comic/\"]",
+              "attribute": "href",
+              "regex": "^(?:https://91dongman\\.net)?/comic/(\\d{2,10})/$"
+            },
+            "title": {
+              "selector": ".dm-card__title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.dm-cover__image",
+              "attribute": [
+                "data-src",
+                "src"
+              ]
+            }
+          },
+          "pagination": {
+            "next": ".dm-pager a.dm-page-btn[href]",
+            "links": ".dm-pager a[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/manga/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search-result/{query}/",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearch": {
+        "url": "/manga/tag/{tag}/",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "tagSearchPage": {
+        "url": "/manga/tag/{tag}/{page}/",
+        "inherits": "tagSearch",
+        "tagTransform": "slug"
+      },
+      "authorSearch": {
+        "url": "/author/{tag}/",
+        "inherits": "home"
+      },
+      "detail": "/comic/{id}/",
+      "chapter": "/reader/{id}/"
+    },
+    "selectors": {
+      "related": {
+        "container": ".dm-comic-related-card",
+        "fields": {
+          "id": {
+            "selector": "a.dm-comic-related-card__media[href]",
+            "attribute": "href",
+            "regex": "^(?:https://91dongman\\.net)?/comic/(\\d{2,10})/$"
+          },
+          "title": {
+            "selector": ".dm-comic-related-card__title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img",
+            "attribute": [
+              "data-src",
+              "src"
+            ]
+          }
+        }
+      },
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": ".dm-comic-info h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": ".dm-comic-summary",
+            "transform": "cleanText"
+          },
+          "tags": {
+            "selector": ".dm-comic-tag-row a[href*=\"/manga/tag/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          },
+          "author": {
+            "selector": ".dm-comic-author-link[href*=\"/author/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "author",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": ".dm-comic-chapter",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "^(?:https://91dongman\\.net)?/reader/(\\d{2,10})/$"
+            },
+            "title": {
+              "selector": ".dm-episode-name strong",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "container": ".dm-pc-reader-pages",
+        "images": {
+          "selector": ".dm-pc-reader-page img",
+          "attribute": "data-src"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "query",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search comics..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": true,
+    "offlineMode": true,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New CN manga/doujinshi/3D reading source (custom SSR + age-gate overlay that does not block SSR HTML; schemaVersion 2.0, contentMode read; no forced desktop User-Agent - Referer only). Live-verified 2027-01-02 (curl SSR probes): source scope is the comic catalog - home /manga/ (article.dm-card--comic in .dm-grid, id /comic/{numeric}/, cover img.dm-cover__image [data-src,src] since src is a placeholder); the anime/video sections on the same domain (/anime/, /ai/) are deliberately out of scope for this read source. Pagination /manga/{page}/ disjoint p1/p2 (30/30, overlap 0; ?page=2 redirects to /manga/2/); pager .dm-pager with a real next anchor (text next-page, disabled span on page 1). Search /search-result/{query}/ (urlEncode) works, but /search-result/{query}/2/ and ?page=2 repeat page 1 verbatim on every term tested, so no searchPage route is declared honestly. Tags /manga/tag/{pinyin-code}/ + /manga/tag/{tag}/{page}/ disjoint (codes like br-2 tap via extractTagObjects on .dm-comic-tag-row a without attribute/regex, labels are the CJK anchor text); author /author/{numericId}/ works but is unpaged (/author/{id}/2/ 404, ?page=2 repeats), wired from .dm-comic-author-link with extractTagObjects (numeric id from href, no attribute/regex). Detail: h1 in .dm-comic-info, og:image cover, .dm-comic-summary description. Chapters .dm-comic-chapter link /reader/{numericId}/ rendered SSR in ascending order (sample comic: 151 chapters titled episode 01..151 in DOM order with default ascending sort; container itself is the anchor). Reader: .dm-pc-reader-pages figure.dm-pc-reader-page img[data-src] in page order (sample long chapter: 148 images alt page 1..148 sequential; a 4-page chapter verified too). All page/cover images live on pic.efzstic.cn with ?auth_key= tokens and are AES-128-CBC encrypted (HTTP 200 binary/octet-stream, first bytes non-JPEG): a live sample decrypts to a valid JPEG (FFD8) with the same key/iv already proven for aihuangdou on this host, so network.imageDecryption carries that key/iv with hosts=[pic.efzstic.cn] and the host is in allowedHosts. Related rail .dm-comic-related-card (same-tag/author recommendations) wired with the same /comic/{id}/ id regex. Icon images/91dongman.png from the official site logo letterboxed to 128x128."
+}

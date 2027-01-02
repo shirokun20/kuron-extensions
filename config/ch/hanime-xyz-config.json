@@ -1,0 +1,164 @@
+{
+  "source": "hanime-xyz",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.2",
+  "enabled": true,
+  "defaultLanguage": "chinese",
+  "baseUrl": "https://www.hanime.xyz",
+  "description": "HanimeXYZ Chinese tube streaming with search and direct HLS playback",
+  "contentIdPattern": "^(?:https://www\\.hanime\\.xyz)?/(\\d{4,10})\\.html$",
+  "ui": {
+    "displayName": "HanimeXYZ",
+    "iconPath": "./images/hanime-xyz.png",
+    "brandColor": "#e84393",
+    "openInBrowserUrl": "https://www.hanime.xyz",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "zh"
+    ]
+  },
+  "network": {
+    "requiresBypass": true,
+    "headers": {
+      "Referer": "https://www.hanime.xyz/"
+    },
+    "imageHeaders": {
+      "Referer": "https://www.hanime.xyz/"
+    },
+    "allowedHosts": [
+      "hanime.xyz"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": ".card",
+          "fields": {
+            "id": {
+              "selector": "a.visited[href]",
+              "attribute": "href",
+              "regex": "^(?:https://www\\.hanime\\.xyz)?/(\\d{4,10})\\.html$"
+            },
+            "title": {
+              "selector": ".card-body .two-lines a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.card-img-top",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".pagination .next a[href]",
+            "links": ".pagination a.page-link[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/?page={page}",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?q={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/?q={query}&page={page}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "detail": "/{id}.html",
+      "chapter": "/{id}.html"
+    },
+    "selectors": {
+      "related": {
+        "container": ".card",
+        "fields": {
+          "id": {
+            "selector": "a.visited[href]",
+            "attribute": "href",
+            "regex": "^(?:https://www\\.hanime\\.xyz)?/(\\d{4,10})\\.html$"
+          },
+          "title": {
+            "selector": ".card-body .two-lines a",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img.card-img-top",
+            "attribute": "src"
+          }
+        }
+      },
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "video[poster]",
+            "attribute": "poster"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "video",
+          "selector": "source[src]",
+          "attribute": "src",
+          "regex": "^(https://(?:[a-z0-9\\-]+\\.)+[a-z]{2,}/[^/\\s\"'?#]+(?:/[^/\\s\"'?#]+)*\\.m3u8(?:\\?[^/\\s\"'#]*)?)$",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://www.hanime.xyz/",
+          "allowedHosts": [
+            "hanime.xyz",
+            "fhv2026.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": true,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": false
+  },
+  "notes": "1.0.2 (2027-01-02): h1 trailing-text wording corrected - SSR h1 ends with the unrendered Vue template literal {{node.likes}} (browser renders it as the like count), not a plain view count. 1.0.1: validator wording corrected after live runs - plain GET home/pagination pass the python extraction validator (HTTP 200, intermittently cleared WAF) while every search form (?q= and /search/, p1 and p2) still returns HTTP 492 to plain clients. New CN adult tube source distinct from hanime1 (hanime1.me) and hanime (hanime.tv): H-hentai/anime aggregator at www.hanime.xyz, detail /{numeric}.html, no forced desktop User-Agent (Referer only). Live-verified 2027-01-02 in Orca Browser (own tab closed after review): the site gates plain HTTP clients with a JS proof-of-work challenge (curl = HTTP 492 security-verification page; the browser executes the PoW and lands on the real homepage), so network.requiresBypass=true and search was verified live in the browser instead (post-PoW session, disjoint p1/p2). Home cards .card (24/page, id a.visited href /{id}.html, title .card-body .two-lines a, cover img.card-img-top on rotating CDN hosts such as 1111.fhp261111.top); pagination /?page={page} with Yii .pagination .next (p1 first id 9602175, p2 first 9602140, disjoint). Search /?q={query} + /?q={query}&page={page} (CJK term disjoint p1/p2 in browser fetch). Detail: no og:title/og:image and no tag/genre/studio links at all (h1 title carries the trailing unrendered {{node.likes}} literal in SSR after cleanText; cover from video[poster]), so genres/tags/author/artist stay honestly unwired and contentByTag=false. Related rail on detail reuses the same .card cards (19 sampled). Reader: directExtract HLS from video > source[src] (sample https://2612.fhv2026.com/20261230/LoBG5GDH/index.m3u8 returned HTTP 200 application/vnd.apple.mpegURL with Referer; stream hosts rotate per upload so only the observed fhv2026.com suffix is allowlisted and fallbackToPage=true covers rotation). Page chrome is ad-heavy (casino/short-drama friend links); same-origin .html anchors outside .card are filtered by the anchored id regex. Icon images/hanime-xyz.png from the official /images/website/1.webp favicon (64x64) resized to 128x128."
+}

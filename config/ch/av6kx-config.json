@@ -1,0 +1,186 @@
+{
+  "source": "av6kx",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "chinese",
+  "baseUrl": "https://av6kx.com",
+  "description": "AV6K CN adult tube streaming with search, categories and direct HLS playback",
+  "contentIdPattern": "^(?:https://av6kx\\.com)?/((?:[a-z0-9\\-]+)/(\\d{3,10}))\\.html$",
+  "ui": {
+    "displayName": "AV6K",
+    "iconPath": "./images/av6kx.png",
+    "brandColor": "#d63031",
+    "openInBrowserUrl": "https://av6kx.com/page/",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "zh"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://av6kx.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://av6kx.com/"
+    },
+    "allowedHosts": [
+      "av6kx.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/page/",
+        "list": {
+          "container": ".listA",
+          "fields": {
+            "id": {
+              "selector": ".listAC a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://av6kx\\.com)?/((?:[a-z0-9\\-]+)/(\\d{3,10}))\\.html$"
+            },
+            "title": {
+              "selector": ".listAC a[title]",
+              "attribute": "title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".listACP img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "next": ".pagelist a[href*=\"_2.html\"], .pagelist a.next[href]",
+            "links": ".pagelist a[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/page/7_{page}.html",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/plus/search.php",
+        "method": "post",
+        "form": {
+          "q": "{query}",
+          "pagesize": "12"
+        },
+        "inherits": "home"
+      },
+      "genreSearch": {
+        "url": "/{tag}/",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "genreSearchPage": {
+        "url": "/{tag}/7_{page}.html",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "detail": "/{id}.html",
+      "chapter": "/{id}.html"
+    },
+    "selectors": {
+      "related": {
+        "container": ".listA",
+        "fields": {
+          "id": {
+            "selector": ".listAC a[href]",
+            "attribute": "href",
+            "regex": "^(?:https://av6kx\\.com)?/((?:[a-z0-9\\-]+)/(\\d{3,10}))\\.html$"
+          },
+          "title": {
+            "selector": ".listAC a[title]",
+            "attribute": "title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".listACP img",
+            "attribute": "src"
+          }
+        }
+      },
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h2",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".video-img img",
+            "attribute": "src"
+          },
+          "description": {
+            "selector": ".video-img + p",
+            "transform": "cleanText"
+          },
+          "genres": {
+            "selector": ".title a[href^=\"/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "video[data-av6k-player]",
+          "selector": "video[data-av6k-player]",
+          "attribute": "data-hls-src",
+          "regex": "^(https://(?:[a-z0-9\\-]+\\.)+[a-z]{2,}/[^/\\s\"'?#]+(?:/[^/\\s\"'?#]+)*\\.m3u8(?:\\?[^/\\s\"'#]*)?)$",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://av6kx.com/",
+          "allowedHosts": [
+            "av6kx.com",
+            "hwzcfz.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos or actresses..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": true,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New CN adult tube source (DedeCMS; schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; no forced desktop User-Agent - Referer only). Live-verified 2027-01-02 (curl SSR probes): home is the global latest list /page/ (.listA cards, composite id /{section}/{numeric}.html, title from the anchor title attribute, cover .listACP img); pagination /page/7_{page}.html disjoint p1/p2. Search is a POST form to /plus/search.php (q + pagesize=12) - verified live returning cards, but the DedeCMS page parameter is ignored (POST page=2 repeats page 1 verbatim, 7/7 overlap), so no searchPage route is declared honestly. Categories are the nav sections (rihanyouma/jxny/surenzipai/...): /{tag}/ + /{tag}/7_{page}.html paged disjoint (the 7_ prefix is the site goto-page convention and the parser tolerates any prefix before the underscore, verified: two different prefixes return the identical page-2 set). Detail: h2 title, cover .video-img img, description .video-img + p, and exactly one genre pill from the breadcrumb section link (.title a[href^=\"/\"] scoped so the off-domain home link never leaks; extractTagObjects without attribute/regex) - the site has no tag/actress taxonomy links on detail (meta keywords are generic site words), so creator/tag routes stay unwired. Related rail reuses .listA cards (8 sampled, same-section). Reader: directExtract HLS from video[data-av6k-player][data-hls-src] with an anchored https .m3u8 regex (sample playlist on hsm3.hwzcfz.com; suffix-allowlisted hwzcfz.com + fallbackToPage for rotation). Icon images/av6kx.png from the official site logo letterboxed to 128x128."
+}

@@ -1,0 +1,222 @@
+{
+  "source": "buzzav",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.2",
+  "enabled": true,
+  "defaultLanguage": "chinese",
+  "baseUrl": "https://www.buzzav.com",
+  "description": "BuzzAV adult tube streaming with search, categories, tags, actors and embedded playback",
+  "contentIdPattern": "^(?:https://www\\.buzzav\\.com)?/((?:\\d{3,10})/(?:(?:[a-z0-9_]|%[0-9A-Fa-f][0-9A-Fa-f])+(?:-(?:[a-z0-9_]|%[0-9A-Fa-f][0-9A-Fa-f])+)*))$",
+  "ui": {
+    "displayName": "BuzzAV",
+    "iconPath": "./images/buzzav.png",
+    "brandColor": "#ff3565",
+    "openInBrowserUrl": "https://www.buzzav.com/?filter=latest",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "zh"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://www.buzzav.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://www.buzzav.com/"
+    },
+    "allowedHosts": [
+      "buzzav.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/?filter=latest",
+        "list": {
+          "container": "article.thumb-block",
+          "fields": {
+            "id": {
+              "selector": "a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://www\\.buzzav\\.com)?/((?:\\d{3,10})/(?:(?:[a-z0-9_]|%[0-9A-Fa-f][0-9A-Fa-f])+(?:-(?:[a-z0-9_]|%[0-9A-Fa-f][0-9A-Fa-f])+)*))$"
+            },
+            "title": {
+              "selector": "span.title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.video-main-thumb",
+              "attribute": "src"
+            },
+            "duration": {
+              "selector": "span.duration",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)",
+              "transform": "cleanText"
+            }
+          },
+          "pagination": {
+            "mode": "paged",
+            "links": ".pagination ul li a[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/page/{page}?filter=latest",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/search/{query}/page/{page}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/category/{tag}",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "genreSearchPage": {
+        "url": "/category/{tag}/page/{page}",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "tagSearch": {
+        "url": "/tag/{tag}",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "tagSearchPage": {
+        "url": "/tag/{tag}/page/{page}",
+        "inherits": "tagSearch",
+        "tagTransform": "slug"
+      },
+      "artistSearch": {
+        "url": "/actor/{tag}",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "detail": "/{id}",
+      "chapter": "/{id}"
+    },
+    "selectors": {
+      "related": {
+        "container": "article.thumb-block",
+        "fields": {
+          "id": {
+            "selector": "a[href]",
+            "attribute": "href",
+            "regex": "^(?:https://www\\.buzzav\\.com)?/((?:\\d{3,10})/(?:(?:[a-z0-9_]|%[0-9A-Fa-f][0-9A-Fa-f])+(?:-(?:[a-z0-9_]|%[0-9A-Fa-f][0-9A-Fa-f])+)*))$"
+          },
+          "title": {
+            "selector": "span.title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img.video-main-thumb",
+            "attribute": "src"
+          },
+          "duration": {
+            "selector": "span.duration",
+            "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)",
+            "transform": "cleanText"
+          }
+        }
+      },
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "genres": {
+            "selector": ".video-tags a[href*=\"/category/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          },
+          "tags": {
+            "selector": ".video-tags a[href*=\"/tag/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          },
+          "artists": {
+            "selector": ".video-tags a[href*=\"/actor/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "artist",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "body",
+          "selector": "iframe[src*=\"/embed/\"]",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "referer": "https://www.buzzav.com/",
+          "embedHosts": [
+            "x1hub.com"
+          ],
+          "allowedHosts": [
+            "buzzav.com",
+            "x1hub.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New adult tube source (WPST-style WordPress theme; schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; no forced desktop User-Agent - Referer only). Live-verified 2027-01-02 (curl SSR probes): home /?filter=latest (article.thumb-block cards, composite id /{numeric}/{slug}, title span.title, cover img.video-main-thumb, duration span.duration colon-guarded); pagination is /page/{page}?filter=latest (the ?page= query form repeats page 1) and the pager Next/Last anchors carry no class, so pagination uses mode=paged with links=.pagination ul li a[href] instead of a pinned next selector. Search /?s={query} + /search/{query}/page/{page} disjoint on broad terms (single-page queries honestly return only page 1). Canonical taxonomy URLs have NO trailing slash (/category/big-tits 200 vs /category/big-tits/ 404; /category/{tag}/page/{page} and /tag/{tag}[/page/{page}] verified disjoint p1/p2; actor /actor/{tag} works but page 2 is 404, so no artistSearchPage). Detail pills all live in .video-tags .tags-list a.label (categories with folder icons, actor with star icon, tags with tag icon) wired as genres/tags/artists via extractTagObjects without attribute/regex so display labels like 'Big Tits'/'Teen (18+)' are kept while ids come from the lowercase href slugs. Related rail: 15 article.thumb-block cards render SSR on detail (the happy-related-videos-mobile div is an empty placeholder). Reader: detail embeds an off-domain iframe https://www.x1hub.com/embed/{id} (only player iframe; the second iframe is a bbrdbr ad widget), so mode is webviewSniff with embedHosts=[x1hub.com] + fallbackToPage - native sniff pending Android device verification. Icon images/buzzav.png from the official favicon (32x32 PNG) upscaled to 128x128."
+}

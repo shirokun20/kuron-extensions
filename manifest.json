@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2027-01-02T21:56:22.600524+07:00",
+    "lastUpdated": "2027-01-02T22:17:53.215290+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -4952,6 +4952,32 @@
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
         },
         {
+            "id": "91dongman",
+            "version": "1.0.0",
+            "url": "config/ch/91dongman-config.json",
+            "meta": {
+                "displayName": "91Dongman",
+                "description": "91Dongman CN manga, doujinshi and 3D comics reading with search, tags and authors",
+                "iconUrl": "images/91dongman.png",
+                "contentType": "manga",
+                "language": "ch",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 7,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "exposure": "adult",
+                "contentMode": "read",
+                "languages": [
+                    "zh"
+                ],
+                "schemaVersion": "2.0",
+                "supportsSearch": true
+            },
+            "checksum": "4f31fb0408f5bbaf1534af4508e1fe39735e86a2acffc552acbed92363e57cef",
+            "updatedAt": "2027-01-02T22:08:06.713589+07:00"
+        },
+        {
             "id": "aicuncao",
             "version": "1.0.5",
             "url": "config/ch/aicuncao-config.json",
@@ -5118,6 +5144,118 @@
             },
             "checksum": "b854878279c60863edfa445d8d26cbe8afa656a7b62d69e248d99e77e437865a",
             "updatedAt": "2026-12-26T19:56:26.710104+07:00"
+        },
+        {
+            "id": "aniget",
+            "version": "1.0.1",
+            "url": "config/ch/aniget-config.json",
+            "meta": {
+                "displayName": "AniGet",
+                "description": "AniGet CN anime and hentai streaming with search, tags, categories and in-page playback",
+                "iconUrl": "images/aniget.png",
+                "contentType": "anime",
+                "language": "ch",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 10,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "poster",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "zh"
+                ],
+                "schemaVersion": "2.0",
+                "supportsSearch": true
+            },
+            "checksum": "5f17b3e143aeaadf2dc19f3b408e713841b045ed3e31b33ed9a6204f717a86d1",
+            "updatedAt": "2027-01-02T22:17:53.215290+07:00"
+        },
+        {
+            "id": "av6kx",
+            "version": "1.0.0",
+            "url": "config/ch/av6kx-config.json",
+            "meta": {
+                "displayName": "AV6K",
+                "description": "AV6K CN adult tube streaming with search, categories and direct HLS playback",
+                "iconUrl": "images/av6kx.png",
+                "contentType": "video",
+                "language": "ch",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 6,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "zh"
+                ],
+                "schemaVersion": "2.0",
+                "supportsSearch": true
+            },
+            "checksum": "af076605d0fb9520ef6b7ecd97ee4a8fd8317e039c5fd688ad9585ecab10a448",
+            "updatedAt": "2027-01-02T22:08:06.713589+07:00"
+        },
+        {
+            "id": "buzzav",
+            "version": "1.0.2",
+            "url": "config/ch/buzzav-config.json",
+            "meta": {
+                "displayName": "BuzzAV",
+                "description": "BuzzAV adult tube streaming with search, categories, tags, actors and embedded playback",
+                "iconUrl": "images/buzzav.png",
+                "contentType": "video",
+                "language": "ch",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 8,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "zh"
+                ],
+                "schemaVersion": "2.0",
+                "supportsSearch": true
+            },
+            "checksum": "3b61466ffdd5ba67d82f608e13d896ba2129ec7d813771df6695328799bce26a",
+            "updatedAt": "2027-01-02T22:16:31.934400+07:00"
+        },
+        {
+            "id": "hanime-xyz",
+            "version": "1.0.2",
+            "url": "config/ch/hanime-xyz-config.json",
+            "meta": {
+                "displayName": "HanimeXYZ",
+                "description": "HanimeXYZ Chinese tube streaming with search and direct HLS playback",
+                "iconUrl": "images/hanime-xyz.png",
+                "contentType": "anime",
+                "language": "ch",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 6,
+                "bypassStatus": "lazy",
+                "requiresBypass": true,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "zh"
+                ],
+                "schemaVersion": "2.0",
+                "supportsSearch": true
+            },
+            "checksum": "7bc72d29c51ebbfed07b60e7cda2c6694a500d76304bdfc74cead3416c0b9d0e",
+            "updatedAt": "2027-01-02T22:16:31.934400+07:00"
         },
         {
             "id": "hanime1",
