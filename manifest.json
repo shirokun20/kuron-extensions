@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2027-01-02T21:00:48.775504+07:00",
+    "lastUpdated": "2027-01-02T21:25:09.076123+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -4541,6 +4541,34 @@
             "updatedAt": "2027-01-02T21:00:48.775504+07:00"
         },
         {
+            "id": "javgg",
+            "version": "1.0.0",
+            "url": "config/ja/javgg-config.json",
+            "meta": {
+                "displayName": "JavGG",
+                "description": "JavGG Japanese JAV tube streaming with direct MP4 playback",
+                "iconUrl": "images/javgg.png",
+                "contentType": "anime",
+                "language": "ja",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "languages": [
+                    "ja"
+                ],
+                "schemaVersion": "2.0",
+                "sizeKb": 7,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "supportsSearch": true,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream"
+            },
+            "updatedAt": "2027-01-02T21:19:02.053132+07:00",
+            "checksum": "cf9a4ef7c664abb2b6cacc2333c2dc3b2f6f7a2960ed11ebdb35415aa389d7a1"
+        },
+        {
             "id": "nicomanga",
             "version": "1.3.7",
             "url": "config/ja/nicomanga-config.json",
@@ -4926,6 +4954,34 @@
             },
             "checksum": "447493f94006bb43c20a00786cd313931b58b08aae479a2da9d8feb2117c165f",
             "updatedAt": "2027-01-01T11:47:40.767319+07:00"
+        },
+        {
+            "id": "3movs",
+            "version": "1.0.0",
+            "url": "config/global/3movs-config.json",
+            "meta": {
+                "displayName": "3Movs",
+                "description": "3Movs free porn tube streaming with direct MP4 playback",
+                "iconUrl": "images/3movs.png",
+                "contentType": "anime",
+                "language": "global",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0",
+                "sizeKb": 7,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "supportsSearch": true,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream"
+            },
+            "updatedAt": "2027-01-02T21:14:18.467187+07:00",
+            "checksum": "f2e2a6b41258a0b02b3c813f6f626cae963456bdf5ae529802943e031ae27eb3"
         },
         {
             "id": "beauty3600000",
@@ -5318,6 +5374,34 @@
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
         },
         {
+            "id": "porntrex",
+            "version": "1.0.1",
+            "url": "config/global/porntrex-config.json",
+            "meta": {
+                "displayName": "PornTrex",
+                "description": "PornTrex free HD porn tube streaming with direct MP4 playback",
+                "iconUrl": "images/porntrex.png",
+                "contentType": "anime",
+                "language": "global",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0",
+                "sizeKb": 8,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "supportsSearch": true,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream"
+            },
+            "updatedAt": "2027-01-02T21:25:09.076123+07:00",
+            "checksum": "d0dd031c68eb6de53f64ebf4356714805fe509e0b3dbd52236250e858430c32d"
+        },
+        {
             "id": "sukebei",
             "version": "1.0.1",
             "url": "config/global/sukebei-config.json",
@@ -5344,6 +5428,34 @@
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
         },
         {
+            "id": "tube8",
+            "version": "1.0.0",
+            "url": "config/global/tube8-config.json",
+            "meta": {
+                "displayName": "Tube8",
+                "description": "Tube8 free porn tube streaming with HLS playback",
+                "iconUrl": "images/tube8.png",
+                "contentType": "anime",
+                "language": "global",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0",
+                "sizeKb": 6,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "supportsSearch": true,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream"
+            },
+            "updatedAt": "2027-01-02T21:19:02.053132+07:00",
+            "checksum": "855c97459357f13fcd36fdb4f1128264941cefc36835e0e535ce4943406b9b07"
+        },
+        {
             "id": "xiutaku",
             "version": "1.1.4",
             "url": "config/global/xiutaku-config.json",
@@ -5367,6 +5479,34 @@
             },
             "checksum": "a61395384ed8c9564bf27e1f8941baaf0d94c8a2e32303ae59f468b6f3276e7f",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+        },
+        {
+            "id": "xnxx",
+            "version": "1.0.1",
+            "url": "config/global/xnxx-config.json",
+            "meta": {
+                "displayName": "XNXX",
+                "description": "XNXX free porn tube streaming with direct HLS playback",
+                "iconUrl": "images/xnxx.png",
+                "contentType": "anime",
+                "language": "global",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0",
+                "sizeKb": 6,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "supportsSearch": true,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream"
+            },
+            "updatedAt": "2027-01-02T21:25:09.076123+07:00",
+            "checksum": "61f9bb90b3360ed3bc88787bc9acd22c050c77a942d62b8ccd76bddc225f866b"
         }
     ]
 }

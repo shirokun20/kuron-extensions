@@ -1,0 +1,203 @@
+{
+  "source": "javgg",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "japanese",
+  "baseUrl": "https://javgg.com",
+  "contentIdPattern": "^(?:https://javgg\\.com)?/video/(\\d+/[A-Za-z0-9-]+)/$",
+  "ui": {
+    "displayName": "JavGG",
+    "description": "JavGG Japanese JAV tube streaming with direct MP4 playback",
+    "iconPath": "./images/javgg.png",
+    "brandColor": "#E91E63",
+    "openInBrowserUrl": "https://javgg.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "ja"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://javgg.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://javgg.com/"
+    },
+    "allowedHosts": [
+      "javgg.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/latest-updates/",
+        "list": {
+          "container": ".thumbs__item",
+          "fields": {
+            "id": {
+              "selector": "a.thumbs__item-link[href]",
+              "attribute": "href",
+              "regex": "^(?:https://javgg\\.com)?/video/(\\d+/[A-Za-z0-9-]+)/$"
+            },
+            "title": {
+              "selector": "a.thumbs__item-link[href]",
+              "attribute": "title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.thumb",
+              "attribute": "data-original"
+            },
+            "duration": {
+              "selector": ".thumbs__item-duration",
+              "transform": "cleanText",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/latest-updates/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search/{query}/",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/categories/{tag}/",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearchPage": {
+        "url": "/categories/{tag}/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearch": {
+        "url": "/tags/{tag}/",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearchPage": {
+        "url": "/tags/{tag}/{page}/",
+        "inherits": "tagSearch",
+        "tagTransform": "urlEncode"
+      },
+      "authorSearch": {
+        "url": "/models/{tag}/",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "detail": "/video/{id}/",
+      "chapter": "/video/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "tags": {
+            "selector": ".text-tag a.tag[href*=\"/tags/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText",
+            "preserveCase": true
+          },
+          "author": {
+            "selector": ".video-page__tags a[href*=\"/models/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "author",
+            "transform": "cleanText",
+            "preserveCase": true
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": ".thumbs__container .thumbs__item",
+        "fields": {
+          "id": {
+            "selector": "a.thumbs__item-link[href]",
+            "attribute": "href",
+            "regex": "^(?:https://javgg\\.com)?/video/(\\d+/[A-Za-z0-9-]+)/$"
+          },
+          "title": {
+            "selector": "a.thumbs__item-link[href]",
+            "attribute": "title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img.thumb",
+            "attribute": "data-original"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://javgg.com/",
+          "inlineEmbedPattern": "video_url:\\s*'(https://javgg\\.com/get_file/\\d{1,3}/[0-9a-f]{32}/\\d{1,7}/\\d{1,7}/\\d{1,7}(?:_\\d{3}p)?\\.mp4/\\?v-acctoken=[A-Za-z0-9_+\\/=.-]{8,200})'",
+          "regex": "^(https://javgg\\.com/get_file/\\d{1,3}/[0-9a-f]{32}/\\d{1,7}/\\d{1,7}/\\d{1,7}(?:_\\d{3}p)?\\.mp4/\\?v-acctoken=[A-Za-z0-9_+\\/=.-]{8,200})$",
+          "allowedHosts": [
+            "javgg.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": true,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New JP JAV tube (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; sibling zzcartoon get_file family). Live-verified 2027-01-02 via curl SSR: canonical host is javgg.com (HTTP 200; javgg.net serves a 403 interstitial, so .com is the baseUrl). Cards are .thumbs__item with /video/{numericId}/{code-slug}/ hrefs (bare numeric id does not resolve, so the composite id is stored; the first slug segment is the JAV code, e.g. jur-667, and titles keep the code prefix), img data-original covers (src is a GIF placeholder), .thumbs__item-duration clock badges. Home /latest-updates/ + /{page}/, categories and tags by trailing path segment, all disjoint p1/p2. Search /search/{query}/ serves SSR page 1 but pagination anchors are AJAX-only (#search data-parameters from_videos:N; /search/{q}/2/ is not found), so searchPage is not declared; model pages likewise expose no paged URL for the sampled model, so authorSearchPage is not declared (authorSearch page 1 only). Detail tags are .text-tag a.tag pills (#-prefixed display text kept verbatim); actresses are the .video-page__tags /models/ pills extracted without attribute/regex so the name stays intact (the site appends its video count inside the pill, e.g. 'Ayumi Ryo 61', which shows in the pill text while the tap still routes by the href slug; no studio links exist on detail; sampled detail categories were empty, so no genre detail field is declared). Related is the .thumbs__container rail under the Related videos heading. Playback: flashvars video_url is a tokenized same-origin MP4 at /get_file/{n}/{32hex}/{bucket}/{id}/{id}_720p.mp4/?v-acctoken={token} (the data-href ad tracker on the player div is not matched); the flashvars block anchors the inline pattern and the same-origin /embed/{id} iframe is the WebView fallback page."
+}

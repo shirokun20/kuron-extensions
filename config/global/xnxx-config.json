@@ -1,0 +1,167 @@
+{
+  "source": "xnxx",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.1",
+  "enabled": true,
+  "defaultLanguage": "global",
+  "baseUrl": "https://www.xnxx.com",
+  "contentIdPattern": "^(?:https://www\\.xnxx\\.com)?/video-([^/?#\\s\\\\]+(?:/[^/?#\\s\\\\]+)*)$",
+  "ui": {
+    "displayName": "XNXX",
+    "description": "XNXX free porn tube streaming with direct HLS playback",
+    "iconPath": "./images/xnxx.png",
+    "brandColor": "#E60000",
+    "openInBrowserUrl": "https://www.xnxx.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://www.xnxx.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://www.xnxx.com/"
+    },
+    "allowedHosts": [
+      "xnxx-cdn.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/hits",
+        "list": {
+          "container": ".thumb-block",
+          "fields": {
+            "id": {
+              "selector": "a.title[href^=\"/video-\"], .thumb-under p a[href^=\"/video-\"]",
+              "attribute": "href",
+              "regex": "^(?:https://www\\.xnxx\\.com)?/video-([^/?#\\s\\\\]+(?:/[^/?#\\s\\\\]+)*)$"
+            },
+            "title": {
+              "selector": "a.title[href^=\"/video-\"], .thumb-under p a[href^=\"/video-\"]",
+              "attribute": "title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".thumb img",
+              "attribute": "data-src"
+            }
+          },
+          "pagination": {
+            "next": ".pagination a.next[href]",
+            "links": ".pagination a[href]",
+            "pageBase": 0,
+            "startPage": 0
+          }
+        }
+      },
+      "homePage": {
+        "url": "/hits/{page}",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search/{query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/search/{query}/{page}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearch": {
+        "url": "/search/{tag}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearchPage": {
+        "url": "/search/{tag}/{page}",
+        "inherits": "tagSearch",
+        "tagTransform": "urlEncode"
+      },
+      "detail": "/video-{id}",
+      "chapter": "/video-{id}"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "meta[property=\"og:title\"]",
+            "attribute": "content",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "tags": {
+            "selector": ".video-tags a.is-keyword",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText",
+            "preserveCase": true
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "#video-player-bg",
+          "selector": "script",
+          "attribute": "",
+          "regex": "setVideoHLS\\(\\s*'(https://hls-cdn[0-9]+\\.xnxx-cdn\\.com/(?:(?:%[0-9A-Fa-f]{2}|[^\\s'\"?#%\\\\/.]){1,128}/)*(?:%[0-9A-Fa-f]{2}|[^\\s'\"?#%\\\\/.]){1,128}\\.m3u8(?:\\?(?:%[0-9A-Fa-f]{2}|[^\\s'\"#%\\\\]){0,1024})?)'\\s*\\)",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://www.xnxx.com/",
+          "allowedHosts": [
+            "xnxx-cdn.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "k",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": true,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New global tube (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; sibling xvideos). Live-verified 2027-01-02 via curl SSR: homepage / is JS-populated (empty thumb-cat shells in SSR) and /new/1 is 404, so home uses the SSR Most Viewed listing /hits (36 cards, /hits/1 = site page 2, disjoint) with the xvideos 0-indexed pageBase/startPage 0 pagination (next pinned to a.next; the hits pager uses direct anchor children with no ul/li, so links is .pagination a[href], which also matches the search pager ul/li anchors). Search /search/{query} SSR (36 cards, /search/{query}/1 = page 2 disjoint; %20 multi-word verified live). Cards are .thumb-block: the hits template uses a.title anchors under .thumb-under while search results use .thumb-under p anchors, so the id/title selectors carry both arms; covers are thumb-cdn77 data-src in both templates. Card duration text is a bare '6min' badge (not clock form), so no duration field is declared. Detail tags are .video-tags a.is-keyword linking /search/{slug-with-plus} with spaced display text (big tits); tagSearch routes back to /search/{tag} with urlEncode (both + and %20 forms serve the same listing live). Related rail is JS-loaded (SSR detail carries only the video itself), so related stays false honestly. Reader: setVideoHLS HLS on hls-cdn77.xnxx-cdn.com extracted with the xvideos-hardened anchored regex (bounded segments, well-formed %HH only), directExtract with page fallback."
+}

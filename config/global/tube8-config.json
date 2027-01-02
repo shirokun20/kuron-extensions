@@ -1,0 +1,197 @@
+{
+  "source": "tube8",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "global",
+  "baseUrl": "https://www.tube8.com",
+  "contentIdPattern": "^(?:https://www\\.tube8\\.com)?/porn-video/(\\d+)/$",
+  "ui": {
+    "displayName": "Tube8",
+    "description": "Tube8 free porn tube streaming with HLS playback",
+    "iconPath": "./images/tube8.png",
+    "brandColor": "#FF3D77",
+    "openInBrowserUrl": "https://www.tube8.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://www.tube8.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://www.tube8.com/"
+    },
+    "allowedHosts": [
+      "www.tube8.com",
+      "t8cdn.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/newest.html",
+        "list": {
+          "container": ".video-box",
+          "fields": {
+            "id": {
+              "selector": "a.tm_video_link[href]",
+              "attribute": "href",
+              "regex": "^(?:https://www\\.tube8\\.com)?/porn-video/(\\d+)/$"
+            },
+            "title": {
+              "selector": ".tm_video_title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.thumb-image",
+              "attribute": "data-src"
+            },
+            "duration": {
+              "selector": ".tm_video_duration",
+              "transform": "cleanText",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/newest/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/searches.html?q={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/searches.html?q={query}&page={page}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/cat/{tag}/",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearchPage": {
+        "url": "/cat/{tag}/?page={page}",
+        "inherits": "genreSearch",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearch": {
+        "url": "/porntags/{tag}/",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearchPage": {
+        "url": "/porntags/{tag}/?page={page}",
+        "inherits": "tagSearch",
+        "tagTransform": "urlEncode"
+      },
+      "detail": "/porn-video/{id}/",
+      "chapter": "/porn-video/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "tags": {
+            "selector": "a.bubble-porntag",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText",
+            "preserveCase": true
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": ".tm_relatedVideos .video-box",
+        "fields": {
+          "id": {
+            "selector": "a.tm_video_link[href]",
+            "attribute": "href",
+            "regex": "^(?:https://www\\.tube8\\.com)?/porn-video/(\\d+)/$"
+          },
+          "title": {
+            "selector": ".tm_video_title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img.thumb-image",
+            "attribute": "data-src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "mode": "webviewSniff",
+          "sniffTimeoutMs": 30000,
+          "fallbackToPage": true,
+          "referer": "https://www.tube8.com/",
+          "excludeEmbedPatterns": [
+            "trafficjunky\\.com"
+          ],
+          "allowedHosts": [
+            "t8cdn.com",
+            "www.tube8.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": true,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New global tube (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream). Live-verified 2027-01-02 via curl SSR: cards are .video-box (a JS template card with literal {link} href is dropped by the anchored id regex) with /porn-video/{numericId}/ hrefs, .tm_video_title text, pix-cdn77 data-src covers, .tm_video_duration clock badges. Home /newest.html paginates /newest/page/{page}/; search /searches.html?q= paginates &page=N (disjoint p1/p2). Categories live at /cat/{tag}/ paginating via ?page=N (/page/N/ is 404; browser-verified disjoint p1/p2); tags live at /porntags/{tag}/ with ?page=N paging (disjoint p1/p2). Detail tags are the a.bubble-porntag pills (plus-joined slugs, spaced display text, urlEncode on the route); sampled details expose no category links and an empty performers list, so no genre/creator detail fields are declared. Related is the .tm_relatedVideos rail. Playback: the player config serves an HLS mediaDefinition (escaped-slash JS pointing at /media/hls/?s=..., which returns a signed variant JSON) and the plain pix-cdn77 MP4 URL is only a JPEG poster, so static extraction cannot yield a playable stream; reader uses webviewSniff on the autoplaying detail page (t8cdn.com suffix gate, trafficjunky ad hosts excluded) with page fallback."
+}
