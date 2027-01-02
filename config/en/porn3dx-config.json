@@ -1,0 +1,185 @@
+{
+  "source": "porn3dx",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://porn3dx.com",
+  "contentIdPattern": "^(?:https://porn3dx\\.com)?/post/(\\d+/[A-Za-z0-9][A-Za-z0-9-]*)/?$",
+  "ui": {
+    "displayName": "Porn3DX",
+    "description": "Porn3DX 2D and 3D animation posts streaming with HLS playback",
+    "iconPath": "./images/porn3dx.png",
+    "brandColor": "#7C3AED",
+    "openInBrowserUrl": "https://porn3dx.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://porn3dx.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://porn3dx.com/"
+    },
+    "allowedHosts": [
+      "porn3dx.com",
+      "m.porn3dx.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/explore",
+        "list": {
+          "container": "a[data-post-id]",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "^(?:https://porn3dx\\.com)?/post/(\\d+/[A-Za-z0-9][A-Za-z0-9-]*)/?$"
+            },
+            "title": {
+              "selector": "self",
+              "attribute": "title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "search": {
+        "url": "/search?q={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearch": {
+        "url": "/tag/{tag}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearchPage": {
+        "url": "/tag/{tag}?page={page}",
+        "inherits": "tagSearch",
+        "tagTransform": "urlEncode"
+      },
+      "authorSearch": {
+        "url": "/{tag}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "detail": "/post/{id}",
+      "chapter": "/post/{id}"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "tags": {
+            "selector": "a[href^=\"/tag/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText",
+            "preserveCase": true
+          },
+          "author": {
+            "selector": "main a.font-medium[href^=\"/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "author",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": "a[data-post-id]",
+        "fields": {
+          "id": {
+            "selector": "self",
+            "attribute": "href",
+            "regex": "^(?:https://porn3dx\\.com)?/post/(\\d+/[A-Za-z0-9][A-Za-z0-9-]*)/?$"
+          },
+          "title": {
+            "selector": "self",
+            "attribute": "title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://porn3dx.com/",
+          "inlineEmbedPattern": "<meta property=\"og:video\" content=\"(https://m\\.porn3dx\\.com/media/[A-Za-z0-9-]+/hls-v5/master\\.m3u8)\"",
+          "regex": "^(https://m\\.porn3dx\\.com/media/[A-Za-z0-9-]+/hls-v5/master\\.m3u8)$",
+          "allowedHosts": [
+            "porn3dx.com",
+            "m.porn3dx.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search posts..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New EN Next.js SSR tube (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; sibling conventions xvideos/hentaisea). Live-verified 2027-01-02 via curl SSR: post cards are a[data-post-id] grid anchors with composite /post/{id}/{slug} hrefs stored whole, title from the anchor title attribute, cover from the inner img poster. Home uses /explore (30 SSR cards; the root feed renders only ~10): SSR pagination does not exist for home/search (?page= and ?p= repeat page 1; load-more is a client /api/search/posts cursor fetch), so no homePage/searchPage route is declared. Tag pages DO paginate server-side (/tag/{tag}?page={page} verified disjoint p1/p2). Detail tags are /tag/{slug} chips (preserveCase + urlEncode, multi-word slugs are hyphenated); author is the header /{username} link (display name kept, lowercase slug auto-derived, no attribute/regex on the field) routing to the creator profile grid /{tag} (single page on the sampled creator). Related is the same a[data-post-id] grid under More-from on details that carry it (3 cards sampled; absent on some details). Playback: video posts expose og:video master.m3u8 on m.porn3dx.com (HEAD 200 HLS with Referer + browser UA); image-only posts have no og:video and fall back to the detail page in WebView — mixed media cannot be filtered cleanly at list level."
+}

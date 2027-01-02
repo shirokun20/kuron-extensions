@@ -1,0 +1,238 @@
+{
+  "source": "xanimeporn",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://xanimeporn.com",
+  "contentIdPattern": "^(?:https://xanimeporn\\.com)?/([A-Za-z0-9][A-Za-z0-9_-]*-episode-\\d+[A-Za-z0-9_-]*)/?$",
+  "ui": {
+    "displayName": "XAnimePorn",
+    "description": "XAnimePorn subbed hentai episodes streaming with direct MP4 playback",
+    "iconPath": "./images/xanimeporn.png",
+    "brandColor": "#EF382D",
+    "openInBrowserUrl": "https://xanimeporn.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://xanimeporn.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://xanimeporn.com/"
+    },
+    "allowedHosts": [
+      "xanimeporn.com",
+      "videos.xanimeporn.com",
+      "download.xanimeporn.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": ".content-widget ul.listing-tube li.border-radius-5.box-shadow:not(.all_videos)",
+          "fields": {
+            "id": {
+              "selector": "a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://xanimeporn\\.com)?/([A-Za-z0-9][A-Za-z0-9_-]*-episode-\\d+[A-Za-z0-9_-]*)/?$"
+            },
+            "title": {
+              "selector": "a[href]",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            },
+            "duration": {
+              "selector": ".time-infos",
+              "transform": "cleanText",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "search": {
+        "url": "/?s={query}",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": "ul.listing-videos.listing-tube li.border-radius-5.box-shadow",
+          "fields": {
+            "id": {
+              "selector": "a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://xanimeporn\\.com)?/([A-Za-z0-9][A-Za-z0-9_-]*-episode-\\d+[A-Za-z0-9_-]*)/?$"
+            },
+            "title": {
+              "selector": "a[href]",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            },
+            "duration": {
+              "selector": ".time-infos",
+              "transform": "cleanText",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/{tag}/",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": "ul.listing-videos.listing-tube li.border-radius-5.box-shadow",
+          "fields": {
+            "id": {
+              "selector": "a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://xanimeporn\\.com)?/([A-Za-z0-9][A-Za-z0-9_-]*-episode-\\d+[A-Za-z0-9_-]*)/?$"
+            },
+            "title": {
+              "selector": "a[href]",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            },
+            "duration": {
+              "selector": ".time-infos",
+              "transform": "cleanText",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "genreSearchPage": {
+        "url": "/{tag}/page/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "urlEncode"
+      },
+      "detail": "/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": ".su-tabs-pane[data-title=\"Description\"] p",
+            "transform": "cleanText"
+          },
+          "genres": {
+            "selector": "#cat-tag a[rel=\"tag\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": ".content-widget ul.listing-tube li.border-radius-5.box-shadow:not(.all_videos)",
+        "fields": {
+          "id": {
+            "selector": "a[href]",
+            "attribute": "href",
+            "regex": "^(?:https://xanimeporn\\.com)?/([A-Za-z0-9][A-Za-z0-9_-]*-episode-\\d+[A-Za-z0-9_-]*)/?$"
+          },
+          "title": {
+            "selector": "a[href]",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": ".su-tabs-pane[data-title=\"Downloads\"]",
+          "selector": "a[href*=\"download.php\"]",
+          "attribute": "href",
+          "regex": "^(https://videos\\.xanimeporn\\.com/download\\.php\\?id=\\d+&quality=\\d+p(?:&name=[^&\\s\"']*)?)$",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://xanimeporn.com/",
+          "allowedHosts": [
+            "xanimeporn.com",
+            "videos.xanimeporn.com",
+            "download.xanimeporn.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": true,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New EN WordPress hentai tube (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; sibling conventions bokepraja/pornone). Live-verified 2027-01-02 via curl SSR: episode posts are /{slug}/ with -episode-{n} in the slug (contentIdPattern pins that shape so taxonomy pages never match as content); cards carry .time-infos duration text guarded by a colon-only regex. Home is the front-page New widget only: /page/2/ repeats the same widget, so no homePage route is declared. Search (?s=) and genre (/{genre}/) use their own listing-videos list because the front-page widget also repeats there; verified p1/p2 disjoint on both (24/page). Detail genres are the #cat-tag rel=tag links (multi-word labels keep display text, slug auto-derived from href, urlEncode on the genre route). Related is the Maybe you Like content-widget (the only content-widget on detail; other rails are sidebar widgets). Playback: the FluidPlayer source is filled from the Downloads pane anchors, so reader extracts the first (1080p) videos.xanimeporn.com/download.php?id=&quality= anchor; live HEAD shows 302 to a signed MP4 on download.xanimeporn.com (video/mp4 200). No author/artist/studio field exists on detail; the Episodes pane only links the current episode on the sampled post."
+}

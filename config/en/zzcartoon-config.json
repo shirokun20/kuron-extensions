@@ -1,0 +1,199 @@
+{
+  "source": "zzcartoon",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://www.zzcartoon.com",
+  "contentIdPattern": "^(?:https://www\\.zzcartoon\\.com)?/video/([A-Za-z0-9][A-Za-z0-9-]*)\\.html$",
+  "ui": {
+    "displayName": "ZZCartoon",
+    "description": "ZZCartoon cartoon porn tube streaming with direct MP4 playback",
+    "iconPath": "./images/zzcartoon.png",
+    "brandColor": "#F97316",
+    "openInBrowserUrl": "https://www.zzcartoon.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://www.zzcartoon.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://www.zzcartoon.com/"
+    },
+    "allowedHosts": [
+      "www.zzcartoon.com",
+      "cdn2.zzcartoon.com",
+      "cdn3.zzcartoon.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/new/",
+        "list": {
+          "container": ".list_videos p",
+          "fields": {
+            "id": {
+              "selector": "a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://www\\.zzcartoon\\.com)?/video/([A-Za-z0-9][A-Za-z0-9-]*)\\.html$"
+            },
+            "title": {
+              "selector": "span",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            },
+            "duration": {
+              "selector": "em",
+              "transform": "cleanText",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/new/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/search/?q={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/search/{page}/?q={query}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/categories/{tag}/",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearchPage": {
+        "url": "/categories/{tag}/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearch": {
+        "url": "/tags/{tag}/",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearchPage": {
+        "url": "/tags/{tag}/{page}/",
+        "inherits": "tagSearch",
+        "tagTransform": "urlEncode"
+      },
+      "detail": "/video/{id}.html",
+      "chapter": "/video/{id}.html"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h2",
+            "transform": "cleanText"
+          },
+          "genres": {
+            "selector": ".info_row a[href*=\"/categories/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          },
+          "tags": {
+            "selector": ".info_row a[href*=\"/tags/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText",
+            "preserveCase": true
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": ".list_videos p",
+        "fields": {
+          "id": {
+            "selector": "a[href]",
+            "attribute": "href",
+            "regex": "^(?:https://www\\.zzcartoon\\.com)?/video/([A-Za-z0-9][A-Za-z0-9-]*)\\.html$"
+          },
+          "title": {
+            "selector": "span",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://www.zzcartoon.com/",
+          "inlineEmbedPattern": "video_url:\\s*'(https://www\\.zzcartoon\\.com/get_file/1/[0-9a-f]{32}/\\d{1,7}/\\d{1,7}/\\d{1,7}\\.mp4/\\?v-acctoken=[A-Za-z0-9_]{8,128})'",
+          "regex": "^(https://www\\.zzcartoon\\.com/get_file/1/[0-9a-f]{32}/\\d{1,7}/\\d{1,7}/\\d{1,7}\\.mp4/\\?v-acctoken=[A-Za-z0-9_]{8,128})$",
+          "allowedHosts": [
+            "www.zzcartoon.com",
+            "cdn2.zzcartoon.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": true,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New EN KernelTeam cartoon tube (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; sibling conventions hentaimoon/rule34gen KVS family). Live-verified 2027-01-02 via curl SSR: canonical host is www (apex 301s). Cards are .list_videos p with /video/{slug}.html hrefs, em duration badge, span title. Home /new/, search /search/?q=, categories /categories/{tag}/ and tags /tags/{tag}/ all paginate by path segment (/{page}/ and /search/{page}/?q=) with disjoint p1/p2 (80/page). Detail title is the first h2 (og:title/og:image are empty on this site, so no detail cover is declared); genres/tags are the .info_row /categories/ and /tags/ links (multi-word slugs hyphenated, display text kept). Related is the Related Videos .list_videos rail; some details append a second .list_videos promo block (Posts from CumComing.com, external cumcoming.com links) whose cards carry no zzcartoon /video/ href and are dropped by the anchored id regex (the Dart html selector engine cannot use :has to scope the first block). Playback pattern for reuse by porntrex/3movs/javgg (Wave 1B): the kt_player flashvars object carries video_url as a tokenized same-origin MP4 at /get_file/1/{32hex}/{bucket}/{videoId}/{videoId}.mp4/?v-acctoken={token}; reader extracts it via a flashvars-anchored inlineEmbedPattern (directExtract, fallbackToPage), and the token URL 302s to cdn2.zzcartoon.com/remote_control.php?...mp4 (both hosts allowlisted). The same-origin /embed/{id} iframe is the WebView fallback page. No creator/model links on sampled detail (flashvars video_models was empty)."
+}

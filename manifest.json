@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2027-01-01T14:09:47.329548+07:00",
+    "lastUpdated": "2027-01-02T21:00:48.775504+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -3619,6 +3619,34 @@
             "updatedAt": "2027-01-01T12:00:47.678905+07:00"
         },
         {
+            "id": "muchohentai",
+            "version": "1.0.0",
+            "url": "config/en/muchohentai-config.json",
+            "meta": {
+                "displayName": "MuchoHentai",
+                "description": "MuchoHentai hentai video streaming with HLS playback via browser sniffing",
+                "iconUrl": "images/muchohentai.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 6,
+                "bypassStatus": "lazy",
+                "requiresBypass": true,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0",
+                "supportsSearch": true
+            },
+            "checksum": "c16b37e751956e2b19759a5a2573eb1fd6f84d0b92cd3558a6026a3ca70c7546",
+            "updatedAt": "2027-01-02T21:00:48.775504+07:00"
+        },
+        {
             "id": "octopusmangacom",
             "version": "1.0.4",
             "url": "config/en/octopusmangacom-config.json",
@@ -3751,6 +3779,62 @@
             },
             "checksum": "02b13b83afaee447f20b5d90344571e5336b5036430d23352bf8d0fdd7b40566",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+        },
+        {
+            "id": "porcore",
+            "version": "1.0.0",
+            "url": "config/en/porcore-config.json",
+            "meta": {
+                "displayName": "Porcore",
+                "description": "Porcore 3D cartoon video streaming with HLS playback",
+                "iconUrl": "images/porcore.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 8,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0",
+                "supportsSearch": true
+            },
+            "checksum": "3bf9c18430a01f69abf98fc98121c7925e5e826f9ba293b344f7a2a6f7da9dd1",
+            "updatedAt": "2027-01-02T20:54:29.606187+07:00"
+        },
+        {
+            "id": "porn3dx",
+            "version": "1.0.0",
+            "url": "config/en/porn3dx-config.json",
+            "meta": {
+                "displayName": "Porn3DX",
+                "description": "Porn3DX 2D and 3D animation posts streaming with HLS playback",
+                "iconUrl": "images/porn3dx.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 6,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0",
+                "supportsSearch": true
+            },
+            "checksum": "531837f6a081e2cbeae8aa4cf7dc41088391b3f8a01f30df4839e2402fa8e2e3",
+            "updatedAt": "2027-01-02T21:00:48.775504+07:00"
         },
         {
             "id": "pornone",
@@ -4292,6 +4376,34 @@
             "updatedAt": "2026-12-18T23:07:13.245938+07:00"
         },
         {
+            "id": "xanimeporn",
+            "version": "1.0.0",
+            "url": "config/en/xanimeporn-config.json",
+            "meta": {
+                "displayName": "XAnimePorn",
+                "description": "XAnimePorn subbed hentai episodes streaming with direct MP4 playback",
+                "iconUrl": "images/xanimeporn.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 8,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0",
+                "supportsSearch": true
+            },
+            "checksum": "21f5f605925dfd5345d66a400e96d700422f98981196476e8b1c7394d6d788c5",
+            "updatedAt": "2027-01-02T20:56:04.652253+07:00"
+        },
+        {
             "id": "xhamster",
             "version": "1.0.6",
             "url": "config/en/xhamster-config.json",
@@ -4399,6 +4511,34 @@
             },
             "checksum": "5b82edc027be9b1d66f94ca3e73e7a726dc23b60aa940ca5807e86d417dffc89",
             "updatedAt": "2026-12-21T21:57:15.324594+07:00"
+        },
+        {
+            "id": "zzcartoon",
+            "version": "1.0.0",
+            "url": "config/en/zzcartoon-config.json",
+            "meta": {
+                "displayName": "ZZCartoon",
+                "description": "ZZCartoon cartoon porn tube streaming with direct MP4 playback",
+                "iconUrl": "images/zzcartoon.png",
+                "contentType": "anime",
+                "language": "en",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 7,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "en"
+                ],
+                "schemaVersion": "2.0",
+                "supportsSearch": true
+            },
+            "checksum": "5ad9b106163a2c56945a67a15b6bc53bb3927cf86ab6e06f37e63a114992f40f",
+            "updatedAt": "2027-01-02T21:00:48.775504+07:00"
         },
         {
             "id": "nicomanga",

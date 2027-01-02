@@ -1,0 +1,180 @@
+{
+  "source": "muchohentai",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://muchohentai.com",
+  "contentIdPattern": "^https://muchohentai\\.com/avH6Dh/(\\d+)/?$",
+  "ui": {
+    "displayName": "MuchoHentai",
+    "description": "MuchoHentai hentai video streaming with HLS playback via browser sniffing",
+    "iconPath": "./images/muchohentai.png",
+    "brandColor": "#E91E63",
+    "openInBrowserUrl": "https://muchohentai.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": true,
+    "headers": {
+      "Referer": "https://muchohentai.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://muchohentai.com/"
+    },
+    "allowedHosts": [
+      "muchohentai.com",
+      "edge.tmncdn.io"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/latest-hentai-posts/",
+        "list": {
+          "container": ".item",
+          "fields": {
+            "id": {
+              "selector": "a.clip-link",
+              "attribute": "href",
+              "regex": "^https://muchohentai\\.com/avH6Dh/(\\d+)/?$"
+            },
+            "title": {
+              "selector": ".data h2 a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".thumb img",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/latest-hentai-posts/page/{page}",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/page/{page}?s={query}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/genre/{tag}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearchPage": {
+        "url": "/genre/{tag}/page/{page}",
+        "inherits": "genreSearch",
+        "tagTransform": "urlEncode"
+      },
+      "detail": "/avH6Dh/{id}",
+      "chapter": "/avH6Dh/{id}"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "genres": {
+            "selector": "a[href*=\"/genre/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": ".item",
+        "fields": {
+          "id": {
+            "selector": "a.clip-link",
+            "attribute": "href",
+            "regex": "^https://muchohentai\\.com/avH6Dh/(\\d+)/?$"
+          },
+          "title": {
+            "selector": ".data h2 a",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".thumb img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "mode": "webviewSniff",
+          "sniffTimeoutMs": 30000,
+          "fallbackToPage": true,
+          "referer": "https://muchohentai.com/",
+          "excludeEmbedPatterns": [
+            "bartererfaxtingling\\.com"
+          ],
+          "allowedHosts": [
+            "edge.tmncdn.io"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New EN hentai tube (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; sibling conventions bokepraja/eporner). Live-verified 2027-01-02 in Orca Browser (curl serves a Cloudflare 403 interstitial, hence requiresBypass true; no challenge was solved or bypassed by hand): home /latest-hentai-posts/ 24/page and /page/2 disjoint, search /?s= with /page/{page}?s= disjoint (?page=2 repeats page 1), genre /genre/{tag} with /page/{page} disjoint (/g/{slug}/ redirects there). Detail /avH6Dh/{numericId}; genres are the /genre/ links with hyphenated slugs (multi-word labels such as SUBTITULADO EN ESPAÑOL keep display text, slug auto-derived from href; urlEncode on genre routes). Related rail is the 4 .item cards on the detail page. Playback: JWPlayer builds the HLS URL from a random va01/va02.edge.tmncdn.io server plus a relative .m3u8 path, so reader is webviewSniff on edge.tmncdn.io with the VAST ad host bartererfaxtingling.com excluded; sampled details expose localized VTT captions (es.vtt/Spanish and en.vtt/English samples) only through JW script variables (subs/subName, no DOM track element), so subtitles are not wired. No author/artist/studio links exist on detail (author meta in cards is inside an HTML comment)."
+}

@@ -1,0 +1,253 @@
+{
+  "source": "porcore",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "english",
+  "baseUrl": "https://porcore.com",
+  "contentIdPattern": "^(?:https://porcore\\.com)?/video/(\\d+/[A-Za-z0-9][A-Za-z0-9-]*)/?$",
+  "ui": {
+    "displayName": "Porcore",
+    "description": "Porcore 3D cartoon video streaming with HLS playback",
+    "iconPath": "./images/porcore.png",
+    "brandColor": "#1F80C9",
+    "openInBrowserUrl": "https://porcore.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "en"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://porcore.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://porcore.com/"
+    },
+    "allowedHosts": [
+      "porcore.com",
+      "fgnvideo.cdn.serverable.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": ".onevideothumb",
+          "fields": {
+            "id": {
+              "selector": "a.clip-link",
+              "attribute": "href",
+              "regex": "^(?:https://porcore\\.com)?/video/(\\d+/[A-Za-z0-9][A-Za-z0-9-]*)/?$"
+            },
+            "title": {
+              "selector": "h5",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            },
+            "duration": {
+              "selector": ".floatlefttop",
+              "transform": "cleanText",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/videos/{page}/&ajax&p={page}",
+        "list": {
+          "container": ".onevideothumb",
+          "fields": {
+            "id": {
+              "selector": "a.clip-link",
+              "attribute": "href",
+              "regex": "^(?:https://porcore\\.com)?/video/(\\d+/[A-Za-z0-9][A-Za-z0-9-]*)/?$"
+            },
+            "title": {
+              "selector": "h5",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            },
+            "duration": {
+              "selector": ".floatlefttop",
+              "transform": "cleanText",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "search": {
+        "url": "/show/{query}",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": ".onevideothumb",
+          "fields": {
+            "id": {
+              "selector": "a.clip-link",
+              "attribute": "href",
+              "regex": "^(?:https://porcore\\.com)?/video/(\\d+/[A-Za-z0-9][A-Za-z0-9-]*)/?$"
+            },
+            "title": {
+              "selector": "h5",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            },
+            "duration": {
+              "selector": ".floatlefttop",
+              "transform": "cleanText",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)"
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "searchPage": {
+        "url": "/show/{query}/{page}/&ajax&p={page}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/show/{tag}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearchPage": {
+        "url": "/show/{tag}/{page}/&ajax&p={page}",
+        "inherits": "genreSearch",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearch": {
+        "url": "/show/{tag}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearchPage": {
+        "url": "/show/{tag}/{page}/&ajax&p={page}",
+        "inherits": "tagSearch",
+        "tagTransform": "urlEncode"
+      },
+      "detail": "/video/{id}/",
+      "chapter": "/video/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "genres": {
+            "selector": "a.label.label-default[href*=\"/show/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          },
+          "tags": {
+            "selector": "#vTags a[href*=\"/show/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": ".video-related .onevideothumb",
+        "fields": {
+          "id": {
+            "selector": "a.clip-link",
+            "attribute": "href",
+            "regex": "^(?:https://porcore\\.com)?/video/(\\d+/[A-Za-z0-9][A-Za-z0-9-]*)/?$"
+          },
+          "title": {
+            "selector": "h5",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "video#currentvideo",
+          "selector": "source[src]",
+          "attribute": "src",
+          "regex": "^(https://fgnvideo\\.cdn\\.serverable\\.com/[A-Za-z0-9][A-Za-z0-9,\\-.]{0,159}/master\\.m3u8)$",
+          "mode": "directExtract",
+          "fallbackToPage": true,
+          "referer": "https://porcore.com/",
+          "allowedHosts": [
+            "porcore.com",
+            "fgnvideo.cdn.serverable.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "q",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": true,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New EN 3D tube (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; sibling conventions bokepraja/hentaisea). Live-verified 2027-01-02 via curl SSR: cards are .onevideothumb with composite /video/{id}/{slug}/ hrefs (bare numeric id does not resolve the slug, so the composite is stored) and a .floatlefttop duration badge. Pagination is infinite-scroll AJAX only: the nav#page_nav link is /videos/{page}/&ajax&p={page} and plain /videos/2/ or ?page=2 repeats page 1, so homePage/searchPage/*SearchPage use the AJAX fragment form (verified disjoint p1/p2/p3, 19/page). Search has no server route of its own: the site JS performSearch() navigates to /show/{encodeURIComponent(query)}?ajax, so search reuses the /show/{tag} taxonomy route (percent-encoded multi-word queries verified live against the hyphenated slug page); the same /show/ route therefore backs genre and tag taps. Detail Categories (#vTags/label chips) are multi-word labels on hyphenated /show/ slugs (display text kept, slug auto-derived). Related is the .video-related rail. Playback: video#currentvideo source is a master.m3u8 on fgnvideo.cdn.serverable.com (HEAD 200 application/vnd.apple.mpegurl with Referer). No creator/studio/model links exist on sampled detail pages."
+}
