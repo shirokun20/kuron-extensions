@@ -1,0 +1,222 @@
+{
+  "source": "javsubindo",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://javsubindo.com",
+  "ui": {
+    "displayName": "JAVSubIndo",
+    "iconPath": "./images/javsubindo.png",
+    "brandColor": "#FF0062",
+    "openInBrowserUrl": "https://javsubindo.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "id"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://javsubindo.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://javsubindo.com/"
+    },
+    "allowedHosts": [
+      "javsubindo.com",
+      "streamhg.xyz"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "contentIdPattern": "^(?:https://javsubindo\\.com)?/([a-z0-9][a-z0-9\\-]{0,197})/?(?:[?#].*)?$",
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/?filter=latest",
+        "list": {
+          "container": "article.thumb-block.video-preview-item",
+          "fields": {
+            "id": {
+              "selector": "a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://javsubindo\\.com)?/([a-z0-9][a-z0-9\\-]{0,197})/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": "header.entry-header",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": "src"
+            },
+            "duration": {
+              "transform": "cleanText",
+              "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)",
+              "selector": ".duration"
+            }
+          },
+          "pagination": {
+            "mode": "paged",
+            "links": ".pagination a[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/page/{page}/?filter=latest",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/{tag}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearchPage": {
+        "url": "/{tag}/page/{page}",
+        "inherits": "genreSearch",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearch": {
+        "url": "/tag/{tag}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearchPage": {
+        "url": "/tag/{tag}/page/{page}",
+        "inherits": "tagSearch",
+        "tagTransform": "urlEncode"
+      },
+      "authorSearch": {
+        "url": "/actor/{tag}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "detail": "/{id}",
+      "chapter": "/{id}"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "genres": {
+            "selector": ".tags-list a:first-child",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          },
+          "tags": {
+            "selector": ".tags-list a[href*=\"/tag/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          },
+          "author": {
+            "selector": "#video-actors a[href*=\"/actor/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "author",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": ".under-video-block article.thumb-block.video-preview-item",
+        "fields": {
+          "id": {
+            "selector": "a[href]",
+            "attribute": "href",
+            "regex": "^(?:https://javsubindo\\.com)?/([a-z0-9][a-z0-9\\-]{0,197})/?(?:[?#].*)?$"
+          },
+          "title": {
+            "selector": "header.entry-header",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img",
+            "attribute": "src"
+          },
+          "duration": {
+            "transform": "cleanText",
+            "regex": "(\\d{1,3}:\\d{2}(?::\\d{2})?)",
+            "selector": ".duration"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "body",
+          "selector": "iframe[src*=\"streamhg.xyz/e/\"]",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "embedHosts": [
+            "streamhg.xyz"
+          ],
+          "referer": "https://javsubindo.com/",
+          "allowedHosts": [
+            "javsubindo.com",
+            "streamhg.xyz"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New single-entry adult tube source (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; WPST family sibling bokepraja conventions, no forced desktop User-Agent - Referer only). Live-verified 2027-01-02 (curl SSR, 2 detail samples): canonical https://javsubindo.com HTTP 200 anonymous SSR; mirrors https://javsubindo.vin and https://javsubindo.buzz also HTTP 200 with differing titles (observed only, canonical .com used). Home /?filter=latest (28 cards; bare / repeats page 1 at /page/2), homePage /page/{page}/?filter=latest disjoint; search /?s={query} + /page/{page}/?s={query} disjoint (term sub p1/p2 28/28); genre /{tag} (7 site categories, e.g. jav-subtitle-indonesia) + /{tag}/page/{page} disjoint; tag /tag/{tag} + /tag/{tag}/page/{page} disjoint (decensored 22+10; single-page tags such as back redirect page 2 to home, hence no tag-create assumption); cast /actor/{tag} listing works but archives are unpaged (ai-uehara 14 cards all on page 1, page 2 redirects home) so no authorSearchPage. Cards: article.thumb-block.video-preview-item, a[href] slug id (whole-href anchored regex excluding whitespace/backslash), title header.entry-header, cover img@src, duration .duration colon-guarded. Detail /{id}: h1 title, og:image cover, genres = first anchor of .tags-list (the theme renders the post category first; tag anchors follow), tags scoped .tags-list a[href*=\"/tag/\"], cast scoped #video-actors a[href*=\"/actor/\"] (extractTagObjects without attribute/regex so display names are kept), related scoped .under-video-block. Reader: webviewSniff + fallbackToPage from SSR iframe streamhg.xyz/e/{id} (embed page HTTP 200 on 2 samples; embedHosts streamhg.xyz - if a post ships a different host, sniff falls back to the detail page; reviewer note 2027-01-02: the newest-post sample iframe rendered 'This video is not available' in Orca Browser with Server 1/2 buttons present - per-post embed availability varies server-side, not a selector issue). Pending Android device verification (native sniff/playback). Icon images/javsubindo.png from official 512x512 favicon resized 128x128."
+}

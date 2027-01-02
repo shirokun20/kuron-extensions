@@ -1,0 +1,194 @@
+{
+  "source": "javstory1",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://javstory1.com",
+  "ui": {
+    "displayName": "JAVStory1",
+    "iconPath": "./images/javstory1.png",
+    "brandColor": "#222222",
+    "openInBrowserUrl": "https://javstory1.com",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "id"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://javstory1.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://javstory1.com/"
+    },
+    "allowedHosts": [
+      "javstory1.com",
+      "streamtape.xyz"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "contentIdPattern": "^(?:https://javstory1\\.com)?/([a-z0-9][a-z0-9\\-]{0,253})/?(?:[?#].*)?$",
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": "article.entry-card",
+          "fields": {
+            "id": {
+              "selector": "a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://javstory1\\.com)?/([a-z0-9][a-z0-9\\-]{0,253})/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": "h1.entry-title a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": [
+                "data-src",
+                "src"
+              ]
+            }
+          },
+          "pagination": {
+            "mode": "paged",
+            "links": ".ct-pagination a[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearch": {
+        "url": "/tag/{tag}/",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearchPage": {
+        "url": "/tag/{tag}/page/{page}/",
+        "inherits": "tagSearch",
+        "tagTransform": "urlEncode"
+      },
+      "detail": "/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "meta[property=\"og:title\"]",
+            "attribute": "content",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "tags": {
+            "selector": ".entry-tags a[href*=\"/tag/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": ".ct-related-posts-items article",
+        "fields": {
+          "id": {
+            "selector": "a[href]",
+            "attribute": "href",
+            "regex": "^(?:https://javstory1\\.com)?/([a-z0-9][a-z0-9\\-]{0,253})/?(?:[?#].*)?$"
+          },
+          "title": {
+            "selector": "h4.related-entry-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img",
+            "attribute": [
+              "data-src",
+              "src"
+            ]
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "body",
+          "selector": "button.server-button",
+          "attribute": "data-stream-url",
+          "mode": "webviewSniff",
+          "sniffTriggerSelectors": [
+            "button.server-button"
+          ],
+          "sniffTimeoutMs": 30000,
+          "fallbackToPage": true,
+          "embedHosts": [
+            "streamtape.xyz"
+          ],
+          "referer": "https://javstory1.com/",
+          "allowedHosts": [
+            "javstory1.com",
+            "streamtape.xyz"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New single-entry adult JAV tube source (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; Blocksy WP theme, no forced desktop User-Agent - Referer only). Live-verified 2027-01-02 (curl SSR, 2 detail samples): https://javstory1.com HTTP 200 SSR. Home / (article.entry-card cards), homePage /page/{page}/; search /?s={query} + /page/{page}/?s={query} disjoint (pred p1/p2); tag /tag/{tag}/ + /tag/{tag}/page/{page}/ disjoint (miu-shiromine p1/p2 - actresses are tags here, there is no separate cast/author taxonomy). Genres deliberately undeclared: the only categories are engsub/indosub and detail pages expose them solely as header menu items (current-post-parent), not as post taxonomy, so no genre field/route is wired. Cards: a[href] slug id (whole-href anchored, lowercase-hyphen grammar), title h1.entry-title a, cover img [data-src, src] (lazyload cards carry a data:image placeholder on src with the real URL on data-src - rule34gen ordered-fallback precedent); no card duration exists on the site. Detail /{id}/: no SSR h1 - title from og:title meta (cleanText), cover og:image, tags scoped .entry-tags a[href*=\"/tag/\"] (labels render with a leading '#'), related scoped .ct-related-posts-items article ('Same Actress' rail, cover [data-src, src] because related thumbs are lazyload data-src only). Reader: SSR button.server-button[data-stream-url] carries the Streamtape embed URL (2 samples, embed page HTTP 200) - webviewSniff with sniffTriggerSelectors [button.server-button] so the WebView activates the server button, embedHosts streamtape.xyz, fallbackToPage covering sniff failure. Pending Android device verification. Icon images/javstory1.png from official 192x192 favicon resized 128x128."
+}

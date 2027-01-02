@@ -1,0 +1,202 @@
+{
+  "source": "podjav",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://podjav.tv",
+  "ui": {
+    "displayName": "PodJAV",
+    "iconPath": "./images/podjav.png",
+    "brandColor": "#C5E905",
+    "openInBrowserUrl": "https://podjav.tv",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "id"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://podjav.tv/"
+    },
+    "imageHeaders": {
+      "Referer": "https://podjav.tv/"
+    },
+    "allowedHosts": [
+      "podjav.tv",
+      "play.podjav.tv",
+      "cdn.podjav.tv"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "contentIdPattern": "^(?:https://podjav\\.tv)?/movies/([a-z0-9][a-z0-9\\-]{0,253})/?(?:[?#].*)?$",
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/movies/",
+        "list": {
+          "container": "a.video-card",
+          "fields": {
+            "id": {
+              "selector": "self",
+              "attribute": "href",
+              "regex": "^(?:https://podjav\\.tv)?/movies/([a-z0-9][a-z0-9\\-]{0,253})/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": ".card-title",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.thumb",
+              "attribute": "src"
+            }
+          },
+          "pagination": {
+            "mode": "paged",
+            "links": ".pagination-wrapper a[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/movies/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/genre/{tag}/",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearchPage": {
+        "url": "/genre/{tag}/page/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "urlEncode"
+      },
+      "authorSearch": {
+        "url": "/cast/{tag}/",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "detail": "/movies/{id}/",
+      "chapter": "/movies/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "genres": {
+            "selector": "a.tag-pill[href*=\"/genre/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          },
+          "author": {
+            "selector": ".info-table a[href*=\"/cast/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "author",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": "a.reko-card",
+        "fields": {
+          "id": {
+            "selector": "self",
+            "attribute": "href",
+            "regex": "^(?:https://podjav\\.tv)?/movies/([a-z0-9][a-z0-9\\-]{0,253})/?(?:[?#].*)?$"
+          },
+          "title": {
+            "selector": ".reko-card-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img",
+            "attribute": "src"
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "body",
+          "selector": "video.podjav-video source, video.podjav-video",
+          "attribute": "src",
+          "regex": "^(https://play\\.podjav\\.tv/file/movie-podjav/[A-Za-z0-9][A-Za-z0-9._-]{0,127}/master\\.m3u8)$",
+          "mode": "webviewSniff",
+          "sniffTriggerSelectors": [
+            "#bigPlayBtn"
+          ],
+          "sniffTimeoutMs": 30000,
+          "fallbackToPage": true,
+          "embedHosts": [
+            "play.podjav.tv"
+          ],
+          "referer": "https://podjav.tv/",
+          "allowedHosts": [
+            "podjav.tv",
+            "play.podjav.tv",
+            "cdn.podjav.tv"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New single-entry adult JAV archive source (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; no forced desktop User-Agent - Referer only). Live-verified 2027-01-02 (curl SSR, 2 detail samples): https://podjav.tv HTTP 200 SSR. Home is /movies/ (30 a.video-card cards; homepage hero slider excluded by the a.video-card container), homePage /movies/page/{page}/ disjoint; search /?s={query} + /page/{page}/?s={query} disjoint (adn p1/p2); genre /genre/{tag}/ + /genre/{tag}/page/{page}/ disjoint (big-tits p1/p2 30/30); cast /cast/{tag}/ listing works (13 cards for kokonoi-sunao) but is unpaged (page 2 HTTP 404) so no authorSearchPage; there is no /tag/ taxonomy (genres are the tag system) so no tagSearch. Cards: container is the anchor itself (id selector self), title .card-title, cover img.thumb@src on cdn.podjav.tv; card runtime renders as '120 Min' text with no colon format, so no list duration is declared (detail info-table likewise '120 Menit'). Detail /movies/{id}/: h1 title, og:image poster cover, genres scoped a.tag-pill[href*=\"/genre/\"] (nav /genre/ index excluded), cast scoped .info-table a[href*=\"/cast/\"] (extractTagObjects without attribute/regex so display names are kept), related = a.reko-card carousel under 'Rekomendasi JAV' (4 cards sampled). Reader: the SSR <video class=podjav-video> carries data-sources with JSON-escaped \\/ slashes (not safely capturable as a direct URL), and player.js builds the HLS source only after #bigPlayBtn is clicked (verified in player.js) - so webviewSniff with sniffTriggerSelectors [#bigPlayBtn], regex anchored to the observed play.podjav.tv/file/movie-podjav/{code}/master.m3u8 (anonymous GET 206 application/vnd.apple.mpegurl on 2 samples), embedHosts play.podjav.tv, fallbackToPage covering sniff failure. Pending Android device verification. Icon images/podjav.png from official favicon-podjav.ico largest frame resized 128x128."
+}

@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2027-01-02T21:25:09.076123+07:00",
+    "lastUpdated": "2027-01-02T21:41:37.377081+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -207,6 +207,62 @@
             "updatedAt": "2026-12-24T01:53:36.879325+07:00"
         },
         {
+            "id": "bokepindonesia",
+            "version": "1.0.0",
+            "url": "config/id/bokepindonesia-config.json",
+            "meta": {
+                "displayName": "BokepIndonesia",
+                "description": "BokepIndonesia Indonesian adult tube streaming via embed WebView sniff",
+                "iconUrl": "images/bokepindonesia.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 8,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "id"
+                ],
+                "schemaVersion": "2.0",
+                "supportsSearch": true
+            },
+            "checksum": "8a79ba5f528384995a2d0df4851f631c9e1294783ccd11edc43faa14a2e585ee",
+            "updatedAt": "2027-01-02T21:41:37.377081+07:00"
+        },
+        {
+            "id": "bokepking",
+            "version": "1.0.0",
+            "url": "config/id/bokepking-config.json",
+            "meta": {
+                "displayName": "BokepKing",
+                "description": "BokepKing Indonesian adult tube streaming with direct MP4 playback",
+                "iconUrl": "images/bokepking.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 6,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "id"
+                ],
+                "schemaVersion": "2.0",
+                "supportsSearch": true
+            },
+            "checksum": "adce85fc25c9e11714dc1d0339e34ec7cadf7b90df25378bd7eb0857756b4da6",
+            "updatedAt": "2027-01-02T21:41:37.377081+07:00"
+        },
+        {
             "id": "bokepraja",
             "version": "1.0.0",
             "url": "config/id/bokepraja-config.json",
@@ -340,6 +396,62 @@
             },
             "checksum": "bc1609e1b7ddaf75cd8bdc0531afd47b95b9530666dee34152b8f3e1886985b1",
             "updatedAt": "2026-12-24T20:21:34.136894+07:00"
+        },
+        {
+            "id": "javstory1",
+            "version": "1.0.0",
+            "url": "config/id/javstory1-config.json",
+            "meta": {
+                "displayName": "JAVStory1",
+                "description": "JAVStory1 Indonesian-subtitled JAV tube streaming via embed WebView sniff",
+                "iconUrl": "images/javstory1.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 7,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "id"
+                ],
+                "schemaVersion": "2.0",
+                "supportsSearch": true
+            },
+            "checksum": "553c833f2e8dbdac9ef75c93e83eb3239c027ce75938e30ce29fc1be2bd7bd89",
+            "updatedAt": "2027-01-02T21:41:37.377081+07:00"
+        },
+        {
+            "id": "javsubindo",
+            "version": "1.0.0",
+            "url": "config/id/javsubindo-config.json",
+            "meta": {
+                "displayName": "JAVSubIndo",
+                "description": "JAVSubIndo Indonesian-subtitled JAV tube streaming via embed WebView sniff",
+                "iconUrl": "images/javsubindo.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 8,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "id"
+                ],
+                "schemaVersion": "2.0",
+                "supportsSearch": true
+            },
+            "checksum": "c53e2b42c269b411171f8e204b942aa02c28bf098df1b7d2104927a9b18b3164",
+            "updatedAt": "2027-01-02T21:41:37.377081+07:00"
         },
         {
             "id": "komikcast",
@@ -772,6 +884,34 @@
             },
             "checksum": "777d7a3d8f6f647ad7768c352aafa45a3473c2eb92c817e124c7a232ce98c8cf",
             "updatedAt": "2026-12-28T18:33:20.573269+07:00"
+        },
+        {
+            "id": "podjav",
+            "version": "1.0.0",
+            "url": "config/id/podjav-config.json",
+            "meta": {
+                "displayName": "PodJAV",
+                "description": "PodJAV Indonesian-subtitled JAV archive streaming via HLS WebView sniff",
+                "iconUrl": "images/podjav.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 7,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "videoLayout": "tube",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "id"
+                ],
+                "schemaVersion": "2.0",
+                "supportsSearch": true
+            },
+            "checksum": "7e63a5e64c36290d252f89a95445f43045d53b56d45a2b16bf48b43b5bf51a98",
+            "updatedAt": "2027-01-02T21:41:37.377081+07:00"
         },
         {
             "id": "probokeptv",

@@ -1,0 +1,221 @@
+{
+  "source": "bokepindonesia",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://bokepindonesia.me",
+  "ui": {
+    "displayName": "BokepIndonesia",
+    "iconPath": "./images/bokepindonesia.png",
+    "brandColor": "#FF364E",
+    "openInBrowserUrl": "https://bokepindonesia.me",
+    "videoLayout": "tube",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "id"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://bokepindonesia.me/"
+    },
+    "imageHeaders": {
+      "Referer": "https://bokepindonesia.me/"
+    },
+    "allowedHosts": [
+      "bokepindonesia.me",
+      "db.fbplay.vip"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "contentIdPattern": "^(?:https://bokepindonesia\\.me)?/video/(\\d+)/?(?:[?#].*)?$",
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/",
+        "list": {
+          "container": "article.loop-video.thumb-block",
+          "fields": {
+            "id": {
+              "selector": "a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://bokepindonesia\\.me)?/video/(\\d+)/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": "header.entry-header",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": [
+                "data-src",
+                "src"
+              ]
+            }
+          }
+        }
+      },
+      "search": {
+        "url": "/xxx/{query}/",
+        "tagTransform": "urlEncode",
+        "list": {
+          "container": "article.loop-video.thumb-block",
+          "fields": {
+            "id": {
+              "selector": "a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://bokepindonesia\\.me)?/video/(\\d+)/?(?:[?#].*)?$"
+            },
+            "title": {
+              "selector": "header.entry-header",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img",
+              "attribute": [
+                "data-src",
+                "src"
+              ]
+            }
+          },
+          "pagination": {
+            "mode": "paged"
+          }
+        }
+      },
+      "searchPage": {
+        "url": "/xxx/{query}/page/{page}/",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/category/{tag}/",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearchPage": {
+        "url": "/category/{tag}/page/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearch": {
+        "url": "/tag/{tag}/",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "tagSearchPage": {
+        "url": "/tag/{tag}/page/{page}/",
+        "inherits": "tagSearch",
+        "tagTransform": "urlEncode"
+      },
+      "detail": "/video/{id}/",
+      "chapter": "/video/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "genres": {
+            "selector": ".tags-list a[href*=\"/category/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          },
+          "tags": {
+            "selector": ".tags-list a[href*=\"/tag/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "tag",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "a[rel=\"chapter\"]",
+          "addCurrentPageAsChapter": true,
+          "defaultTitle": "Watch"
+        }
+      },
+      "related": {
+        "container": ".under-video-block article.loop-video.thumb-block",
+        "fields": {
+          "id": {
+            "selector": "a[href]",
+            "attribute": "href",
+            "regex": "^(?:https://bokepindonesia\\.me)?/video/(\\d+)/?(?:[?#].*)?$"
+          },
+          "title": {
+            "selector": "header.entry-header",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "img",
+            "attribute": [
+              "data-src",
+              "src"
+            ]
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "body",
+          "selector": "iframe[src*=\"db.fbplay.vip/embed/\"]",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "embedHosts": [
+            "db.fbplay.vip"
+          ],
+          "referer": "https://bokepindonesia.me/",
+          "allowedHosts": [
+            "bokepindonesia.me",
+            "db.fbplay.vip"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Search videos..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New single-entry adult tube source (schemaVersion 2.0, videoLayout tube, watchRole/exposure adult, contentMode stream; retrotube WPST-family theme, sibling bokepraja/bokepbox conventions, no forced desktop User-Agent - Referer only). Live-verified 2027-01-02 (curl SSR, 2 detail samples): https://bokepindonesia.me HTTP 200 SSR. Home / (60 article.loop-video.thumb-block cards) with home pagination DELIBERATELY UNDECLARED (pornone precedent): the server ignores the page number on the home archive (/page/2/ through /page/10/ all return the identical 60-card block, verified live 2027-01-02, validator pagination overlap 56/60), so no homePage route or pagination block is wired - category/tag/search pagination below do work; search is the theme /xxx/{query}/ route (/?s={query} 301-redirects there; percent-encoded multi-word queries e.g. adik%2018 verified HTTP 200; search carries its own list with pagination mode paged - xanimeporn precedent, reviewer round 1 - because the shared home list deliberately has no pagination block, so the app can advance via searchPage) + /xxx/{query}/page/{page}/ disjoint (bokep p1/p2; single-page terms redirect page 2 to home server-side); genre /category/{tag}/ + /category/{tag}/page/{page}/ disjoint (bokep-indo); tag /tag/{tag}/ + /tag/{tag}/page/{page}/ disjoint (multi-word besar-payudara). Detail /video/{numericId}/: h1 title, og:image cover, genres/tags scoped to .tags-list (avoids breadcrumb/menu/footer duplicates), related scoped .under-video-block. Cards: a[href] numeric id (whole-href anchored), title header.entry-header, cover img [data-src, src] (SSR thumbs are data-src only); no card duration exists. An /actors/ index exists (/video/actor/{slug}/ listings) but detail pages link no actor, so no creator field is wired. Reader: webviewSniff + fallbackToPage from SSR iframe db.fbplay.vip/embed/video/{token} (embed page HTTP 200 on 2 samples; embedHosts db.fbplay.vip). Pending Android device verification. Icon images/bokepindonesia.png from official bb.png favicon resized 128x128."
+}
