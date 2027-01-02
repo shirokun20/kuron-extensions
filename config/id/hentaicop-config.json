@@ -1,0 +1,217 @@
+{
+  "source": "hentaicop",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://hentaicop.com",
+  "description": "Hentaicop Indonesian hentai series streaming with search, genres, studio and embedded player playback",
+  "contentIdPattern": "^(?:https://hentaicop\\.com)?/series/((?:[A-Za-z0-9]|%[0-9A-Fa-f][0-9A-Fa-f])+(?:-(?:[A-Za-z0-9]|%[0-9A-Fa-f][0-9A-Fa-f])+)*)/?$",
+  "ui": {
+    "displayName": "Hentaicop",
+    "iconPath": "./images/hentaicop.png",
+    "brandColor": "#f43f5e",
+    "openInBrowserUrl": "https://hentaicop.com/hentai/",
+    "videoLayout": "poster",
+    "watchRole": "adult",
+    "exposure": "adult",
+    "contentMode": "stream",
+    "languages": [
+      "id"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://hentaicop.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://hentaicop.com/"
+    },
+    "allowedHosts": [
+      "hentaicop.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 2,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/hentai/",
+        "list": {
+          "container": "article.ht-card",
+          "fields": {
+            "id": {
+              "selector": ".ht-card__title a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://hentaicop\\.com)?/series/((?:[A-Za-z0-9]|%[0-9A-Fa-f][0-9A-Fa-f])+(?:-(?:[A-Za-z0-9]|%[0-9A-Fa-f][0-9A-Fa-f])+)*)/?$"
+            },
+            "title": {
+              "selector": ".ht-card__title a",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": ".ht-card__media img",
+              "attribute": [
+                "data-src",
+                "src"
+              ]
+            }
+          },
+          "pagination": {
+            "next": ".ht-pager a.next.page-numbers[href]",
+            "links": ".ht-pager a.page-numbers[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/hentai/page/{page}/",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "inherits": "home",
+        "tagTransform": "urlEncode"
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "inherits": "search",
+        "tagTransform": "urlEncode"
+      },
+      "genreSearch": {
+        "url": "/genres/{tag}/",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "genreSearchPage": {
+        "url": "/genres/{tag}/page/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "studioSearch": {
+        "url": "/studio/{tag}/",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "detail": "/series/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "related": {
+        "container": "article.ht-card",
+        "fields": {
+          "id": {
+            "selector": ".ht-card__title a[href]",
+            "attribute": "href",
+            "regex": "^(?:https://hentaicop\\.com)?/series/((?:[A-Za-z0-9]|%[0-9A-Fa-f][0-9A-Fa-f])+(?:-(?:[A-Za-z0-9]|%[0-9A-Fa-f][0-9A-Fa-f])+)*)/?$"
+          },
+          "title": {
+            "selector": ".ht-card__title a",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".ht-card__media img",
+            "attribute": [
+              "data-src",
+              "src"
+            ]
+          }
+        }
+      },
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": "meta[property=\"og:image\"]",
+            "attribute": "content"
+          },
+          "description": {
+            "selector": ".ht-synopsis",
+            "transform": "cleanText"
+          },
+          "genres": {
+            "selector": "ul.ht-genres a.ht-genre",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "transform": "cleanText"
+          },
+          "studio": {
+            "selector": "dl.ht-info a[href*=\"/studio/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "studio",
+            "transform": "cleanText"
+          }
+        },
+        "chapters": {
+          "container": "ol.ht-eplist__list li",
+          "fields": {
+            "id": {
+              "selector": "a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://hentaicop\\.com)?/((?:[A-Za-z0-9]|%[0-9A-Fa-f][0-9A-Fa-f])+(?:-(?:[A-Za-z0-9]|%[0-9A-Fa-f][0-9A-Fa-f])+)*)/?$"
+            },
+            "title": {
+              "selector": ".ht-eplist__name",
+              "transform": "cleanText"
+            },
+            "date": {
+              "selector": ".ht-eplist__meta",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "video": {
+          "container": "body",
+          "selector": "iframe[src*=\"/play/v/\"]",
+          "attribute": "src",
+          "mode": "webviewSniff",
+          "fallbackToPage": true,
+          "referer": "https://hentaicop.com/",
+          "embedHosts": [
+            "hentaicop.com"
+          ],
+          "allowedHosts": [
+            "hentaicop.com"
+          ]
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Cari series..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": false,
+    "favorite": true,
+    "comments": false,
+    "related": true,
+    "generatePdf": false,
+    "offlineMode": false,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New adult video series source with episodes (schemaVersion 2.0, videoLayout poster, watchRole/exposure adult, contentMode stream; sibling conventions nontonhentaiorg/nekopoi, no forced desktop User-Agent - Referer only). Live-verified 2027-01-02 (curl SSR probes): home uses the curated /hentai/ series archive (article.ht-card, 10 series/page; /hentai/page/{page}/ disjoint p1/p2, pager .ht-pager reaches p126) instead of the mixed homepage sections or the /series/ archive (mostly root episode/JAV posts, only 5 series cards on page 1). Search /?s={query} + /page/{page}/?s={query} (series subset disjoint on term 'the' p1/p2; mixed manga/episode hits are dropped by the anchored /series/ id regex). Genres /genres/{tag}/ + /page/{page}/ disjoint (big-oppai 30/page; multi-word labels such as 'Big Oppai' tap via extractTagObjects cleanText + route tagTransform slug - the %20 form is 404, hyphen slug is 200). Studio /studio/{tag}/ works (feel. is 200 as both feel. and feel) but sampled studio archives are unpaged (page 2 is 404), so no studioSearchPage. Detail /series/{slug}/: h1 title, og:image cover, .ht-synopsis description, genres scoped ul.ht-genres a.ht-genre and studio scoped dl.ht-info a[href*='/studio/'] (both extractTagObjects without attribute/regex so display names are kept; the info-table scope excludes the bare /studio/ index pill in the aside header). Chapters from ol.ht-eplist__list li (.ht-eplist__name titles, .ht-eplist__meta dates; DOM is newest-first 12..1 on the sample) with root-slug episode ids. Related rail on the series page is the same article.ht-card series cards (6 sampled, all /series/). Reader: episode pages carry a same-origin iframe /play/v/{token}/?q={quality} (webviewSniff + fallbackToPage; the play page answers 403 to plain curl without browser context, so native sniff/playback is pending Android device verification). JAV root posts and /manga/ chapters on the same domain are deliberately out of scope for this stream source. Icon images/hentaicop.png from the official 300x300 favicon resized to 128x128."
+}

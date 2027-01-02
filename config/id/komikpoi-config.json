@@ -1,0 +1,205 @@
+{
+  "source": "komikpoi",
+  "idType": "slug",
+  "schemaVersion": "2.0",
+  "version": "1.0.0",
+  "enabled": true,
+  "defaultLanguage": "indonesian",
+  "baseUrl": "https://komikpoi.com",
+  "description": "Komikpoi Indonesian manga manhua manhwa reading with search, genres and chapter reader",
+  "contentIdPattern": "^(?:https://komikpoi\\.com)?/manga/((?:[A-Za-z0-9]|%[0-9A-Fa-f][0-9A-Fa-f])+(?:-(?:[A-Za-z0-9]|%[0-9A-Fa-f][0-9A-Fa-f])+)*)/?$",
+  "ui": {
+    "displayName": "Komikpoi",
+    "iconPath": "./images/komikpoi.png",
+    "brandColor": "#b02ce0",
+    "openInBrowserUrl": "https://komikpoi.com",
+    "exposure": "adult",
+    "contentMode": "read",
+    "languages": [
+      "id"
+    ]
+  },
+  "network": {
+    "requiresBypass": false,
+    "headers": {
+      "Referer": "https://komikpoi.com/"
+    },
+    "imageHeaders": {
+      "Referer": "https://komikpoi.com/"
+    },
+    "allowedHosts": [
+      "komikpoi.com"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerSecond": 1,
+      "maxConcurrentRequests": 2
+    }
+  },
+  "scraper": {
+    "enabled": true,
+    "urlPatterns": {
+      "home": {
+        "url": "/manga/?order=update",
+        "list": {
+          "container": ".listupd .bsx",
+          "fields": {
+            "id": {
+              "selector": "a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://komikpoi\\.com)?/manga/((?:[A-Za-z0-9]|%[0-9A-Fa-f][0-9A-Fa-f])+(?:-(?:[A-Za-z0-9]|%[0-9A-Fa-f][0-9A-Fa-f])+)*)/?$"
+            },
+            "title": {
+              "selector": ".tt",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.ts-post-image",
+              "attribute": [
+                "data-src",
+                "src"
+              ]
+            }
+          },
+          "pagination": {
+            "mode": "paged",
+            "next": ".pagination .next.page-numbers[href], .hpage a.r[href]",
+            "links": ".pagination a.page-numbers[href]"
+          }
+        }
+      },
+      "homePage": {
+        "url": "/manga/?order=update&page={page}",
+        "inherits": "home"
+      },
+      "search": {
+        "url": "/?s={query}",
+        "list": {
+          "container": ".listupd .bsx",
+          "fields": {
+            "id": {
+              "selector": "a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://komikpoi\\.com)?/manga/((?:[A-Za-z0-9]|%[0-9A-Fa-f][0-9A-Fa-f])+(?:-(?:[A-Za-z0-9]|%[0-9A-Fa-f][0-9A-Fa-f])+)*)/?$"
+            },
+            "title": {
+              "selector": ".tt",
+              "transform": "cleanText"
+            },
+            "coverUrl": {
+              "selector": "img.ts-post-image",
+              "attribute": [
+                "data-src",
+                "src"
+              ]
+            }
+          },
+          "pagination": {
+            "next": ".pagination .next.page-numbers[href], .hpage a.r[href]",
+            "links": ".pagination a.page-numbers[href]"
+          }
+        }
+      },
+      "searchPage": {
+        "url": "/page/{page}/?s={query}",
+        "inherits": "search"
+      },
+      "genreSearch": {
+        "url": "/genres/{tag}/",
+        "inherits": "home",
+        "tagTransform": "slug"
+      },
+      "genreSearchPage": {
+        "url": "/genres/{tag}/page/{page}/",
+        "inherits": "genreSearch",
+        "tagTransform": "slug"
+      },
+      "detail": "/manga/{id}/",
+      "chapter": "/{id}/"
+    },
+    "selectors": {
+      "detail": {
+        "fields": {
+          "title": {
+            "selector": "h1.entry-title",
+            "transform": "cleanText"
+          },
+          "coverUrl": {
+            "selector": ".thumb img",
+            "attribute": [
+              "data-src",
+              "src"
+            ]
+          },
+          "description": {
+            "selector": ".entry-content p",
+            "transform": "cleanText"
+          },
+          "genres": {
+            "selector": ".mgen a[href*=\"/genres/\"]",
+            "multi": true,
+            "extractTagObjects": true,
+            "tagType": "genre",
+            "attribute": "href",
+            "transform": "slug"
+          }
+        },
+        "chapters": {
+          "container": "#chapterlist li",
+          "fields": {
+            "id": {
+              "selector": ".eph-num a[href]",
+              "attribute": "href",
+              "regex": "^(?:https://komikpoi\\.com)?/((?:[A-Za-z0-9]|%[0-9A-Fa-f][0-9A-Fa-f])+(?:-(?:[A-Za-z0-9]|%[0-9A-Fa-f][0-9A-Fa-f])+)*)/?$"
+            },
+            "title": {
+              "selector": ".chapternum",
+              "transform": "cleanText"
+            },
+            "date": {
+              "selector": ".chapterdate",
+              "transform": "cleanText"
+            }
+          }
+        }
+      },
+      "reader": {
+        "tsReaderRegex": "ts_reader\\.run\\((\\{.*?\\})\\);",
+        "container": "#readerarea",
+        "images": {
+          "selector": "#readerarea img",
+          "attribute": "src"
+        },
+        "nav": {
+          "next": ".nextprev a.next, .nav-links a.next, .ch-next-btn",
+          "prev": ".nextprev a.prev, .nav-links a.prev, .ch-prev-btn"
+        }
+      }
+    },
+    "searchForm": {
+      "urlPattern": "search",
+      "params": {
+        "query": {
+          "queryParam": "s",
+          "type": "text",
+          "label": "Search",
+          "placeholder": "Cari komik..."
+        }
+      }
+    }
+  },
+  "features": {
+    "search": true,
+    "chapters": true,
+    "download": true,
+    "favorite": true,
+    "comments": false,
+    "related": false,
+    "generatePdf": true,
+    "offlineMode": true,
+    "advancedSearch": false,
+    "supportsAuth": false,
+    "contentByTag": true
+  },
+  "notes": "New Indonesian manga/manhua/manhwa source (schemaVersion 2.0, contentMode read, Themesia family; explicit config following the themesia preset values for this site's verified markup, Referer only - no forced desktop User-Agent). Live-verified 2027-01-02 (curl SSR probes): home uses the /manga/?order=update series archive (.listupd .bsx, 20 cards/page) paginated via &page={page} (p1/p2 disjoint; the homepage rails repeat on /page/2/). Search /?s={query} + /page/{page}/?s={query} disjoint on term 'the' (10/page; single-page terms 404 on page 2 as expected). Genres /genres/{tag}/ + /page/{page}/ disjoint (big-breast 10/page; multi-word 'Big Breast' taps via the href-slug extractTagObjects + tagTransform slug - the %20 form is 404, hyphen slug is 200). Detail /manga/{slug}/: h1.entry-title, .thumb img cover, first .entry-content paragraph as description, genres scoped .mgen a (this theme leaves .seriestugenre empty). Author is rendered as plain info text without links (sample: Author Red on The Cheat Hitter), so no author/artist fields or routes are declared - they cannot be tapped. Chapters from #chapterlist li (.eph-num a ids, .chapternum titles, .chapterdate dates; DOM newest-first 104..1 on the sample). Reader: chapter pages render no SSR page images - the ordered pages come from the ts_reader.run JSON sources (sample chapter 104: Server 2 images 1.jpg..14.jpg ascending, HTTP 200 over both http and https with and without Referer; the https form is preferred when the engine upgrades it). Icon images/komikpoi.png from the official 192x192 site icon resized to 128x128."
+}

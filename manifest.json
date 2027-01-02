@@ -1,6 +1,6 @@
 {
     "schemaVersion": 2,
-    "lastUpdated": "2027-01-02T21:41:37.377081+07:00",
+    "lastUpdated": "2027-01-02T21:56:22.600524+07:00",
     "minimumAppVersion": "0.9.0",
     "manifestUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main/manifest.json",
     "rawBaseUrl": "https://raw.githubusercontent.com/shirokun20/kuron-extensions/main",
@@ -398,6 +398,34 @@
             "updatedAt": "2026-12-24T20:21:34.136894+07:00"
         },
         {
+            "id": "hentaicop",
+            "version": "1.0.0",
+            "url": "config/id/hentaicop-config.json",
+            "meta": {
+                "displayName": "Hentaicop",
+                "description": "Hentaicop Indonesian hentai series streaming with search, genres, studio and embedded player playback",
+                "iconUrl": "images/hentaicop.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 8,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "schemaVersion": "2.0",
+                "supportsSearch": true,
+                "videoLayout": "poster",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "id"
+                ]
+            },
+            "checksum": "13f700847f70cc4e56e4bf1221b505286e2cc52ae996c56ffc4b8c4ede707054",
+            "updatedAt": "2027-01-02T21:51:08.436819+07:00"
+        },
+        {
             "id": "javstory1",
             "version": "1.0.0",
             "url": "config/id/javstory1-config.json",
@@ -531,6 +559,32 @@
             "updatedAt": "2026-12-28T18:33:20.573269+07:00"
         },
         {
+            "id": "komikpoi",
+            "version": "1.0.0",
+            "url": "config/id/komikpoi-config.json",
+            "meta": {
+                "displayName": "Komikpoi",
+                "description": "Komikpoi Indonesian manga manhua manhwa reading with search, genres and chapter reader",
+                "iconUrl": "images/komikpoi.png",
+                "contentType": "manga",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 7,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "schemaVersion": "2.0",
+                "supportsSearch": true,
+                "exposure": "adult",
+                "contentMode": "read",
+                "languages": [
+                    "id"
+                ]
+            },
+            "checksum": "8d535ed3e41faa85409413db4e876da92741a988203117beb0f78ad7db9c5c2c",
+            "updatedAt": "2027-01-02T21:51:08.436819+07:00"
+        },
+        {
             "id": "komiktap",
             "version": "1.1.12",
             "url": "config/id/komiktap-config.json",
@@ -634,6 +688,32 @@
             },
             "checksum": "7760ac46d4a8cb6f1c91945e0594761045690ca232b0c54585ae1320b5b50188",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+        },
+        {
+            "id": "mangasusuku",
+            "version": "1.0.0",
+            "url": "config/id/mangasusuku-config.json",
+            "meta": {
+                "displayName": "Mangasusu",
+                "description": "Mangasusu Indonesian manga and manhwa reading with search, genres and chapter reader",
+                "iconUrl": "images/mangasusuku.png",
+                "contentType": "manga",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 7,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "schemaVersion": "2.0",
+                "supportsSearch": true,
+                "exposure": "adult",
+                "contentMode": "read",
+                "languages": [
+                    "id"
+                ]
+            },
+            "checksum": "69dafbc2a2b384dc0aa208b086710e9836f3461ef0e907e8dee324eed088ce12",
+            "updatedAt": "2027-01-02T21:51:08.436819+07:00"
         },
         {
             "id": "nekopoi",
@@ -800,6 +880,34 @@
             },
             "checksum": "4740fc6280bab3000441d3988e5be0ce3ccb3fb17d0dfbec852f91be09429c58",
             "updatedAt": "2026-12-15T22:03:42.723868+07:00"
+        },
+        {
+            "id": "nontonhentai-net",
+            "version": "1.0.0",
+            "url": "config/id/nontonhentai-net-config.json",
+            "meta": {
+                "displayName": "NontonHentai.Net",
+                "description": "NontonHentai.net Indonesian hentai anime series streaming with search, genres, studio and embedded player playback",
+                "iconUrl": "images/nontonhentai-net.png",
+                "contentType": "anime",
+                "language": "id",
+                "requiresAuth": false,
+                "requiresSpecialAdapter": false,
+                "sizeKb": 8,
+                "bypassStatus": "none",
+                "requiresBypass": false,
+                "schemaVersion": "2.0",
+                "supportsSearch": true,
+                "videoLayout": "poster",
+                "watchRole": "adult",
+                "exposure": "adult",
+                "contentMode": "stream",
+                "languages": [
+                    "id"
+                ]
+            },
+            "checksum": "4b1e6dd7d1a7177fc76b647755b3b6c5e3e3103240662c22fcf448ff17df5eec",
+            "updatedAt": "2027-01-02T21:56:22.600524+07:00"
         },
         {
             "id": "nontonhentaiorg",
